@@ -8,14 +8,6 @@ caixa:
   processador: 2
   memoria_gb: 4
   receita: .tako/bloquinho/Containerfile
-preparo:
-  - "# A caixa em que o agente trabalha e os testes rodam. O tako monta sem ver o repositório."
-  - FROM docker.io/library/node:26-slim
-  - RUN apt-get update -q \
-  - "  && apt-get install -y -q --no-install-recommends git ca-certificates procps \\"
-  - "  && rm -rf /var/lib/apt/lists/*"
-  - USER 1000
-  - WORKDIR /trabalho
 checagens:
   - id: escrita
     nome: Escrita do código
@@ -27,14 +19,11 @@ agentes:
     nome: Construtor
     descricao: Escreve o código e os testes de cada módulo.
     titular: "claude:claude-opus-5-6@high"
-    # A reserva entra quando a cota do titular acaba.
-    reserva: "opencode:opencode-go/deepseek-v4.1-flash"
   # Quem revisa nunca é o mesmo modelo de quem constrói.
   revisor:
     nome: Revisor
     descricao: Confere o código contra a ficha e devolve só defeito.
-    titular: claude:claude-opus-5-6@xhigh
-    reserva: "claude:claude-sonnet-5-6@high"
+    titular: claude:claude-sonnet-5-6@high
 
 etapas:
   - id: construcao
