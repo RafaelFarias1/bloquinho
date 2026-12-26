@@ -1,0 +1,43 @@
+/* Os movimentos do Kilo e das telas. Quem pediu menos movimento no aparelho não vê nenhum. */
+@keyframes sobe{from{opacity:0;transform:translateY(22px)}}
+@keyframes folha{from{transform:translateY(70%)}}
+@keyframes estoura{0%{opacity:0;transform:scale(.5)}65%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes carimba{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes conquista{0%{opacity:0;transform:scale(1.9)}55%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes risca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes chama{0%,86%,100%{transform:scale(1)}90%{transform:scale(1.035)}95%{transform:scale(.99)}}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(255,211,92,.75)}70%{box-shadow:0 0 0 11px rgba(255,211,92,0)}}
+@keyframes cai{0%{opacity:0;transform:translateY(-70px) scale(.92,1.1)}50%{opacity:1;transform:translateY(0) scale(1.12,.86)}72%{transform:scale(.96,1.05)}100%{transform:none}}
+@keyframes espia{from{transform:translateY(150px)}}
+@keyframes vive{0%,100%{transform:scale(1)}50%{transform:scale(1.025,.972)}}
+@keyframes pisca{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes olha{0%,38%,72%,100%{transform:none}44%,56%{transform:translateX(5px)}60%,68%{transform:translateX(-5px)}}
+@keyframes alca{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+@keyframes acena{0%,46%,100%{transform:rotate(0)}8%,24%,40%{transform:rotate(-30deg)}16%,32%{transform:rotate(14deg)}}
+@keyframes esforco{0%,14%,100%{transform:scale(1.07,.92)}38%{transform:scale(.96,1.05)}48%,78%{transform:scale(1)}}
+@keyframes bracos{0%,14%,100%{transform:scaleY(.64)}38%{transform:scaleY(1.06)}48%,78%{transform:scaleY(1)}}
+@keyframes barra{0%,14%,100%{transform:translateY(30px)}38%{transform:translateY(-5px)}48%,78%{transform:none}}
+@keyframes suor{0%,46%{opacity:0;transform:none}56%{opacity:1}84%,100%{opacity:0;transform:translate(9px,34px)}}
+@keyframes inspira{0%,100%{transform:scale(1)}42%,52%{transform:scale(1.075,1.085)}}
+@keyframes sopra{0%,42%,100%{transform:scale(.55)}60%,86%{transform:scale(1.15)}}
+@keyframes ar{0%,54%{opacity:0;transform:none}66%{opacity:.75}96%,100%{opacity:0;transform:translate(46px,-12px) scale(1.7)}}
+@keyframes sono{0%{opacity:0;transform:translate(-8px,16px) scale(.6)}30%,70%{opacity:1}100%{opacity:0;transform:translate(10px,-26px) scale(1.15)}}
+@keyframes joia{0%{transform:rotate(80deg)}55%{transform:rotate(-16deg)}75%{transform:rotate(6deg)}100%{transform:none}}
+@keyframes brilha{0%,70%,100%{opacity:0;transform:scale(.2) rotate(0)}80%{opacity:1;transform:scale(1) rotate(40deg)}92%{opacity:0;transform:scale(.4) rotate(80deg)}}
+@keyframes pula{0%,100%{transform:scale(1.1,.88)}16%{transform:translateY(-4px) scale(.94,1.1)}45%{transform:translateY(-30px) scale(1)}74%{transform:scale(.96,1.05)}86%{transform:scale(1.12,.86)}}
+@keyframes chao{0%,74%,100%{opacity:.34;transform:scaleX(1)}45%{opacity:.16;transform:scaleX(.6)}}
+@keyframes vibra{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes embala{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+@keyframes ombros{0%,60%,100%{transform:none}72%,88%{transform:translateY(-7px)}}
+@keyframes aponta{0%,100%{transform:none}50%{transform:translateY(7px) rotate(-7deg)}}
+@keyframes ginga{0%,100%{transform:translateX(-7px) rotate(-2deg)}25%,75%{transform:translateY(-7px)}50%{transform:translateX(7px) rotate(2deg)}}
+@keyframes guarda{0%,100%{transform:none}50%{transform:translateY(9px)}}
+@keyframes confete{0%{opacity:0;transform:translateY(-120px) rotate(0)}12%,80%{opacity:1}100%{opacity:0;transform:translateY(250px) rotate(540deg)}}
+.e{animation:sobe .42s cubic-bezier(.2,.9,.3,1.25) both}
+.f{animation:folha .46s cubic-bezier(.2,1.15,.35,1) both}
+.bal{animation:estoura .38s .42s cubic-bezier(.3,.9,.4,1) both;transform-origin:50% 100%}
+.bt{transition:transform .09s,box-shadow .09s}
+.bt:active{transform:translateY(6px)!important;box-shadow:0 1px 0 #c99a1e!important}
+.t{transition:transform .12s,background-color .16s}
+.t:active{transform:scale(.93)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
