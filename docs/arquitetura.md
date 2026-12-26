@@ -50,7 +50,7 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 
 ## Cores, letras e movimentos
 - Cor escrita em número só em `app/estilo/cores.css`. No resto, use o nome: `var(--botao)`. É assim que claro e escuro funcionam sem repetir nada.
-- Os movimentos ficam em `app/estilo/movimento.css`, vindos de `docs/desenho/movimento.css`.
+- Os movimentos ficam em `app/estilo/movimento.css`, vindos de `docs/desenho/movimento.css`. Lá as cores estão em número: aqui viram nome.
 
 ## Dados
 - Só `app/dados/aparelho.js` fala com o `localStorage`. Só `app/dados/nuvem.js` fala com o Supabase.
@@ -58,4 +58,9 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - Nomes que não podem mudar: `bloquinho:v1`, `bloquinho:run`, `bloquinho:auth`, `bloquinho:theme`, `bloquinho:install-seen`, `bloquinho:u:<conta>` e `bloquinho:u:<conta>:nuvem`.
 
 ## Sem internet e versão nova
-`sw.js` guarda a lista inteira de arquivos de `app/` de uma vez. Assim ninguém fica com metade do app velho e metade do novo. O nome da versão sai do conteúdo dos arquivos, e um teste acusa a lista ou a versão fora de dia. Não use `?v=` nos endereços.
+`sw.js` guarda a lista inteira de arquivos de `app/` de uma vez. Assim ninguém fica com metade do app velho e metade do novo. Não use `?v=` nos endereços.
+- A lista tem um endereço por linha, em aspas simples: `'/app/inicio.js',`.
+- A versão se escreve `const VERSAO = 'kilo-xxxxxxxx';` e sai do conteúdo dos arquivos. O teste acusa a que está velha e diz a certa.
+
+## O tema antes da primeira pintura
+Claro ou escuro se decide num script curto dentro do `index.html`, para a tela não piscar. É o único lugar fora de `app/dados/aparelho.js` que lê o que está guardado.

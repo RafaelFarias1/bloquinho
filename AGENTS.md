@@ -21,6 +21,6 @@ Leia antes de começar:
 ```bash
 node --test "testes/**/*.teste.js"
 ```
-`testes/arquitetura.teste.js` cobra sozinho quase tudo isto. Se ele reclamar, mude o código, nunca o teste. A única linha que sai de lá é a do arquivo antigo que acabou de ser apagado.
+`testes/arquitetura.teste.js` cobra sozinho quase tudo isto. Se ele reclamar, mude o código. O teste fica trancado no tako: ninguém mexe nele durante um pedido.
 
 Quem revisa confere o que ele não vê: função com mais de 60 linhas, nome confuso, código repetido, sobra.

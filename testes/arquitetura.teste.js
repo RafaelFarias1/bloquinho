@@ -13,7 +13,7 @@ const NA_RAIZ = new Set([
   ...['index.html', 'sw.js', 'manifest.webmanifest', 'logo.svg', 'vercel.json', 'README.md', 'AGENTS.md'],
   ...['app', 'docs', 'testes', 'icons', 'supabase'],
 ]);
-/** O app antigo, com o tamanho que cada arquivo tinha. Só pode diminuir. A linha sai daqui quando o arquivo sair. */
+/** O app antigo, com o tamanho que cada arquivo tinha. Só pode diminuir. */
 const ANTIGOS = {
   'DESIGN.md': 486,
   'PRODUCT.md': 63,
