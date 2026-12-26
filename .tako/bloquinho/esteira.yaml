@@ -8,11 +8,19 @@ caixa:
   processador: 2
   memoria_gb: 4
   receita: .tako/bloquinho/Containerfile
+proibidos:
+  - ^testes/arquitetura\.teste\.js$
 checagens:
   - id: escrita
     nome: Escrita do código
     comando: g=$(mktemp -d) && git init -q "$g" && git --git-dir="$g/.git" --work-tree=. ls-files -o --exclude-standard -z -- '*.js' '*.mjs' > "$g/lista" && xargs -0 -r -n1 node --check -- < "$g/lista"
     limite_min: 10
+  - id: testes
+    nome: Testes e organização
+    comando: node --test "testes/**/*.teste.js"
+    limite_min: 5
+catraca:
+  linhas_por_arquivo: 300
 # Um agente constrói, os testes rodam e outro modelo revisa.
 agentes:
   construtor:
