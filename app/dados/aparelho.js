@@ -4,12 +4,14 @@
 export const NOMES = {
   antesDaConta: 'bloquinho:v1',
   antesDaContaLevado: 'bloquinho:v1:levado',
-  serie: 'bloquinho:run',
+  /** Onde a versão anterior guardava a série em andamento, sem dizer de quem era. */
+  serieAntiga: 'bloquinho:run',
   entrada: 'bloquinho:auth',
   tema: 'bloquinho:theme',
   avisoDeInstalar: 'bloquinho:install-seen',
   caderno: (conta) => `bloquinho:u:${conta}`,
   nuvem: (conta) => `bloquinho:u:${conta}:nuvem`,
+  serie: (conta) => `bloquinho:u:${conta}:run`,
 };
 
 export function le(nome) {

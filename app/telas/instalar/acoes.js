@@ -26,7 +26,7 @@ export function ofereceInstalar() {
   if (jaOfereceu) return;
   jaOfereceu = true;
   if (jaInstalado() || aparelho() === 'outro' || conviteJaFoiFechado() || estado.serie) return;
-  setTimeout(() => mostra(true), ESPERA_OFERECER);
+  setTimeout(() => { if (!estado.serie) mostra(true); }, ESPERA_OFERECER);
 }
 
 export function ligaInstalar() {

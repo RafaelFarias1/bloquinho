@@ -10,6 +10,7 @@ export const pediuDemonstracao = (busca) => new URLSearchParams(busca).has('demo
 
 /** Responde como a Nuvem, sem falar com ninguém. */
 export const nuvemDeMentira = {
+  deMentira: true,
   pronta: true,
   recuperando: false,
   erroDoLink: null,
@@ -40,7 +41,7 @@ export function preparaExemplo(busca) {
   marcaConviteFechado();
   if (new URLSearchParams(busca).get('demo') === 'novo') {
     apaga(guardado);
-    apaga(NOMES.serie);
+    apaga(NOMES.serie(PESSOA.id));
   }
   if (!le(guardado)) guarda(guardado, cadernoDeExemplo(Date.now()));
 }

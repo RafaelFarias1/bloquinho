@@ -1,20 +1,14 @@
 // A troca de treinos entre o aparelho e a conta.
 // Tudo fica no aparelho e sobe quando dá. O que mudou em outro aparelho desce.
 // Se dois aparelhos mexem na mesma coisa, vale o último que subiu.
-import { NOMES, apaga, guarda, leObjeto } from './aparelho.js';
+import { guardaCaderno } from './caderno.js';
+import { esqueceCopia, guardaCopia, leCopia } from './copia.js';
 import { semInternet } from './erros.js';
 import { juntaAjustes, juntaLinhas } from './juncao.js';
 import { TABELAS, emLinhas, emTexto, poeNoCaderno } from './linhas.js';
 
 const GRAVA_POR_VEZ = 400, APAGA_POR_VEZ = 200;
 const NAO_DEU = { ok: false };
-
-// tenant, rows e settings são os nomes guardados, por isso não mudam
-const copiaEmBranco = () => ({ v: 1, tenant: null, rows: { workouts: {}, exercises: {}, sessions: {}, exercise_logs: {} }, settings: null });
-function leCopia(conta) {
-  const guardada = leObjeto(NOMES.nuvem(conta));
-  return guardada?.v === 1 ? guardada : copiaEmBranco();
-}
 
 function* emPartes(itens, tamanho) {
   for (let i = 0; i < itens.length; i += tamanho) yield itens.slice(i, i + tamanho);
@@ -33,7 +27,7 @@ export class Troca {
   /** avisa recebe { situacao, faltando }, com situacao: subindo, ok, semInternet ou erro. */
   comeca(conta, caderno, avisa) {
     this.para();
-    this.#quem = { conta, copia: leCopia(conta), caderno, avisa, relogio: null, denovo: null, ultimaBusca: 0 };
+    this.#quem = { conta, copia: leCopia(conta, caderno), caderno, avisa, relogio: null, denovo: null, ultimaBusca: 0 };
   }
 
   para() {
@@ -43,7 +37,7 @@ export class Troca {
   }
 
   esquece(conta) {
-    apaga(NOMES.nuvem(conta));
+    esqueceCopia(conta);
   }
 
   /** Quantas mudanças ainda não subiram. */
@@ -87,9 +81,12 @@ export class Troca {
     return Object.keys(this.#quem.copia.rows[tabela]).filter((id) => !linhas[tabela].has(id));
   }
 
-  /** Quem saiu da conta no meio da troca não deixa cópia para trás: ela faria o app apagar os treinos da conta. */
+  /**
+   * A cópia nunca fica na frente do caderno guardado: o app acharia que a pessoa apagou o que falta nele, e apagaria na conta.
+   * Por isso ela só é guardada depois do caderno, e nunca por quem saiu da conta no meio da troca.
+   */
   #guardaCopia(quem) {
-    if (this.#quem === quem) guarda(NOMES.nuvem(quem.conta), quem.copia);
+    if (this.#quem === quem && guardaCaderno(quem.conta, quem.caderno)) guardaCopia(quem.conta, quem.copia);
   }
 
   /** Buscar e subir nunca rodam juntos: cada um espera o anterior acabar. */
