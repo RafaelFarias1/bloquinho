@@ -57,7 +57,10 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - As telas mudam os dados por funções com nome de ação, como `anotaExercicio` e `encerraTreino`. Nunca mexem direto no que está guardado.
 - Nomes que não podem mudar: `bloquinho:v1`, `bloquinho:v1:levado`, `bloquinho:run`, `bloquinho:auth`, `bloquinho:theme`, `bloquinho:install-seen`, `bloquinho:u:<conta>`, `bloquinho:u:<conta>:nuvem` e `bloquinho:u:<conta>:run`.
 - A série em andamento fica em `bloquinho:u:<conta>:run`, uma por conta. `bloquinho:run` é onde a versão anterior guardava: o app só lê e passa para a conta que tem o exercício.
-- `bloquinho:u:<conta>:nuvem` é a cópia do que a conta confirmou, e só é guardada depois do caderno. O que está nela e falta no caderno a pessoa apagou. Se o selo dela não confere, o app não sabe, e o treino fica na conta.
+- `bloquinho:u:<conta>:nuvem` é a cópia do que a conta confirmou, e só é guardada depois do caderno. Se o selo dela não confere, o app não sabe o que a pessoa apagou, e o treino fica na conta.
+- O app pode estar aberto em mais de uma aba. Só `app/dados/caderno-guardado.js` guarda o caderno: ele junta o que mudou nesta aba com o que outra já guardou. O que muda nas duas vale para a última que guardou, e só naquele item.
+- O campo `apagados` do caderno guardado tem os ids do que a pessoa apagou. Só sai da conta o que está nele. O que falta no caderno sem estar nele volta da conta.
+- Guardar não muda o que a aba mostra. As novidades da outra entram no desenho seguinte, menos com a pessoa escrevendo, no meio de uma série ou com o treino apagado ainda aberto na tela.
 
 ## Sem internet e versão nova
 `sw.js` guarda a lista inteira de arquivos de `app/` de uma vez. Assim ninguém fica com metade do app velho e metade do novo. Não use `?v=` nos endereços.

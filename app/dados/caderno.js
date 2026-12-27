@@ -4,6 +4,7 @@
 import { daRodadaAosAntigos } from '../nucleo/fechamento.js';
 import { treinoDeExemplo } from '../nucleo/treinos.js';
 import { NOMES, apaga, guarda, leObjeto, pedeParaNaoLimpar } from './aparelho.js';
+import { comecaAVer, guardaCaderno, leCaderno, pegaNovidades, temNovidades } from './caderno-guardado.js';
 import { novoId } from './novo-id.js';
 
 const AJUSTES = { sound: true, voice: true, hideHow: false, seeded: false, theme: 'auto' };
@@ -23,16 +24,17 @@ export function abreCaderno(pessoa) {
   Object.assign(caderno, emBranco(), { pessoa });
   // sem o caderno, a cópia do que está na conta faria o app achar que a pessoa apagou tudo
   if (!leGuardado(pessoa.id)) apaga(NOMES.nuvem(pessoa.id));
+  comecaAVer(pessoa.id, caderno);
 }
 
 /** Diz se tinha caderno guardado e se deu para ler inteiro. */
 function leGuardado(conta) {
-  const guardado = leObjeto(NOMES.caderno(conta));
+  const guardado = leCaderno(conta);
   if (!guardado) return false;
   try {
-    caderno.workouts = guardado.workouts || [];
-    caderno.logs = (guardado.logs || []).sort(porData);
-    caderno.sessions = guardado.sessions || [];
+    caderno.workouts = guardado.workouts;
+    caderno.logs = guardado.logs.sort(porData);
+    caderno.sessions = guardado.sessions;
     caderno.settings = { ...caderno.settings, ...guardado.settings };
     daRodadaAosAntigos(caderno, Date.now());
     return true;
@@ -43,16 +45,18 @@ function leGuardado(conta) {
 
 export const fechaCaderno = () => Object.assign(caderno, emBranco(), { pessoa: null });
 
-/** Diz se coube no aparelho. */
-export const guardaCaderno = (conta, { workouts, logs, sessions, settings }) =>
-  guarda(NOMES.caderno(conta), { workouts, logs, sessions, settings });
-
 export function salva() {
   if (!caderno.pessoa) return;
   if (!guardaCaderno(caderno.pessoa.id, caderno)) aoFalhar();
   aoSalvar();
   pedeParaNaoLimpar();
 }
+
+/** Diz se outra aba guardou algo que esta ainda não mostra. */
+export const outraAbaGuardou = () => Boolean(caderno.pessoa) && temNovidades(caderno.pessoa.id, caderno);
+
+/** Traz o que outra aba guardou. espera(novo) diz se ainda não dá. Diz se mudou algo nesta. */
+export const recebeDaOutraAba = (espera = () => false) => Boolean(caderno.pessoa) && pegaNovidades(caderno.pessoa.id, caderno, espera);
 
 /** Mudança feita pela pessoa: o caderno deixa de ser o de uma conta nova. */
 export function salvaMudanca() {

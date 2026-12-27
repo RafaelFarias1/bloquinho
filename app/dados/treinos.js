@@ -1,7 +1,7 @@
 // As mudanças nos treinos montados. Cada função muda o caderno e salva.
 import { registrosDaRodada } from '../nucleo/rodadas.js';
 import { exercicioDe, mudaFaixa, mudaNumero, mudaTecnica, novoExercicio, sobeExercicio, treinoDe } from '../nucleo/treinos.js';
-import { caderno, salvaMudanca } from './caderno.js';
+import { caderno, recebeDaOutraAba, salvaMudanca } from './caderno.js';
 import { novoId } from './novo-id.js';
 
 /** Mexeu no treino de exemplo, ele passa a ser da pessoa. */
@@ -33,6 +33,7 @@ export function apagaTreino(wid) {
 
 /** Treino criado e abandonado sem nada escrito não vira lixo no caderno. Diz se tirou. */
 export function descartaSeVazio(wid) {
+  recebeDaOutraAba(); // outra aba pode ter escrito nele
   const treino = treinoDe(caderno, wid);
   if (!treino || treino.name.trim() || treino.exercises.some((exercicio) => exercicio.name.trim())) return false;
   if (caderno.logs.some((registro) => registro.wid === wid)) return false;

@@ -1,7 +1,7 @@
 // Liga as partes e abre a primeira tela.
 import { ligaVoz } from './celular/voz.js';
 import { abreSenhaNova, entraNoCaderno, mudouDeVista, ouveEntrada, quandoEntrar } from './casca/entrada.js';
-import { desenha } from './casca/desenho.js';
+import { desenha, mostraNovidades } from './casca/desenho.js';
 import { estado } from './casca/estado.js';
 import { registraFolha, registraRespostas, registraTela } from './casca/registro.js';
 import { ligaToques } from './casca/toques.js';
@@ -53,7 +53,10 @@ ligaToques();
 ligaVoz();
 ligaInstalar();
 ligaConta(location.search);
-quandoSalvar(() => troca.agenda(), () => mostraAviso(NAO_GUARDOU));
+quandoSalvar(() => {
+  troca.agenda();
+  setTimeout(mostraNovidades, 0); // guardar juntou com o que outra aba tinha feito
+}, () => mostraAviso(NAO_GUARDOU));
 quandoEntrar(ofereceInstalar);
 nuvem.escutaEntrada(ouveEntrada);
 document.addEventListener('visibilitychange', voltouAVista);

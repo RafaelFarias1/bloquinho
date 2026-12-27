@@ -1,4 +1,6 @@
 // Desenha a tela aberta na página.
+import { outraAbaGuardou, recebeDaOutraAba } from '../dados/caderno.js';
+import { treinoDe } from '../nucleo/treinos.js';
 import { ABAS, abas } from '../pecas/abas.js';
 import { estado } from './estado.js';
 import { folhaDe, telaDe } from './registro.js';
@@ -60,6 +62,7 @@ function foca() {
 }
 
 export function desenha() {
+  recebeDaOutraAba(esperaParaReceber);
   aplicaTema();
   const tela = escolheTela();
   document.getElementById('app').innerHTML = tela.desenha(agora());
@@ -71,6 +74,18 @@ export function desenha() {
   const funcoes = depois;
   depois = [];
   for (const funcao of funcoes) funcao();
+}
+
+/** O treino aberto na tela foi apagado em outro lugar. Ele fica até a pessoa sair da tela: se ela mudar algo nele, ele volta. */
+const tiraOTreinoAberto = (novo) => Boolean(treinoDe(estado.caderno, estado.tela.wid) && !treinoDe(novo, estado.tela.wid));
+
+/** Quem está escrevendo ou no meio de uma série não vê o caderno mudar: o novo já está guardado e aparece depois. */
+export const esperaParaReceber = (novo) => Boolean(estado.serie || estado.ocupado || escrevendo() || tiraOTreinoAberto(novo));
+
+/** Mostra o que outra aba guardou. O que precisa esperar aparece no próximo desenho em que já der. */
+export function mostraNovidades() {
+  if (recebeDaOutraAba(esperaParaReceber)) desenha();
+  else if (escrevendo() && outraAbaGuardou()) faltaDesenhar = true;
 }
 
 export const escrevendo = () => Boolean(document.activeElement?.matches?.('input, textarea, select'));

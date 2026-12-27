@@ -18,22 +18,18 @@ function juntaTabela(daqui, daNuvem, copia) {
   return juntas;
 }
 
-const saoDiferentes = (juntas, daqui) =>
-  juntas.size !== daqui.size || [...juntas].some(([id, linha]) => emTexto(daqui.get(id)) !== emTexto(linha));
-
 /** Recebe as linhas daqui, as da nuvem e a cópia. Devolve as linhas juntas e a cópia nova. */
 export function juntaLinhas(daqui, daNuvem, copia) {
   const juntas = {}, copiaNova = {};
-  let mudou = false, contaVazia = true;
+  let contaVazia = true;
   for (const tabela of TABELAS) {
     const recebidas = new Map(daNuvem[tabela].map((linha) => [linha.id, NO_MOLDE[tabela](linha)]));
     if (recebidas.size) contaVazia = false;
     juntas[tabela] = juntaTabela(daqui[tabela], recebidas, copia[tabela] || {});
     copiaNova[tabela] = Object.fromEntries([...recebidas].map(([id, linha]) => [id, emTexto(linha)]));
-    if (saoDiferentes(juntas[tabela], daqui[tabela])) mudou = true;
   }
   for (const [id, exercicio] of juntas.exercises) if (!juntas.workouts.has(exercicio.workout_id)) juntas.exercises.delete(id);
-  return { juntas, copiaNova, mudou, contaVazia };
+  return { juntas, copiaNova, contaVazia };
 }
 
 /** Os ajustes da conta valem, a não ser que a pessoa tenha mudado aqui depois da última troca. */
