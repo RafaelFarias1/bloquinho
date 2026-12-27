@@ -12,12 +12,12 @@ const fechado = (caderno, exercicio, lugar) => html`<li class="cartao no-treino 
       <button class="exercicio-nome" data-a="abre-exercicio" data-e="${exercicio.id}" aria-expanded="false"><b>${exercicio.name || 'Exercício sem nome'}</b><span>${planoCurto(caderno, exercicio)}</span></button>${setas(exercicio, lugar)}
     </li>`;
 
-/** tela.aberto é o exercício que a pessoa abriu. Antes de tocar em algum, é o primeiro. */
+/** tela.aberto é o exercício aberto: sempre tem um, se o treino não está vazio. */
 export function desenha({ caderno, tela }) {
-  const treino = treinoDe(caderno, tela.wid), { exercises } = treino, daVez = exercises.find(({ id }) => id === tela.aberto) || exercises[0];
+  const treino = treinoDe(caderno, tela.wid), { exercises } = treino;
   const cartao = (exercicio, i) => {
     const lugar = { primeiro: i === 0, ultimo: i === exercises.length - 1 };
-    return exercicio === daVez ? exercicioAberto(exercicio, lugar, tela.escolhendoTecnica) : fechado(caderno, exercicio, lugar);
+    return exercicio.id === tela.aberto ? exercicioAberto(exercicio, lugar, tela.escolhendoTecnica) : fechado(caderno, exercicio, lugar);
   };
   return html`<section class="tela">
     ${topo({ volta: 'edicao-pronta', texto: treino.name.trim() ? nomeEmPartes(treino).titulo : 'Voltar', lado: botaoLiso('apaga-treino', 'Apagar treino', { classe: ' liso--topo' }) })}

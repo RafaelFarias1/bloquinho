@@ -24,7 +24,7 @@ export const conta = {
     },
     async 'sai-da-conta'(botao) {
       const faltando = troca.faltando();
-      if (!confirmaToque(botao, 'sai-da-conta', faltando ? 'Tem coisa sem subir. Sair mesmo?' : 'Toca de novo pra sair')) return;
+      if (!confirmaToque(botao, faltando ? 'Tem coisa sem subir. Sair mesmo?' : 'Toca de novo pra sair')) return;
       await saiPorVontade();
     },
   },

@@ -17,7 +17,7 @@ export const treino = {
     'abre-treino'({ dataset }) { vaiPara({ nome: 'treino', wid: dataset.w }); },
     'edita-treino'({ dataset }) { vaiPara({ nome: 'editar', wid: dataset.w }); },
     'encerra-treino'(botao) {
-      if (!confirmaToque(botao, 'encerra-treino', 'Toca de novo pra encerrar')) return;
+      if (!confirmaToque(botao, 'Toca de novo pra encerrar')) return;
       const { wid } = estado.tela, rodada = encerraTreino(wid);
       if (rodada) vaiPara({ nome: 'fim', wid, sid: rodada.id });
     },

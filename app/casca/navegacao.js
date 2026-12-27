@@ -1,13 +1,11 @@
 // Ir de uma tela para outra.
 import { ABAS, lugarDaAba } from '../pecas/abas.js';
 import { menosMovimento } from '../pecas/movimento.js';
-import { esqueceToque } from './confirma.js';
 import { desenha } from './desenho.js';
 import { estado } from './estado.js';
 
 export function vaiPara(tela) {
   estado.tela = tela;
-  esqueceToque();
   window.scrollTo(0, 0);
   desenha();
 }

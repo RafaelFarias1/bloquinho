@@ -144,6 +144,16 @@ test('5: um exercício aberto por vez, com setas e botões de menos e mais', asy
   const [supino, crucifixo] = guardado().workouts[0].exercises, treino = () => guardado().workouts[0].exercises;
   const aberto = () => [...pagina.html.matchAll(/data-in="nome-do-exercicio" data-e="(\w+)"/g)].map(([, id]) => id);
   assert.deepEqual(aberto(), [supino.id]);
+  await pagina.toca('move-exercicio', { e: supino.id, d: 1 });
+  assert.deepEqual(treino().slice(0, 2).map(({ id }) => id), [crucifixo.id, supino.id]);
+  assert.deepEqual(aberto(), [supino.id], 'descer o primeiro logo ao entrar não fecha');
+  await pagina.toca('edicao-pronta');
+  await pagina.toca('edita-treino');
+  assert.deepEqual(aberto(), [crucifixo.id], 'ao entrar de novo, abre o que ficou em primeiro');
+  await pagina.toca('move-exercicio', { e: supino.id, d: -1 });
+  assert.deepEqual(treino().slice(0, 2).map(({ id }) => id), [supino.id, crucifixo.id]);
+  assert.deepEqual(aberto(), [crucifixo.id], 'subir um fechado não abre nem fecha nada');
+  await pagina.toca('abre-exercicio', { e: supino.id });
   await pagina.toca('abre-exercicio', { e: crucifixo.id });
   assert.deepEqual(aberto(), [crucifixo.id], 'abrir um fecha o outro');
   await pagina.toca('move-exercicio', { e: crucifixo.id, d: -1 });

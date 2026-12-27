@@ -30,9 +30,8 @@ export const registro = {
   aoTocar: {
     'abre-registro'({ dataset }) { abreFolha('registro', { lid: dataset.l }); },
     'apaga-registro'(botao) {
-      const { l } = botao.dataset;
-      if (!confirmaToque(botao, `apaga-registro:${l}`, 'Apagar mesmo?')) return;
-      apagaRegistro(l);
+      if (!confirmaToque(botao, 'Apagar mesmo?')) return;
+      apagaRegistro(botao.dataset.l);
       estado.folha = null;
       desenha();
       mostraAviso('Registro apagado.');

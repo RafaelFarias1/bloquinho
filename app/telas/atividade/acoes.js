@@ -59,9 +59,8 @@ export const atividade = {
     'tempo-da-atividade'({ dataset }) { muda({ minutos: limita((estado.folha.minutos ?? 0) + dataset.d * CINCO_MINUTOS, 5, 600) }); },
     'anota-atividade': anota,
     'apaga-atividade'(botao) {
-      const { s } = botao.dataset;
-      if (!confirmaToque(botao, `apaga-atividade:${s}`, 'Apagar mesmo?')) return;
-      apagaAtividade(s);
+      if (!confirmaToque(botao, 'Apagar mesmo?')) return;
+      apagaAtividade(botao.dataset.s);
       desenha();
       mostraAviso('Atividade apagada.');
     },

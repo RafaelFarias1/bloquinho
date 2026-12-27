@@ -1,4 +1,3 @@
-import { esqueceToque } from '../../casca/confirma.js';
 import { depoisDeDesenhar, desenha } from '../../casca/desenho.js';
 import { estado } from '../../casca/estado.js';
 import { vaiPara } from '../../casca/navegacao.js';
@@ -25,7 +24,6 @@ export const calendario = {
     },
     'escolhe-dia'({ dataset }) {
       estado.tela = { ...estado.tela, dia: dataset.d };
-      esqueceToque();
       depoisDeDesenhar(() => document.querySelector('.do-dia')?.scrollIntoView({ behavior: menosMovimento() ? 'auto' : 'smooth', block: 'nearest' }));
       desenha();
     },

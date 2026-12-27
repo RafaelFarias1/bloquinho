@@ -1,4 +1,4 @@
-import { confirmaToque, esqueceToque } from '../../casca/confirma.js';
+import { confirmaToque } from '../../casca/confirma.js';
 import { desenha, focaDepois } from '../../casca/desenho.js';
 import { estado } from '../../casca/estado.js';
 import { vaiPara } from '../../casca/navegacao.js';
@@ -12,10 +12,8 @@ import { desenha as desenhaEditar } from './tela.js';
 
 const doTreino = () => estado.tela.wid;
 
-/** O botão que perguntava "Apagar mesmo?" volta ao começo: o próximo toque nele pergunta de novo. */
 function redesenha(tela = {}) {
   estado.tela = { ...estado.tela, ...tela };
-  esqueceToque();
   desenha();
 }
 
@@ -34,7 +32,7 @@ function edicaoPronta() {
 }
 
 function apagaTreinoAberto(botao) {
-  if (!confirmaToque(botao, 'apaga-treino', 'Apagar mesmo?')) return;
+  if (!confirmaToque(botao, 'Apagar mesmo?')) return;
   apagaTreino(doTreino());
   vaiPara({ nome: 'hoje' });
   mostraAviso('Treino apagado.');
@@ -53,7 +51,13 @@ function escreveNumero(campo) {
 export const editar = {
   nome: 'editar',
   desenha: desenhaEditar,
-  antes: ({ caderno, tela }) => (treinoDe(caderno, tela.wid) ? null : { nome: 'hoje' }),
+  /** Ao entrar, ou se o aberto foi apagado, abre o primeiro. Ele fica guardado: mudar de lugar não abre nem fecha nada. */
+  antes({ caderno, tela }) {
+    const treino = treinoDe(caderno, tela.wid);
+    if (!treino) return { nome: 'hoje' };
+    if (!treino.exercises.some(({ id }) => id === tela.aberto)) tela.aberto = treino.exercises[0]?.id;
+    return null;
+  },
   aoTocar: {
     'novo-treino': novoTreino,
     'edicao-pronta': edicaoPronta,
@@ -73,9 +77,8 @@ export const editar = {
       abre(id);
     },
     'apaga-exercicio'(botao) {
-      const { e } = botao.dataset;
-      if (!confirmaToque(botao, `apaga-exercicio:${e}`, 'Apagar mesmo?')) return;
-      apagaExercicio(doTreino(), e);
+      if (!confirmaToque(botao, 'Apagar mesmo?')) return;
+      apagaExercicio(doTreino(), botao.dataset.e);
       redesenha();
     },
   },
