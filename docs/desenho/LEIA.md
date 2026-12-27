@@ -28,7 +28,7 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 
 Tela ou estado que não está aqui (cardio, técnicas por bloco, esqueci a senha, sem internet, treino em andamento) usa as mesmas peças: fundo, cartões, botões e o Kilo.
 
-Os arquivos de `icones/` têm os mesmos nomes dos ícones de hoje e entram no lugar deles na etapa 4: `logo.svg` na raiz, os outros em `icons/`.
+Os arquivos de `icones/` são os que o app usa, com os mesmos nomes: `logo.svg` na raiz, os outros em `icons/`.
 
 ## As regras do desenho
 - Letra Fredoka. Nenhum texto menor que 17 px. Pouco texto por tela.

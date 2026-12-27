@@ -10,6 +10,7 @@ const cfg = { tech: 'normal', mode: 'sets', lastMax: false, blocks: 3, reps: 10,
 const TREINO = { id: 'w1', name: 'Peito', example: false, exercises: [{ id: 'e1', name: 'Supino', tech: 'normal', blocks: 3, reps: 10, rest: 90, goal: 0 }] };
 const RODADA = { id: 's1', kind: 'workout', wid: 'w1', name: 'Peito', startedAt: 1792670400000, closedAt: 1792674000000, minutes: null, note: null, below: false, reasons: [], reasonNote: null, details: null };
 const REGISTRO = { id: 'l1', sid: 's1', wid: 'w1', eid: 'e1', ts: 1792674000000, day: '2026-10-22', name: 'Supino', tech: 'normal', cfg, load: 40, loads: [40, 40, 40], reps: [10, 10, 10], total: 30, km: null, verdict: 'up', failBlock: null, next: 42 };
+const ATIVIDADE = { id: 's0', kind: 'free', wid: null, name: 'Corrida', startedAt: 1792497600000, closedAt: 1792497600000, minutes: 45, note: null };
 const AJUSTES = { sound: false, voice: true, hideHow: true, seeded: true, theme: 'dark' };
 
 /** As linhas do banco, e a cópia delas em texto que o app antigo guardou na última troca. */
@@ -26,6 +27,9 @@ const COPIA = {
   v: 1, tenant: 'caderno-1', settings: '{"hideHow":true,"seeded":true,"sound":false,"theme":"dark","voice":true}',
   rows: Object.fromEntries(Object.entries(LINHAS).map(([tabela, linha]) => [tabela, { [linha.id]: JSON.stringify(linha) }])),
 };
+/** Uma corrida anotada dois dias antes do treino, no aparelho e na conta. */
+const NA_CONTA = { ...LINHAS.sessions, id: 's0', kind: 'free', name: 'Corrida', minutes: 45, started_at: '2026-10-20T12:00:00.000Z', closed_at: '2026-10-20T12:00:00.000Z', workout_id: null };
+COPIA.rows.sessions.s0 = JSON.stringify(NA_CONTA);
 const SERIE = { wid: 'w1', eid: 'e1', sid: 's2', newSession: true, phase: 'work', phaseAt: 1, load: 42, loads: [42], reps: [10], animIdx: 0, slap: true, ask: null };
 
 let pagina, agora;
@@ -34,13 +38,14 @@ before(async () => {
   const { id } = banco.criaConta(EMAIL, 'segredo');
   banco.perfis[0].settings = AJUSTES;
   for (const [tabela, linha] of Object.entries(LINHAS)) banco.tabelas[tabela].push({ tenant_id: 'caderno-1', ...linha });
+  banco.tabelas.sessions.push({ tenant_id: 'caderno-1', ...NA_CONTA });
   const aberta = { ...RODADA, id: 's2', startedAt: agora - 60e3, closedAt: null };
   banco.tabelas.sessions.push({ tenant_id: 'caderno-1', ...LINHAS.sessions, id: 's2', started_at: new Date(agora - 60e3).toISOString(), closed_at: null });
   COPIA.rows.sessions.s2 = JSON.stringify({ ...LINHAS.sessions, id: 's2', started_at: new Date(agora - 60e3).toISOString(), closed_at: null });
   pagina = await abreApp({
     agora, supabase: criaSupabaseFalso(banco), guardado: {
       'bloquinho:auth': JSON.stringify({ access_token: 'x', user: { id, email: EMAIL } }),
-      [`bloquinho:u:${id}`]: JSON.stringify({ workouts: [TREINO], logs: [REGISTRO], sessions: [RODADA, aberta], settings: AJUSTES }),
+      [`bloquinho:u:${id}`]: JSON.stringify({ workouts: [TREINO], logs: [REGISTRO], sessions: [ATIVIDADE, RODADA, aberta], settings: AJUSTES }),
       [`bloquinho:u:${id}:nuvem`]: JSON.stringify(COPIA),
       'bloquinho:run': JSON.stringify({ ...SERIE, savedAt: agora - 60e3 }),
       'bloquinho:theme': 'dark',
@@ -67,7 +72,7 @@ test('termina a série que começou na versão antiga', async () => {
   assert.deepEqual(banco.linhas('exercise_logs', EMAIL).map(({ id, load, reps }) => [id === 'l1', load, reps]), [[true, 40, [10, 10, 10]], [false, 42, [10]]]);
 });
 
-test('os treinos antigos estão no calendário e no histórico', async () => {
+test('os treinos e as atividades antigas estão no calendário e no histórico', async () => {
   assert.match(pagina.texto, /menos que no treino de 22\/10/, 'fez menos que da outra vez');
   await pagina.toca('fecha-resultado');
   await pagina.toca('abre-treino');
@@ -78,6 +83,8 @@ test('os treinos antigos estão no calendário e no histórico', async () => {
   await pagina.toca('volta-para-hoje');
   await pagina.toca('calendario', { d: '2026-10-22' });
   assert.match(pagina.texto, /Quinta-feira, 22 de outubro Peito/);
+  await pagina.toca('escolhe-dia', { d: '2026-10-20' });
+  assert.match(pagina.texto, /Terça-feira, 20 de outubro Corrida 45 min/);
 });
 
 test('se a sessão acabar, o app avisa e a conta continua com tudo', async () => {

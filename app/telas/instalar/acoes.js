@@ -34,7 +34,7 @@ export function ligaInstalar() {
     () => { if (estado.instalarAberto) mostra(true); },
     () => {
       fecha();
-      mostraAviso('Pronto! O Bloquinho tá na sua tela.');
+      mostraAviso('Pronto! O Kilo tá na sua tela.');
     },
   );
 }

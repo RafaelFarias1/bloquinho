@@ -5,7 +5,7 @@ import { NOMES, apaga, guarda, le } from './aparelho.js';
 import { marcaConviteFechado } from './convite.js';
 import { cadernoDeExemplo } from './exemplo.js';
 
-const PESSOA = { id: 'demo', email: 'demo@bloquinho.app' }, CONTA_NOVA = { id: 'demo-conta-nova', email: 'nova@bloquinho.app' };
+const PESSOA = { id: 'demo', email: 'demo@kilo.app' }, CONTA_NOVA = { id: 'demo-conta-nova', email: 'nova@kilo.app' };
 
 let pessoa = PESSOA;
 

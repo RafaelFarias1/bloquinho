@@ -74,7 +74,7 @@ test('o passo a passo de instalar muda com o aparelho', () => {
   const passos = (aparelho, temConvite = false) => texto(desenhaInstalar({ aparelho, temConvite, endereco: 'app.teste' }));
   assert.match(passos('iphone'), /Adicionar à Tela de Início/);
   assert.match(passos('android'), /Toca no menu ⋮ do Chrome/);
-  assert.match(passos('android', true), /Instalar o Bloquinho/);
+  assert.match(passos('android', true), /Instalar o Kilo/);
   assert.match(passos('outro'), /app\.teste/);
 });
 

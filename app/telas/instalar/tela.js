@@ -10,7 +10,7 @@ const ENTENDI = botaoGrande('fecha-instalar', 'Entendi');
 const noIphone = html`${passos([
   html`Toca em <strong>Compartilhar</strong>, o quadrado com a seta. Se não aparecer, toca antes em <strong>•••</strong>.`,
   html`Rola a lista e toca em <strong>Adicionar à Tela de Início</strong>.`,
-  html`Toca em <strong>Adicionar</strong>. Pronto, o Bloquinho aparece lá.`,
+  html`Toca em <strong>Adicionar</strong>. Pronto, o Kilo aparece lá.`,
 ])}
     <p class="dica">Abriu pelo WhatsApp ou Instagram? Abre no Safari primeiro (no menu, “Abrir no Safari”). Depois, usa sempre pelo ícone.</p>
     ${ENTENDI}`;
@@ -18,13 +18,13 @@ const noIphone = html`${passos([
 const noAndroid = html`${passos([
   html`Toca no menu <strong>⋮</strong> do Chrome, no canto de cima.`,
   html`Toca em <strong>Adicionar à tela inicial</strong> ou <strong>Instalar app</strong>.`,
-  html`Confirma em <strong>Instalar</strong>. Pronto, o Bloquinho aparece lá.`,
+  html`Confirma em <strong>Instalar</strong>. Pronto, o Kilo aparece lá.`,
 ])}
     ${ENTENDI}`;
 
-const instalaDireto = html`${botaoGrande('instala', 'Instalar o Bloquinho')}${botaoLiso('fecha-instalar', 'Agora não')}`;
+const instalaDireto = html`${botaoGrande('instala', 'Instalar o Kilo')}${botaoLiso('fecha-instalar', 'Agora não')}`;
 
-const noComputador = (endereco, temConvite) => html`<p>O Bloquinho foi feito pro celular. Abre este endereço no navegador do celular e ele mostra o passo a passo:</p>
+const noComputador = (endereco, temConvite) => html`<p>O Kilo foi feito pro celular. Abre este endereço no navegador do celular e ele mostra o passo a passo:</p>
     <p class="poco endereco">${endereco}</p>
     ${temConvite ? botaoLiso('instala', 'Instalar neste computador') : ''}
     ${ENTENDI}`;

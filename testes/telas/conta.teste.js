@@ -30,7 +30,7 @@ async function entra(senha) {
 before(async () => { pagina = await abreApp({ supabase: criaSupabaseFalso(banco) }); });
 
 test('sem conta, abre a tela de entrar e confere os campos', async () => {
-  assert.match(pagina.texto, /Bloquinho Seu parceiro de treino Entrar Criar conta E-mail Senha/);
+  assert.match(pagina.texto, /Kilo Seu parceiro de treino Entrar Criar conta E-mail Senha/);
   assert.match(pagina.html, /kilo--acena/);
   await pagina.toca('modo-de-entrar', { m: 'criar' });
   await pagina.envia('entrar');
@@ -45,7 +45,7 @@ test('sem conta, abre a tela de entrar e confere os campos', async () => {
 test('cria a conta e ganha o treino de exemplo', async () => {
   await pagina.escreve('celular', '11987654321');
   await pagina.envia('entrar');
-  assert.equal(pagina.aviso, 'Conta criada! O caderno é seu.');
+  assert.equal(pagina.aviso, 'Conta criada! Bora treinar.');
   assert.match(pagina.texto, /Oi! Eu sou o Kilo\. .*Montar meu treino Ver o treino de exemplo/);
   assert.equal(banco.perfis[0].phone, '+5511987654321');
 });
