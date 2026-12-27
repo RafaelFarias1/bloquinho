@@ -48,6 +48,8 @@ html[data-kilo] :focus-visible{outline:4px solid var(--texto);outline-offset:3px
 /* o recado curto fica no alto, longe dos botões */
 html[data-kilo] .toast{top:calc(80px + env(safe-area-inset-top,0px));bottom:auto;padding:12px 20px;border:0;border-radius:24px;background:var(--balao);color:var(--no-balao);font:600 19px/1.2 var(--letra-kilo);box-shadow:none;transform:translate(-50%,-12px)}
 html[data-kilo] .toast.show{transform:translate(-50%,0)}
+/* em cima de um pedaço da tela: quem mostra diz a altura, e a largura inteira deixa o recado baixo */
+html[data-kilo] .toast--sobre{position:absolute;width:max-content}
 
 /* redesenhada sem mudar de assunto, a tela não entra de novo */
 [data-parada] :is(.entra,.balao,.folha,.k-cai,.k-espia,.k-joia,.carimba,.conquista,.seta path,.fundo-da-folha){animation:none}

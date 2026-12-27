@@ -48,12 +48,12 @@ test('na primeira vez, o preparo pede a carga antes da série', async () => {
 });
 
 test('o fim do primeiro treino é calmo e diz que vai comparar na próxima vez', async () => {
-  await pagina.toca('so-anotar');
+  await pagina.tocaComCalma('so-anotar');
   await pagina.tocaComCalma('anota-exercicio');
   mostra('Mandou bem! Na próxima vez eu comparo com este. Treino feito!', 'Rosca 12,5');
   assert.doesNotMatch(pagina.html, /class="confete"/);
   assert.equal(pagina.tem('abre-motivo'), false);
-  await pagina.toca('fecha-resultado');
+  await pagina.tocaComCalma('fecha-resultado');
   mostra('Feito! Agora descansa. z Z Braço 1ª vez', 'O próximo é Braço');
 });
 
@@ -65,12 +65,12 @@ test('repetir igual também é uma tela calma', async () => {
   await pagina.toca('fecha-pergunta');
   await pagina.toca('so-anotar');
   await pagina.tocaComCalma('anota-exercicio');
-  await pagina.toca('so-anotar');
+  await pagina.tocaComCalma('so-anotar');
   await pagina.tocaComCalma('anota-exercicio');
   mostra('Treino feito! Igual ao treino de 24/10');
   assert.doesNotMatch(pagina.html, /class="confete"/);
   assert.equal(pagina.tem('abre-motivo'), false);
-  await pagina.toca('fecha-resultado');
+  await pagina.tocaComCalma('fecha-resultado');
 });
 
 test('o exemplo se apaga na edição, e o que é dos outros continua igual', async () => {

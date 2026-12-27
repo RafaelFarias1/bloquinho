@@ -44,7 +44,7 @@ test('passo 1: anotou, abre sozinho o próximo, também numa técnica com blocos
 
 test('passo 1: quem escolhe outro exercício na lista volta ao pulado no fim', async () => {
   mostra('3 de 5', 'Desenvolvimento com halteres');
-  await pagina.toca('sai-da-serie');
+  await pagina.tocaComCalma('sai-da-serie');
   mostra('Treino A. 2 de 5 feitos.', 'Encerrar o treino por aqui', 'Continuar');
   await pagina.toca('faz-exercicio', { e: 'e4' });
   mostra('4 de 5', 'Elevação lateral', 'máx reps');
@@ -80,7 +80,7 @@ test('passo 1: depois do último, a festa do fim do treino', async () => {
   assert.match(pagina.texto, /\+\d+(,\d)?% Você ficou/);
   assert.match(pagina.html, /class="confete"/);
   assert.equal(pagina.tem('abre-motivo'), false);
-  await pagina.toca('fecha-resultado');
+  await pagina.tocaComCalma('fecha-resultado');
   mostra('Feito! Agora descansa.', 'O próximo é Costas');
 });
 
@@ -136,7 +136,7 @@ test('passo 3: Só anotar deixa a série feita como está e preenche as que falt
   mostra('Suas reps de hoje 3 3 3 3 3');
   await pagina.tocaComCalma('anota-exercicio');
   mostra('Remada baixa 64,5 kg');
-  await pagina.toca('falhei');
+  await pagina.tocaComCalma('falhei');
   await pagina.toca('falhei-com', { v: 7 });
   await pagina.toca('abre-carga');
   await pagina.escreve('carga', '60');
@@ -174,7 +174,7 @@ test('no Mais dá para desfazer a série e encerrar o exercício', async () => {
 });
 
 test('encerrar pela metade pede dois toques e mostra quantos exercícios foram feitos', async () => {
-  await pagina.toca('sai-da-serie');
+  await pagina.tocaComCalma('sai-da-serie');
   await pagina.toca('encerra-treino');
   mostra('3 de 4 feitos.');
   await pagina.toca('encerra-treino');

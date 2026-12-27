@@ -1,7 +1,7 @@
 // Deixa o app abrir sem internet e na hora, com a versão que já está no aparelho.
 // A versão nova é buscada inteira por trás e só entra na próxima vez que a pessoa abrir:
 // ninguém fica com metade do app velho e metade do novo, e o app nunca recarrega no meio do treino.
-const VERSAO = 'kilo-83a82ea6';
+const VERSAO = 'kilo-d88b2842';
 const LETRAS = 'kilo-letras';
 
 const ARQUIVOS = [
@@ -18,6 +18,7 @@ const ARQUIVOS = [
   '/app/casca/navegacao.js',
   '/app/casca/registro.js',
   '/app/casca/tema.js',
+  '/app/casca/toque-seguido.js',
   '/app/casca/toques.js',
   '/app/casca/virada.js',
   '/app/celular/avisos.js',

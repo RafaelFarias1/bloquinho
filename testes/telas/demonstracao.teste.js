@@ -64,7 +64,7 @@ test('anotar guarda o exercício e abre sozinho o próximo', async () => {
 });
 
 test('falhar no meio de um bloco acaba o exercício', async () => {
-  await pagina.toca('falhei');
+  await pagina.tocaComCalma('falhei');
   mostra('Sem problema. Acontece! Quantas reps saíram? 0 1 2 Voltar, ainda não falhei');
   await pagina.toca('falhei-com', { v: 2 });
   mostra('Pesou hoje. Acontece!', 'Falhou já no 1º bloco.');
@@ -74,11 +74,11 @@ test('falhar no meio de um bloco acaba o exercício', async () => {
 
 test('só anotar fecha o treino, e o dia fraco deixa contar o que rolou', async () => {
   for (let i = 0; i < 2; i++) {
-    await pagina.toca('so-anotar');
+    await pagina.tocaComCalma('so-anotar');
     await pagina.tocaComCalma('anota-exercicio');
   }
   mostra('Tem dia que é assim. Você veio, e isso conta.', '% menos que no treino de 22/10', 'Na próxima, baixa o peso Remada curvada', 'Na próxima, põe mais Puxada frontal 60 63 kg');
-  await pagina.toca('abre-motivo');
+  await pagina.tocaComCalma('abre-motivo');
   mostra('O que rolou hoje? Marca um ou mais. Dormi mal');
   await pagina.toca('marca-motivo', { k: 'sono' });
   await pagina.escreve('nota-do-motivo', 'dormi <4 horas');

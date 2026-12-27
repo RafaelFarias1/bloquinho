@@ -111,7 +111,7 @@ test('a série no meio não se perde quando a outra aba apaga o treino: a novida
   await pagina.toca('encerra-serie');
   await pagina.tocaComCalma('anota-exercicio');
   assert.match(pagina.texto, /Treino feito!/, 'fazer o treino traz ele de volta');
-  await pagina.toca('fecha-resultado');
+  await pagina.tocaComCalma('fecha-resultado');
   assert.match(pagina.texto, /Ombro/);
   assert.match(pagina.texto, /Braços/);
   await pagina.passa(1000);

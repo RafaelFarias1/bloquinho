@@ -1,6 +1,7 @@
 // Anota o exercício no caderno e abre o próximo.
 import { estado } from '../../casca/estado.js';
 import { vaiPara } from '../../casca/navegacao.js';
+import { seguraToques } from '../../casca/toque-seguido.js';
 import { anotaExercicio } from '../../dados/rodadas.js';
 import { diaEMes } from '../../nucleo/datas.js';
 import { porcento } from '../../nucleo/numeros.js';
@@ -18,15 +19,16 @@ function recadoDoExercicio(registro, anterior) {
   return `Anotado. Igual a ${quando}.`;
 }
 
-/** Anotou o último, vai para o fim do treino. Se ainda falta algum, ele abre sozinho. */
+/** Anotou o último, vai para o fim do treino. Se ainda falta algum, ele abre sozinho, com o recado em cima do Kilo. */
 export function anotaNoCaderno() {
   const { serie, caderno } = estado, anterior = ultimoRegistro(caderno, serie.eid);
   const { registro, rodada, treino, fechou } = anotaExercicio(serie);
   largaSerie();
+  seguraToques();
   if (fechou) {
     vaiPara({ nome: 'fim', wid: treino.id, sid: rodada.id });
     return;
   }
   abreSerie(treino.id, proximoExercicio(caderno, treino, rodada).id);
-  mostraAviso(recadoDoExercicio(registro, anterior));
+  mostraAviso(recadoDoExercicio(registro, anterior), document.querySelector('#app .kilo'));
 }
