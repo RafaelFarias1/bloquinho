@@ -1,0 +1,13 @@
+/* Montar o treino. */
+.campo--titulo{height:60px;font-size:28px;font-weight:700}
+.no-treino{display:flex;align-items:center;gap:8px;padding:9px 12px 9px 18px;border-radius:26px}
+.no-treino .exercicio-nome>b{font-size:20px}
+.aberto{display:flex;flex-direction:column;gap:8px;padding:14px 16px}
+.aberto .liso{min-height:50px;font-size:19px}
+.nome-e-setas{display:flex;align-items:center;gap:8px}
+.nome-e-setas .campo{flex:1;min-width:0;height:50px}
+.aberto .escolhe-tecnica{justify-content:space-between}
+.fim-da-edicao{display:flex;align-items:flex-start;gap:10px}
+.fim-da-edicao>*{flex:1 1 0;min-height:76px}
+.fim-da-edicao .liso{border-radius:38px}
+.fim-da-edicao .botao{font-size:27px}

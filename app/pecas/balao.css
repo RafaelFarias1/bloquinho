@@ -1,0 +1,5 @@
+/* O balão estoura no fim, depois que o Kilo já caiu. */
+.balao{position:relative;align-self:center;box-sizing:border-box;width:min(318px,100%);margin-bottom:8px;padding:13px 18px;border-radius:24px;background:var(--balao);color:var(--no-balao);
+  font-size:22px;font-weight:600;line-height:1.15;text-align:center;overflow-wrap:anywhere;transform-origin:50% 100%;animation:estoura .38s .42s cubic-bezier(.3,.9,.4,1) both}
+.balao--longo{width:100%;font-size:19px}
+.balao svg{position:absolute;left:50%;bottom:-15px;margin-left:-17px;fill:var(--balao)}

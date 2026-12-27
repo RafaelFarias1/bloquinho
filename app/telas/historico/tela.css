@@ -1,0 +1,28 @@
+/* O gráfico, a lista e os detalhes do histórico. */
+.historico h1{font-size:36px;line-height:1.08}
+.historico h1+p{margin-top:4px;font-size:20px}
+/* em celular estreito o cartão usa a margem da tela, para a letra do gráfico não encolher */
+.grafico{margin-inline:max(-22px,min(0px,calc((100% - 346px)/2)));padding:0 0 16px}
+.grafico svg{display:block;width:100%;height:auto;overflow:visible}
+.grafico text{fill:var(--texto);font-family:var(--letra-kilo);font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--cartao);stroke-width:5px;stroke-linejoin:round}
+.grafico .data{font-size:17px;font-weight:500}
+.grafico figcaption{padding-inline:20px}
+.grafico .legenda{justify-content:center}
+.linha-do-grafico{fill:none;stroke:var(--feito);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:risca 1s ease-out .35s both}
+.ponto{animation:carimba .34s cubic-bezier(.3,.9,.4,1) both}
+.ponto circle{fill:var(--cor)}
+[data-parada] :is(.linha-do-grafico,.ponto){animation:none}
+.historico .balao{width:100%;margin-bottom:-6px;font-size:20px}
+.historico .balao svg{left:auto;right:62px;margin:0}
+/* o Kilo pisa no cartão dos últimos treinos */
+.titulo-dos-ultimos{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:-22px;padding-top:6px}
+.titulo-dos-ultimos>div{padding-bottom:28px}
+.titulo-dos-ultimos .kilo{--alto:117;align-self:flex-end;margin-right:-14px}
+.titulo-dos-ultimos h2{font-size:22px}
+.ultimos{list-style:none;padding:8px 18px}
+.ultimos button{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;width:100%;min-height:44px;font-size:19px;font-weight:600}
+.ultimos button>span:last-child{display:flex;flex:1;justify-content:flex-end;white-space:nowrap}
+.ultimos .quando{display:inline-block;width:66px}
+.ultimos button b:not(.quanto){font-size:24px;font-weight:700}
+.ultimos .quanto{min-width:62px;margin-left:8px;font-size:19px;text-align:right}
+.detalhes{display:flex;flex-direction:column;gap:6px;font-size:19px}

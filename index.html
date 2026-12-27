@@ -3,42 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bloquinho</title>
-<meta name="description" content="Caderno de treino: séries normais, Muscle Round, Cluster, Rest-pause e cardio. Conta as séries e o descanso, diz se sobe a carga, marca os dias no calendário e guarda tudo na sua conta.">
-<meta name="theme-color" content="#172e6c" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1229" media="(prefers-color-scheme: dark)">
+<title>Kilo</title>
+<meta name="description" content="Kilo: seu parceiro de treino. Conta as séries e o descanso e diz quando subir o peso.">
+<meta name="theme-color" content="#d3efdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10312d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bloquinho">
+<meta name="apple-mobile-web-app-title" content="Kilo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta property="og:title" content="Bloquinho">
-<meta property="og:description" content="Caderno de treino: séries, técnicas, cardio e calendário.">
+<meta property="og:title" content="Kilo">
+<meta property="og:description" content="Kilo: seu parceiro de treino. Conta as séries e o descanso e diz quando subir o peso.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
-<script src="/js/theme.js?v=23"></script>
-<link rel="stylesheet" href="/css/tokens.css?v=23">
-<link rel="stylesheet" href="/css/app.css?v=23">
-<script src="/js/vendor/supabase.js?v=23" defer></script>
-<script src="/js/config.js?v=23" defer></script>
-<script src="/js/cloud.js?v=23" defer></script>
-<script src="/js/demo.js?v=23" defer></script>
-<script src="/js/fx.js?v=23" defer></script>
-<script src="/js/app.js?v=23" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&display=swap">
+<script>
+  // Claro ou escuro antes de a página aparecer, para a tela não piscar. Sem escolha guardada, segue o celular.
+  try {
+    const tema = localStorage.getItem('bloquinho:theme');
+    if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
+  } catch {}
+</script>
+<link rel="stylesheet" href="/app/estilo/tudo.css">
+<script src="/app/externo/supabase.js" defer></script>
+<script src="/app/inicio.js" type="module"></script>
 </head>
 <body>
-<svg class="svg-defs" aria-hidden="true" focusable="false"><defs>
-  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
-  <filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="9" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.95" result="mask"/><feComposite in="SourceGraphic" in2="mask" operator="in" result="inked"/><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="2" result="wob"/><feDisplacementMap in="inked" in2="wob" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
-  <filter id="ink-big" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.75" result="mask"/><feComposite in="SourceGraphic" in2="mask" operator="in"/></filter>
-</defs></svg>
 <div class="sheet">
-  <div class="spine" aria-hidden="true"></div>
-  <div class="stack" aria-hidden="true"></div>
-  <main id="app"><noscript><p>Ativa o JavaScript pra usar o Bloquinho.</p></noscript></main>
+  <main id="app"><noscript><p>Ativa o JavaScript pra usar o Kilo.</p></noscript></main>
 </div>
 <div id="tabLayer"></div>
 <div id="sheetLayer"></div>

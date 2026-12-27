@@ -1,0 +1,53 @@
+versao: 2
+repositorio: bloquinho
+url: https://github.com/RafaelFarias1/bloquinho.git
+entra_em: integracao
+
+# Onde o agente trabalha e os testes rodam.
+caixa:
+  processador: 2
+  memoria_gb: 4
+  receita: .tako/bloquinho/Containerfile
+proibidos:
+  - ^testes/arquitetura\.teste\.js$
+checagens:
+  - id: escrita
+    nome: Escrita do código
+    comando: g=$(mktemp -d) && git init -q "$g" && git --git-dir="$g/.git" --work-tree=. ls-files -o --exclude-standard -z -- '*.js' '*.mjs' > "$g/lista" && xargs -0 -r -n1 node --check -- < "$g/lista"
+    limite_min: 10
+  - id: testes
+    nome: Testes e organização
+    comando: node --test "testes/**/*.teste.js"
+    limite_min: 5
+catraca:
+  linhas_por_arquivo: 300
+# Um agente constrói, os testes rodam e outro modelo revisa.
+agentes:
+  construtor:
+    nome: Construtor
+    descricao: Escreve o código e os testes de cada módulo.
+    titular: "claude:claude-opus-5-6@high"
+  # Quem revisa nunca é o mesmo modelo de quem constrói.
+  revisor:
+    nome: Revisor
+    descricao: Confere o código contra a ficha e devolve só defeito.
+    titular: claude:claude-sonnet-5-6@high
+
+etapas:
+  - id: construcao
+    nome: Construção
+    passos: [ { agente: construtor, pedido: construir, na_volta: corrigir, faz: escreve } ]
+  - id: testes
+    nome: Testes
+    faz: checagens
+    volta_para: construcao # falhou, quem construiu corrige
+  - id: revisao
+    nome: Revisão
+    passos: [ { agente: revisor, pedido: revisar, faz: parecer } ]
+    volta_para: construcao
+  - id: juntar
+    nome: Juntar
+    faz: merge
+    pede_ok: true # espera o seu ok antes de juntar
+
+limites: { em_voo: 1, voltas_de_correcao: 3 }

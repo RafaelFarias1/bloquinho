@@ -1,0 +1,6 @@
+/* A letra, as camadas e a altura da barra de abas. */
+:root{
+  --letra-kilo:Fredoka,"Arial Rounded MT Bold",sans-serif;
+  --z-tabs:40; --z-sheet:50; --z-toast:60;
+  --tabbar-h:88px;
+}

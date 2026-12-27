@@ -1,0 +1,66 @@
+# Kilo: o desenho novo do app
+
+O Bloquinho passa a se chamar **Kilo**. O visual é feito do zero: nada de caderno, papel, post-it, carimbo ou letra de mão.
+O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arquivo de `telas/` é uma tela pronta, em 390 × 844, e abre direto no navegador. Copie o desenho e o movimento, não só a ideia. O que está entre `{{ }}` é valor que muda, e o programa no fim do arquivo mostra como. `visor.js` só serve para abrir os desenhos: não vai para o app.
+
+## As telas
+| Tela do app | Desenho |
+|---|---|
+| Entrar e criar conta | `K-Entrar` |
+| Início sem nenhum treino | `K-Novo` |
+| Início, com o treino da vez | `K-Hoje` (claro: `L-Hoje`) |
+| Início, com o treino de hoje feito | `K-Feito` |
+| Lista do treino | `K-Treino` |
+| Fazendo a série | `K-Serie` (claro: `L-Serie`) |
+| Descanso | `K-Descanso` (claro: `L-Descanso`) |
+| Falhou antes da hora | `K-Falhou` |
+| Conferir e anotar o exercício | `K-Conferir` |
+| Fim do treino, progrediu | `K-Fim` (claro: `L-Fim`) |
+| Fim do treino, dia fraco | `K-Fraco` |
+| O que rolou (motivo) | `K-Motivo` |
+| Calendário | `K-Calendario` |
+| Outra atividade e jiu-jitsu | `K-Atividade`, `K-Jiu` |
+| Histórico do exercício | `K-Historico` |
+| Editar o treino | `K-Editar` |
+| Conta e técnicas | `K-Conta`, `K-Tecnicas` |
+| Pôr na tela do celular | `K-Instalar` |
+| Ícone do app | `K-Icone`, com os arquivos prontos em `icones/` |
+
+Tela ou estado que não está aqui (cardio, técnicas por bloco, esqueci a senha, sem internet, treino em andamento) usa as mesmas peças: fundo, cartões, botões e o Kilo.
+
+Os arquivos de `icones/` são os que o app usa, com os mesmos nomes: `logo.svg` na raiz, os outros em `icons/`.
+
+## As regras do desenho
+- Letra Fredoka. Nenhum texto menor que 17 px. Pouco texto por tela.
+- Uma ação principal por tela: botão amarelo grande, com a sombra embaixo. As outras são botões de fundo liso. Nada de texto solto clicável.
+- Botão com pelo menos 44 px de altura. O da série é o maior da tela.
+- As cores do escuro estão nos arquivos `K-` e as do claro nos `L-`. O automático segue o celular.
+
+## Os movimentos
+Estão todos em `movimento.css`. O Kilo é feito de partes: alça, corpo, olhos, boca, braços e pernas. Cada parte se mexe sozinha, e é isso que dá vida.
+
+| Momento | O que se mexe |
+|---|---|
+| Sempre | Respira, pisca, olha para os lados, e a alça balança um pouco atrasada |
+| Entrar numa tela | O Kilo cai e amassa no chão. Os cartões sobem um depois do outro. O balão estoura no fim |
+| Hoje, Entrar e Primeiro dia | Acena com o braço. Os dias treinados carimbam em ordem |
+| Série | Desce a barra se espremendo, sobe de uma vez, segura e sua. A série da vez pulsa |
+| Descanso | Enche o peito, segura e sopra o ar. O anel e o relógio descem a cada segundo e ficam amarelos nos 10 finais |
+| Exercício feito | O polegar sobe, ele pisca e brilha. A seta se risca e o peso novo carimba |
+| Fim do treino | Pula e amassa, a sombra encolhe, os braços vibram, cai confete e a porcentagem conta de 0 até o valor |
+| Dia fraco, Falhei antes, O que rolou | Balança devagar e levanta os ombros |
+| Depois do treino | Dorme, e o Z sobe |
+| Jiu-jitsu | Ginga e troca a guarda |
+| Histórico | A linha se desenha e os pontos carimbam |
+| Folha de baixo | Sobe com uma mola curta, e o Kilo espia por trás |
+| Tocar num botão | Afunda na hora e volta |
+
+- Movimento de tela dura menos de meio segundo e nunca segura o toque: dá para apertar antes de terminar.
+- Só `transform` e `opacity`, para não travar em celular simples. As exceções são o anel do descanso e as linhas que se desenham.
+- Tela escondida ou apagada: os movimentos param.
+- Quem pediu menos movimento no celular não vê nenhum, e nada some por causa disso.
+
+## O que não pode mudar
+- Os treinos já anotados, a forma de entrar, a configuração do Supabase e o endereço do app.
+- A conta que diz se o peso sobe, fica ou baixa.
+- Nenhuma função some: tudo o que o app faz hoje continua, com o desenho novo.

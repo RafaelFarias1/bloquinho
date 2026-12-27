@@ -1,0 +1,14 @@
+/* O que vale para a página inteira. */
+*{box-sizing:border-box}
+html{height:100%;background:var(--fundo)}
+body{min-height:100%;margin:0;overflow-x:clip;background:var(--fundo);color:var(--texto);font:500 18px/1.25 var(--letra-kilo);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);display:flow-root}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;text-align:inherit}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:4px solid var(--texto);outline-offset:3px}
+::selection{background:var(--botao);color:var(--no-botao)}
+*{scrollbar-width:thin;scrollbar-color:var(--trilho) transparent}
+.ic{width:1.1em;height:1.1em;flex:0 0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

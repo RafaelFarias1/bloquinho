@@ -1,0 +1,7 @@
+# A caixa em que o agente trabalha e os testes rodam. O tako monta sem ver o repositório.
+FROM docker.io/library/node:26-slim
+RUN apt-get update -q \
+  && apt-get install -y -q --no-install-recommends git ca-certificates procps \
+  && rm -rf /var/lib/apt/lists/*
+USER 1000
+WORKDIR /trabalho

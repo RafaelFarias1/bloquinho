@@ -1,78 +1,44 @@
-# Bloquinho
+# Kilo
 
-Caderno de treino com cara de caderneta de papel (capa de papelão, quadrinhos impressos, caneta azul e carimbo violeta): séries normais, técnicas avançadas, cardio e um calendário dos dias treinados. Cada pessoa tem a própria conta.
+App de treino que roda no celular. O Kilo, um peso de academia com rosto, treina junto: conta as séries e o descanso, diz quando subir o peso e marca os dias no calendário. Abre sem internet, e cada pessoa tem a própria conta.
 
 **No ar:** https://bloquinho-kappa.vercel.app
 
-- **Séries normais**: séries × reps com descanso contado. As reps podem ser fixas (10) ou uma faixa (5 a 9): na faixa, sobe a carga quando chegar no topo em todas as séries. Dá pra mudar a carga de uma série pra outra; no fim ele diz se sobe, mantém ou baixa a carga.
-- **Técnicas**: Muscle Round (6 blocos de 4 reps com 10 s de descanso), Cluster set e Rest-pause, com blocos, reps e descanso ajustáveis.
-- **Tempo (cardio)**: cronômetro com meta em minutos e distância opcional. Serve pra esteira, bike, corrida, prancha.
-- **Só anotar**: "já fiz, só quero anotar" abre a conferência preenchida, sem cronômetro.
-- **Calendário**: a semana na capa e o mês inteiro numa tela, com os dias treinados circulados e a cor do resultado (progrediu, manteve, abaixo do normal). Dá pra anotar outra atividade num dia (jiu-jitsu, futebol, corrida…).
-- **Abaixo do normal**: quando o treino fecha com volume menor que o anterior, ou é encerrado antes de terminar, o app pergunta o motivo (sono, comida, cansaço, dor, pouco tempo…) e guarda junto do treino.
-- **Progresso**: no fim de cada exercício e de cada treino, mostra quanto você progrediu em relação ao treino anterior.
-- **Conta**: criar conta com e-mail, celular e senha; entrar com e-mail e senha; "esqueci a senha" manda um link.
-- **Aba Conta**: a identificação da caderneta (nome e e-mail), sair da conta, tema (automático, claro ou escuro), bipe e voz.
-- **Abas e gestos**: as abas de baixo levam pra Caderno, Calendário e Conta; deslizar o dedo da direita pra esquerda avança de aba e o contrário volta, sempre virando a folha. Nas telas de dentro, puxar da beirada esquerda volta.
-- **Diário de jiu-jitsu**: no calendário, anotar jiu-jitsu abre uma ficha com kimono ou sem kimono, quantos rolas (em risquinhos), os golpes que encaixou e o que aprendeu.
-- Funciona offline e pode ser instalado na tela do celular (PWA). O que você anota sem internet fica no aparelho e sobe quando conectar.
+O app se chamava Bloquinho. O endereço, o repositório e os nomes guardados no aparelho continuam com o nome antigo de propósito.
 
-## Conta e banco (Supabase)
+## Rodar
 
-Projeto `bloquinho` no Supabase (ref `adwdrlpcxdxyuzicrdrw`, São Paulo). O esquema fica em `supabase/migrations/`:
-
-- **Multitenant**: cada conta nova ganha um caderno (`tenants`) e entra nele como dona (`tenant_members`). Todo dado tem `tenant_id`, e o RLS só deixa ler e escrever nos cadernos de que a pessoa é membro.
-- `profiles`: e-mail, celular (do cadastro) e preferências.
-- `workouts` e `exercises`: os treinos montados. Em séries normais, `goal` guarda o mínimo da faixa de reps (0 = reps fixas).
-- `sessions`: cada vez que um treino é feito (com o motivo, se ficou abaixo do normal) e as atividades avulsas do calendário. Atividade avulsa não usa o motivo da queda, então a ficha dela (jiu-jitsu: kimono, rolas, golpes) vai em JSON em `below_note`; o que aprendeu vai em `note`.
-- `exercise_logs`: cada exercício anotado (carga, cargas por série, reps, minutos, km, veredito).
-
-O app guarda tudo no aparelho e sincroniza com a conta (`js/cloud.js`): o que mudou desde a última vez sobe; o que mudou em outro aparelho desce. Se dois aparelhos mexem na mesma coisa, vale o último que subiu. O caderno de antes do login vai pra primeira conta que entrar no aparelho.
-
-Mudou o banco? Cria uma migration nova e sobe:
-
-```bash
-supabase migration new nome-da-mudanca
-```
-
-```bash
-supabase db push --linked
-```
-
-A senha do banco fica em `.env.supabase` (fora do git). Configurações de login (sem confirmação de e-mail, endereços de volta do "esqueci a senha") ficam em `supabase/config.toml`, em `[remotes.producao]`, e sobem com `supabase config push`.
-
-## Estrutura
-
-```
-index.html            casca da página
-css/tokens.css        design tokens (cor, tipo, espaço, forma, movimento)
-css/app.css           base, componentes e telas
-js/app.js             telas, dados e regras do treino
-js/cloud.js           conta e sincronização com o Supabase
-js/config.js          endereço e chave publicável do Supabase
-js/vendor/supabase.js supabase-js 2.118.0 (UMD), pra funcionar sem build e offline
-js/theme.js           aplica o tema escolhido antes da página aparecer
-js/fx.js              animações (lápis, borracha, carimbo, post-it, folha)
-js/demo.js            modo demonstração (?demo): caderno de exemplo sem conta e sem nuvem
-sw.js                 cache offline
-manifest.webmanifest  instalação no celular
-icons/, logo.svg      ícones e logo
-supabase/             config e migrations do banco
-DESIGN.md             padrão de design
-```
-
-Ao mudar CSS ou JS, troque o `?v=` em `index.html` e o `VERSION` em `sw.js` pra quem já tem o app instalado receber a versão nova.
-
-## Rodar localmente
-
-É um site estático, sem build. Ele usa a mesma conta da nuvem:
+É um site estático, sem etapa de montagem:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Pra ver todas as telas sem entrar numa conta, abre com `?demo` (ex.: `http://localhost:8080/?demo`). Ele troca a nuvem por um dublê e enche o caderno com treinos de exemplo; `?demo=novo` começa o exemplo de novo. Nada sai do aparelho.
+- `http://localhost:8080` usa a conta de verdade, na nuvem.
+- `/?demo` abre com quatro semanas de treino de exemplo, sem conta. `/?demo=novo` começa o exemplo de novo.
+- `/?demo=conta-nova` abre como uma conta que acabou de ser criada.
 
-## Deploy
+## Mudar o código
 
-A Vercel está ligada a este repositório: cada push na `main` publica sozinho.
+Leia o [AGENTS.md](AGENTS.md) e o [docs/arquitetura.md](docs/arquitetura.md). As telas estão desenhadas em [docs/desenho](docs/desenho/LEIA.md).
+
+```bash
+node --test "testes/**/*.teste.js"
+```
+
+Mudou algo em `app/` ou no `index.html`? O teste diz a `VERSAO` nova do `sw.js` e o que falta na lista dele.
+
+## Conta e banco
+
+Ficam no Supabase, no projeto `bloquinho` (ref `adwdrlpcxdxyuzicrdrw`, São Paulo). As tabelas estão em `supabase/migrations/`, e cada pessoa só lê e escreve o que é dela. A senha do banco fica em `.env.supabase`, fora do git.
+
+```bash
+supabase migration new nome-da-mudanca
+supabase db push --linked
+```
+
+As configurações de entrar ficam em `supabase/config.toml`, em `[remotes.producao]`, e sobem com `supabase config push`.
+
+## Pôr no ar
+
+A Vercel publica sozinha cada push na `main`.

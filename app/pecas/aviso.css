@@ -1,0 +1,6 @@
+/* O recado curto fica no alto, longe dos botões. */
+.toast{position:fixed;left:50%;top:calc(80px + env(safe-area-inset-top,0px));z-index:var(--z-toast);max-width:calc(100% - 32px);padding:12px 20px;border-radius:24px;background:var(--balao);color:var(--no-balao);
+  font:600 19px/1.2 var(--letra-kilo);text-align:center;pointer-events:none;opacity:0;transform:translate(-50%,-12px);transition:opacity .12s,transform .25s cubic-bezier(.2,.9,.3,1)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* em cima de um pedaço da tela: quem mostra diz a altura, e a largura inteira deixa o recado baixo */
+.toast--sobre{position:absolute;width:max-content}

@@ -1,0 +1,31 @@
+/* Toda cor do app sai daqui, clara e escura. No resto do estilo, use o nome: var(--texto). */
+
+/* O Kilo: as cores que não mudam do claro para o escuro */
+:root{
+  color-scheme:light;
+  --kilo:#ff8b42; --kilo-escuro:#d9641c; --kilo-bochecha:#ffb27f; --kilo-tinta:#10231f; --kilo-luz:#ffffff; --kilo-suor:#7db8ff; --kilo-sombra:#000000;
+  --kimono:#ffffff; --kimono-dobra:#b9c4c1; --faixa:#2f6fe0;
+  --botao:#ffd35c; --no-botao:#10231f; --pulso:rgba(255,211,92,.75); --por-tras:rgba(0,0,0,.45);
+  --outra:#7db8ff;      /* outra atividade no calendário */
+  --fundo:#d3efdf; --cartao:#ffffff; --texto:#10231f; --balao:#10312d; --no-balao:#fff4de; --botao-sombra:#d09c12;
+  --feito:#5fd08a; --sobe:#0b6b3b; --trilho:#a5d3ba; --festa:#10231f; --kimono-contorno:#7c8d88;
+}
+
+/* tema escolhido na aba Conta: data-theme no html */
+[data-theme="light"]{
+  color-scheme:light;
+  --fundo:#d3efdf; --cartao:#ffffff; --texto:#10231f; --balao:#10312d; --no-balao:#fff4de; --botao-sombra:#d09c12;
+  --feito:#5fd08a; --sobe:#0b6b3b; --trilho:#a5d3ba; --festa:#10231f; --kimono-contorno:#7c8d88;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#10312d; --cartao:#1a4640; --texto:#fff4de; --balao:#fff4de; --no-balao:#10231f; --botao-sombra:#c99a1e;
+    --feito:#8fe3a4; --sobe:#8fe3a4; --trilho:#2c655c; --festa:#ffd35c; --kimono-contorno:transparent;
+  }
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#10312d; --cartao:#1a4640; --texto:#fff4de; --balao:#fff4de; --no-balao:#10231f; --botao-sombra:#c99a1e;
+  --feito:#8fe3a4; --sobe:#8fe3a4; --trilho:#2c655c; --festa:#ffd35c; --kimono-contorno:transparent;
+}

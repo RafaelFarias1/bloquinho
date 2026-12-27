@@ -1,0 +1,52 @@
+/* Fazendo o exercício. */
+.exercicio-da-vez{font-size:33px;line-height:1.05;text-align:center}
+.tela--serie>.kilo{--alto:190}
+.tela--serie>.kilo--treina{--alto:225;margin-block:6px}
+.numeros{display:flex;gap:10px}
+.numeros>*{flex:1 1 auto}
+.numero{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:6px;min-width:0;padding:10px 6px 14px;font-size:25px;font-weight:600}
+.numero b{font-size:min(88px,22vw);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.numero .numero-longo{font-size:56px;line-height:88px}
+button.numero{transition:transform .12s}
+button.numero:active{transform:scale(.96)}
+.qual-serie{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:23px;font-weight:600}
+.qual-serie>span{flex:none}
+.bolinhas{flex:1;display:flex;justify-content:flex-end;gap:min(8px,1.6vw)}
+.bolinhas span{flex:0 1 44px;min-width:0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--cartao);font-size:20px;font-weight:600}
+.bolinhas .is-feita{background:var(--feito);color:var(--kilo-tinta)}
+.bolinhas .is-da-vez{animation:pulsa 1.8s ease-out infinite}
+
+/* o anel: o arco e o relógio descem juntos a cada segundo */
+.anel{--lado:min(326px,38.6dvh,100%);position:relative;align-self:center;width:var(--lado);aspect-ratio:1;container-type:inline-size;margin-top:6px}
+.anel>svg:first-child{width:100%;height:100%;display:block}
+.anel circle{stroke-width:22}
+.anel-trilho{fill:var(--cartao);stroke:var(--trilho)}
+.anel-arco{fill:none;stroke:var(--feito);stroke-linecap:round;transition:stroke-dasharray 1s linear,stroke .4s}
+.anel.is-acabando .anel-arco{stroke:var(--botao)}
+.anel .kilo{position:absolute;left:21.5%;top:10.4%;width:57%;height:auto}
+.anel-tempo{position:absolute;inset:60% 0 auto;font-size:24.5cqw;font-weight:700;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.depois{width:100%;padding:16px 22px;font-size:22px;font-weight:600}
+button.depois:active{transform:scale(.97)}
+
+.folha--da-tela{--sobra:22px;width:auto;max-width:none;margin:-24px calc(-1 * var(--sobra)) -28px;flex:1}
+.folha--da-tela h1{font-size:33px}
+
+.escolhe-carga label{display:flex;align-items:baseline;justify-content:center;gap:6px;font-size:25px;font-weight:600}
+.escolhe-carga input{width:4.4ch;min-width:0;border:0;border-bottom:4px solid var(--trilho);border-radius:0;background:none;color:inherit;text-align:center;font:700 72px/1.1 var(--letra-kilo);padding:0}
+.escolhe-carga input:focus{outline:none;border-color:var(--botao)}
+.escolhe-carga input::placeholder,.distancia input::placeholder{color:inherit;opacity:.5}
+.escolhe-carga>div{display:flex;gap:8px;margin-top:14px}
+.passo{flex:1;min-height:56px;border-radius:20px;background:var(--fundo);color:var(--texto);font-size:22px;font-weight:600;text-align:center;transition:transform .12s}
+
+.na-proxima{text-align:center;font-size:19px}
+.na-proxima h2{font-size:21px;font-weight:600}
+.sobe{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px;font-size:44px;font-weight:700}
+.sobe .ic{width:36px;height:36px;color:var(--sobe)}
+.sobe b{font-size:78px;line-height:1.1}
+.sobe small{font-size:26px}
+.tela .reps-de-hoje{font-size:21px;font-weight:600;margin-bottom:-6px}
+.opcoes--feitas{grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px}
+.opcoes--feitas button{min-height:72px;border-radius:24px;background:var(--cartao);font-size:36px;line-height:1.05}
+.opcoes--feitas small{display:block;font-size:17px;font-weight:600}
+.distancia input{flex:1;min-width:0;border:0;background:none;color:inherit;text-align:right;font:700 32px var(--letra-kilo)}
+.distancia{font-size:21px;font-weight:600}

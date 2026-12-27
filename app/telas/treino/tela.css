@@ -1,0 +1,10 @@
+/* A lista do treino. */
+.titulo h1{font-size:50px;line-height:1}
+.titulo p{margin-top:6px;font-size:20px}
+.exercicio{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 20px;border-radius:26px}
+.exercicio.is-da-vez{box-shadow:inset 0 0 0 3px var(--botao)}
+.visto{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--feito);color:var(--kilo-tinta)}
+.pe-da-lista{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.pe-da-lista>div{flex:1;display:flex;flex-direction:column;gap:10px}
+.pe-da-lista .kilo{--alto:140}
+.pe-da-lista .liso{font-size:18px;padding-inline:10px}
