@@ -55,7 +55,9 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 ## Dados
 - Só `app/dados/aparelho.js` fala com o `localStorage`. Só `app/dados/nuvem.js` fala com o Supabase.
 - As telas mudam os dados por funções com nome de ação, como `anotaExercicio` e `encerraTreino`. Nunca mexem direto no que está guardado.
-- Nomes que não podem mudar: `bloquinho:v1`, `bloquinho:v1:levado`, `bloquinho:run`, `bloquinho:auth`, `bloquinho:theme`, `bloquinho:install-seen`, `bloquinho:u:<conta>` e `bloquinho:u:<conta>:nuvem`.
+- Nomes que não podem mudar: `bloquinho:v1`, `bloquinho:v1:levado`, `bloquinho:run`, `bloquinho:auth`, `bloquinho:theme`, `bloquinho:install-seen`, `bloquinho:u:<conta>`, `bloquinho:u:<conta>:nuvem` e `bloquinho:u:<conta>:run`.
+- A série em andamento fica em `bloquinho:u:<conta>:run`, uma por conta. `bloquinho:run` é onde a versão anterior guardava: o app só lê e passa para a conta que tem o exercício.
+- `bloquinho:u:<conta>:nuvem` é a cópia do que a conta confirmou, e só é guardada depois do caderno. O que está nela e falta no caderno a pessoa apagou. Se o selo dela não confere, o app não sabe, e o treino fica na conta.
 
 ## Sem internet e versão nova
 `sw.js` guarda a lista inteira de arquivos de `app/` de uma vez. Assim ninguém fica com metade do app velho e metade do novo. Não use `?v=` nos endereços.

@@ -27,7 +27,7 @@ Projeto `bloquinho` no Supabase (ref `adwdrlpcxdxyuzicrdrw`, São Paulo). O esqu
 - `sessions`: cada vez que um treino é feito (com o motivo, se ficou abaixo do normal) e as atividades avulsas do calendário. Atividade avulsa não usa o motivo da queda, então a ficha dela (jiu-jitsu: kimono, rolas, golpes) vai em JSON em `below_note`; o que aprendeu vai em `note`.
 - `exercise_logs`: cada exercício anotado (carga, cargas por série, reps, minutos, km, veredito).
 
-O app guarda tudo no aparelho e sincroniza com a conta (`app/dados/troca.js`): o que mudou desde a última vez sobe; o que mudou em outro aparelho desce. Se dois aparelhos mexem na mesma coisa, vale o último que subiu. O caderno de antes do login vai pra primeira conta que entrar no aparelho.
+O app guarda tudo no aparelho e sincroniza com a conta (`app/dados/troca.js`): o que mudou desde a última vez sobe; o que mudou em outro aparelho desce. Se dois aparelhos mexem na mesma coisa, vale o último que subiu. O caderno de antes do login vai pra primeira conta que entrar no aparelho; a demonstração não conta. Se a conta sai sozinha com algo por enviar, o caderno fica guardado no aparelho e sobe quando a mesma conta entra de novo.
 
 Mudou o banco? Cria uma migration nova e sobe:
 

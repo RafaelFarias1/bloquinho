@@ -21,25 +21,35 @@ export function quandoSalvar(salvou, falhou) {
 
 export function abreCaderno(pessoa) {
   Object.assign(caderno, emBranco(), { pessoa });
-  const guardado = leObjeto(NOMES.caderno(pessoa.id));
-  if (!guardado) return;
+  // sem o caderno, a cópia do que está na conta faria o app achar que a pessoa apagou tudo
+  if (!leGuardado(pessoa.id)) apaga(NOMES.nuvem(pessoa.id));
+}
+
+/** Diz se tinha caderno guardado e se deu para ler inteiro. */
+function leGuardado(conta) {
+  const guardado = leObjeto(NOMES.caderno(conta));
+  if (!guardado) return false;
   try {
     caderno.workouts = guardado.workouts || [];
     caderno.logs = (guardado.logs || []).sort(porData);
     caderno.sessions = guardado.sessions || [];
     caderno.settings = { ...caderno.settings, ...guardado.settings };
     daRodadaAosAntigos(caderno, Date.now());
+    return true;
   } catch {
-    // caderno estragado no aparelho não impede o app de abrir
+    return false; // caderno estragado no aparelho não impede o app de abrir
   }
 }
 
 export const fechaCaderno = () => Object.assign(caderno, emBranco(), { pessoa: null });
 
+/** Diz se coube no aparelho. */
+export const guardaCaderno = (conta, { workouts, logs, sessions, settings }) =>
+  guarda(NOMES.caderno(conta), { workouts, logs, sessions, settings });
+
 export function salva() {
   if (!caderno.pessoa) return;
-  const { workouts, logs, sessions, settings } = caderno;
-  if (!guarda(NOMES.caderno(caderno.pessoa.id), { workouts, logs, sessions, settings })) aoFalhar();
+  if (!guardaCaderno(caderno.pessoa.id, caderno)) aoFalhar();
   aoSalvar();
   pedeParaNaoLimpar();
 }

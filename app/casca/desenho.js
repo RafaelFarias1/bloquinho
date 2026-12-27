@@ -73,7 +73,7 @@ export function desenha() {
   for (const funcao of funcoes) funcao();
 }
 
-const escrevendo = () => Boolean(document.activeElement?.matches?.('input, textarea, select'));
+export const escrevendo = () => Boolean(document.activeElement?.matches?.('input, textarea, select'));
 
 /** O que chega da conta não atropela quem está escrevendo: espera a pessoa sair do campo. */
 export function desenhaSemAtropelar() {

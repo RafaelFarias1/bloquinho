@@ -9,7 +9,7 @@ test('os nomes guardados não mudam: mudar apaga a entrada e os treinos da pesso
   const fixos = Object.values(NOMES).map((nome) => (typeof nome === 'function' ? nome('conta-1') : nome));
   assert.deepEqual(fixos, [
     'bloquinho:v1', 'bloquinho:v1:levado', 'bloquinho:run', 'bloquinho:auth', 'bloquinho:theme', 'bloquinho:install-seen',
-    'bloquinho:u:conta-1', 'bloquinho:u:conta-1:nuvem',
+    'bloquinho:u:conta-1', 'bloquinho:u:conta-1:nuvem', 'bloquinho:u:conta-1:run',
   ]);
 });
 
