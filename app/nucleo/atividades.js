@@ -6,7 +6,7 @@ export const MOTIVOS = [['sono', 'dormi mal'], ['comida', 'comi mal'], ['cansaco
 const NOME_DO_MOTIVO = Object.fromEntries(MOTIVOS);
 export const nomeDoMotivo = (chave) => NOME_DO_MOTIVO[chave] || chave;
 
-export const ATIVIDADES = ['Corrida', 'Caminhada', 'Bike', 'Natação', 'Jiu-jitsu', 'Futebol', 'Yoga', 'Alongamento'];
+export const ATIVIDADES = ['Corrida', 'Jiu-jitsu', 'Bike', 'Natação', 'Futebol', 'Caminhada', 'Yoga', 'Alongamento'];
 export const GOLPES = ['Armlock', 'Triângulo', 'Mata-leão', 'Kimura', 'Americana', 'Guilhotina', 'Omoplata', 'Estrangulamento de gola', 'Chave de pé', 'Raspagem', 'Passagem de guarda', 'Queda', 'Pegada nas costas', 'Montada'];
 
 /** Jiu-jitsu ganha ficha própria: kimono, rolas, golpes que encaixou e o que aprendeu. */
@@ -16,12 +16,32 @@ export const ehJiuJitsu = (nome) => /jiu|bjj/i.test(nome || '');
 const juntaGolpes = (marcados, escritos) =>
   [...new Set([...marcados, ...escritos.split(',').map((golpe) => golpe.trim()).filter(Boolean)])];
 
-/** A rodada avulsa que vai para o calendário. ficha é o que a pessoa preencheu na folha. */
-export function montaAtividade(ficha, id, agora) {
+export const UMA_HORA = 60;
+
+/** O que a pessoa preenche na folha. sid é a atividade que ela está corrigindo, ou null se é uma nova. */
+export const fichaEmBranco = (dia) => ({ dia, sid: null, atividade: '', minutos: UMA_HORA, nota: '', kimono: true, rolas: 0, golpes: [], outrosGolpes: '' });
+
+/** A ficha de uma atividade já anotada. Os golpes que não estão na lista voltam para o campo de escrever. */
+export function fichaDaAtividade({ id, name, startedAt, minutes, note, details }) {
+  const { kimono, rolas, golpes = [] } = details || {};
+  return {
+    ...fichaEmBranco(chaveDoDia(startedAt)), sid: id, atividade: name || '', minutos: minutes ?? null, nota: note || '',
+    kimono: kimono !== false, rolas: rolas || 0,
+    golpes: golpes.filter((golpe) => GOLPES.includes(golpe)), outrosGolpes: golpes.filter((golpe) => !GOLPES.includes(golpe)).join(', '),
+  };
+}
+
+/** O que a ficha diz de uma atividade. O dia fica de fora: corrigir não muda o dia. */
+export function dadosDaFicha(ficha) {
   const name = ficha.atividade.trim();
-  const quando = ficha.dia === chaveDoDia(agora) ? agora : dataDaChave(ficha.dia).getTime();
   const details = ehJiuJitsu(name)
     ? { tipo: 'bjj', kimono: Boolean(ficha.kimono), rolas: ficha.rolas, golpes: juntaGolpes(ficha.golpes, ficha.outrosGolpes) }
     : null;
-  return { id, kind: 'free', wid: null, name, startedAt: quando, closedAt: quando, minutes: ficha.minutos, note: ficha.nota.trim() || null, details };
+  return { name, minutes: ficha.minutos, note: ficha.nota.trim() || null, details };
+}
+
+/** A rodada avulsa que vai para o calendário. */
+export function montaAtividade(ficha, id, agora) {
+  const quando = ficha.dia === chaveDoDia(agora) ? agora : dataDaChave(ficha.dia).getTime();
+  return { id, kind: 'free', wid: null, startedAt: quando, closedAt: quando, ...dadosDaFicha(ficha) };
 }

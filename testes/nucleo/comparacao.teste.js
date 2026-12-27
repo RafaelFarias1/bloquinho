@@ -1,7 +1,7 @@
 // A comparação com o treino anterior.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { comparaRodada, ficouAbaixo, resultadoDe } from '../../app/nucleo/comparacao.js';
+import { comparaRodada, ficouAbaixo, resultadoDe, resultadoDoDia } from '../../app/nucleo/comparacao.js';
 import { caderno, exercicio, registro, rodada } from '../apoio/caderno.js';
 
 const antes = rodada({ closedAt: 1 }), agora = rodada({ id: 'rodada-2', startedAt: antes.startedAt + 7 * 864e5, closedAt: 1 });
@@ -53,4 +53,13 @@ test('a cor no calendário: atividade avulsa, rodada já marcada e treino apagad
   assert.equal(resultadoDe(caderno(), rodada({ kind: 'free' })), 'free');
   assert.equal(resultadoDe(caderno(), rodada({ below: true })), 'down');
   assert.equal(resultadoDe(caderno({ workouts: [] }), rodada()), 'keep');
+});
+
+test('o dia tem a cor do último treino, e a da atividade só quando não teve treino', () => {
+  const fraco = rodada({ id: 'a', below: true }), igual = rodada({ id: 'b' }), corrida = rodada({ id: 'c', kind: 'free' }), meu = caderno({ workouts: [] });
+  assert.equal(resultadoDoDia(meu, [igual, fraco]), 'down');
+  assert.equal(resultadoDoDia(meu, [fraco, igual]), 'keep');
+  assert.equal(resultadoDoDia(meu, [fraco, corrida]), 'down', 'a corrida depois do treino não troca a cor');
+  assert.equal(resultadoDoDia(meu, [corrida]), 'free');
+  assert.equal(resultadoDoDia(meu, []), null);
 });

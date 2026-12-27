@@ -73,7 +73,7 @@ test('os treinos antigos estão no calendário e no histórico', async () => {
   await pagina.toca('abre-treino');
   await pagina.toca('historico');
   assert.match(pagina.texto, /2 registros/);
-  assert.match(pagina.texto, /22\/10 40 10·10·10 = 30/);
+  assert.match(pagina.texto, /22\/10 40 kg 10 10 10/);
   await pagina.toca('abre-treino');
   await pagina.toca('volta-para-hoje');
   await pagina.toca('calendario', { d: '2026-10-22' });

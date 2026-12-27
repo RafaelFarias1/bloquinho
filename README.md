@@ -1,6 +1,6 @@
 # Bloquinho
 
-Caderno de treino com cara de caderneta de papel (capa de papelão, quadrinhos impressos, caneta azul e carimbo violeta): séries normais, técnicas avançadas, cardio e um calendário dos dias treinados. Cada pessoa tem a própria conta.
+Caderno de treino em que o Kilo, um peso de academia com rosto, treina junto com você: séries normais, técnicas avançadas, cardio e um calendário dos dias treinados. Cada pessoa tem a própria conta.
 
 **No ar:** https://bloquinho-kappa.vercel.app
 
@@ -9,13 +9,14 @@ Caderno de treino com cara de caderneta de papel (capa de papelão, quadrinhos i
 - **Tempo (cardio)**: cronômetro com meta em minutos e distância opcional. Serve pra esteira, bike, corrida, prancha.
 - **Treino da vez**: a tela Hoje põe em destaque o treino que ficou aberto ou o próximo da lista. Depois de anotar um exercício, o seguinte abre sozinho, já com a carga sugerida.
 - **Só anotar**: guarda as séries já feitas e preenche as que faltam com o plano, sem cronômetro.
-- **Calendário**: a semana na tela Hoje e o mês inteiro numa tela, com os dias treinados circulados e a cor do resultado (progrediu, manteve, abaixo do normal). Dá pra anotar outra atividade num dia (jiu-jitsu, futebol, corrida…).
+- **Calendário**: a semana na tela Hoje e o mês inteiro numa tela, com cada dia na cor do último treino (subiu, igual, dia fraco ou outra atividade). Dá pra anotar outra atividade num dia (jiu-jitsu, futebol, corrida…) e corrigir depois.
 - **Abaixo do normal**: quando o treino fecha com volume menor que o anterior, ou é encerrado antes de terminar, o app deixa contar o motivo (sono, comida, cansaço, dor, pouco tempo…) e guarda junto do treino.
 - **Progresso**: no fim de cada exercício e de cada treino, mostra quanto você progrediu em relação ao treino anterior.
+- **Histórico**: o peso mais alto de cada treino num gráfico, com a cor do resultado, e a lista de tudo o que foi anotado do exercício.
 - **Conta**: criar conta com e-mail, celular e senha; entrar com e-mail e senha; "esqueci a senha" manda um link.
-- **Aba Conta**: a identificação da caderneta (nome e e-mail), sair da conta, tema (automático, claro ou escuro), bipe e voz.
+- **Aba Conta**: o e-mail, sair da conta, tema (automático, claro ou escuro), bipe, voz e a explicação das técnicas.
 - **Abas e gestos**: as abas de baixo levam pra Treino, Calendário e Conta; deslizar o dedo da direita pra esquerda avança de aba e o contrário volta. Nas telas de dentro, puxar da beirada esquerda volta.
-- **Diário de jiu-jitsu**: no calendário, anotar jiu-jitsu abre uma ficha com kimono ou sem kimono, quantos rolas (em risquinhos), os golpes que encaixou e o que aprendeu.
+- **Diário de jiu-jitsu**: no calendário, anotar jiu-jitsu abre uma ficha com kimono ou sem kimono, quantos rolas, os golpes que encaixou e o que aprendeu.
 - Funciona offline e pode ser instalado na tela do celular (PWA). O que você anota sem internet fica no aparelho e sobe quando conectar.
 
 ## Conta e banco (Supabase)
@@ -50,10 +51,10 @@ app/inicio.js         liga as partes e abre a primeira tela
 app/nucleo/           as regras do treino: só contas
 app/dados/            o que fica no aparelho, a conta no Supabase, a troca entre os dois e a demonstração (?demo)
 app/celular/          som, voz, tela acesa e instalar no celular
-app/pecas/            o que mais de uma tela usa, com o Kilo (`kilo/`) e as animações do lápis e da borracha
+app/pecas/            o que mais de uma tela usa, com o Kilo (`kilo/`)
 app/casca/            troca de tela, toques e desenho na página
 app/telas/            uma pasta por tela
-app/estilo/           cores, medidas, letras e movimentos (tudo.css junta todos)
+app/estilo/           cores, medidas e movimentos (tudo.css junta todos)
 app/externo/          supabase-js 2.118.0 (UMD), pra funcionar sem build e offline
 sw.js                 guarda o app inteiro no aparelho, pra abrir offline
 manifest.webmanifest  instalação no celular
@@ -61,7 +62,7 @@ icons/, logo.svg      ícones e logo
 supabase/             config e migrations do banco
 testes/               testes automáticos, nas mesmas pastas de app/
 docs/                 como o código é organizado e o plano do visual novo
-DESIGN.md             padrão de design
+DESIGN.md             padrão de design do visual antigo, sai na etapa 4 (docs/etapas.md)
 ```
 
 Mudou algo em `app/` ou no `index.html`? Atualize a `VERSAO` no `sw.js`, e ponha na lista dele o arquivo novo. `node --test "testes/**/*.teste.js"` diz o que falta e qual é a versão certa. Quem já tem o app abre na hora com a versão guardada, e a nova aparece na próxima vez que a pessoa abrir.

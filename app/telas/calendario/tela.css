@@ -1,43 +1,31 @@
-/* A página de frequência. */
-.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-top:var(--sp-5)}
-.cal-title{display:flex;align-items:baseline;justify-content:center;gap:var(--sp-2);min-width:0;white-space:nowrap}
-.cal-title .t-label{display:inline}
-.cal-title b{font:400 calc(var(--fs-md) * var(--hand-k) * 1.1)/1 var(--font-hand);color:var(--pen);border-bottom:var(--bw-hair) solid var(--rule);padding:0 var(--sp-2) 2px;text-align:center}
-.cal-caption{margin-top:var(--sp-3);padding:6px var(--sp-3) 5px;background:var(--paper-2);border:var(--bw) solid var(--rule);border-bottom:0;border-radius:var(--r-box) var(--r-box) 0 0;font:700 var(--fs-md)/1.1 var(--font-print);color:var(--print)}
-.cal-caption+.cal-grid{margin-top:0}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:var(--sp-3);border-top:var(--bw) solid var(--rule);border-left:var(--bw) solid var(--rule)}
-.cal-grid>*{border-right:var(--bw-hair) solid var(--rule);border-bottom:var(--bw-hair) solid var(--rule);min-width:0}
-.cal-wk{text-align:center;padding:5px 0 4px;background:var(--paper-2);font-size:var(--fs-sm)}
-.cal-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding-top:4px;color:var(--print)}
-.cal-day:active{background:var(--paper-2)}
-.cal-n{position:relative;display:inline-grid;place-items:center;width:36px;height:36px;font:600 var(--fs-md)/1 var(--font-print);font-variant-numeric:tabular-nums}
-.cal-day.is-on .cal-n{color:var(--stamp);font-weight:800;border-radius:50%;border:2px solid currentColor;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px currentColor;transform:rotate(var(--hrot,-8deg));filter:url(#ink);opacity:var(--stamp-a)}
-.cal-day.is-today{box-shadow:inset 0 0 0 2px var(--pen)}
-.cal-day.is-today .cal-n{color:var(--pen)}
-.cal-day.is-today.is-on .cal-n{color:var(--stamp)}
-.cal-day.is-sel{background:var(--paper-2)}
-.cal-day.is-future .cal-n{color:var(--print-2);opacity:.55}
-.dots{display:flex;gap:3px;min-height:8px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--keep))}
-.dot--up{--c:var(--up)} .dot--keep{--c:var(--keep)} .dot--down{--c:var(--down)} .dot--free{--c:var(--free)}
-.cal-legend{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);margin-top:var(--sp-3);font-size:var(--fs-sm);color:var(--print-2)}
-.cal-legend span{display:inline-flex;align-items:center;gap:6px}
-.day-list{display:flex;flex-direction:column;gap:var(--sp-4)}
-.day-add{margin-top:var(--sp-4)}
-.sess{display:flex;flex-direction:column;gap:var(--sp-2)}
-.sess-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
-.sess h3{font:400 calc(var(--fs-lg) * var(--hand-k))/1 var(--font-hand);color:var(--pen);overflow-wrap:anywhere}
-.sess-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font-size:var(--fs-sm);color:var(--print-2)}
-.sess-list li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--sp-2);border-bottom:var(--bw-hair) solid var(--rule-2);padding-block:2px}
-.sess-list b{font:400 calc(var(--fs-md) * var(--hand-k))/1.15 var(--font-hand);color:var(--pen)}
-.sess-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
-/* diário de jiu-jitsu: golpes carimbados e o que aprendeu em linhas */
-.bjj-kimono{font:400 calc(var(--fs-md) * var(--hand-k))/1.1 var(--font-hand);color:var(--pen)}
-.bjj-row{display:flex;align-items:center;gap:var(--sp-3)}
-.bjj-row--top{align-items:flex-start}
-.bjj-row>.t-label{flex:0 0 4.4rem}
-.bjj-row b{font:400 calc(var(--fs-lg) * var(--hand-k))/1 var(--font-hand);color:var(--pen)}
-.bjj-golpes{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);padding-top:2px}
-.bjj-golpes .hl{font-size:var(--fs-xs)}
-.bjj-learn{display:flex;flex-direction:column;gap:2px}
-.bjj-learn p{font:400 calc(var(--fs-md) * var(--hand-k))/var(--line) var(--font-hand);color:var(--pen);background:repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),var(--rule-2) calc(var(--line) - 1px) var(--line))}
+/* O mês e o dia escolhido. */
+.nome-do-mes{font-size:34px;line-height:1}
+/* em celular estreito a grade passa um pouco da margem, para cada dia continuar com 44 de largura */
+.mes{display:grid;grid-template-columns:repeat(7,1fr);row-gap:7px;align-items:center;justify-items:center;margin-inline:min(0px,calc((100% - 308px)/2))}
+.mes>b{font-size:17px;font-weight:600}
+.dia-do-mes{position:relative;width:44px;height:44px;border-radius:50%;font-size:20px;font-weight:500;text-align:center;transition:transform .12s}
+.dia-do-mes:active{transform:scale(.93)}
+.dia-do-mes.is-feito{background:var(--cor);color:var(--kilo-tinta);font-weight:700;animation:carimba .34s cubic-bezier(.3,.9,.4,1) both}
+.dia-do-mes.is-hoje{border:3px solid var(--botao)}
+.dia-do-mes.is-hoje.is-feito{box-shadow:inset 0 0 0 2px var(--fundo)}
+.dia-do-mes[aria-pressed="true"]{outline:4px solid var(--texto);outline-offset:2px}
+/* o pontinho de quem tem mais de uma coisa no dia */
+.tem-mais::after{content:"";position:absolute;top:-3px;right:-3px;width:14px;height:14px;border:3px solid var(--fundo);border-radius:50%;background:var(--texto)}
+.dia-do-mes.is-hoje.tem-mais::after{top:-6px;right:-6px}
+[data-parada] .dia-do-mes{animation:none}
+.do-dia{display:flex;flex-direction:column;gap:14px;scroll-margin-bottom:var(--tabbar-h)}
+.do-dia h2{font-size:22px}
+.anotacao{display:flex;flex-direction:column;gap:8px;font-size:19px}
+.anotacao h3{font-size:25px}
+.anotacao h3 b{font-size:21px;font-weight:600}
+.anotacao p{overflow-wrap:anywhere}
+.anotacao ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.anotacao li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:18px;overflow-wrap:anywhere}
+.anotacao li b{font-weight:600}
+/* o Kilo pisa no pé do cartão */
+.pe-da-anotacao{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:4px}
+.pe-da-anotacao>p{align-self:center}
+.pe-da-anotacao>div{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0}
+.pe-da-anotacao .liso{min-height:50px;font-size:19px}
+.pe-da-anotacao .kilo{--alto:110;align-self:flex-end;margin:0 -10px -18px 0}
+.liso--outra{min-height:70px;border-radius:35px;font-size:21px}

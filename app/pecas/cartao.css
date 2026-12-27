@@ -1,4 +1,0 @@
-/* Quadro impresso: todo bloco da caderneta é um quadro reto com linha fina. */
-.card{position:relative;background:var(--paper);border:var(--bw) solid var(--rule);border-radius:var(--r-box);padding:var(--sp-4)}
-.card--flat{border-color:var(--rule)}
-.hand{transform:none}

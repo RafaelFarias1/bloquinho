@@ -19,6 +19,4 @@ export const estado = {
   troca: { situacao: 'ok', faltando: 0 },
   /** Os treinos da conta: buscando, sem-internet (não deu para buscar) ou pronta. */
   chegada: 'pronta',
-  /** A borracha está trabalhando. */
-  ocupado: false,
 };

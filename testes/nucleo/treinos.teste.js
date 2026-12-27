@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { exercicioDe, mudaFaixa, mudaNumero, mudaTecnica, nomeEmPartes, novoExercicio, sobeExercicio, treinoDe, treinoDeExemplo, ultimoRegistro } from '../../app/nucleo/treinos.js';
+import { exercicioDe, mudaFaixa, mudaNumero, mudaTecnica, nomeEmPartes, novoExercicio, passoDoNumero, treinoDe, treinoDeExemplo, trocaDeLugar, ultimoRegistro } from '../../app/nucleo/treinos.js';
 import { caderno, exercicio, registro } from '../apoio/caderno.js';
 
 test('acha o treino, o exercício e o último registro', () => {
@@ -56,11 +56,21 @@ test('na faixa, o mínimo fica sempre abaixo do máximo', () => {
   assert.deepEqual([rosca.goal, rosca.reps], [8, 9], 'o máximo volta');
 });
 
-test('subir troca com o de cima, e o primeiro não sobe', () => {
-  const treino = { exercises: [{ id: 'a' }, { id: 'b' }] };
-  assert.equal(sobeExercicio(treino, 'b'), true);
-  assert.deepEqual(treino.exercises.map(({ id }) => id), ['b', 'a']);
-  assert.equal(sobeExercicio(treino, 'b'), false);
+test('subir e descer trocam com o vizinho, e nas pontas nada muda', () => {
+  const treino = { exercises: [{ id: 'a' }, { id: 'b' }, { id: 'c' }] }, ordem = () => treino.exercises.map(({ id }) => id).join('');
+  assert.deepEqual([trocaDeLugar(treino, 'b', -1), ordem()], [true, 'bac']);
+  assert.deepEqual([trocaDeLugar(treino, 'b', -1), ordem()], [false, 'bac']);
+  assert.deepEqual([trocaDeLugar(treino, 'a', 1), ordem()], [true, 'bca']);
+  assert.deepEqual([trocaDeLugar(treino, 'a', 1), trocaDeLugar(treino, 'sumiu', 1), ordem()], [false, false, 'bca']);
+});
+
+test('o menos e o mais andam de 1 em 1, no descanso de 15 em 15 e no descanso curto de 5 em 5', () => {
+  const passos = (atual, campo) => [-1, 1].map((sentido) => passoDoNumero(atual, campo, sentido));
+  assert.deepEqual(passos(exercicio(), 'blocks'), [-1, 1]);
+  assert.deepEqual(passos(exercicio(), 'rest'), [-15, 15]);
+  assert.deepEqual(passos(exercicio('muscle'), 'rest'), [-5, 5]);
+  assert.deepEqual(passos(exercicio('normal', { rest: 30 }), 'rest'), [-5, 15]);
+  assert.deepEqual([passos(exercicio('time'), 'goal'), passos(exercicio('restpause'), 'goal')], [[-5, 5], [-1, 1]]);
 });
 
 test('o nome se divide em título e rótulo só quando começa com "Treino X ·"', () => {

@@ -1,15 +1,13 @@
 // A lista do treino: os exercícios, o que já foi feito e o botão de começar.
 import { diaEMes } from '../../nucleo/datas.js';
-import { numero } from '../../nucleo/numeros.js';
-import { planoDeHoje } from '../../nucleo/plano.js';
 import { resumoDoRegistro } from '../../nucleo/progresso.js';
 import { proximoExercicio, registrosDaRodada, rodadaAberta, rodadasDoTreino } from '../../nucleo/rodadas.js';
-import { configuracao, resumoCurto } from '../../nucleo/tecnicas.js';
 import { nomeEmPartes, treinoDe } from '../../nucleo/treinos.js';
 import { botaoGrande, botaoLiso } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
 import { ICONE } from '../../pecas/icones.js';
 import { APONTA } from '../../pecas/kilo/aponta.js';
+import { planoCurto } from '../../pecas/plano-curto.js';
 import { topo } from '../../pecas/topo.js';
 
 function subtitulo(treino, { aberta, feitos, ultima }) {
@@ -18,11 +16,7 @@ function subtitulo(treino, { aberta, feitos, ultima }) {
   return ultima ? `${comeco}O último foi em ${diaEMes(ultima.startedAt)}.` : `${comeco}Ainda não feito.`;
 }
 
-function detalhe(caderno, exercicio, registro) {
-  if (registro) return html`Feito: <b>${resumoDoRegistro(registro)}</b>`;
-  const { carga } = planoDeHoje(caderno, exercicio);
-  return html`${resumoCurto(configuracao(exercicio))}${carga ? html`, <b>${numero(carga)} kg</b>` : ''}`;
-}
+const detalhe = (caderno, exercicio, registro) => (registro ? html`Feito: <b>${resumoDoRegistro(registro)}</b>` : planoCurto(caderno, exercicio));
 
 function exercicioDaLista(caderno, exercicio, { feitos, proximo }) {
   const registro = feitos.get(exercicio.id), daVez = feitos.size > 0 && proximo === exercicio;

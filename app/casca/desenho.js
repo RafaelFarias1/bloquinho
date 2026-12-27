@@ -48,8 +48,10 @@ export function desenhaFolha(deNovo = false) {
   if (pagina === folhaNaPagina && !deNovo) return;
   const nome = daTela ? estado.serie?.ask?.nome : estado.folha?.nome, camada = document.getElementById('sheetLayer'), campo = document.activeElement?.id;
   if (pagina && nome !== folhaDaVez) tiraAvisoDaTela();
+  const mesma = Boolean(pagina) && nome === folhaDaVez, rolou = mesma && camada.querySelector('.folha')?.scrollTop;
   camada.innerHTML = pagina;
-  ficaParada(camada, Boolean(pagina) && nome === folhaDaVez);
+  ficaParada(camada, mesma);
+  if (rolou) camada.querySelector('.folha').scrollTop = rolou; // marcar uma opção não volta para o começo da folha
   if (campo) document.getElementById(campo)?.focus();
   folhaNaPagina = pagina;
   folhaDaVez = pagina ? nome : null;
@@ -81,14 +83,12 @@ export const quandoDesenhou = () => desenhouEm;
 export function desenha() {
   recebeDaOutraAba(esperaParaReceber);
   const tela = escolheTela(), pagina = document.getElementById('app'), momento = momentoDe(tela);
-  document.documentElement.toggleAttribute('data-kilo', Boolean(tela.kilo));
-  aplicaTema(tela.kilo);
+  aplicaTema();
   if (momento !== momentoDaVez) tiraAvisoDaTela();
   pagina.innerHTML = tela.desenha(agora());
   ficaParada(pagina, momento === momentoDaVez);
   momentoDaVez = momento;
   desenhouEm = Date.now();
-  document.body.dataset.view = estado.tela.nome;
   desenhaAbas();
   desenhaFolha();
   tela.depois?.();
@@ -102,7 +102,7 @@ export function desenha() {
 const tiraOTreinoAberto = (novo) => Boolean(treinoDe(estado.caderno, estado.tela.wid) && !treinoDe(novo, estado.tela.wid));
 
 /** Quem está escrevendo ou no meio de uma série não vê o caderno mudar: o novo já está guardado e aparece depois. */
-export const esperaParaReceber = (novo) => Boolean(estado.serie || estado.ocupado || escrevendo() || tiraOTreinoAberto(novo));
+export const esperaParaReceber = (novo) => Boolean(estado.serie || escrevendo() || tiraOTreinoAberto(novo));
 
 /** Mostra o que outra aba guardou. O que precisa esperar aparece no próximo desenho em que já der. */
 export function mostraNovidades() {
@@ -114,7 +114,7 @@ export const escrevendo = () => Boolean(document.activeElement?.matches?.('input
 
 /** O que chega da conta não atropela quem está escrevendo: espera a pessoa sair do campo. */
 export function desenhaSemAtropelar() {
-  faltaDesenhar = estado.ocupado || escrevendo();
+  faltaDesenhar = escrevendo();
   if (!faltaDesenhar) desenha();
 }
 

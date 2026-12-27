@@ -120,7 +120,6 @@ function escreveNaSerie(muda) {
 
 export const serie = {
   nome: 'serie',
-  kilo: true,
   desenha: desenhaSerie,
   folha: desenhaFolha,
   /** Cada fase entra com os seus movimentos. Mudar um número dentro dela não mexe em nada. */

@@ -1,15 +1,14 @@
-import { apagaComBorracha } from '../../casca/apaga.js';
 import { confirmaToque } from '../../casca/confirma.js';
 import { abreFolha, desenha, desenhaFolha } from '../../casca/desenho.js';
 import { estado } from '../../casca/estado.js';
-import { anotaAtividade, apagaAtividade } from '../../dados/rodadas.js';
-import { ehJiuJitsu } from '../../nucleo/atividades.js';
+import { anotaAtividade, apagaAtividade, corrigeAtividade } from '../../dados/rodadas.js';
+import { UMA_HORA, ehJiuJitsu, fichaDaAtividade, fichaEmBranco } from '../../nucleo/atividades.js';
 import { limita } from '../../nucleo/numeros.js';
+import { rodadaDe } from '../../nucleo/rodadas.js';
 import { mostraAviso } from '../../pecas/aviso.js';
-import { segueEscrita } from '../../pecas/campo.js';
 import { desenha as desenhaAtividade } from './tela.js';
 
-const UMA_HORA = 60, HORA_E_MEIA = 90;
+const HORA_E_MEIA = 90, CINCO_MINUTOS = 5;
 
 function muda(dados) {
   Object.assign(estado.folha, dados);
@@ -18,50 +17,53 @@ function muda(dados) {
 
 const guardaTexto = (campo) => ({ value }) => { if (estado.folha) estado.folha[campo] = value; };
 
+/** Jiu-jitsu começa com hora e meia. Numa correção, o tempo é o que a pessoa já tinha anotado. */
+const tempoDe = (nome, { sid, minutos }) => (!sid && ehJiuJitsu(nome) && minutos === UMA_HORA ? HORA_E_MEIA : minutos);
+
+function anota() {
+  const { folha } = estado;
+  if (!folha.atividade.trim()) {
+    mostraAviso('Escreve o que você fez.');
+    document.getElementById('fName')?.focus();
+    return;
+  }
+  if (folha.sid) corrigeAtividade(folha);
+  else anotaAtividade(folha);
+  estado.folha = null;
+  desenha();
+  mostraAviso(folha.sid ? 'Atividade corrigida.' : 'Anotado no calendário.');
+}
+
 export const atividade = {
   nome: 'atividade',
   desenha: desenhaAtividade,
-  abre: ({ dia }) => ({ dia, atividade: '', minutos: UMA_HORA, nota: '', kimono: true, rolas: 0, golpes: [], outrosGolpes: '', jaSubiu: false }),
+  /** Com sid, corrige uma atividade já anotada. Sem, anota uma nova no dia. */
+  abre({ dia, sid }) {
+    const rodada = sid && rodadaDe(estado.caderno, sid);
+    if (sid && !rodada) return null;
+    return { ...(rodada ? fichaDaAtividade(rodada) : fichaEmBranco(dia)), trocando: false, todosOsGolpes: false };
+  },
+  vale: ({ caderno, folha }) => !folha.sid || Boolean(rodadaDe(caderno, folha.sid)),
   aoTocar: {
-    'nova-atividade'({ dataset }) {
-      abreFolha('atividade', { dia: dataset.d });
-      estado.folha.jaSubiu = true; // redesenhada sem fechar, a folha não sobe de novo
-    },
-    'escolhe-atividade'({ dataset }) {
-      const nome = dataset.v, { minutos } = estado.folha;
-      muda({ atividade: nome, minutos: ehJiuJitsu(nome) && minutos === UMA_HORA ? HORA_E_MEIA : minutos });
-      segueEscrita(document.getElementById('fName'), true);
-    },
+    'nova-atividade'({ dataset }) { abreFolha('atividade', { dia: dataset.d }); },
+    'corrige-atividade'({ dataset }) { abreFolha('atividade', { sid: dataset.s }); },
+    'escolhe-atividade'({ dataset }) { muda({ atividade: dataset.v, minutos: tempoDe(dataset.v, estado.folha), trocando: false }); },
+    'troca-de-atividade'() { muda({ trocando: true }); },
     kimono({ dataset }) { muda({ kimono: dataset.v === '1' }); },
     rolas({ dataset }) { muda({ rolas: limita(estado.folha.rolas + +dataset.d, 0, 40) }); },
+    'todos-os-golpes'() { muda({ todosOsGolpes: true }); },
     golpe({ dataset }) {
       const { golpes } = estado.folha, golpe = dataset.v;
       muda({ golpes: golpes.includes(golpe) ? golpes.filter((outro) => outro !== golpe) : [...golpes, golpe] });
     },
-    'tempo-da-atividade'({ dataset }) {
-      const minutos = limita(estado.folha.minutos + +dataset.d, 5, 600);
-      estado.folha.minutos = minutos;
-      document.getElementById('fMin').textContent = `${minutos} min`;
-    },
-    'anota-atividade'() {
-      if (!estado.folha.atividade.trim()) {
-        mostraAviso('Escreve o que você fez.');
-        document.getElementById('fName')?.focus();
-        return;
-      }
-      anotaAtividade(estado.folha);
-      estado.folha = null;
-      desenha();
-      mostraAviso('Anotado no calendário.');
-    },
+    'tempo-da-atividade'({ dataset }) { muda({ minutos: limita((estado.folha.minutos ?? 0) + dataset.d * CINCO_MINUTOS, 5, 600) }); },
+    'anota-atividade': anota,
     'apaga-atividade'(botao) {
       const { s } = botao.dataset;
-      if (!confirmaToque(botao, `apaga-atividade:${s}`, 'apagar mesmo?')) return;
-      apagaComBorracha(botao.closest('.sess'), { fecha: true }, () => {
-        apagaAtividade(s);
-        desenha();
-        mostraAviso('Atividade apagada.');
-      });
+      if (!confirmaToque(botao, `apaga-atividade:${s}`, 'Apagar mesmo?')) return;
+      apagaAtividade(s);
+      desenha();
+      mostraAviso('Atividade apagada.');
     },
   },
   aoEscrever: {
@@ -71,8 +73,6 @@ export const atividade = {
   },
   aoMudar: {
     /** Escreveu "jiu-jitsu" à mão: a ficha de jiu-jitsu aparece. */
-    'nome-da-atividade'({ value }) {
-      if (estado.folha && ehJiuJitsu(value) !== Boolean(document.querySelector('.bjj'))) muda({ atividade: value });
-    },
+    'nome-da-atividade'({ value }) { if (estado.folha && ehJiuJitsu(value)) muda({ atividade: value, trocando: false }); },
   },
 };

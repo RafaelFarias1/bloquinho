@@ -1,4 +1,4 @@
-// As abas de baixo e o rodapé numerado das telas principais.
+// As abas de baixo.
 import { html } from './html.js';
 import { ICONE } from './icones.js';
 
@@ -15,6 +15,3 @@ function botao({ nome, titulo, icone }, aberta) {
 }
 
 export const abas = (aberta) => html`<nav class="tabbar" aria-label="Seções">${ABAS.map((aba) => botao(aba, aberta))}</nav>`;
-
-/** Cada aba é uma folha numerada da caderneta. */
-export const rodape = (nome) => html`<footer class="folio" aria-hidden="true"><span>Bloquinho</span><span>folha ${lugarDaAba(nome) + 1} de ${ABAS.length}</span></footer>`;

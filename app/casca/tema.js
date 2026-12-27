@@ -3,17 +3,16 @@
 import { NOMES, guarda, le } from '../dados/aparelho.js';
 import { caderno } from '../dados/caderno.js';
 
-const CAPA = { light: '#172e6c', dark: '#0a1229' }, FUNDO_DO_KILO = { light: '#d3efdf', dark: '#10312d' };
+const FUNDO = { light: '#d3efdf', dark: '#10312d' };
 
-/** A barra do celular acompanha o fundo da tela: o do Kilo ou a capa do caderno. */
-export function aplicaTema(kilo = false) {
-  const cor = kilo ? FUNDO_DO_KILO : CAPA;
+/** A barra do celular acompanha o fundo da tela. */
+export function aplicaTema() {
   const tema = (caderno.pessoa ? caderno.settings.theme : le(NOMES.tema)) || 'auto';
   const pagina = document.documentElement;
-  if (tema in cor) pagina.dataset.theme = tema;
+  if (tema in FUNDO) pagina.dataset.theme = tema;
   else delete pagina.dataset.theme;
   for (const barra of document.querySelectorAll('meta[name="theme-color"]')) {
-    barra.content = cor[tema] || (/dark/.test(barra.media) ? cor.dark : cor.light);
+    barra.content = FUNDO[tema] || (/dark/.test(barra.media) ? FUNDO.dark : FUNDO.light);
   }
   if (caderno.pessoa) guarda(NOMES.tema, tema);
 }

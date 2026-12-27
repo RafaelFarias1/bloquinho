@@ -45,7 +45,7 @@ export function sobras(arquivo, seletor) {
 
 export const VAO = parseFloat(estilo('pecas/tela.css', '.tela', 'gap'));
 /** Onde a primeira coisa da tela começa. */
-export const comecoDaTela = ({ topo }) => topo + sobras('pecas/tela.css', 'html[data-kilo] .sheet').cima;
+export const comecoDaTela = ({ topo }) => topo + sobras('pecas/tela.css', '.sheet').cima;
 export const comecoDasAbas = ({ altura, pe }) => altura - pe - TAMANHO_DAS_ABAS;
 
 /** O balão, sem o rabinho, e o espaço que ele deixa embaixo. */

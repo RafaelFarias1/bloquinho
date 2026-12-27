@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bloquinho</title>
 <meta name="description" content="Caderno de treino: séries normais, Muscle Round, Cluster, Rest-pause e cardio. Conta as séries e o descanso, diz se sobe a carga, marca os dias no calendário e guarda tudo na sua conta.">
-<meta name="theme-color" content="#172e6c" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1229" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#d3efdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10312d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bloquinho">
@@ -18,14 +18,12 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Fredoka:wght@400..700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&display=swap">
 <script>
   // Claro ou escuro antes de a página aparecer, para a tela não piscar. Sem escolha guardada, segue o celular.
-  // Quem já entrou abre numa tela do Kilo, e quem não entrou na de entrar, que ainda é do caderno.
   try {
     const tema = localStorage.getItem('bloquinho:theme');
     if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
-    if (localStorage.getItem('bloquinho:auth') || location.search.includes('demo')) document.documentElement.dataset.kilo = '';
   } catch {}
 </script>
 <link rel="stylesheet" href="/app/estilo/tudo.css">
@@ -33,14 +31,7 @@
 <script src="/app/inicio.js" type="module"></script>
 </head>
 <body>
-<svg class="svg-defs" aria-hidden="true" focusable="false"><defs>
-  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
-  <filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="9" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.95" result="mask"/><feComposite in="SourceGraphic" in2="mask" operator="in" result="inked"/><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="2" result="wob"/><feDisplacementMap in="inked" in2="wob" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
-  <filter id="ink-big" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.75" result="mask"/><feComposite in="SourceGraphic" in2="mask" operator="in"/></filter>
-</defs></svg>
 <div class="sheet">
-  <div class="spine" aria-hidden="true"></div>
-  <div class="stack" aria-hidden="true"></div>
   <main id="app"><noscript><p>Ativa o JavaScript pra usar o Bloquinho.</p></noscript></main>
 </div>
 <div id="tabLayer"></div>

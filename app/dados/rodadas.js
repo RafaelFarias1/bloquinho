@@ -1,5 +1,5 @@
 // O que a pessoa anota: rodadas, exercícios feitos, motivos e outras atividades.
-import { montaAtividade } from '../nucleo/atividades.js';
+import { dadosDaFicha, montaAtividade } from '../nucleo/atividades.js';
 import { arrumaRodadas, fechaRodada } from '../nucleo/fechamento.js';
 import { montaRegistro } from '../nucleo/registro.js';
 import { estaCompleta, registrosDaRodada, rodadaAberta, rodadaDe } from '../nucleo/rodadas.js';
@@ -71,6 +71,15 @@ export function anotaMotivo(sid, motivos, nota) {
 export function anotaAtividade(ficha) {
   caderno.sessions.push(montaAtividade(ficha, novoId(), Date.now()));
   salvaMudanca();
+}
+
+/** A correção fica no lugar da anotação antiga, no mesmo dia. Diz se a atividade ainda existia. */
+export function corrigeAtividade(ficha) {
+  const rodada = rodadaDe(caderno, ficha.sid);
+  if (!rodada) return false;
+  Object.assign(rodada, dadosDaFicha(ficha));
+  salvaMudanca();
+  return true;
 }
 
 export function apagaAtividade(id) {

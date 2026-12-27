@@ -1,12 +1,13 @@
 /* Montar o treino. */
-.edlist{display:flex;flex-direction:column;gap:var(--sp-4)}
-.ed{display:flex;flex-direction:column;gap:var(--sp-4);padding-bottom:var(--sp-2)}
-.ed-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:var(--sp-2)}
-.ed-n{font:700 var(--fs-xl)/1.4 var(--font-print);color:var(--print-2);font-variant-numeric:tabular-nums}
-.params{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-5)}
-.range-pick{flex:1 0 100%}
-.range-pick .tp{font-size:var(--fs-sm)}
-.ed-actions{display:flex;justify-content:space-between;border-top:var(--bw-hair) dashed var(--rule);padding-top:var(--sp-1)}
-.ed-add{margin-top:var(--sp-4)}
-.ed-foot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);margin-top:var(--sp-5)}
-.crumbs>.t-note{font:600 var(--fs-sm) var(--font-print)}
+.campo--titulo{height:60px;font-size:28px;font-weight:700}
+.no-treino{display:flex;align-items:center;gap:8px;padding:9px 12px 9px 18px;border-radius:26px}
+.no-treino .exercicio-nome>b{font-size:20px}
+.aberto{display:flex;flex-direction:column;gap:8px;padding:14px 16px}
+.aberto .liso{min-height:50px;font-size:19px}
+.nome-e-setas{display:flex;align-items:center;gap:8px}
+.nome-e-setas .campo{flex:1;min-width:0;height:50px}
+.aberto .escolhe-tecnica{justify-content:space-between}
+.fim-da-edicao{display:flex;align-items:flex-start;gap:10px}
+.fim-da-edicao>*{flex:1 1 0;min-height:76px}
+.fim-da-edicao .liso{border-radius:38px}
+.fim-da-edicao .botao{font-size:27px}

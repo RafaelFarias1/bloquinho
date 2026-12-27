@@ -1,43 +1,58 @@
-// Tudo o que já foi anotado de um exercício.
-import { diaEMes, idadeDaTinta } from '../../nucleo/datas.js';
+// Tudo o que já foi anotado de um exercício: o gráfico e a lista dos treinos.
+import { diaEMes, emQuantoTempo } from '../../nucleo/datas.js';
+import { pontosDoGrafico, quantoSubiu, separaPorTreino } from '../../nucleo/historico.js';
 import { numero } from '../../nucleo/numeros.js';
 import { plural } from '../../nucleo/palavras.js';
-import { diferenca, textoDaCarga } from '../../nucleo/progresso.js';
+import { diferenca, pesoMaisAlto } from '../../nucleo/progresso.js';
 import { tecnicaDe } from '../../nucleo/tecnicas.js';
-import { exercicioDe, registrosDoExercicio, treinoDe } from '../../nucleo/treinos.js';
-import { etiqueta } from '../../pecas/etiqueta.js';
+import { exercicioDe, nomeEmPartes, registrosDoExercicio, treinoDe } from '../../nucleo/treinos.js';
+import { balao } from '../../pecas/balao.js';
+import { botaoGrande, botaoLiso } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
-import { ICONE } from '../../pecas/icones.js';
-import { grafico } from './grafico.js';
+import { JOIA } from '../../pecas/kilo/joia.js';
+import { quanto } from '../../pecas/quanto.js';
+import { topo } from '../../pecas/topo.js';
+import { MEDIDAS, grafico } from './grafico.js';
 
-function linha(registro, anterior, agora) {
-  const feito = registro.tech === 'time'
-    ? html`<td>${numero(registro.total)}</td><td>${numero(registro.km)}</td>`
-    : html`<td>${textoDaCarga(registro) ?? '—'}</td><td class="reps">${(registro.reps || []).join('·')} <b>= ${numero(registro.total)}</b></td>`;
-  return html`<tr id="log-${registro.id}" class="aged" style="--age:${idadeDaTinta(registro.ts, agora)}">
-      <td>${diaEMes(registro.ts)}</td>
-      ${feito}
-      <td>${anterior ? etiqueta(diferenca(registro, anterior).parte) : html`<span class="t-muted">—</span>`}</td>
-      <td><button class="del" data-a="apaga-registro" data-l="${registro.id}" aria-label="apagar registro de ${diaEMes(registro.ts)}">${ICONE.xis}</button></td>
-    </tr>`;
+const ULTIMOS = 3;
+
+/** O que vai em destaque na linha e o resto do que foi feito. */
+function feito(registro) {
+  if (registro.tech === 'time') return [`${numero(registro.total)} min`, registro.km ? `${numero(registro.km)} km` : ''];
+  const peso = pesoMaisAlto(registro);
+  return [peso ? `${numero(peso)} kg` : `${numero(registro.total)} reps`, (registro.reps || []).join(' ')];
 }
 
-function tabela(registros, cardio, agora) {
-  if (!registros.length) return html`<p class="t-muted empty">Ainda não tem nada anotado aqui. Faz uma vez e ela aparece nesta página.</p>`;
-  const colunas = cardio ? ['min', 'km', 'tempo'] : ['kg', 'reps', 'volume'];
-  const linhas = registros.map((registro, i) => linha(registro, registros[i - 1], agora)).reverse();
-  return html`<div class="table-wrap hist"><table class="compare-t">
-    <thead><tr><th scope="col">data</th>${colunas.map((coluna) => html`<th scope="col">${coluna}</th>`)}<th scope="col"><span class="sr">apagar</span></th></tr></thead>
-    <tbody>${linhas}</tbody></table></div>`;
+function linha(registro, anterior) {
+  const [destaque, resto] = feito(registro);
+  return html`<li><button data-a="abre-registro" data-l="${registro.id}"><span><span class="quando">${diaEMes(registro.ts)}</span><b>${destaque}</b></span><span>${resto}${quanto(anterior ? diferenca(registro, anterior).parte : null)}</span></button></li>`;
 }
 
-export function desenha({ caderno, tela, agora }) {
-  const treino = treinoDe(caderno, tela.wid), exercicio = exercicioDe(caderno, tela.wid, tela.eid);
-  const registros = registrosDoExercicio(caderno, exercicio.id), tecnica = tecnicaDe(exercicio), cardio = tecnica.mode === 'time';
-  return html`<nav class="crumbs"><button class="link link--back" data-a="abre-treino" data-w="${treino.id}">${ICONE.voltar}${treino.name || 'treino'}</button></nav>
-  <h1 class="t-title">${exercicio.name || 'Exercício'}</h1>
-  <p class="t-note">${tecnica.nome} · ${plural(registros.length, 'registro', 'registros')}</p>
-  ${registros.length >= 2 ? grafico(registros, cardio) : ''}
-  ${tabela(registros, cardio, agora)}
-  <div class="hist-go"><button class="btn btn--go btn--wide" data-a="faz-exercicio" data-e="${exercicio.id}">${ICONE.comeca}<span>Fazer agora</span></button></div>`;
+/** Do mais novo para o mais velho. Sem tocar em Ver todos, só os três últimos treinos. */
+function lista(registros, todos) {
+  const treinos = separaPorTreino(registros), aVista = new Set((todos ? treinos : treinos.slice(-ULTIMOS)).flat());
+  const linhas = registros.map((registro, i) => (aVista.has(registro) ? linha(registro, registros[i - 1]) : '')).reverse();
+  return html`<ul class="cartao ultimos entra">${linhas}</ul>
+    ${aVista.size < registros.length ? botaoLiso('ver-todos', 'Ver todos', { classe: ' entra' }) : ''}`;
+}
+
+function fala(registros, doGrafico) {
+  if (!registros.length) return balao('Ainda não tem nada anotado aqui. Faz uma vez e aparece.');
+  const subiu = doGrafico && quantoSubiu(doGrafico);
+  return subiu ? balao(`Subiu ${numero(subiu.quilos)} kg ${emQuantoTempo(subiu.dias)}!`) : '';
+}
+
+export function desenha({ caderno, tela }) {
+  const treino = treinoDe(caderno, tela.wid), exercicio = exercicioDe(caderno, tela.wid, tela.eid), tecnica = tecnicaDe(exercicio);
+  const registros = registrosDoExercicio(caderno, exercicio.id), todosOsPontos = pontosDoGrafico(registros, tecnica.mode === 'time');
+  const doGrafico = todosOsPontos.pontos.length > 1 ? todosOsPontos : null, quantos = `${tecnica.nome} · ${plural(registros.length, 'registro', 'registros')}`;
+  return html`<section class="tela historico">
+    ${topo({ volta: 'abre-treino', texto: nomeEmPartes(treino).titulo, dados: html` data-w="${treino.id}"` })}
+    <div class="entra"><h1>${exercicio.name || 'Exercício'}</h1>${doGrafico ? html`<p>${MEDIDAS[doGrafico.medida].titulo}</p>` : ''}</div>
+    ${doGrafico ? grafico(doGrafico) : ''}
+    ${fala(registros, doGrafico)}
+    <div class="titulo-dos-ultimos"><div class="entra">${registros.length ? html`<h2>Seus últimos treinos</h2>` : ''}<p>${quantos}</p></div>${JOIA}</div>
+    ${registros.length ? lista(registros, tela.todos) : ''}
+    <div class="empurra entra">${botaoGrande('faz-exercicio', 'Fazer agora', { dados: html` data-e="${exercicio.id}"` })}</div>
+  </section>`;
 }

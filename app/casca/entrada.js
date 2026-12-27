@@ -6,7 +6,7 @@ import { apagaRascunho, guardaRascunho, leRascunho } from '../dados/rascunho.js'
 import { daRodadaAosAntigos } from '../nucleo/fechamento.js';
 import { soltaTelaAcesa } from '../celular/tela-acesa.js';
 import { mostraAviso } from '../pecas/aviso.js';
-import { situacaoDaTroca } from '../pecas/troca.js';
+import { linhaDaTroca } from '../pecas/troca.js';
 import { desenha, desenhaSemAtropelar, escrevendo, esperaParaReceber, mostraNovidades, quandoDesenhou } from './desenho.js';
 import { entradaEmBranco, estado } from './estado.js';
 import { vaiPara } from './navegacao.js';
@@ -26,7 +26,7 @@ export const quandoEntrar = (funcao) => { aoEntrar = funcao; };
 function mostraTroca(situacao) {
   estado.troca = situacao;
   const linha = document.getElementById('syncStatus');
-  if (linha) linha.textContent = situacaoDaTroca(situacao);
+  if (linha) linha.innerHTML = linhaDaTroca(situacao);
 }
 
 export async function entraNoCaderno({ id, email }) {
@@ -77,7 +77,7 @@ function juntaComOAparelho(mudou, primeira, contaVazia) {
 /** Com os treinos da conta no caderno, abre a série que parou no meio. Diz se abriu. */
 function retomaSerie() {
   if (estado.serie) serieEsperando = false; // já começou outra
-  if (!serieEsperando || NO_MEIO.includes(estado.tela.nome) || estado.folha || estado.ocupado || escrevendo()) return false;
+  if (!serieEsperando || NO_MEIO.includes(estado.tela.nome) || estado.folha || escrevendo()) return false;
   serieEsperando = false;
   estado.serie = leRascunho(true);
   if (estado.serie) vaiPara({ nome: 'serie', wid: estado.serie.wid });

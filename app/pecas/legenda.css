@@ -1,0 +1,8 @@
+/* A cor de cada resultado, no calendário e no gráfico, e a legenda que explica. */
+.cor-up{--cor:var(--feito)}
+.cor-keep{--cor:var(--botao)}
+.cor-down{--cor:var(--kilo)}
+.cor-free{--cor:var(--outra)}
+.legenda{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:17px;font-weight:600}
+.legenda span{display:inline-flex;align-items:center;gap:7px}
+.legenda i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--cor)}

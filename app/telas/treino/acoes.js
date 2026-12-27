@@ -7,7 +7,6 @@ import { desenha } from './tela.js';
 
 export const treino = {
   nome: 'treino',
-  kilo: true,
   desenha,
   antes({ caderno, tela }) {
     if (!treinoDe(caderno, tela.wid)) return { nome: 'hoje' };

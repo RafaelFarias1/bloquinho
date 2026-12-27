@@ -1,5 +1,0 @@
-/* Risquinhos de contagem, de caneta. */
-.t{width:100%;max-width:52px;height:24px;color:var(--pen)}
-.t path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.bjj-tally{display:flex;align-items:center;min-height:26px;color:var(--pen)}
-.bjj-tally .t{width:auto;max-width:none;height:24px}

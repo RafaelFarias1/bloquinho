@@ -5,12 +5,13 @@ import { botaoGrande, botaoLiso } from '../../pecas/botoes.js';
 import { folhaDoKilo } from '../../pecas/folha-do-kilo.js';
 import { html } from '../../pecas/html.js';
 import { EMBALA_ESPIANDO } from '../../pecas/kilo/embala.js';
+import { opcao } from '../../pecas/opcao.js';
 
 export function desenha({ folha }) {
-  const opcao = ([chave, nome]) => html`<button class="marca-opcao" aria-pressed="${folha.motivos.includes(chave)}" data-a="marca-motivo" data-k="${chave}">${maiuscula(nome)}</button>`;
+  const motivo = ([chave, nome]) => opcao('marca-motivo', maiuscula(nome), folha.motivos.includes(chave), { dados: html` data-k="${chave}"` });
   return folhaDoKilo({
     titulo: 'O que rolou hoje?', fecha: 'fecha-folha', kilo: EMBALA_ESPIANDO, cheia: true, conteudo: html`<p>Marca um ou mais.</p>
-      <div class="marcaveis" role="group" aria-label="Motivos">${MOTIVOS.map(opcao)}</div>
+      <div class="marcaveis" role="group" aria-label="Motivos">${MOTIVOS.map(motivo)}</div>
       <input id="nota-do-motivo" class="campo" data-in="nota-do-motivo" value="${folha.nota}" placeholder="Quer contar mais?" autocomplete="off" maxlength="200" aria-label="Quer contar mais?">
       ${botaoGrande('anota-motivo', 'Anotar')}
       ${botaoLiso('fecha-folha', 'Agora não')}`,

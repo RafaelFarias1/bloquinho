@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chaveDoDia, dataDaChave, diaEMes, hora, idadeDaTinta, mesmoDia, porExtenso, relogio, tempoDeDescanso } from '../../app/nucleo/datas.js';
+import { chaveDoDia, dataDaChave, diaDaSemana, diaEMes, diasEntre, emQuantoTempo, hora, mesmoDia, porExtenso, relogio, tempoDeDescanso } from '../../app/nucleo/datas.js';
 
 const NOITE = new Date(2026, 9, 24, 23, 50).getTime();
 
@@ -20,11 +20,15 @@ test('datas e horas em português', () => {
   assert.equal(diaEMes(NOITE), '24/10');
   assert.equal(hora(NOITE), '23:50');
   assert.equal(porExtenso(dataDaChave('2026-10-24')), 'sábado, 24 de outubro');
+  assert.equal(diaDaSemana(dataDaChave('2026-10-24')), 'sábado, 24');
 });
 
-test('a tinta envelhece até 30 dias', () => {
-  const dias = (n) => idadeDaTinta(NOITE - n * 864e5, NOITE);
-  assert.deepEqual([dias(0), dias(15), dias(30), dias(90)], [0, 0.5, 1, 1]);
+test('os dias entre dois momentos são os do calendário', () => {
+  assert.deepEqual([diasEntre(NOITE, NOITE + 5 * 60e3), diasEntre(NOITE, NOITE + 20 * 60e3), diasEntre(NOITE - 25 * 864e5, NOITE)], [0, 1, 25]);
+});
+
+test('em quanto tempo, em palavras', () => {
+  assert.deepEqual([0, 1, 13, 14, 25, 30, 61, 365, 800].map(emQuantoTempo), ['no mesmo dia', 'em 1 dia', 'em 13 dias', 'em menos de um mês', 'em menos de um mês', 'em 1 mês', 'em 2 meses', 'em 12 meses', 'em 2 anos']);
 });
 
 test('descanso em segundos ou minutos', () => {

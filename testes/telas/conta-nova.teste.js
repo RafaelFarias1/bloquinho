@@ -29,7 +29,7 @@ test('com o treino montado, aparece Hoje com o dele em destaque e o exemplo no f
   await pagina.escreve('nome-do-treino', 'Braço');
   await pagina.escreve('nome-do-exercicio', 'Rosca');
   await pagina.toca('novo-exercicio');
-  await pagina.escreve('nome-do-exercicio', 'Tríceps', 1);
+  await pagina.escreve('nome-do-exercicio', 'Tríceps');
   await pagina.toca('edicao-pronta');
   await pagina.toca('volta-para-hoje');
   mostra('Hoje é dia de braço. Bora? Braço 2 exercícios Bora! Treino A exemplo Novo treino');

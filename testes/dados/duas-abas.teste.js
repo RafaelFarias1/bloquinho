@@ -92,7 +92,7 @@ test('3: o mesmo treino com dois nomes fica com o último guardado, e só o nome
 
 test('a ordem dos exercícios mudada em uma aba fica, com o exercício criado na outra', async () => {
   const { id } = outra.acrescentaExercicio('peito');
-  uma.poeAntes('peito', 'crucifixo');
+  uma.moveExercicio('peito', 'crucifixo', -1);
   const { caderno } = await abreDeNovo();
   assert.deepEqual(caderno.workouts[0].exercises.map((um) => um.id), ['crucifixo', id, 'supino']);
 });
@@ -111,7 +111,7 @@ test('4: o treino apagado continua apagado quando a outra aba guarda outra coisa
 const MUDANCAS = {
   'o nome do treino': (aba) => aba.daNomeAoTreino('peito', 'Peito novo'),
   'um exercício': (aba) => aba.trocaNumero('peito', 'crucifixo', 'reps', 12),
-  'a ordem': (aba) => aba.poeAntes('peito', 'crucifixo'),
+  'a ordem': (aba) => aba.moveExercicio('peito', 'crucifixo', -1),
   'fazer o treino': (aba) => aba.comecaRodada('peito'),
 };
 for (const [oque, muda] of Object.entries(MUDANCAS)) {

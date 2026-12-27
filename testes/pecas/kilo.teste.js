@@ -1,6 +1,6 @@
 // O visual do app contra os desenhos prontos: o corpo do Kilo, os movimentos e as cores do claro e do escuro.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { ACENA } from '../../app/pecas/kilo/acena.js';
 import { APONTA } from '../../app/pecas/kilo/aponta.js';
@@ -8,9 +8,11 @@ import { CABECA } from '../../app/pecas/kilo/cabeca.js';
 import { DESCANSA } from '../../app/pecas/kilo/descansa.js';
 import { DORME } from '../../app/pecas/kilo/dorme.js';
 import { EMBALA } from '../../app/pecas/kilo/embala.js';
+import { GINGA } from '../../app/pecas/kilo/ginga.js';
 import { JOIA } from '../../app/pecas/kilo/joia.js';
 import { PULA } from '../../app/pecas/kilo/pula.js';
 import { TREINA } from '../../app/pecas/kilo/treina.js';
+import { estilo } from '../apoio/medidas.js';
 
 const le = (caminho) => readFileSync(new URL(`../../${caminho}`, import.meta.url), 'utf8');
 const desenho = (tela) => le(`docs/desenho/telas/${tela}.html`);
@@ -22,16 +24,16 @@ const curvas = (svg) => [...String(svg).matchAll(/ d="([^"]+)"/g)].map(([, d]) =
 const bolas = (svg) => [...String(svg).matchAll(/cx="([\d.-]+)" cy="([\d.-]+)" r[x]?="([\d.]+)"/g)].map((bola) => bola.slice(1).join()).sort();
 
 test('cada pose tem as mesmas partes do desenho', () => {
-  const poses = { 'K-Hoje': ACENA, 'K-Treino': APONTA, 'K-Descanso': DESCANSA, 'K-Feito': DORME, 'K-Fraco': EMBALA, 'K-Conferir': JOIA, 'K-Fim': PULA, 'K-Serie': TREINA };
+  const poses = { 'K-Hoje': ACENA, 'K-Treino': APONTA, 'K-Descanso': DESCANSA, 'K-Feito': DORME, 'K-Fraco': EMBALA, 'K-Conferir': JOIA, 'K-Fim': PULA, 'K-Serie': TREINA, 'K-Jiu': GINGA, 'K-Atividade': APONTA, 'K-Tecnicas': APONTA, 'K-Entrar': ACENA, 'K-Instalar': ACENA, 'K-Historico': JOIA };
   for (const [tela, pose] of Object.entries(poses)) {
     assert.deepEqual(curvas(pose), curvas(kiloDe(tela)), tela);
     assert.deepEqual(bolas(pose), bolas(kiloDe(tela)), tela);
   }
-  assert.deepEqual(curvas(CABECA), curvas(kiloDe('K-Hoje', '30 8 180 232')));
+  for (const tela of ['K-Hoje', 'K-Conta']) assert.deepEqual(curvas(CABECA), curvas(kiloDe(tela, '30 8 180 232')), tela);
 });
 
 test('cada pose se mexe com os movimentos do desenho', () => {
-  const usados = new Set(['K-Hoje', 'K-Treino', 'K-Serie', 'K-Descanso', 'K-Falhou', 'K-Conferir', 'K-Fim', 'K-Fraco', 'K-Feito']
+  const usados = new Set(['K-Hoje', 'K-Treino', 'K-Serie', 'K-Descanso', 'K-Falhou', 'K-Conferir', 'K-Fim', 'K-Fraco', 'K-Feito', 'K-Jiu']
     .flatMap((tela) => [...kiloDe(tela).matchAll(/animation: ([a-z]+)/g)].map(([, nome]) => nome)));
   assert.ok(usados.size > 15);
   assert.deepEqual([...usados].filter((nome) => !new RegExp(`animation(-name)?:${nome}\\b`).test(CSS_DO_KILO)), []);
@@ -66,8 +68,17 @@ test('as cores do escuro são as dos desenhos K, e as do claro as dos L', () => 
 });
 
 test('nenhuma letra das telas do Kilo é menor que 17 px', () => {
-  const arquivos = ['pecas/tela', 'pecas/botoes', 'pecas/balao', 'pecas/folha-do-kilo', 'telas/hoje/tela', 'telas/treino/tela', 'telas/serie/tela', 'telas/fim/tela'];
-  const tamanhos = arquivos.flatMap((arquivo) => [...le(`app/${arquivo}.css`).matchAll(/font(?:-size)?:[^;}]*?\b(\d+)px/g)].map(([, px]) => +px));
-  assert.ok(tamanhos.length > 40);
+  const app = readdirSync(new URL('../../app/', import.meta.url), { recursive: true });
+  const tamanhos = app.filter((arquivo) => arquivo.endsWith('.css')).flatMap((arquivo) => [...le(`app/${arquivo}`).matchAll(/font(?:-size)?:[^;}]*?\b(\d+)px/g)].map(([, px]) => +px));
+  assert.ok(tamanhos.length > 90);
   assert.deepEqual(tamanhos.filter((px) => px < 17), []);
+});
+
+test('nenhum botão das telas é menor que 44 px, nem o dia do calendário', () => {
+  const alturas = [
+    ['pecas/botoes.css', '.liso', 'min-height'], ['pecas/botoes.css', '.liso--topo', 'min-height'], ['pecas/botoes.css', '.redondo--fundo', 'height'], ['pecas/botoes.css', '.marca-opcao', 'min-height'],
+    ['pecas/exercicios.css', '.exercicio-nome', 'min-height'], ['telas/calendario/tela.css', '.dia-do-mes', 'width'], ['telas/calendario/tela.css', '.dia-do-mes', 'height'], ['telas/calendario/tela.css', '.pe-da-anotacao .liso', 'min-height'],
+    ['telas/historico/tela.css', '.ultimos button', 'min-height'], ['telas/conta/tela.css', '.chave', 'min-height'], ['telas/entrar/tela.css', '.senha button', 'height'], ['telas/editar/tela.css', '.aberto .liso', 'min-height'],
+  ];
+  assert.deepEqual(alturas.filter(([arquivo, seletor, medida]) => !(parseFloat(estilo(arquivo, seletor, medida)) >= 44)), []);
 });

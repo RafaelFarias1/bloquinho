@@ -16,13 +16,15 @@ export const conta = {
       mudaAjustes({ theme: dataset.v });
       desenha();
     },
-    'liga-aviso'({ dataset }) {
-      mudaAjustes({ [dataset.k]: !estado.caderno.settings[dataset.k] });
-      desenha();
+    /** Muda só a chave tocada, sem redesenhar a tela: é assim que ela desliza. */
+    'liga-aviso'(botao) {
+      const { k } = botao.dataset, ligado = !estado.caderno.settings[k];
+      mudaAjustes({ [k]: ligado });
+      botao.setAttribute('aria-checked', ligado);
     },
     async 'sai-da-conta'(botao) {
       const faltando = troca.faltando();
-      if (!confirmaToque(botao, 'sai-da-conta', faltando ? 'tem coisa sem subir. sair mesmo?' : 'toca de novo pra sair')) return;
+      if (!confirmaToque(botao, 'sai-da-conta', faltando ? 'Tem coisa sem subir. Sair mesmo?' : 'Toca de novo pra sair')) return;
       await saiPorVontade();
     },
   },
