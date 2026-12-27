@@ -1,0 +1,28 @@
+/* identificação: o quadro impresso da primeira folha de toda caderneta */
+.ident{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-3);margin-top:var(--sp-5);padding:calc(var(--sp-5) + 4px) calc(var(--sp-5) + 2px) var(--sp-4)}
+.ident::before{content:"";position:absolute;inset:0;border:2px solid color-mix(in srgb,var(--cover) 70%,transparent);border-radius:var(--r-box);pointer-events:none}
+.ident::after{content:"";position:absolute;inset:4px;border:var(--bw-hair) solid color-mix(in srgb,var(--cover) 45%,transparent);pointer-events:none}
+.ident>*{position:relative;z-index:1}
+.ident-title{font:700 var(--fs-lg)/1.1 var(--font-print);color:var(--print)}
+.ident-line{display:flex;align-items:baseline;gap:var(--sp-2);width:100%}
+.ident-line .t-label{flex:0 0 3.4rem}
+.ident-line b{flex:1;min-width:0;font:400 calc(var(--fs-lg) * var(--hand-k))/1.1 var(--font-hand);color:var(--pen);border-bottom:var(--bw-hair) solid var(--rule);overflow-wrap:anywhere}
+.ident-line--mail b{font-size:calc(var(--fs-md) * var(--hand-k))}
+.theme-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
+.theme-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:var(--sp-2) var(--sp-2) var(--sp-3);border:var(--bw-hair) dashed var(--rule);border-radius:var(--r-box);color:var(--print);text-align:center}
+.theme-opt b{font:700 var(--fs-md)/1.1 var(--font-print)}
+.theme-opt small{font:500 var(--fs-xs)/1.2 var(--font-text);color:var(--print-2)}
+.theme-opt:active{background:var(--paper-2)}
+.theme-opt.on{border:2px solid var(--pen);color:var(--pen);background:color-mix(in srgb,var(--pen) 6%,transparent)}
+/* miniatura do tema: um pedacinho da caderneta nas cores dele */
+.sw{position:relative;display:block;width:100%;aspect-ratio:4/3;margin-bottom:4px;border-radius:var(--r-box);overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--rule)}
+.sw-cover{position:absolute;left:0;right:0;top:0;height:30%;background:var(--cover)}
+.sw-line{position:absolute;left:12%;right:38%;height:2px;background:var(--pen);opacity:.85}
+.sw-line:nth-of-type(2){top:50%}
+.sw-line:nth-of-type(3){top:66%;right:52%}
+.sw-stamp{position:absolute;right:10%;bottom:12%;width:24%;aspect-ratio:1;border-radius:50%;border:2px solid var(--stamp);transform:rotate(-10deg)}
+.sw--auto>.sw{position:absolute;inset:0;margin:0;box-shadow:none}
+.sw--auto>.sw:last-child{clip-path:polygon(100% 0,100% 100%,0 100%)}
+/* bipe e voz */
+.toggles{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-5)}
+.toggle{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--print);font:600 var(--fs-md)/1.2 var(--font-print);padding-block:var(--sp-2)}

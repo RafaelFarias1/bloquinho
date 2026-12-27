@@ -1,0 +1,43 @@
+/* A página de frequência. */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-top:var(--sp-5)}
+.cal-title{display:flex;align-items:baseline;justify-content:center;gap:var(--sp-2);min-width:0;white-space:nowrap}
+.cal-title .t-label{display:inline}
+.cal-title b{font:400 calc(var(--fs-md) * var(--hand-k) * 1.1)/1 var(--font-hand);color:var(--pen);border-bottom:var(--bw-hair) solid var(--rule);padding:0 var(--sp-2) 2px;text-align:center}
+.cal-caption{margin-top:var(--sp-3);padding:6px var(--sp-3) 5px;background:var(--paper-2);border:var(--bw) solid var(--rule);border-bottom:0;border-radius:var(--r-box) var(--r-box) 0 0;font:700 var(--fs-md)/1.1 var(--font-print);color:var(--print)}
+.cal-caption+.cal-grid{margin-top:0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:var(--sp-3);border-top:var(--bw) solid var(--rule);border-left:var(--bw) solid var(--rule)}
+.cal-grid>*{border-right:var(--bw-hair) solid var(--rule);border-bottom:var(--bw-hair) solid var(--rule);min-width:0}
+.cal-wk{text-align:center;padding:5px 0 4px;background:var(--paper-2);font-size:var(--fs-sm)}
+.cal-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding-top:4px;color:var(--print)}
+.cal-day:active{background:var(--paper-2)}
+.cal-n{position:relative;display:inline-grid;place-items:center;width:36px;height:36px;font:600 var(--fs-md)/1 var(--font-print);font-variant-numeric:tabular-nums}
+.cal-day.is-on .cal-n{color:var(--stamp);font-weight:800;border-radius:50%;border:2px solid currentColor;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px currentColor;transform:rotate(var(--hrot,-8deg));filter:url(#ink);opacity:var(--stamp-a)}
+.cal-day.is-today{box-shadow:inset 0 0 0 2px var(--pen)}
+.cal-day.is-today .cal-n{color:var(--pen)}
+.cal-day.is-today.is-on .cal-n{color:var(--stamp)}
+.cal-day.is-sel{background:var(--paper-2)}
+.cal-day.is-future .cal-n{color:var(--print-2);opacity:.55}
+.dots{display:flex;gap:3px;min-height:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--keep))}
+.dot--up{--c:var(--up)} .dot--keep{--c:var(--keep)} .dot--down{--c:var(--down)} .dot--free{--c:var(--free)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);margin-top:var(--sp-3);font-size:var(--fs-sm);color:var(--print-2)}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.day-list{display:flex;flex-direction:column;gap:var(--sp-4)}
+.day-add{margin-top:var(--sp-4)}
+.sess{display:flex;flex-direction:column;gap:var(--sp-2)}
+.sess-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+.sess h3{font:400 calc(var(--fs-lg) * var(--hand-k))/1 var(--font-hand);color:var(--pen);overflow-wrap:anywhere}
+.sess-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font-size:var(--fs-sm);color:var(--print-2)}
+.sess-list li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--sp-2);border-bottom:var(--bw-hair) solid var(--rule-2);padding-block:2px}
+.sess-list b{font:400 calc(var(--fs-md) * var(--hand-k))/1.15 var(--font-hand);color:var(--pen)}
+.sess-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+/* diário de jiu-jitsu: golpes carimbados e o que aprendeu em linhas */
+.bjj-kimono{font:400 calc(var(--fs-md) * var(--hand-k))/1.1 var(--font-hand);color:var(--pen)}
+.bjj-row{display:flex;align-items:center;gap:var(--sp-3)}
+.bjj-row--top{align-items:flex-start}
+.bjj-row>.t-label{flex:0 0 4.4rem}
+.bjj-row b{font:400 calc(var(--fs-lg) * var(--hand-k))/1 var(--font-hand);color:var(--pen)}
+.bjj-golpes{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);padding-top:2px}
+.bjj-golpes .hl{font-size:var(--fs-xs)}
+.bjj-learn{display:flex;flex-direction:column;gap:2px}
+.bjj-learn p{font:400 calc(var(--fs-md) * var(--hand-k))/var(--line) var(--font-hand);color:var(--pen);background:repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),var(--rule-2) calc(var(--line) - 1px) var(--line))}

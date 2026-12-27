@@ -33,7 +33,7 @@ Ele funciona e fala como um caderno de papel de academia, não como um app de fi
 - "Abaixo do normal": pergunta o motivo (sono, comida, cansaço, dor, pouco tempo…) e guarda junto do treino.
 - Calendário: semana na capa e mês inteiro, com o resultado de cada dia e outras atividades (jiu-jitsu, corrida…).
 - Conta com e-mail, celular e senha (Supabase), sincronização entre aparelhos, dados no aparelho quando offline.
-- Site estático sem build: HTML, CSS e JS puros, deploy na Vercel. Animações próprias em `js/fx.js`.
+- Site estático sem build: HTML, CSS e JS puros, deploy na Vercel. Animações próprias em `app/pecas/`.
 - Termos: treino, exercício, série (feminino), bloco (masculino), carga, reps, descanso, veredito.
 
 ## Brand Commitments
@@ -47,7 +47,7 @@ Ele funciona e fala como um caderno de papel de academia, não como um app de fi
 ## Evidence on Hand
 
 - Logo e ícones em `logo.svg` e `icons/`.
-- Textos reais de todas as telas em `js/app.js`.
+- Textos reais de todas as telas em `app/telas/`.
 - Não há depoimentos, números de usuários ou métricas; nada disso deve ser inventado.
 
 ## Product Principles

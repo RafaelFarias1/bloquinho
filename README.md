@@ -27,7 +27,7 @@ Projeto `bloquinho` no Supabase (ref `adwdrlpcxdxyuzicrdrw`, São Paulo). O esqu
 - `sessions`: cada vez que um treino é feito (com o motivo, se ficou abaixo do normal) e as atividades avulsas do calendário. Atividade avulsa não usa o motivo da queda, então a ficha dela (jiu-jitsu: kimono, rolas, golpes) vai em JSON em `below_note`; o que aprendeu vai em `note`.
 - `exercise_logs`: cada exercício anotado (carga, cargas por série, reps, minutos, km, veredito).
 
-O app guarda tudo no aparelho e sincroniza com a conta (`js/cloud.js`): o que mudou desde a última vez sobe; o que mudou em outro aparelho desce. Se dois aparelhos mexem na mesma coisa, vale o último que subiu. O caderno de antes do login vai pra primeira conta que entrar no aparelho.
+O app guarda tudo no aparelho e sincroniza com a conta (`app/dados/troca.js`): o que mudou desde a última vez sobe; o que mudou em outro aparelho desce. Se dois aparelhos mexem na mesma coisa, vale o último que subiu. O caderno de antes do login vai pra primeira conta que entrar no aparelho.
 
 Mudou o banco? Cria uma migration nova e sobe:
 
@@ -45,23 +45,25 @@ A senha do banco fica em `.env.supabase` (fora do git). Configurações de login
 
 ```
 index.html            casca da página
-css/tokens.css        design tokens (cor, tipo, espaço, forma, movimento)
-css/app.css           base, componentes e telas
-js/app.js             telas, dados e regras do treino
-js/cloud.js           conta e sincronização com o Supabase
-js/config.js          endereço e chave publicável do Supabase
-js/vendor/supabase.js supabase-js 2.118.0 (UMD), pra funcionar sem build e offline
-js/theme.js           aplica o tema escolhido antes da página aparecer
-js/fx.js              animações (lápis, borracha, carimbo, post-it, folha)
-js/demo.js            modo demonstração (?demo): caderno de exemplo sem conta e sem nuvem
-sw.js                 cache offline
+app/inicio.js         liga as partes e abre a primeira tela
+app/nucleo/           as regras do treino: só contas
+app/dados/            o que fica no aparelho, a conta no Supabase, a troca entre os dois e a demonstração (?demo)
+app/celular/          som, voz, tela acesa e instalar no celular
+app/pecas/            o que mais de uma tela usa, com as animações do lápis e da borracha
+app/casca/            troca de tela, toques e desenho na página
+app/telas/            uma pasta por tela
+app/estilo/           cores, medidas, letras e movimentos (tudo.css junta todos)
+app/externo/          supabase-js 2.118.0 (UMD), pra funcionar sem build e offline
+sw.js                 guarda o app inteiro no aparelho, pra abrir offline
 manifest.webmanifest  instalação no celular
 icons/, logo.svg      ícones e logo
 supabase/             config e migrations do banco
+testes/               testes automáticos, nas mesmas pastas de app/
+docs/                 como o código é organizado e o plano do visual novo
 DESIGN.md             padrão de design
 ```
 
-Ao mudar CSS ou JS, troque o `?v=` em `index.html` e o `VERSION` em `sw.js` pra quem já tem o app instalado receber a versão nova.
+Mudou algo em `app/` ou no `index.html`? Atualize a `VERSAO` no `sw.js`, e ponha na lista dele o arquivo novo. `node --test "testes/**/*.teste.js"` diz o que falta e qual é a versão certa. Quem já tem o app abre na hora com a versão guardada, e a nova aparece na próxima vez que a pessoa abrir.
 
 ## Rodar localmente
 

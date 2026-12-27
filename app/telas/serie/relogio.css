@@ -1,0 +1,14 @@
+/* descanso: um carimbo redondo; a borda vai sumindo conforme o tempo passa */
+.timer{position:relative;width:min(76vw,300px);max-width:100%;aspect-ratio:1;margin:var(--sp-1) auto 0;color:var(--stamp)}
+.timer svg{width:100%;height:100%;overflow:visible}
+.timer .ring{transform:rotate(-90deg);transform-origin:100px 100px}
+.ring-bg{fill:none;stroke:var(--rule);stroke-width:2;stroke-dasharray:2 5}
+.ring-fg{fill:none;stroke:currentColor;stroke-width:10;stroke-linecap:butt;filter:url(#ink-big)}
+.ring-in{fill:none;stroke:currentColor;stroke-width:1.6;opacity:.75;filter:url(#ink)}
+.ring-txt{font:800 13px var(--font-print);letter-spacing:2.4px;fill:currentColor;filter:url(#ink);opacity:.9}
+.ring-star{fill:currentColor;opacity:.85}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font:800 var(--fs-timer)/1 var(--font-print);color:currentColor;filter:url(#ink-big);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer.hot{color:var(--orange)}
+.timer--up{width:min(66vw,262px)}
+.timer--up b{font-size:var(--fs-hero)}
+.timer.met{color:var(--ok)}

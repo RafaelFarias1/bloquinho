@@ -1,0 +1,43 @@
+/* O estilo inteiro do app, na ordem em que vale: as telas depois das peças, e os movimentos por último.
+   Tela nova entra aqui com uma linha. */
+@import "cores.css";
+@import "medidas.css";
+@import "base.css";
+@import "letras.css";
+
+@import "../pecas/pagina.css";
+@import "../pecas/capa.css";
+@import "../pecas/cartao.css";
+@import "../pecas/botao.css";
+@import "../pecas/etiqueta.css";
+@import "../pecas/campo.css";
+@import "../pecas/contador.css";
+@import "../pecas/escolha.css";
+@import "../pecas/quadradinho.css";
+@import "../pecas/carimbo.css";
+@import "../pecas/circulo.css";
+@import "../pecas/risquinhos.css";
+@import "../pecas/tabela.css";
+@import "../pecas/folha-de-baixo.css";
+@import "../pecas/aviso.css";
+@import "../pecas/abas.css";
+@import "../pecas/motivo.css";
+@import "../pecas/cartao-treino.css";
+@import "../pecas/lapis.css";
+@import "../pecas/borracha.css";
+
+@import "../telas/caderno/tela.css";
+@import "../telas/treino/tela.css";
+@import "../telas/editar/tela.css";
+@import "../telas/serie/tela.css";
+@import "../telas/serie/post-it.css";
+@import "../telas/serie/relogio.css";
+@import "../telas/serie/conferencia.css";
+@import "../telas/historico/tela.css";
+@import "../telas/instalar/tela.css";
+@import "../telas/entrar/tela.css";
+@import "../telas/calendario/tela.css";
+@import "../telas/conta/tela.css";
+@import "../telas/atividade/tela.css";
+
+@import "movimento.css";

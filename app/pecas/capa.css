@@ -1,0 +1,13 @@
+/* a capa aparece no topo da capa da caderneta (capa e entrar) */
+.cover-band{display:flex;align-items:center;gap:var(--sp-4);margin-inline:calc(-1 * (var(--spine) + var(--gutter))) calc(-1 * var(--gutter));
+  padding:var(--sp-5) var(--gutter) var(--sp-5) calc(var(--spine) + var(--gutter));color:var(--on-cover);
+  background:var(--cover) var(--cardboard);flex-wrap:wrap;
+  box-shadow:var(--sh-cover-band)}
+.cover-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cover-label{display:flex;align-items:baseline;gap:var(--sp-2);flex:1 0 100%;margin:var(--sp-1) 0 0;padding:6px var(--sp-3) 4px;background:var(--paper);color:var(--print);border-radius:var(--r-box);
+  box-shadow:var(--sh-sticker),inset 0 0 0 3px var(--paper),inset 0 0 0 4px color-mix(in srgb,var(--cover) 50%,transparent);transform:rotate(-.5deg)}
+.cover-label span{font:600 var(--fs-sm)/1 var(--font-print);color:var(--print-2)}
+.cover-label b{flex:1;min-width:0;font:400 calc(var(--fs-lg) * var(--hand-k))/1 var(--font-hand);color:var(--pen);border-bottom:var(--bw-hair) solid var(--rule);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:600px){ .cover-label{flex:0 1 230px;margin:0 0 0 auto} }
+.cover-sub{font:500 var(--fs-md)/1.2 var(--font-print);color:var(--on-cover);opacity:.82;letter-spacing:.01em}
+.logo{width:56px;height:56px;flex:0 0 auto;border-radius:var(--r-sticker);border:3px solid var(--sticker-edge);box-shadow:var(--sh-sticker);transform:rotate(-4deg)}

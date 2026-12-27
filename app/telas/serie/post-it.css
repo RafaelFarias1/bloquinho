@@ -1,0 +1,11 @@
+/* O post-it que se toca no fim de cada série. */
+.postit{position:relative;flex:1;min-height:200px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:var(--sp-4);
+  background:linear-gradient(315deg,transparent 22px,var(--postit) 22px);color:var(--on-postit);transform:rotate(-1.1deg);
+  filter:var(--sh-postit);transition:transform var(--dur-fast) var(--ease-out)}
+.postit::after{content:"";position:absolute;right:0;bottom:0;width:31px;height:31px;background:linear-gradient(315deg,transparent 50%,var(--fold) 50%)}
+.postit:active{transform:rotate(-1.1deg) scale(.97)}
+.postit-big{font:400 calc(var(--fs-2xl) * var(--hand-k))/.95 var(--font-hand);text-align:center;text-wrap:balance}
+.postit-small{font:600 var(--fs-md) var(--font-print);opacity:.7}
+.postit--short{min-height:150px}
+.fx-peel{filter:var(--sh-peel)}
+.postit--in{animation:postit-in .42s var(--ease-out) both}

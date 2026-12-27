@@ -1,0 +1,9 @@
+/* A ficha de jiu-jitsu e o tempo da atividade. */
+.bjj{display:flex;flex-direction:column;gap:var(--sp-4);padding-top:var(--sp-3);border-top:var(--bw-hair) dashed var(--rule)}
+.bjj .min-row .bjj-tally{flex:1;justify-content:center}
+textarea.lined{display:block;width:100%;min-height:calc(var(--line) * 4 + 4px);resize:vertical;border:0;border-radius:0;padding:2px 2px 0;color:var(--pen);
+  font:400 calc(var(--fs-md) * var(--hand-k))/var(--line) var(--font-hand);background:transparent repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px) var(--line));background-attachment:local}
+textarea.lined::placeholder{color:var(--print-2);opacity:.6}
+textarea.lined:focus{outline:none;box-shadow:inset 3px 0 0 var(--pen)}
+.min-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
+.min-row .stepper output{min-width:4.4ch;font-size:calc(var(--fs-lg) * var(--hand-k))}

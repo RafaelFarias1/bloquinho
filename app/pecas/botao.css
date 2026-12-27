@@ -1,0 +1,32 @@
+/* Botões e links. */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:52px;padding:var(--sp-2) var(--sp-4);
+  border:var(--bw) solid var(--print);border-radius:var(--r-box);background:var(--paper);color:var(--print);font:700 var(--fs-lg)/1.1 var(--font-print);letter-spacing:.01em;
+  box-shadow:var(--sh-lift);transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast);text-align:center}
+.btn:active{transform:translateY(1px);box-shadow:var(--sh-press)}
+/* ação principal: um pedaço da capa, com a costura em volta */
+.btn--go{background:var(--go);border-color:color-mix(in srgb,var(--go) 70%,var(--cover-deep));color:var(--on-cover)}
+.btn--go::after{content:"";position:absolute;inset:4px;border:var(--bw-hair) dashed color-mix(in srgb,var(--on-cover) 45%,transparent);border-radius:var(--r-box);pointer-events:none}
+.btn--warn{border-color:var(--down);color:var(--down)}
+.btn--ghost{background:transparent;border-style:dashed;border-color:var(--print-2);color:var(--print);box-shadow:none}
+.btn--ghost:active{background:var(--paper-2);box-shadow:none}
+.btn--wide{width:100%}
+.btn--xl{min-height:62px;font-size:var(--fs-xl)}
+.btn:disabled{opacity:.6;cursor:progress;transform:none}
+.btn .ic{width:.95em;height:.95em}
+.btn-round{width:46px;height:46px;flex:0 0 auto;border:var(--bw) solid var(--print);border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--print);font:700 var(--fs-xl)/1 var(--font-print)}
+.btn-round:active{background:var(--paper-2);box-shadow:var(--sh-press)}
+.btn-round svg{width:22px;height:22px}
+.btn-round--quiet{border-color:transparent;background:transparent;color:var(--pen)}
+.key{flex:0 0 auto;min-width:48px;height:48px;padding:0 var(--sp-1);border:var(--bw) solid var(--rule);border-radius:var(--r-box);background:var(--paper);color:var(--print);font:700 var(--fs-md)/1 var(--font-print);text-align:center;font-variant-numeric:tabular-nums}
+.key:active{background:var(--paper-2);box-shadow:var(--sh-press)}
+.link{color:var(--pen);font:600 var(--fs-md)/1.2 var(--font-print);letter-spacing:.01em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;padding:var(--sp-2) 2px}
+.link--danger{color:var(--red)}
+/* aba pendurada no topo da folha: voltar (esquerda) e ação da página (direita) */
+.link--back,.link--tab{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:12px 14px 10px;margin-top:-1px;max-width:64%;
+  background:var(--paper-2);border:var(--bw) solid var(--rule);border-top:0;border-radius:0 0 var(--r-tab) var(--r-tab);
+  font:700 var(--fs-md)/1.1 var(--font-print);color:var(--print);text-decoration:none;box-shadow:var(--sh-tab-hang);
+  transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast)}
+.link--back .ic,.link--tab .ic{flex:0 0 auto;width:1.15em;height:1.15em;color:var(--pen)}
+.link--back:active,.link--tab:active{background:var(--paper);transform:translateY(-2px)}
+.link--fwd{display:inline-flex;align-items:center;gap:4px}
+.armed{background:var(--red)!important;color:var(--paper)!important;text-decoration:none!important;border-radius:var(--r-box);padding-inline:var(--sp-2)!important}

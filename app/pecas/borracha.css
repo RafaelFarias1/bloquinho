@@ -1,0 +1,5 @@
+/* A borracha apagando: o desenho e o farelo vivem numa camada por cima. */
+.fx-layer{position:absolute;z-index:var(--z-draw);pointer-events:none}
+.fx-eraser{position:absolute;left:-30px;top:-30px;width:60px;height:60px;overflow:visible;filter:var(--sh-eraser);transition:opacity .25s}
+.fx-eraser.lift{opacity:0}
+.fx-crumb{position:absolute;width:5px;height:3px;border-radius:var(--r-box);background:var(--crumb)}
