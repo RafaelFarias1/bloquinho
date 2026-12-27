@@ -1,4 +1,0 @@
-/* O motivo de um treino abaixo do normal. */
-.why{font-size:var(--fs-sm);color:var(--print);border-top:var(--bw-hair) dashed var(--rule);padding-top:var(--sp-2)}
-.why .t-label{display:inline;margin-right:var(--sp-1)}
-.why .link{font-size:var(--fs-sm);padding-block:0}

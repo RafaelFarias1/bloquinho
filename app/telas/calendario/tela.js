@@ -1,38 +1,48 @@
-// A página de frequência: o mês e o que foi feito no dia escolhido.
+// O mês com a cor de cada dia e o que foi feito no dia escolhido.
 import { folhaDoMes, mesDe } from '../../nucleo/calendario.js';
-import { resultadoDe } from '../../nucleo/comparacao.js';
-import { DIAS_DA_SEMANA, chaveDoDia, dataDaChave, idadeDaTinta, porExtenso } from '../../nucleo/datas.js';
+import { resultadoDoDia } from '../../nucleo/comparacao.js';
+import { DIAS_DA_SEMANA, chaveDoDia, dataDaChave, porExtenso } from '../../nucleo/datas.js';
 import { maiuscula, plural } from '../../nucleo/palavras.js';
 import { diasTreinados } from '../../nucleo/rodadas.js';
-import { rodape } from '../../pecas/abas.js';
+import { botaoLiso } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
 import { ICONE } from '../../pecas/icones.js';
-import { torto } from '../../pecas/sorteio.js';
+import { ACENA } from '../../pecas/kilo/acena.js';
+import { legenda } from '../../pecas/legenda.js';
 import { cartaoDaRodada } from './cartao.js';
 
-function quadradinho(chave, { caderno, hoje, escolhido, rodadas, agora }) {
-  const data = dataDaChave(chave), quantas = rodadas.length;
-  const classe = `${quantas ? ' is-on' : ''}${chave === hoje ? ' is-today' : ''}${chave === escolhido ? ' is-sel' : ''}${chave > hoje ? ' is-future' : ''}`;
-  const jeito = quantas ? html` style="${torto(`${chave}:cal`, 0.7, idadeDaTinta(data.getTime(), agora))}"` : '';
-  return html`<button class="cal-day${classe}" data-a="escolhe-dia" data-d="${chave}" aria-pressed="${chave === escolhido}" aria-label="${porExtenso(data)}${quantas ? `, ${plural(quantas, 'treino', 'treinos')}` : ''}">
-      <span class="cal-n"${jeito}>${data.getDate()}</span>
-      <span class="dots" aria-hidden="true">${rodadas.slice(0, 3).map((rodada) => html`<i class="dot dot--${resultadoDe(caderno, rodada)}"></i>`)}</span>
-    </button>`;
+const CORES = [['up', 'Subiu'], ['keep', 'Igual'], ['down', 'Dia fraco'], ['free', 'Outra']];
+const EM_PALAVRAS = { up: 'subiu', keep: 'igual', down: 'dia fraco', free: 'outra atividade' };
+
+/** Com cor, o que foi feito. Com o pontinho, mais de uma coisa no dia. */
+function bolinha(chave, i, { caderno, hoje, escolhido, rodadas }) {
+  const data = dataDaChave(chave), quantas = rodadas.length, resultado = resultadoDoDia(caderno, rodadas);
+  const classe = `${resultado ? ` is-feito cor-${resultado}` : ''}${quantas > 1 ? ' tem-mais' : ''}${chave === hoje ? ' is-hoje' : ''}`;
+  const feito = resultado ? `, ${EM_PALAVRAS[resultado]}${quantas > 1 ? `, ${quantas} anotações` : ''}` : '';
+  const espera = resultado ? html` style="animation-delay:${(0.24 + i * 0.045).toFixed(2)}s"` : '';
+  return html`<button class="dia-do-mes${classe}" data-a="escolhe-dia" data-d="${chave}" aria-pressed="${chave === escolhido}" aria-label="${porExtenso(data)}${feito}"${espera}>${data.getDate()}</button>`;
 }
 
-function dia(chave, rodadas, { caderno, hoje, agora }) {
-  const nome = porExtenso(dataDaChave(chave)), aindaVem = chave > hoje;
-  const conteudo = rodadas.length
-    ? html`<div class="day-list">${rodadas.map((rodada) => cartaoDaRodada(caderno, rodada, agora))}</div>`
-    : html`<p class="t-muted">${aindaVem ? 'Esse dia ainda não chegou.' : 'Nada anotado nesse dia.'}</p>`;
-  return html`<section class="cal-detail" aria-label="${nome}">
-    <h2 class="t-section"><span class="under">${maiuscula(nome)}</span></h2>
-    ${conteudo}
-    ${aindaVem ? '' : html`<button class="btn btn--ghost btn--wide day-add" data-a="nova-atividade" data-d="${chave}">+ anotar outra atividade nesse dia</button>`}
-  </section>`;
+function mesInteiro(mes, situacao) {
+  const { vazios, dias } = folhaDoMes(mes);
+  return html`<div class="mes entra">
+      ${DIAS_DA_SEMANA.map((letra) => html`<b aria-hidden="true">${letra}</b>`)}${Array.from({ length: vazios }, () => html`<span></span>`)}
+      ${dias.map((chave, i) => bolinha(chave, i, { ...situacao, rodadas: situacao.treinados.get(chave) || [] }))}
+    </div>`;
 }
 
-const legenda = html`<div class="cal-legend" aria-hidden="true"><span><i class="dot dot--up"></i>progrediu</span><span><i class="dot dot--keep"></i>manteve</span><span><i class="dot dot--down"></i>abaixo do normal</span><span><i class="dot dot--free"></i>outra atividade</span></div>`;
+function nadaNoDia(aindaVem) {
+  return html`<article class="cartao anotacao entra"><div class="pe-da-anotacao"><p>${aindaVem ? 'Esse dia ainda não chegou.' : 'Nada anotado nesse dia.'}</p>${ACENA}</div></article>`;
+}
+
+function oDia(chave, { caderno, treinados, hoje }) {
+  const nome = porExtenso(dataDaChave(chave)), aindaVem = chave > hoje, rodadas = treinados.get(chave) || [];
+  return html`<section class="do-dia" aria-label="${nome}">
+      <h2>${maiuscula(nome)}</h2>
+      ${rodadas.length ? rodadas.map((rodada) => cartaoDaRodada(caderno, rodada, rodada === rodadas.at(-1))) : nadaNoDia(aindaVem)}
+      ${aindaVem ? '' : botaoLiso('nova-atividade', html`${ICONE.poe}Outra atividade`, { dados: html` data-d="${chave}"`, classe: ' liso--outra entra' })}
+    </section>`;
+}
 
 function diaEscolhido({ dia: pedido, mes }, hoje) {
   if (pedido && mesDe(pedido) === mes) return pedido;
@@ -41,19 +51,15 @@ function diaEscolhido({ dia: pedido, mes }, hoje) {
 
 export function desenha({ caderno, tela, agora }) {
   const hoje = chaveDoDia(agora), mes = tela.mes || mesDe(hoje), escolhido = diaEscolhido({ dia: tela.dia, mes }, hoje);
-  const { primeiro, vazios, dias } = folhaDoMes(mes), nome = primeiro.toLocaleDateString('pt-BR', { month: 'long' });
-  const treinados = diasTreinados(caderno), rodadasDe = (chave) => treinados.get(chave) || [];
+  const { primeiro, dias } = folhaDoMes(mes), nome = primeiro.toLocaleDateString('pt-BR', { month: 'long' }), noMes = `${nome} de ${primeiro.getFullYear()}`;
+  const treinados = diasTreinados(caderno), situacao = { caderno, hoje, escolhido, treinados };
   const quantos = dias.filter((chave) => treinados.has(chave)).length;
-  return html`<h1 class="t-title t-title--print page-top">Calendário</h1>
-  <p class="t-note">${quantos ? `${plural(quantos, 'dia', 'dias')} de treino em ${nome}.` : `Nenhum treino anotado em ${nome}.`}</p>
-  <div class="cal-nav">
-    <button class="btn-round" data-a="muda-mes" data-d="-1" aria-label="Mês anterior">${ICONE.antes}</button>
-    <p class="cal-title"><span class="t-label">Mês</span><b>${nome} de ${primeiro.getFullYear()}</b></p>
-    <button class="btn-round" data-a="muda-mes" data-d="1" aria-label="Próximo mês">${ICONE.depois}</button>
-  </div>
-  <div class="cal-caption">Frequência de ${nome}</div>
-  <div class="cal-grid">${DIAS_DA_SEMANA.map((letra) => html`<span class="cal-wk t-label" aria-hidden="true">${letra}</span>`)}${Array.from({ length: vazios }, () => html`<span aria-hidden="true"></span>`)}${dias.map((chave) => quadradinho(chave, { caderno, hoje, escolhido, rodadas: rodadasDe(chave), agora }))}</div>
-  ${legenda}
-  ${escolhido ? dia(escolhido, rodadasDe(escolhido), { caderno, hoje, agora }) : html`<p class="t-muted empty">Toca num dia pra ver o que foi feito.</p>`}
-  ${rodape('calendario')}`;
+  const muda = (d, rotulo, icone) => html`<button class="redondo redondo--fundo" data-a="muda-mes" data-d="${d}" aria-label="${rotulo}">${icone}</button>`;
+  return html`<section class="tela">
+    <header class="topo entra">${muda(-1, 'Mês anterior', ICONE.volta)}<h1 class="nome-do-mes">${maiuscula(nome)}</h1>${muda(1, 'Próximo mês', ICONE.segue)}</header>
+    ${mesInteiro(mes, situacao)}
+    <div class="entra">${legenda(CORES)}</div>
+    <p class="dica entra">${quantos ? `${plural(quantos, 'dia', 'dias')} de treino em ${noMes}.` : `Nenhum treino anotado em ${noMes}.`}</p>
+    ${escolhido ? oDia(escolhido, situacao) : html`<p class="cartao entra">Toca num dia pra ver o que foi feito.</p>`}
+  </section>`;
 }

@@ -1,5 +1,5 @@
 // Dias e horas. Quem chama diz que horas são: aqui dentro ninguém olha o relógio.
-import { limita } from './numeros.js';
+import { plural } from './palavras.js';
 
 const DIA = 864e5;
 export const DIAS_DA_SEMANA = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
@@ -12,12 +12,24 @@ export const dataDaChave = (chave) => new Date(+chave.slice(0, 4), +chave.slice(
 
 export const mesmoDia = (um, outro) => chaveDoDia(um) === chaveDoDia(outro);
 
-/** Tinta velha: 0 hoje, 1 com 30 dias ou mais. */
-export const idadeDaTinta = (quando, agora) => +limita((agora - quando) / DIA / 30, 0, 1).toFixed(2);
+/** Quantos dias de calendário vão de um momento a outro. */
+export const diasEntre = (de, ate) => Math.round((dataDaChave(chaveDoDia(ate)) - dataDaChave(chaveDoDia(de))) / DIA);
+
+/** Para dizer "subiu 5 kg em 2 meses". */
+export function emQuantoTempo(dias) {
+  if (dias < 1) return 'no mesmo dia';
+  if (dias < 14) return `em ${plural(dias, 'dia', 'dias')}`;
+  if (dias < 30) return 'em menos de um mês';
+  const meses = Math.round(dias / 30.4);
+  return meses < 24 ? `em ${plural(meses, 'mês', 'meses')}` : `em ${Math.floor(meses / 12)} anos`;
+}
 
 export const diaEMes = (quando) => new Date(quando).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 
 export const porExtenso = (data) => data.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+/** "sábado, 24", para onde o mês já se sabe. */
+export const diaDaSemana = (data) => `${data.toLocaleDateString('pt-BR', { weekday: 'long' })}, ${data.getDate()}`;
 
 export const hora = (quando) => new Date(quando).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 

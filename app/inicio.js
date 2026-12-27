@@ -14,7 +14,7 @@ import { conta } from './telas/conta/acoes.js';
 import { editar } from './telas/editar/acoes.js';
 import { entrar } from './telas/entrar/acoes.js';
 import { fim, series } from './telas/fim/acoes.js';
-import { historico } from './telas/historico/acoes.js';
+import { historico, registro } from './telas/historico/acoes.js';
 import { hoje } from './telas/hoje/acoes.js';
 import { instalar, ligaInstalar, ofereceInstalar } from './telas/instalar/acoes.js';
 import { motivo } from './telas/motivo/acoes.js';
@@ -23,8 +23,8 @@ import { voltouAVista } from './telas/serie/andamento.js';
 import { tecnicas } from './telas/tecnicas/acoes.js';
 import { treino } from './telas/treino/acoes.js';
 
-const TELAS = [entrar, hoje, treino, editar, serie, fim, historico, calendario, conta];
-const FOLHAS = [motivo, series, tecnicas, atividade];
+const TELAS = [entrar, hoje, treino, editar, serie, fim, historico, calendario, conta, tecnicas];
+const FOLHAS = [motivo, series, atividade, registro];
 
 const NAO_GUARDOU = 'Não deu pra salvar no aparelho. Confere se o navegador não tá em aba anônima.';
 

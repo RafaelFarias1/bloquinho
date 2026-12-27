@@ -131,7 +131,7 @@ test('ao sair, avisa do treino que a outra aba criou sem internet', async () => 
   cria('abdomen', 'Abdômen');
   const target = botaoDeSair();
   pagina.avisa('click', { target });
-  assert.equal(target.textContent, 'tem coisa sem subir. sair mesmo?');
+  assert.equal(target.textContent, 'Tem coisa sem subir. Sair mesmo?');
   await pagina.passa(4000);
   assert.ok(guardados().includes('Abdômen'), 'sem confirmar, o treino fica');
 });

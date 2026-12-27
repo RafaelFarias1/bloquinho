@@ -1,13 +1,9 @@
-/* rodapé de folha: cada aba é uma folha numerada */
-.folio{display:flex;justify-content:space-between;align-items:baseline;margin-top:var(--sp-7);padding-top:var(--sp-2);border-top:var(--bw-hair) solid var(--rule);font:600 var(--fs-xs)/1 var(--font-print);color:var(--print-2);letter-spacing:.02em;font-variant-numeric:tabular-nums}
-
-/* A barra de baixo é a do Kilo em todas as telas. */
+/* A barra de baixo. */
 .tabbar{position:fixed;left:50%;bottom:0;z-index:var(--z-tabs);width:min(100%,600px);height:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
-  display:flex;padding:11px 14px env(safe-area-inset-bottom,0px);border-radius:28px 28px 0 0;background:var(--cartao);view-transition-name:tabbar}
+  display:flex;padding:11px 14px env(safe-area-inset-bottom,0px);border-radius:28px 28px 0 0;background:var(--cartao)}
 .tabb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;color:var(--texto);font:600 17px/1.25 var(--letra-kilo)}
 .tabb span{width:66px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;transition:transform .12s,background-color .16s}
 .tabb .ic{width:24px;height:24px}
 .tabb.on span{background:var(--botao);color:var(--no-botao)}
 .tabb:active span{transform:scale(.93)}
-.tabb:focus-visible{outline:4px solid var(--texto);outline-offset:-4px;border-radius:20px}
-body[data-tabs] .sheet{padding-bottom:calc(var(--sp-7) + var(--tabbar-h) + env(safe-area-inset-bottom,0px))}
+.tabb:focus-visible{outline-offset:-4px;border-radius:20px}

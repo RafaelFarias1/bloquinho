@@ -11,6 +11,8 @@ const hoje = () => chaveDoDia(Date.now());
 export const calendario = {
   nome: 'calendario',
   desenha: desenhaCalendario,
+  /** Cada mês entra com os seus movimentos. */
+  momento: ({ tela }) => tela.mes || mesDe(hoje()),
   aoTocar: {
     calendario({ dataset }) {
       const dia = dataset.d || hoje();
@@ -22,7 +24,7 @@ export const calendario = {
     },
     'escolhe-dia'({ dataset }) {
       estado.tela = { ...estado.tela, dia: dataset.d };
-      depoisDeDesenhar(() => document.querySelector('.cal-detail')?.scrollIntoView({ behavior: menosMovimento() ? 'auto' : 'smooth', block: 'nearest' }));
+      depoisDeDesenhar(() => document.querySelector('.do-dia')?.scrollIntoView({ behavior: menosMovimento() ? 'auto' : 'smooth', block: 'nearest' }));
       desenha();
     },
   },

@@ -52,9 +52,9 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - Cor escrita em número só em `app/estilo/cores.css`. No resto, use o nome: `var(--botao)`. É assim que claro e escuro funcionam sem repetir nada.
 - Os movimentos ficam em `app/estilo/movimento.css`, vindos de `docs/desenho/movimento.css`. Lá as cores estão em número: aqui viram nome.
 
-## O Kilo e o caderno, lado a lado
-Até a etapa 3, umas telas são do Kilo e outras ainda são do caderno. A tela do Kilo tem `kilo: true` em `acoes.js`, e aí a página ganha `data-kilo`.
-- As peças do Kilo são `tela.css`, `botoes`, `balao`, `topo`, `mais-menos`, `folha-do-kilo` e a pasta `kilo/`. `botao.css` e `folha-de-baixo` são do caderno e saem com ele.
+## As peças
+- Quase toda tela se monta com `tela.css`, `botoes`, `balao`, `topo`, `opcao`, `contador`, `folha-do-kilo` e a pasta `kilo/`.
+- Botão e campo usam a cor `--dentro`: a do cartão na tela, e a do fundo dentro de um cartão ou de uma folha.
 - Os movimentos de entrada rodam uma vez. Redesenhada sem mudar de assunto, a tela fica com `data-parada`. Quem diz que mudou de assunto é `momento(estado)`, em `acoes.js`.
 
 ## Dados
@@ -73,4 +73,4 @@ Até a etapa 3, umas telas são do Kilo e outras ainda são do caderno. A tela d
 - A versão se escreve `const VERSAO = 'kilo-xxxxxxxx';` e sai do conteúdo dos arquivos. O teste acusa a que está velha e diz a certa.
 
 ## O tema antes da primeira pintura
-Claro ou escuro se decide num script curto dentro do `index.html`, para a tela não piscar. Ele também vê se a pessoa já entrou, para abrir com o fundo do Kilo ou do caderno. É o único lugar fora de `app/dados/aparelho.js` que lê o que está guardado.
+Claro ou escuro se decide num script curto dentro do `index.html`, para a tela não piscar. É o único lugar fora de `app/dados/aparelho.js` que lê o que está guardado.

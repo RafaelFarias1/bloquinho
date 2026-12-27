@@ -30,7 +30,6 @@ function contaPorcentagem() {
 
 export const fim = {
   nome: 'fim',
-  kilo: true,
   desenha,
   antes: ({ caderno, tela }) => (temResultado(caderno, tela.sid) ? null : { nome: 'hoje' }),
   depois() {

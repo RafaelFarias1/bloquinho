@@ -1,6 +1,6 @@
 // As mudanças nos treinos montados. Cada função muda o caderno e salva.
 import { registrosDaRodada } from '../nucleo/rodadas.js';
-import { exercicioDe, mudaFaixa, mudaNumero, mudaTecnica, novoExercicio, sobeExercicio, treinoDe } from '../nucleo/treinos.js';
+import { exercicioDe, mudaFaixa, mudaNumero, mudaTecnica, novoExercicio, passoDoNumero, treinoDe, trocaDeLugar } from '../nucleo/treinos.js';
 import { caderno, recebeDaOutraAba, salvaMudanca } from './caderno.js';
 import { novoId } from './novo-id.js';
 
@@ -82,9 +82,16 @@ export function trocaNumero(wid, eid, campo, valor) {
   return exercicio;
 }
 
-export function poeAntes(wid, eid) {
+/** Um toque no menos (-1) ou no mais (1). */
+export function andaNumero(wid, eid, campo, sentido) {
+  const exercicio = exercicioDe(caderno, wid, eid);
+  return exercicio ? trocaNumero(wid, eid, campo, exercicio[campo] + passoDoNumero(exercicio, campo, sentido)) : null;
+}
+
+/** sentido: -1 sobe o exercício na lista, e 1 desce. */
+export function moveExercicio(wid, eid, sentido) {
   const treino = treinoDe(caderno, wid);
-  if (!sobeExercicio(treino, eid)) return false;
+  if (!trocaDeLugar(treino, eid, sentido)) return false;
   salvaTreino(treino);
   return true;
 }

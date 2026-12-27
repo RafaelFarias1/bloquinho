@@ -1,8 +1,0 @@
-/* A folha solta que sobe de baixo. */
-.backdrop{position:fixed;inset:0;z-index:var(--z-sheet);background:color-mix(in srgb,var(--cover-deep) 62%,transparent);display:flex;align-items:flex-end;justify-content:center;padding:var(--sp-4);padding-bottom:calc(var(--sp-4) + env(safe-area-inset-bottom,0px))}
-.bsheet{width:100%;max-width:520px;max-height:calc(100dvh - var(--sp-6));overflow-y:auto;display:flex;flex-direction:column;gap:var(--sp-3);padding-top:calc(var(--sp-5) + 6px);
-  border:0;border-radius:var(--r-box);box-shadow:var(--sh-page);animation:sheet-up var(--dur) var(--ease-out);
-  background:radial-gradient(circle,var(--cover-deep) 0 2.2px,transparent 2.6px) 3px 9px/13px 13px repeat-x,var(--paper)}
-.bsheet h2{font:700 var(--fs-xl)/var(--lh-tight) var(--font-print);color:var(--print);text-wrap:balance}
-/* redesenhada sem fechar, não sobe de novo */
-.bsheet--still{animation:none}

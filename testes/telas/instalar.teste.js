@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { estado } from '../../app/casca/estado.js';
 import { abreApp, define } from '../apoio/pagina.js';
 
-const CONVITE = /Põe o Bloquinho na tela do celular/;
+const CONVITE = /Me põe na tela do celular\?/;
 
 /** Como abrir o app outra vez: a tela esquece que já ofereceu, o aparelho não. */
 async function ofereceDeNovo(pagina, vez) {

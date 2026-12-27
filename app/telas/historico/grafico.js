@@ -1,36 +1,40 @@
-// O gráfico dos últimos dez registros do exercício.
+// O gráfico dos últimos dez treinos: a linha se desenha e os pontos carimbam. O último é o maior.
 import { diaEMes } from '../../nucleo/datas.js';
 import { numero } from '../../nucleo/numeros.js';
-import { textoDaCarga } from '../../nucleo/progresso.js';
 import { html } from '../../pecas/html.js';
+import { legenda } from '../../pecas/legenda.js';
 
-const LARGURA = 340, ALTURA = 170, LADO = 20, TOPO = 30, PE = 40;
+const LARGURA = 346, ALTURA = 226, LADO = 30, CIMA = 57, BAIXO = 156, DATAS = 205;
+/** Até seis treinos cabe tudo em cima dos pontos. Com mais, um número vai em cima e o outro embaixo, e só os de cima têm data. */
+const CABEM = 6;
 
-/** Onde cada registro cai no desenho. */
-function lugares(registros) {
-  const totais = registros.map(({ total }) => +total || 0), menor = Math.min(...totais);
-  const folga = Math.max(1, Math.max(...totais) - menor), passo = (LARGURA - 2 * LADO) / (registros.length - 1);
-  return totais.map((total, i) => ({ x: LADO + i * passo, y: TOPO + (1 - (total - menor) / folga) * (ALTURA - TOPO - PE) }));
+export const MEDIDAS = {
+  peso: { titulo: 'O peso mais alto de cada treino, em kg', unidade: 'kg', cores: { up: 'Sobe na próxima', keep: 'Repete o peso', down: 'Baixa' } },
+  reps: { titulo: 'As repetições de cada treino', unidade: 'reps', cores: { up: 'Fechou tudo', keep: 'Quase', down: 'Pesou' } },
+  minutos: { titulo: 'Os minutos de cada treino', unidade: 'min', cores: { up: 'Meta batida', keep: 'Meta não batida' } },
+};
+
+/** Onde cada ponto cai no desenho. Se todos são iguais, a linha fica no meio. */
+function lugares(pontos) {
+  const valores = pontos.map(({ valor }) => valor), menor = Math.min(...valores), folga = Math.max(...valores) - menor;
+  const passo = (LARGURA - 2 * LADO - 1) / (pontos.length - 1);
+  return valores.map((valor, i) => ({ x: Math.round(LADO + i * passo), y: Math.round(BAIXO - (folga ? (valor - menor) / folga : 0.5) * (BAIXO - CIMA)) }));
 }
 
-function embaixoDoPonto(registro, cardio) {
-  if (!cardio) return `${textoDaCarga(registro) ?? '—'}kg`;
-  return registro.km != null ? `${numero(registro.km)}km` : '';
+function marca({ ts, valor, resultado }, { x, y }, i, quantos) {
+  const ultimo = i === quantos - 1, emCima = quantos <= CABEM || (quantos - 1 - i) % 2 === 0, escrito = numero(valor);
+  const letra = ultimo ? (escrito.length > 4 ? 24 : 30) : quantos <= CABEM ? 20 : 17, espera = (0.35 + (i * 0.95) / (quantos - 1)).toFixed(2);
+  return html`<g class="ponto cor-${resultado}" style="animation-delay:${espera}s;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${ultimo ? 13 : 9}"/><text x="${x}" y="${emCima ? y - 20 : y + 28}" font-size="${letra}">${escrito}</text></g>
+      ${emCima ? html`<text class="data" x="${x}" y="${DATAS}">${diaEMes(ts)}</text>` : ''}`;
 }
 
-/** registros tem pelo menos dois. */
-export function grafico(registros, cardio) {
-  const ultimos = registros.slice(-10), pontos = lugares(ultimos);
-  const linha = pontos.map(({ x, y }, i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
-  const marcas = ultimos.map((registro, i) => {
-    const x = pontos[i].x.toFixed(1), { y } = pontos[i];
-    return html`<circle class="pt ${registro.verdict}" cx="${x}" cy="${y.toFixed(1)}" r="5.5"/>
-    <text class="v" x="${x}" y="${(y - 12).toFixed(1)}">${numero(registro.total)}</text>
-    <text class="kg" x="${x}" y="${ALTURA - 20}">${embaixoDoPonto(registro, cardio)}</text>
-    <text class="kg" x="${x}" y="${ALTURA - 6}">${diaEMes(registro.ts)}</text>`;
-  });
-  return html`<figure class="chart">
-    <svg viewBox="0 0 ${LARGURA} ${ALTURA}" role="img" aria-label="${cardio ? 'Minutos' : 'Total de reps'} nos últimos ${ultimos.length} treinos"><path class="ln" d="${linha}"/>${marcas}</svg>
-    <figcaption class="t-note">${cardio ? 'Minutos por treino. Verde: bateu a meta.' : 'Total de reps por treino. Verde: subiu a carga. Roxo: manteve. Laranja: baixou.'}</figcaption>
-  </figure>`;
+/** pontos tem pelo menos dois. */
+export function grafico({ medida, pontos }) {
+  const { titulo, unidade, cores } = MEDIDAS[medida], onde = lugares(pontos);
+  const falado = pontos.map(({ ts, valor }) => `${numero(valor)} ${unidade} em ${diaEMes(ts)}`).join(', ');
+  return html`<figure class="cartao grafico entra">
+      <svg viewBox="0 0 ${LARGURA} ${ALTURA}" role="img" aria-label="${titulo}: ${falado}"><polyline class="linha-do-grafico" pathLength="1" points="${onde.map(({ x, y }) => `${x},${y}`).join(' ')}"/>
+      ${pontos.map((ponto, i) => marca(ponto, onde[i], i, pontos.length))}</svg>
+      <figcaption>${legenda(Object.entries(cores))}</figcaption>
+    </figure>`;
 }

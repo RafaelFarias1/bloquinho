@@ -1,8 +1,0 @@
-/* a capa aparece no topo da capa da caderneta (entrar) */
-.cover-band{display:flex;align-items:center;gap:var(--sp-4);margin-inline:calc(-1 * (var(--spine) + var(--gutter))) calc(-1 * var(--gutter));
-  padding:var(--sp-5) var(--gutter) var(--sp-5) calc(var(--spine) + var(--gutter));color:var(--on-cover);
-  background:var(--cover) var(--cardboard);flex-wrap:wrap;
-  box-shadow:var(--sh-cover-band)}
-.cover-title{display:flex;flex-direction:column;gap:2px;min-width:0}
-.cover-sub{font:500 var(--fs-md)/1.2 var(--font-print);color:var(--on-cover);opacity:.82;letter-spacing:.01em}
-.logo{width:56px;height:56px;flex:0 0 auto;border-radius:var(--r-sticker);border:3px solid var(--sticker-edge);box-shadow:var(--sh-sticker);transform:rotate(-4deg)}

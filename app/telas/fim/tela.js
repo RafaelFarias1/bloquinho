@@ -1,9 +1,7 @@
 // O fim do treino: festa se progrediu, apoio num dia fraco e uma tela calma no resto.
-import { nomeDoMotivo } from '../../nucleo/atividades.js';
 import { comparaRodada, resultadoDe } from '../../nucleo/comparacao.js';
 import { diaEMes } from '../../nucleo/datas.js';
 import { porcento } from '../../nucleo/numeros.js';
-import { lista, maiuscula } from '../../nucleo/palavras.js';
 import { estaCompleta, exerciciosFeitos, rodadaDe } from '../../nucleo/rodadas.js';
 import { treinoDe } from '../../nucleo/treinos.js';
 import { balao } from '../../pecas/balao.js';
@@ -12,6 +10,7 @@ import { html } from '../../pecas/html.js';
 import { EMBALA } from '../../pecas/kilo/embala.js';
 import { JOIA } from '../../pecas/kilo/joia.js';
 import { PULA } from '../../pecas/kilo/pula.js';
+import { botaoDoMotivo, oQueRolou } from '../../pecas/motivo.js';
 import { cartaoDasCargas } from './cargas.js';
 import { CONFETE } from './confete.js';
 
@@ -28,9 +27,8 @@ function calmo({ parte, quandoAntes }) {
 
 /** O que rolou, se a pessoa já contou. */
 function motivo(rodada) {
-  const partes = [lista((rodada.reasons || []).map(nomeDoMotivo)), rodada.reasonNote ? `“${rodada.reasonNote}”` : ''].filter(Boolean);
-  return html`${partes.length ? html`<p class="cartao motivo-contado entra">${maiuscula(partes.join(' · '))}</p>` : ''}
-    ${botaoLiso('abre-motivo', partes.length ? 'Mudar o que rolou' : 'Contar o que rolou', { dados: html` data-s="${rodada.id}"`, classe: ' entra' })}`;
+  const contado = oQueRolou(rodada);
+  return html`${contado ? html`<p class="cartao motivo-contado entra">${contado}</p>` : ''}${botaoDoMotivo(rodada)}`;
 }
 
 function fraco(caderno, treino, rodada, { parte, quandoAntes }) {

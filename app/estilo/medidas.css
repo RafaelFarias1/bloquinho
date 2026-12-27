@@ -1,32 +1,6 @@
-/* Letras, tamanhos, espaços, tempos e camadas. */
+/* A letra, as camadas e a altura da barra de abas. */
 :root{
-  /* tipografia: impresso (Barlow), caneta (Nanum Pen Script), carimbo (Barlow Condensed pesada) */
-  --font-print:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
-  --font-text:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-hand:"Nanum Pen Script","Bradley Hand","Segoe Print",cursive;
   --letra-kilo:Fredoka,"Arial Rounded MT Bold",sans-serif;
-  --hand-k:1.36;        /* a letra de mão tem olho pequeno: escreve maior pra ler igual */
-  --fs-xs:.75rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.25rem; --fs-xl:1.5rem;
-  --fs-2xl:2rem; --fs-3xl:2.75rem;
-  --lh-tight:1.08; --lh-body:1.45;
-
-  /* espaço: a linha da caderneta (28px) é a unidade maior */
-  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
-  --line:28px; --gutter:18px; --spine:14px;
-
-  /* forma: formulário é reto; só capa, etiqueta e carimbo redondo curvam */
-  --bw-hair:1px; --bw:1.5px; --bw-thick:2.5px;
-  --r-box:3px; --r-cover:12px; --r-tab:9px;
-  --stamp-a:.88;        /* tinta do carimbo: nunca 100% */
-  --r-stamp:5px;        /* carimbo retangular e aviso carimbado */
-  --r-sticker:16px;     /* adesivo do logo */
-
-  /* movimento */
-  --dur-fast:120ms; --dur:250ms;
-  --ease-out:cubic-bezier(.2,.8,.2,1); --ease-draw:cubic-bezier(.65,0,.35,1); --ease-stamp:cubic-bezier(.2,.9,.3,1);
-
-  /* camadas */
-  --z-draw:3; --z-tabs:40; --z-sheet:50; --z-toast:60;
-  --tabbar-h:88px;     /* altura da barra de abas */
+  --z-tabs:40; --z-sheet:50; --z-toast:60;
+  --tabbar-h:88px;
 }
-@media (min-width:600px){ :root{ --gutter:28px; --spine:20px; } }

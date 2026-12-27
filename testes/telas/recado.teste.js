@@ -4,10 +4,10 @@ import { before, test } from 'node:test';
 import { abreApp } from '../apoio/pagina.js';
 import { CELULARES, DEPOIS_DO_BALAO, RABINHO, VAO, alturaDoBalao, alturaDoTexto, comecoDaTela, estilo, px, sobras } from '../apoio/medidas.js';
 
-const SERIE = 'telas/serie/tela.css', TELA = 'pecas/tela.css', RECADO = 'html[data-kilo] .toast';
+const SERIE = 'telas/serie/tela.css', TELA = 'pecas/tela.css', AVISO = 'pecas/aviso.css', RECADO = '.toast';
 const PEQUENO = { altura: 568, topo: 20, pe: 0 };
 /** O recado mais comprido, "bola pra frente", ocupa duas linhas. */
-const ALTURA_DO_RECADO = sobras(TELA, RECADO).cima * 2 + alturaDoTexto(TELA, RECADO, 2);
+const ALTURA_DO_RECADO = sobras(AVISO, RECADO).cima * 2 + alturaDoTexto(AVISO, RECADO, 2);
 let pagina;
 
 /** Onde ficam o nome, o balão e o Kilo do exercício aberto. A ordem deles na página é conferida em outro teste. */
@@ -22,9 +22,9 @@ function medidas(celular, { nome, balao = 0 }) {
 /** O topo do recado na página: o que o app mediu ou, sem medir, o do estilo. */
 function topoDoRecado(celular) {
   const { style, classList } = pagina.camadas.toast;
-  if (!style.top) return px(estilo(TELA, RECADO, 'top'), celular);
+  if (!style.top) return px(estilo(AVISO, RECADO, 'top'), celular);
   assert.ok(classList.contains('toast--sobre'));
-  assert.equal(estilo(TELA, 'html[data-kilo] .toast--sobre', 'position'), 'absolute', 'rola junto com a tela');
+  assert.equal(estilo(AVISO, '.toast--sobre', 'position'), 'absolute', 'rola junto com a tela');
   return parseFloat(style.top);
 }
 
@@ -93,6 +93,7 @@ test('o recado sai na hora quando outra tela ou janela abre, e o exercício cont
 test('os outros recados ficam no lugar de sempre e não saem com a tela', async () => {
   for (let i = 0; i < 2; i++) await pagina.toca('sai-da-serie'); // no meio da série, sair pede confirmação
   await pagina.toca('historico');
+  await pagina.toca('abre-registro');
   await pagina.toca('apaga-registro');
   await pagina.toca('apaga-registro');
   assert.equal(pagina.aviso, 'Registro apagado.');

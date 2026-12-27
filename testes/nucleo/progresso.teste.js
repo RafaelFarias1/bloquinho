@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { diferenca, direcao, resumoDoRegistro, textoDaCarga, volume } from '../../app/nucleo/progresso.js';
+import { diferenca, direcao, pesoMaisAlto, resumoDoRegistro, textoDaCarga, volume } from '../../app/nucleo/progresso.js';
 import { registro } from '../apoio/caderno.js';
 
 test('volume é carga × reps', () => {
@@ -25,6 +25,13 @@ test('carga em texto, com a menor e a maior', () => {
   assert.equal(textoDaCarga(registro({ loads: [45, 40, null] })), '40–45');
   assert.equal(textoDaCarga(registro({ load: null })), null);
   assert.equal(textoDaCarga(registro({ loads: [null, null] })), null);
+});
+
+test('o peso mais alto é o da série mais pesada que saiu', () => {
+  assert.equal(pesoMaisAlto(registro({ loads: [40, 45, 42] })), 45);
+  assert.equal(pesoMaisAlto(registro({ loads: [40, 50], reps: [10, 0] })), 40, 'a série de 50 não saiu');
+  assert.equal(pesoMaisAlto(registro({ tech: 'muscle', load: 30 })), 30, 'nos blocos a carga é uma só');
+  assert.deepEqual([registro({ load: null }), registro({ load: 0 }), registro({ loads: [null, null, null] })].map(pesoMaisAlto), [null, null, null]);
 });
 
 test('resumo do registro', () => {

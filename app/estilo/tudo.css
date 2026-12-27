@@ -3,31 +3,18 @@
 @import "cores.css";
 @import "medidas.css";
 @import "base.css";
-@import "letras.css";
 
-@import "../pecas/pagina.css";
-@import "../pecas/capa.css";
-@import "../pecas/cartao.css";
-@import "../pecas/botao.css";
-@import "../pecas/etiqueta.css";
-@import "../pecas/campo.css";
-@import "../pecas/contador.css";
-@import "../pecas/escolha.css";
-@import "../pecas/quadradinho.css";
-@import "../pecas/tinta.css";
-@import "../pecas/risquinhos.css";
-@import "../pecas/tabela.css";
-@import "../pecas/folha-de-baixo.css";
-@import "../pecas/aviso.css";
-@import "../pecas/abas.css";
 @import "../pecas/tela.css";
 @import "../pecas/botoes.css";
+@import "../pecas/campo.css";
+@import "../pecas/contador.css";
+@import "../pecas/legenda.css";
+@import "../pecas/exercicios.css";
 @import "../pecas/balao.css";
 @import "../pecas/folha-do-kilo.css";
 @import "../pecas/kilo/kilo.css";
-@import "../pecas/motivo.css";
-@import "../pecas/lapis.css";
-@import "../pecas/borracha.css";
+@import "../pecas/abas.css";
+@import "../pecas/aviso.css";
 
 @import "../telas/hoje/tela.css";
 @import "../telas/treino/tela.css";
@@ -40,5 +27,6 @@
 @import "../telas/calendario/tela.css";
 @import "../telas/conta/tela.css";
 @import "../telas/atividade/tela.css";
+@import "../telas/tecnicas/tela.css";
 
 @import "movimento.css";

@@ -1,23 +1,4 @@
-/* folha virando ao trocar de tela: a página gira na lombada, os grampos e a pilha ficam */
-::view-transition-group(page){animation:none}
-::view-transition-image-pair(page){isolation:auto;perspective:1600px}
-::view-transition-old(page),::view-transition-new(page){animation:none;mix-blend-mode:normal;transform-origin:0 50%;backface-visibility:hidden}
-html[data-nav="fwd"]::view-transition-old(page){animation:turn-away .46s var(--ease-draw) both;z-index:2}
-html[data-nav="back"]::view-transition-new(page){animation:turn-back .46s var(--ease-draw) both;z-index:2}
-::view-transition-old(spine),::view-transition-new(spine),::view-transition-group(spine){animation:none}
-::view-transition-group(stack),::view-transition-new(stack){animation:none}
-::view-transition-old(stack){display:none}
-::view-transition-old(root),::view-transition-new(root){animation:none}
-::view-transition-group(tabbar),::view-transition-old(tabbar),::view-transition-new(tabbar){animation:none}
-
-@keyframes write-in{from{opacity:1;clip-path:inset(-30% 100% -30% -4%)}to{opacity:1;clip-path:inset(-30% -4% -30% -4%)}}
-@keyframes line-in{from{transform:scaleX(0)}}
-@keyframes scribble{30%{transform:rotate(-9deg) translateY(-1px)}65%{transform:rotate(5deg)}}
-@keyframes sheet-up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-@keyframes turn-away{from{transform:rotateY(0)}60%{filter:brightness(.9)}to{transform:rotateY(-96deg);filter:brightness(.8)}}
-@keyframes turn-back{from{transform:rotateY(-96deg);filter:brightness(.8)}40%{filter:brightness(.9)}to{transform:rotateY(0)}}
-
-/* os movimentos do Kilo, iguais aos de docs/desenho/movimento.css */
+/* Os movimentos do Kilo e das telas, iguais aos de docs/desenho/movimento.css. */
 @keyframes sobe{from{opacity:0;transform:translateY(22px)}}
 @keyframes folha{from{transform:translateY(70%)}}
 @keyframes estoura{0%{opacity:0;transform:scale(.5)}65%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
@@ -48,8 +29,10 @@ html[data-nav="back"]::view-transition-new(page){animation:turn-back .46s var(--
 @keyframes embala{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
 @keyframes ombros{0%,60%,100%{transform:none}72%,88%{transform:translateY(-7px)}}
 @keyframes aponta{0%,100%{transform:none}50%{transform:translateY(7px) rotate(-7deg)}}
+@keyframes ginga{0%,100%{transform:translateX(-7px) rotate(-2deg)}25%,75%{transform:translateY(-7px)}50%{transform:translateX(7px) rotate(2deg)}}
+@keyframes guarda{0%,100%{transform:none}50%{transform:translateY(9px)}}
 @keyframes confete{0%{opacity:0;transform:translateY(-120px) rotate(0)}12%,80%{opacity:1}100%{opacity:0;transform:translateY(250px) rotate(540deg)}}
 
 @media (prefers-reduced-motion:reduce){
-  *,::view-transition-old(page),::view-transition-new(page){animation:none!important;transition:none!important}
+  *,::before,::after{animation:none!important;transition:none!important}
 }

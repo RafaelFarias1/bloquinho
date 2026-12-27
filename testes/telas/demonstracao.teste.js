@@ -13,10 +13,15 @@ test('Hoje põe um treino em destaque, com os outros e os dois botões no fim', 
   mostra('Kilo 5 treinos na semana', 'Hoje é dia de peito e ombro. Bora?', 'Peito e ombro Treino A, 5 exercícios Bora! Costas Pernas Novo treino Entender as técnicas Treino Calendário Conta');
 });
 
-test('a explicação das técnicas abre numa folha', async () => {
+test('Hoje abre as três primeiras técnicas, e as outras aparecem no botão', async () => {
   await pagina.toca('abre-tecnicas');
-  mostra('Eu te explico cada uma', 'Muscle Round 6 blocos de 4 reps com 10 s de descanso.', 'Tempo (cardio) Esteira');
-  await pagina.toca('fecha-folha');
+  mostra('Eu te explico cada uma', 'Séries normais 3 séries', 'Muscle Round 6 blocos de 4 reps com 10 s de descanso.', 'Cluster set 5 blocos', 'Ver as outras técnicas');
+  assert.doesNotMatch(pagina.texto, /Rest-pause|cardio/);
+  await pagina.toca('ver-todas-as-tecnicas');
+  mostra('Séries normais 3 séries', 'Muscle Round 6 blocos', 'Cluster set 5 blocos', 'Rest-pause Vai até a falha', 'Tempo (cardio) Esteira');
+  assert.equal(pagina.tem('ver-todas-as-tecnicas'), false);
+  await pagina.toca('aba', { v: 'hoje' });
+  mostra('Hoje é dia de peito e ombro. Bora?');
 });
 
 test('o cartão abre a lista, e começar vai direto para a série com a carga sugerida', async () => {
@@ -100,23 +105,25 @@ test('fechado o treino, o Kilo dorme e mostra o próximo', async () => {
 
 test('o calendário mostra o dia de hoje e anota jiu-jitsu', async () => {
   await pagina.toca('aba', { v: 'calendario' });
-  mostra('dias de treino em outubro.', 'Sábado, 24 de outubro', '4 de 4 exercícios', 'Puxada frontal 60–62,5 kg · 10·10·10 reps');
+  mostra('Outubro', 'dias de treino em outubro de 2026.', 'Sábado, 24 de outubro Costas −', 'Às 19:30, 4 de 4 exercícios.', 'Puxada frontal 60–62,5 kg · 10·10·10 reps', 'Dormi mal · “dormi <4 horas” Mudar o que rolou Abrir o treino');
   await pagina.toca('nova-atividade');
   await pagina.toca('escolhe-atividade', { v: 'Jiu-jitsu' });
-  mostra('Golpes que encaixei', '90 min');
+  mostra('Jiu-jitsu Hoje De kimono Sem kimono Tempo 90 min', 'Rolas 0', 'Encaixei Armlock');
   await pagina.toca('rolas', { d: 1 });
   await pagina.toca('golpe', { v: 'Queda' });
   await pagina.toca('anota-atividade');
-  mostra('Jiu-jitsu 90 min de kimono Rolas', 'Encaixei Queda');
+  mostra('Jiu-jitsu 90 min De kimono, 1 rola. Encaixei queda. Corrigir Apagar');
   await pagina.toca('muda-mes', { d: -1 });
-  mostra('setembro de 2026');
+  mostra('Setembro', 'em setembro de 2026');
 });
 
 test('o histórico mostra o registro novo e apaga só no segundo toque', async () => {
   await pagina.toca('aba', { v: 'hoje' });
   await pagina.toca('abre-treino', { w: 'wB' });
   await pagina.toca('historico', {}, 0);
-  mostra('Séries normais · 7 registros', '24/10 60–62,5 10·10·10 = 30');
+  mostra('Séries normais · 7 registros', '24/10 62,5 kg 10 10 10 −8,6%');
+  await pagina.toca('abre-registro', {}, 0);
+  mostra('Sábado, 24 de outubro 60–62,5 kg · 30 reps −8,6% 10 × 60 kg 10 × 62,5 kg 10 × 62,5 kg Séries normais, às 19:31. Na próxima: 63 kg Em 22/10: 67,5 kg · 10·10·10 reps Apagar Fechar');
   await pagina.toca('apaga-registro', {}, 0);
   assert.equal(guardado().logs.filter(({ eid }) => eid === 'e6').length, 7);
   await pagina.toca('apaga-registro', {}, 0);
@@ -128,8 +135,9 @@ test('a edição muda nome, técnica e números, e cria treino', async () => {
   await pagina.toca('abre-treino', { w: 'wB' });
   await pagina.toca('edita-treino');
   await pagina.escreve('nome-do-treino', 'Costas e bíceps');
-  await pagina.toca('tecnica', { t: 'time' }, 0);
-  await pagina.escreve('numero-do-exercicio', '999', 0);
+  await pagina.toca('escolhe-tecnica');
+  await pagina.toca('tecnica', { t: 'time' });
+  await pagina.escreve('numero-do-exercicio', '999');
   await pagina.toca('edicao-pronta');
   mostra('Costas e bíceps', 'Puxada frontal 300 min');
   assert.equal(guardado().workouts[1].exercises[0].goal, 300);
@@ -141,7 +149,10 @@ test('a edição muda nome, técnica e números, e cria treino', async () => {
 
 test('a Conta troca o tema e os avisos', async () => {
   await pagina.toca('aba', { v: 'conta' });
-  mostra('demo@bloquinho.app', 'Tudo salvo na sua conta.', 'Automático segue o celular');
+  mostra('Sua conta demo@bloquinho.app Tudo salvo na sua conta. Cores Automático Claro Escuro Quando acaba o descanso Bipe Voz do Kilo', 'Pôr na tela do celular Entender as técnicas Sair da conta');
+  await pagina.toca('abre-tecnicas');
+  mostra('Conta Técnicas Eu te explico cada uma.');
+  await pagina.toca('aba', { v: 'conta' });
   await pagina.toca('tema', { v: 'dark' });
   await pagina.toca('liga-aviso', { k: 'sound' });
   assert.deepEqual([guardado().settings.theme, guardado().settings.sound, pagina.aparelho.getItem('bloquinho:theme')], ['dark', true, 'dark']);

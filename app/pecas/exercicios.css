@@ -1,0 +1,5 @@
+/* A lista de exercícios, na lista do treino e na edição. */
+.exercicios{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.exercicio-nome{flex:1;min-width:0;min-height:48px;font-size:18px;overflow-wrap:anywhere}
+.exercicio-nome>b{display:block;font-size:21px;font-weight:600}
+.exercicio-nome span b{font-weight:700}

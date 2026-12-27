@@ -4,8 +4,9 @@ import { html } from '../html.js';
 export const PERNAS = html`<path class="k-membro" d="M96 222v26h-12"/><path class="k-membro" d="M144 222v26h12"/>`;
 
 /** A alça balança um pouco atrasada, no compasso da pose. */
-export const TRONCO = html`<g class="k-alca"><path class="k-asa" d="M78 92Q70 26 120 26T162 92"/></g>
-  <path class="k-pele" d="M120 76C66 76 44 118 44 156C44 202 74 232 120 232S196 202 196 156C196 118 174 76 120 76Z"/>
+export const ASA = html`<g class="k-alca"><path class="k-asa" d="M78 92Q70 26 120 26T162 92"/></g>`;
+export const CORPO = 'M120 76C66 76 44 118 44 156C44 202 74 232 120 232S196 202 196 156C196 118 174 76 120 76Z';
+export const TRONCO = html`${ASA}<path class="k-pele" d="${CORPO}"/>
   <circle class="k-bochecha" cx="76" cy="172" r="11"/><circle class="k-bochecha" cx="164" cy="172" r="11"/>`;
 
 export const olho = (x, y = 150) => html`<circle class="k-tinta" cx="${x}" cy="${y}" r="9"/><circle class="k-luz" cx="${x + 3}" cy="${y - 3}" r="3"/>`;

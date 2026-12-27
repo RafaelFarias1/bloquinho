@@ -1,3 +1,0 @@
-/* Quadradinho de marcar: impresso, o visto é de caneta. */
-.toggle-box{width:24px;height:24px;flex:0 0 auto;border:var(--bw) solid var(--print);border-radius:var(--r-box);display:grid;place-items:center;color:var(--pen)}
-.toggle-box svg{width:24px;height:24px;margin:-5px -3px 0 3px}

@@ -1,6 +1,6 @@
 import { liberaAvisos } from '../../celular/avisos.js';
 import { calaVoz } from '../../celular/voz.js';
-import { confirmaToque, esqueceToque } from '../../casca/confirma.js';
+import { confirmaToque } from '../../casca/confirma.js';
 import { desenha } from '../../casca/desenho.js';
 import { estado } from '../../casca/estado.js';
 import { TOQUE_SEM_QUERER } from '../../casca/toque-seguido.js';
@@ -99,9 +99,7 @@ function mudaSom() {
   desenha();
 }
 
-/** Fechar a folha também desarma o que ela pediu para confirmar. */
 function pergunta(ask) {
-  esqueceToque();
   estado.serie.ask = ask;
   desenha();
 }
@@ -109,7 +107,7 @@ function pergunta(ask) {
 function sai(botao) {
   if (!estado.serie) return;
   const { phase, reps } = estado.serie, perdeAlgo = reps.length > 0 || phase === 'done' || noCronometro();
-  if (!perdeAlgo || confirmaToque(botao, 'sai-da-serie', 'Sair sem anotar?')) saiSemAnotar();
+  if (!perdeAlgo || confirmaToque(botao, 'Sair sem anotar?')) saiSemAnotar();
 }
 
 function escreveNaSerie(muda) {
@@ -120,7 +118,6 @@ function escreveNaSerie(muda) {
 
 export const serie = {
   nome: 'serie',
-  kilo: true,
   desenha: desenhaSerie,
   folha: desenhaFolha,
   /** Cada fase entra com os seus movimentos. Mudar um número dentro dela não mexe em nada. */
@@ -173,7 +170,7 @@ export const serie = {
     'tira-bloco': tiraBloco,
     'poe-bloco': poeBloco,
     'anota-exercicio': semQuerer(anotaNoCaderno),
-    descarta(botao) { if (confirmaToque(botao, 'descarta', 'Toca de novo pra descartar')) saiSemAnotar(); },
+    descarta(botao) { if (confirmaToque(botao, 'Toca de novo pra descartar')) saiSemAnotar(); },
     'sai-da-serie': sai,
     som: mudaSom,
   },

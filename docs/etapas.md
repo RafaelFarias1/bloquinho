@@ -30,4 +30,5 @@ Calendário, Outra atividade, Jiu-jitsu, Histórico, Editar, Conta, Técnicas, E
 ## 4. Nome, ícone e limpeza
 - Kilo no título, no ícone, na tela de início e em todos os textos.
 - `README.md` novo e curto.
-- Sai tudo que era do caderno: animações de lápis e papel, letras antigas, `DESIGN.md`, `PRODUCT.md` e este arquivo.
+- As cores do `manifest.webmanifest`, que ainda são as da capa do caderno, mudam junto com o ícone.
+- Sai o que sobrou do caderno: `DESIGN.md`, `PRODUCT.md` e este arquivo.

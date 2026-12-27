@@ -53,10 +53,16 @@ export function mudaNumero(exercicio, campo, valor) {
   if (campo === 'goal') exercicio.goal = exercicio.reps - 1;
 }
 
-/** Troca de lugar com o exercício de cima. Diz se mudou alguma coisa. */
-export function sobeExercicio(treino, eid) {
-  const i = treino.exercises.findIndex((exercicio) => exercicio.id === eid);
-  if (i <= 0) return false;
-  [treino.exercises[i - 1], treino.exercises[i]] = [treino.exercises[i], treino.exercises[i - 1]];
+/** Quanto um toque no menos (-1) ou no mais (1) muda. O descanso curto dos blocos anda de 5 em 5 segundos. */
+export function passoDoNumero(exercicio, campo, sentido) {
+  if (campo === 'rest') return sentido * (exercicio.rest < 30 || (sentido < 0 && exercicio.rest === 30) ? 5 : 15);
+  return sentido * (campo === 'goal' && tecnicaDe(exercicio).mode === 'time' ? 5 : 1);
+}
+
+/** Troca de lugar com o vizinho: -1 é o de cima, e 1 o de baixo. Diz se mudou alguma coisa. */
+export function trocaDeLugar(treino, eid, sentido) {
+  const { exercises } = treino, i = exercises.findIndex((exercicio) => exercicio.id === eid), vizinho = i + sentido;
+  if (i < 0 || !exercises[vizinho]) return false;
+  [exercises[vizinho], exercises[i]] = [exercises[i], exercises[vizinho]];
   return true;
 }

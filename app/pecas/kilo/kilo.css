@@ -1,5 +1,6 @@
 /* O Kilo. --alto é a altura no desenho de 844: em celular baixo ele encolhe junto. */
 .kilo{display:block;flex:none;align-self:center;height:min(calc(var(--alto,183) * 1px),calc(var(--alto,183) / 844 * 100dvh));width:auto;overflow:visible}
+.kilo--ginga{--ritmo:2.4s}
 .kilo--cabeca{width:34px;height:44px}
 .kilo text{font-family:var(--letra-kilo)}
 
@@ -16,6 +17,12 @@
 .k-claro{fill:var(--texto)}
 .k-ferro{fill:var(--balao)}
 .k-anilha{fill:var(--botao)}
+.k-kimono{fill:var(--kimono)}
+.k-dobra,.k-ponta,.k-manga{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.k-dobra{stroke:var(--kimono-dobra);stroke-width:5}
+.k-faixa{fill:var(--faixa)}
+.k-ponta{stroke:var(--faixa);stroke-width:10}
+.k-manga{stroke:var(--kimono);stroke-width:22}
 .k-gota{fill:var(--kilo-suor)}
 .k-chao{fill:var(--kilo-sombra);opacity:.3}
 
@@ -51,4 +58,8 @@
 .k-vibra--d{animation-direction:alternate-reverse;transform-origin:186px 160px}
 .kilo--embala{--ritmo:4.2s}
 .kilo--embala .k-corpo{animation-name:embala}
+.kilo--ginga .k-corpo{animation:ginga 1.8s ease-in-out infinite both}
+.k-guarda{animation:guarda .9s ease-in-out infinite both}
+.k-guarda--e{transform-origin:54px 170px}
+.k-guarda--d{animation-delay:-.45s;transform-origin:186px 170px}
 .k-ombros{animation:ombros 4.2s ease-in-out infinite both;transform-origin:120px 168px}

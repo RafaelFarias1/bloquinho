@@ -75,6 +75,8 @@ async function envia(formulario) {
 export const entrar = {
   nome: 'entrar',
   desenha: desenhaEntrar,
+  /** Trocar entre Entrar e Criar conta não faz o Kilo cair de novo. */
+  momento: ({ entrada: { modo } }) => (modo === 'criar' ? 'entrar' : modo),
   aoTocar: {
     'modo-de-entrar'({ dataset }) {
       const { email, celular } = estado.entrada;
@@ -85,7 +87,7 @@ export const entrar = {
     'mostra-senha'(botao) {
       const campo = document.getElementById('aPass'), escondida = campo.type === 'password';
       campo.type = escondida ? 'text' : 'password';
-      botao.textContent = escondida ? 'esconder' : 'mostrar';
+      botao.textContent = escondida ? 'Esconder' : 'Mostrar';
       botao.setAttribute('aria-pressed', escondida);
     },
   },

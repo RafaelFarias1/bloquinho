@@ -1,13 +1,22 @@
 // A explicação de cada técnica.
 import { TECNICAS } from '../../nucleo/tecnicas.js';
-import { botaoGrande } from '../../pecas/botoes.js';
-import { folhaDoKilo } from '../../pecas/folha-do-kilo.js';
+import { balao } from '../../pecas/balao.js';
+import { botaoLiso } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
-import { APONTA_ESPIANDO } from '../../pecas/kilo/aponta.js';
+import { APONTA } from '../../pecas/kilo/aponta.js';
+import { topo } from '../../pecas/topo.js';
 
-const tecnica = (uma) => html`<div class="poco"><h3>${uma.nome}</h3><p>${uma.regra(uma)}</p></div>`;
+const PRIMEIRAS = 3;
+const tecnica = (uma) => html`<li class="cartao entra"><h2>${uma.nome}</h2><p>${uma.regra(uma)}</p></li>`;
 
-export const desenha = () => folhaDoKilo({
-  titulo: 'Eu te explico cada uma', fecha: 'fecha-folha', kilo: APONTA_ESPIANDO,
-  conteudo: html`${Object.values(TECNICAS).map(tecnica)}${botaoGrande('fecha-folha', 'Entendi')}`,
-});
+/** tela.de é a aba de onde a pessoa veio: hoje ou conta. */
+export function desenha({ tela }) {
+  const todas = Object.values(TECNICAS), aVista = tela.todas ? todas : todas.slice(0, PRIMEIRAS);
+  return html`<section class="tela tecnicas">
+    ${topo({ volta: 'aba', texto: tela.de === 'conta' ? 'Conta' : 'Hoje', dados: html` data-v="${tela.de}"` })}
+    <h1 class="sr">Técnicas</h1>
+    ${balao('Eu te explico cada uma.')}${APONTA}
+    <ol>${aVista.map(tecnica)}</ol>
+    ${tela.todas ? '' : botaoLiso('ver-todas-as-tecnicas', 'Ver as outras técnicas', { classe: ' entra' })}
+  </section>`;
+}

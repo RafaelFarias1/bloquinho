@@ -19,7 +19,4 @@
 .tela--fim .conquista{animation-delay:1.3s}
 .tela--fim .pilha{gap:14px}
 .motivo-contado{padding-block:14px;font-size:20px}
-.quanto{font-size:20px}
-.quanto--up{color:var(--sobe)}
-.feitas{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:20px;font-weight:600}
 .antes{margin-top:4px;font-size:18px}

@@ -20,6 +20,12 @@ export function diferenca(agora, antes) {
   return { volumeAgora, volumeAntes, parte: volumeAntes ? (volumeAgora - volumeAntes) / volumeAntes : 0 };
 }
 
+/** O peso mais alto que saiu do chão, ou null se foi sem peso. */
+export function pesoMaisAlto({ load, loads, reps }) {
+  const cargas = cargasDe({ loads })?.filter((_, i) => reps?.[i] > 0) ?? [load], maior = Math.max(0, ...cargas);
+  return maior || null;
+}
+
 /** A carga de um registro: "40", ou "40–45" quando mudou entre as séries. */
 export function textoDaCarga(registro) {
   const cargas = cargasDe(registro);

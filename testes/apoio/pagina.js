@@ -49,21 +49,27 @@ class Pagina {
   constructor() {
     this.camadas = Object.fromEntries(CAMADAS.map((id) => [id, this.#camada()]));
     this.escutas = {};
-    this.elementos = new Map();
     /** Onde fica na tela o que o app mede: o teste põe aqui, por seletor, quem responde o topo. */
     this.topos = {};
   }
 
+  /** Como no navegador, os elementos de uma camada são os mesmos até ela ser desenhada de novo. Os antigos saem da página. */
   #camada() {
-    const pagina = this, camada = new Elemento();
+    const camada = new Elemento(), acha = (id) => this.acha(id);
     let html = '';
+    camada.elementos = [];
     return Object.defineProperty(camada, 'innerHTML', {
       get: () => html,
       set(novo) {
         html = String(novo);
-        pagina.elementos.clear();
+        for (const antigo of camada.elementos) antigo.isConnected = false;
+        camada.elementos = etiquetas(html).map((atributos) => Object.assign(new Elemento(atributos, acha), { isConnected: true }));
       },
     });
+  }
+
+  get #elementos() {
+    return Object.values(this.camadas).flatMap(({ elementos }) => elementos);
   }
 
   get html() {
@@ -91,20 +97,14 @@ class Pagina {
   }
 
   acha(id) {
-    if (this.camadas[id]) return this.camadas[id];
-    if (!this.elementos.has(id)) {
-      const atributos = etiquetas(this.html).find((etiqueta) => etiqueta.id === id);
-      this.elementos.set(id, atributos ? new Elemento(atributos) : null);
-    }
-    return this.elementos.get(id);
+    return this.camadas[id] ?? this.#elementos.find(({ atributos }) => atributos.id === id) ?? null;
   }
 
   #procura(atributo, nome, dados, lugar) {
-    const iguais = etiquetas(this.html).filter((etiqueta) => etiqueta[atributo] === nome
-      && Object.entries(dados).every(([chave, valor]) => etiqueta[`data-${chave}`] === String(valor)));
-    const atributos = iguais.at(lugar);
-    if (!atributos) throw new Error(`Não tem ${atributo}="${nome}" ${JSON.stringify(dados)} na tela: ${this.texto.slice(0, 300)}`);
-    return (atributos.id && this.acha(atributos.id)) || new Elemento(atributos, (id) => this.acha(id));
+    const elemento = this.#elementos.filter(({ atributos }) => atributos[atributo] === nome
+      && Object.entries(dados).every(([chave, valor]) => atributos[`data-${chave}`] === String(valor))).at(lugar);
+    if (!elemento) throw new Error(`Não tem ${atributo}="${nome}" ${JSON.stringify(dados)} na tela: ${this.texto.slice(0, 300)}`);
+    return elemento;
   }
 
   avisa(evento, dados = {}) {

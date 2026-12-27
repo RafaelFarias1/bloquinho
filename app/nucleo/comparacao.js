@@ -42,3 +42,9 @@ export function resultadoDe(caderno, rodada) {
   const treino = treinoDe(caderno, rodada.wid), comparacao = treino ? comparaRodada(caderno, treino, rodada) : null;
   return comparacao && comparacao.parte != null ? direcao(comparacao.parte) : 'keep';
 }
+
+/** A cor do dia: a do último treino ou, se o dia só tem outras atividades, a delas. null se não tem nada. */
+export function resultadoDoDia(caderno, rodadas) {
+  const daVez = rodadas.filter((rodada) => !ehAvulsa(rodada)).at(-1) || rodadas.at(-1);
+  return daVez ? resultadoDe(caderno, daVez) : null;
+}

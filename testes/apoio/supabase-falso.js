@@ -105,6 +105,12 @@ export function criaSupabaseFalso(banco) {
         localStorage.removeItem(storageKey);
         escuta('SIGNED_OUT', null);
       };
+      /** A pessoa abriu o link do e-mail para criar uma senha nova. */
+      banco.abreLinkDaSenha = (email) => {
+        const { id } = banco.contas.find((conta) => conta.email === email), session = { user: { id, email } };
+        localStorage.setItem(storageKey, JSON.stringify(session));
+        escuta('PASSWORD_RECOVERY', session);
+      };
       const semRede = async () => (banco.semInternet ? { data: {}, error: { message: 'Failed to fetch' } } : null);
       return {
         from: (tabela) => new Pedido(banco, tabela),
