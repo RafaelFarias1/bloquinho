@@ -8,8 +8,14 @@ const EMAIL = 'ana@teste.app', banco = criaBanco();
 let pagina;
 const nomesGuardados = () => [...pagina.aparelho.dados.keys()].sort();
 
+/** Depois de anotar, o próximo exercício abre sozinho. Sem nada feito nele, a Lista sai direto. */
+async function saiDoExercicio() {
+  if (pagina.tem('sai-da-serie')) await pagina.toca('sai-da-serie');
+  if (pagina.tem('volta-para-hoje')) await pagina.toca('volta-para-hoje');
+}
+
 async function sai() {
-  if (pagina.tem('volta-ao-caderno')) await pagina.toca('volta-ao-caderno');
+  await saiDoExercicio();
   await pagina.toca('aba', { v: 'conta' });
   await pagina.toca('sai-da-conta');
   await pagina.toca('sai-da-conta');
@@ -39,7 +45,7 @@ test('cria a conta e ganha o treino de exemplo', async () => {
   await pagina.escreve('celular', '11987654321');
   await pagina.envia('entrar');
   assert.equal(pagina.aviso, 'Conta criada! O caderno é seu.');
-  assert.match(pagina.texto, /Nome ana .* Treino A exemplo/);
+  assert.match(pagina.texto, /Oi! Eu sou o Kilo\. .*Montar meu treino Ver o treino de exemplo/);
   assert.equal(banco.perfis[0].phone, '+5511987654321');
 });
 
@@ -48,7 +54,7 @@ test('o treino anotado sobe para a conta', async () => {
   await pagina.toca('comeca-treino');
   await pagina.escreve('carga', '20');
   await pagina.toca('so-anotar');
-  await pagina.toca('anota-exercicio');
+  await pagina.tocaComCalma('anota-exercicio');
   await pagina.passa(1000);
   assert.deepEqual(banco.linhas('exercise_logs', EMAIL).map(({ name, load, total }) => [name, load, total]), [['Supino inclinado com halteres', 20, 30]]);
 });
@@ -66,7 +72,7 @@ test('senha errada não entra, e a certa traz o treino de volta', async () => {
   await entra('123456');
   await pagina.toca('abre-treino');
   assert.match(pagina.texto, /1 de 5 feitos/);
-  assert.match(pagina.texto, /Supino inclinado com halteres Séries normais · agora: 20 kg · 30 reps sobe/);
+  assert.match(pagina.texto, /Supino inclinado com halteres Feito: 20 kg · 30 reps/);
   assert.equal(banco.linhas('exercise_logs', EMAIL).length, 1);
 });
 
@@ -74,9 +80,9 @@ test('sem internet o treino fica no aparelho e a Conta avisa', async () => {
   banco.semInternet = true;
   await pagina.toca('faz-exercicio', {}, 1);
   await pagina.toca('so-anotar');
-  await pagina.toca('anota-exercicio');
+  await pagina.tocaComCalma('anota-exercicio');
   await pagina.passa(1000);
-  await pagina.toca('volta-ao-caderno');
+  await saiDoExercicio();
   await pagina.toca('aba', { v: 'conta' });
   assert.match(pagina.texto, /Sem internet: \d alteraç\S+ esperando pra subir\. Tá tudo guardado no aparelho\./);
   banco.semInternet = false;
@@ -98,7 +104,7 @@ test('sair com um treino ainda sem subir envia antes de limpar o aparelho', asyn
   await pagina.toca('abre-treino');
   await pagina.toca('faz-exercicio', {}, 2);
   await pagina.toca('so-anotar');
-  await pagina.toca('anota-exercicio');
+  await pagina.tocaComCalma('anota-exercicio');
   assert.equal(banco.linhas('exercise_logs', EMAIL).length, 2, 'o terceiro ainda não subiu');
   let cadernoNaSubida = null;
   banco.antesDe = ({ tabela, acao }) => {
@@ -116,7 +122,7 @@ test('esconder o app sobe na hora o que falta', async () => {
   await pagina.toca('abre-treino');
   await pagina.toca('faz-exercicio', {}, 3);
   await pagina.toca('so-anotar');
-  await pagina.toca('anota-exercicio');
+  await pagina.tocaComCalma('anota-exercicio');
   assert.equal(banco.linhas('exercise_logs', EMAIL).length, 3, 'o quarto ainda não subiu');
   document.visibilityState = 'hidden';
   pagina.avisa('visibilitychange');
@@ -126,7 +132,7 @@ test('esconder o app sobe na hora o que falta', async () => {
 });
 
 test('sair sem internet não apaga nada da conta quando a internet volta', async () => {
-  await pagina.toca('volta-ao-caderno');
+  await saiDoExercicio();
   await pagina.toca('aba', { v: 'conta' });
   await pagina.toca('liga-aviso', { k: 'sound' });
   banco.semInternet = true;

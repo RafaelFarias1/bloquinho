@@ -45,7 +45,7 @@ test('ao guardar algo, também', async () => {
   cria('costas', 'Costas');
   await pagina.toca('aba', { v: 'conta' });
   await pagina.toca('tema', { v: 'dark' });
-  await pagina.toca('aba', { v: 'caderno' });
+  await pagina.toca('aba', { v: 'hoje' });
   assert.match(pagina.texto, /Costas/);
   assert.deepEqual(guardados(), ['Pernas', 'Peito', 'Costas']);
 });
@@ -67,7 +67,7 @@ test('o treino aberto na tela e apagado na outra aba fica apagado se ninguém me
   await pagina.passa(120e3);
   await voltaParaAAba();
   assert.match(pagina.texto, /Costas/, 'a tela não some da frente da pessoa');
-  await pagina.toca('volta-ao-caderno');
+  await pagina.toca('volta-para-hoje');
   assert.doesNotMatch(pagina.texto, /Costas/);
   assert.deepEqual(guardados(), ['Pernas', 'Peito', 'Ombro']);
 });
@@ -86,29 +86,32 @@ test('se a pessoa muda algo nele, ele volta inteiro no aparelho e na conta', asy
   assert.match(pagina.texto, /Peito novo .*Exercício de Peito/);
   assert.ok(guardados().includes('Peito novo'));
   assert.ok(banco.linhas('exercises', EMAIL).some(({ workout_id: treino }) => treino === 'peito'));
-  await pagina.toca('volta-ao-caderno');
+  await pagina.toca('volta-para-hoje');
 });
 
 test('a série no meio não se perde quando a outra aba apaga o treino: a novidade espera ela acabar', async () => {
   outra.volta();
   await pagina.toca('abre-treino', { w: 'ombro' });
   await pagina.toca('faz-exercicio');
-  await pagina.toca('comeca-serie');
+  await pagina.tocaComCalma('comeca-serie');
   outra.volta();
   outra.apagaTreino('ombro');
   cria('bracos', 'Braços');
   await outra.troca.sobe();
+  await pagina.toca('abre-mais');
   await pagina.toca('som');
+  await pagina.toca('fecha-pergunta');
   await pagina.passa(120e3);
   await voltaParaAAba();
   await pagina.passa(1000);
   assert.ok(pagina.tem('sai-da-serie'), 'continua na série');
   await pagina.toca('terminou');
   await pagina.passa(90e3);
+  await pagina.toca('abre-mais');
   await pagina.toca('encerra-serie');
-  await pagina.toca('anota-exercicio');
-  assert.match(pagina.texto, /Exercício de Ombro/, 'fazer o treino traz ele de volta');
-  await pagina.toca('volta-ao-caderno');
+  await pagina.tocaComCalma('anota-exercicio');
+  assert.match(pagina.texto, /Treino feito!/, 'fazer o treino traz ele de volta');
+  await pagina.toca('fecha-resultado');
   assert.match(pagina.texto, /Ombro/);
   assert.match(pagina.texto, /Braços/);
   await pagina.passa(1000);

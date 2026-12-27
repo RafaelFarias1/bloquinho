@@ -51,8 +51,7 @@ before(async () => {
 });
 
 test('abre conectado e volta para a série que estava no meio', () => {
-  assert.match(pagina.texto, /Peito, exercício 1 de 1 Supino · 42 kg/);
-  assert.match(pagina.texto, /série 2 \/3/);
+  assert.match(pagina.texto, /1 de 1 Mais Supino 42 kg 10 reps Série 2 de 3/);
 });
 
 test('só de abrir, nada sobe e nada se apaga na conta', () => {
@@ -61,21 +60,22 @@ test('só de abrir, nada sobe e nada se apaga na conta', () => {
 });
 
 test('termina a série que começou na versão antiga', async () => {
+  await pagina.toca('abre-mais');
   await pagina.toca('encerra-serie');
-  await pagina.toca('anota-exercicio');
+  await pagina.tocaComCalma('anota-exercicio');
   await pagina.passa(1000);
   assert.deepEqual(banco.linhas('exercise_logs', EMAIL).map(({ id, load, reps }) => [id === 'l1', load, reps]), [[true, 40, [10, 10, 10]], [false, 42, [10]]]);
 });
 
 test('os treinos antigos estão no calendário e no histórico', async () => {
-  await pagina.passa(1300);
-  assert.match(pagina.texto, /O que rolou hoje\?/, 'fez menos que da outra vez');
-  await pagina.toca('fecha-folha');
+  assert.match(pagina.texto, /menos que no treino de 22\/10/, 'fez menos que da outra vez');
+  await pagina.toca('fecha-resultado');
+  await pagina.toca('abre-treino');
   await pagina.toca('historico');
   assert.match(pagina.texto, /2 registros/);
   assert.match(pagina.texto, /22\/10 40 10·10·10 = 30/);
   await pagina.toca('abre-treino');
-  await pagina.toca('volta-ao-caderno');
+  await pagina.toca('volta-para-hoje');
   await pagina.toca('calendario', { d: '2026-10-22' });
   assert.match(pagina.texto, /Quinta-feira, 22 de outubro Peito/);
 });

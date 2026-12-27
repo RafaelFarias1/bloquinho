@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { TECNICAS, blocoDoMeio, configuracao, minimoDeReps, resumoDaTecnica, tecnicaDe, unidadeDe } from '../../app/nucleo/tecnicas.js';
+import { TECNICAS, blocoDoMeio, configuracao, minimoDeReps, resumoCurto, tecnicaDe, unidadeDe } from '../../app/nucleo/tecnicas.js';
 import { exercicio } from '../apoio/caderno.js';
 
 test('as cinco técnicas, com os números de cada uma', () => {
@@ -24,7 +24,7 @@ test('faixa de reps: de 5 a 9', () => {
   const cfg = configuracao(exercicio('normal', { goal: 5, reps: 9 }));
   assert.equal(cfg.repsMin, 5);
   assert.equal(minimoDeReps(cfg), 5);
-  assert.equal(resumoDaTecnica(cfg), '3 séries × 5 a 9 reps · 1 min 30 s de descanso');
+  assert.equal(resumoCurto(cfg), '3 × 5 a 9');
   assert.match(TECNICAS.normal.regra(cfg), /de 5 a 9 reps.*Ficou abaixo de 5\? Baixa\./);
 });
 
@@ -34,15 +34,15 @@ test('sem faixa, ou com o mínimo no lugar errado, as reps são fixas', () => {
 });
 
 test('o resumo de cada jeito', () => {
-  const resumo = (tech) => resumoDaTecnica(configuracao(exercicio(tech)));
-  assert.equal(resumo('muscle'), '6 blocos × 4 reps · 10 s de descanso');
-  assert.equal(resumo('restpause'), '3 blocos até a falha · 15 s de descanso · meta de 20 reps');
-  assert.equal(resumo('time'), 'meta de 20 min');
+  const resumo = (tech) => resumoCurto(configuracao(exercicio(tech)));
+  assert.equal(resumo('muscle'), '6 × 4');
+  assert.equal(resumo('restpause'), '3 blocos');
+  assert.equal(resumo('time'), '20 min');
 });
 
 test('série é feminina e bloco é masculino', () => {
-  assert.equal(unidadeDe(configuracao(exercicio())).proximo, 'próxima');
-  assert.equal(unidadeDe(configuracao(exercicio('muscle'))).proximo, 'próximo');
+  assert.equal(unidadeDe(configuracao(exercicio())).unico, 'Série única. Vai!');
+  assert.equal(unidadeDe(configuracao(exercicio('muscle'))).unico, 'Bloco único. Vai!');
 });
 
 test('a zona da falha começa no bloco do meio', () => {

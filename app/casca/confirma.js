@@ -1,5 +1,5 @@
 // Pede um segundo toque antes de apagar ou sair.
-import { desenha } from './desenho.js';
+import { desenha, desenhaFolha } from './desenho.js';
 
 const ESPERA = 3500;
 let armado = null, desde = 0, relogio = null;
@@ -19,6 +19,7 @@ export function confirmaToque(botao, oque, pergunta) {
     if (armado !== oque) return;
     armado = null;
     desenha();
+    desenhaFolha(true); // o botão pode estar numa folha de baixo
   }, ESPERA);
   return false;
 }

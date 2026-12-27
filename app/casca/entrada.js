@@ -7,7 +7,7 @@ import { daRodadaAosAntigos } from '../nucleo/fechamento.js';
 import { soltaTelaAcesa } from '../celular/tela-acesa.js';
 import { mostraAviso } from '../pecas/aviso.js';
 import { situacaoDaTroca } from '../pecas/troca.js';
-import { desenha, desenhaSemAtropelar, escrevendo, esperaParaReceber, mostraNovidades } from './desenho.js';
+import { desenha, desenhaSemAtropelar, escrevendo, esperaParaReceber, mostraNovidades, quandoDesenhou } from './desenho.js';
 import { entradaEmBranco, estado } from './estado.js';
 import { vaiPara } from './navegacao.js';
 
@@ -31,14 +31,15 @@ function mostraTroca(situacao) {
 
 export async function entraNoCaderno({ id, email }) {
   if (caderno.pessoa?.id === id) {
-    if (estado.tela.nome === 'entrar') vaiPara({ nome: 'caderno' });
+    if (estado.tela.nome === 'entrar') vaiPara({ nome: 'hoje' });
     return;
   }
   abreCaderno({ id, email: email || '' });
   troca.comeca(id, caderno, mostraTroca);
   estado.serie = leRascunho();
   serieEsperando = !estado.serie;
-  estado.tela = estado.serie ? { nome: 'serie', wid: estado.serie.wid } : { nome: 'caderno' };
+  estado.tela = estado.serie ? { nome: 'serie', wid: estado.serie.wid } : { nome: 'hoje' };
+  estado.chegada = 'buscando';
   desenha();
   aoEntrar();
   await buscaDaConta(true);
@@ -51,8 +52,13 @@ async function buscaDaConta(primeira) {
   try {
     const { ok, mudou, contaVazia } = await troca.busca(primeira ? undefined : esperaParaReceber);
     if (caderno.pessoa !== pessoa) return;
-    if (ok) juntaComOAparelho(mudou, primeira, contaVazia);
-    else if (primeira && !caderno.workouts.length && !caderno.logs.length) mostraAviso('Sem internet: seus treinos aparecem quando conectar.');
+    const vazio = !caderno.workouts.length && !caderno.logs.length, esperava = vazio && estado.chegada !== 'pronta';
+    if (ok || primeira) estado.chegada = ok ? 'pronta' : 'sem-internet';
+    if (ok) juntaComOAparelho(mudou || esperava, primeira, contaVazia);
+    else if (primeira && vazio) {
+      desenhaSemAtropelar();
+      mostraAviso('Sem internet: seus treinos aparecem quando conectar.');
+    }
   } finally {
     if (buscando === pessoa) buscando = null;
   }
@@ -141,6 +147,7 @@ export function mudouDeVista() {
     troca.sobe(0);
     return;
   }
+  if (Date.now() - quandoDesenhou() > UM_MINUTO && estado.tela.nome === 'hoje' && !estado.folha) desenhaSemAtropelar(); // o dia pode ter virado
   mostraNovidades();
   if (troca.desdeAUltimaBusca() > UM_MINUTO) buscaDaConta(false);
 }

@@ -1,0 +1,30 @@
+/* Hoje, Primeiro dia e Treino feito. */
+.marca{display:flex;align-items:center;gap:9px;font-size:26px}
+.topo-semana{font-size:19px;font-weight:600;text-align:right}
+.semana{display:flex;justify-content:space-between}
+.dia{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;font-size:17px;font-weight:600}
+.dia>span{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:36px;height:36px;border-radius:50%;background:var(--cartao);font-size:18px}
+.dia.is-feito>span{background:var(--feito);color:var(--kilo-tinta)}
+.dia.is-hoje>span{border:3px solid var(--botao)}
+.dia:nth-child(3) .carimba{animation-delay:.54s}
+.dia:nth-child(4) .carimba{animation-delay:.66s}
+.dia:nth-child(5) .carimba{animation-delay:.78s}
+.dia:nth-child(6) .carimba{animation-delay:.9s}
+.dia:nth-child(7) .carimba{animation-delay:1.02s}
+.destaque{cursor:pointer;padding-bottom:18px}
+.destaque h2{font-size:42px;line-height:1}
+.destaque .segue{margin:6px 0 14px}
+.outros{display:flex;flex-wrap:wrap;gap:10px}
+.outros>*{flex:1 1 auto}
+.fim-da-tela{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.fim-da-tela>*{flex:1 1 auto}
+.primeiro-dia .kilo,.espera .kilo{--alto:233}
+.primeiro-dia h1{font-size:34px;line-height:1.08;text-align:center}
+.primeiro-dia ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.primeiro-dia li{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 16px;font-size:21px;font-weight:600;line-height:1.15}
+.primeiro-dia li b{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--feito);color:var(--kilo-tinta);font-size:24px}
+.espera{justify-content:center}
+.feito-nome{font-size:30px;line-height:1.1}
+.feito-quanto{font-size:38px}
+.feito-quanto--up{color:var(--sobe)}
+.proximo h2{margin-bottom:8px;font-size:20px;font-weight:600}

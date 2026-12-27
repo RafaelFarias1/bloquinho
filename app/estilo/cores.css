@@ -1,5 +1,5 @@
 /* Toda cor do app sai daqui, clara e escura. No resto do estilo, use o nome: var(--pen).
-   O mundo é uma caderneta: capa de papelão, formulário impresso, caneta azul e carimbo violeta. */
+   As telas do treino já são do Kilo. As outras ainda são uma caderneta: capa de papelão, formulário impresso, caneta azul e carimbo violeta. */
 :root{
   color-scheme:light;
   /* cor: a caderneta */
@@ -17,8 +17,6 @@
   --ok:#1e7f49;         /* carimbo verde */
   --red:#cf3528;        /* caneta vermelha: correção e perigo */
   --orange:#b0560f;     /* carimbo laranja */
-  --postit:#ffe36e; --fold:#e5c43f; --on-postit:#2b2510;
-  --star:#f4b81e;       /* estrelinha dourada */
   --crumb:#cdb8bf;      /* farelo de borracha */
   --shade:rgba(18,30,68,.2);
   --desk:#cdd3c6;       /* mesa onde a caderneta fica (só em tela larga) */
@@ -42,11 +40,7 @@
   --sh-cover-band:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -10px 14px -10px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.18);
   --sh-cover-wear:inset 0 0 70px rgba(0,0,0,.32);
   --sh-emboss:0 1px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(0,0,0,.25);
-  --sh-tabbar:0 -1px 0 rgba(0,0,0,.22),0 -12px 18px -14px rgba(10,18,40,.6);
-  --sh-tab-open:0 4px 7px -4px rgba(0,0,0,.4);
   --sh-tab-hang:0 4px 6px -5px var(--shade);
-  --sh-postit:drop-shadow(0 10px 8px rgba(18,30,68,.2));
-  --sh-peel:drop-shadow(0 18px 14px rgba(18,30,68,.24));
   --sh-eraser:drop-shadow(1px 2px 0 rgba(0,0,0,.25));
   --spine-shade:linear-gradient(90deg,rgba(18,30,68,.2),rgba(18,30,68,.05) 60%,transparent);
   --spine-crease:rgba(18,30,68,.08);
@@ -56,30 +50,44 @@
   --sh-stack:2px 2px 0 -1px color-mix(in srgb,var(--paper) 95%,var(--cover-deep)),2px 2px 0 0 var(--rule),4px 4px 0 -1px color-mix(in srgb,var(--paper) 91%,var(--cover-deep)),4px 4px 0 0 var(--rule),6px 5px 0 -1px color-mix(in srgb,var(--paper) 87%,var(--cover-deep)),6px 5px 0 0 color-mix(in srgb,var(--rule) 80%,var(--cover-deep));
 }
 
+/* O Kilo: as cores que não mudam do claro para o escuro */
+:root{
+  --kilo:#ff8b42; --kilo-escuro:#d9641c; --kilo-bochecha:#ffb27f; --kilo-tinta:#10231f; --kilo-luz:#ffffff; --kilo-suor:#7db8ff; --kilo-sombra:#000000;
+  --botao:#ffd35c; --no-botao:#10231f; --pulso:rgba(255,211,92,.75); --por-tras:rgba(0,0,0,.45);
+  --fundo:#d3efdf; --cartao:#ffffff; --texto:#10231f; --balao:#10312d; --no-balao:#fff4de; --botao-sombra:#d09c12;
+  --feito:#5fd08a; --sobe:#0b6b3b; --trilho:#a5d3ba; --festa:#10231f;
+}
+
 /* tema escolhido na aba Conta: data-theme no html (ou num pedaço da página, como as miniaturas do tema) */
 [data-theme="light"]{
   color-scheme:light;
+  --fundo:#d3efdf; --cartao:#ffffff; --texto:#10231f; --balao:#10312d; --no-balao:#fff4de; --botao-sombra:#d09c12;
+  --feito:#5fd08a; --sobe:#0b6b3b; --trilho:#a5d3ba; --festa:#10231f;
   --cover:#1f3c88; --cover-deep:#172e6c; --on-cover:#eef2fb;
   --paper:#f2f4ec; --paper-2:#e6eadd; --print:#283044; --print-2:#59647c; --rule:#b0bcd3; --rule-2:#d2d9e5;
   --pen:#2348c4; --stamp:#6b3fa6; --ok:#1e7f49; --red:#cf3528; --orange:#b0560f;
-  --postit:#ffe36e; --fold:#e5c43f; --on-postit:#2b2510; --star:#f4b81e; --crumb:#cdb8bf; --shade:rgba(18,30,68,.2); --desk:#cdd3c6; --staple-a:1; --go:#1f3c88;
+  --crumb:#cdb8bf; --shade:rgba(18,30,68,.2); --desk:#cdd3c6; --staple-a:1; --go:#1f3c88;
   --up:var(--ok); --keep:var(--stamp); --down:var(--orange); --free:var(--pen);
 }
 /* modo escuro: a mesma caderneta de capa marinho, página grafite e tinta clara */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
+    --fundo:#10312d; --cartao:#1a4640; --texto:#fff4de; --balao:#fff4de; --no-balao:#10231f; --botao-sombra:#c99a1e;
+    --feito:#8fe3a4; --sobe:#8fe3a4; --trilho:#2c655c; --festa:#ffd35c;
     --cover:#101b3b; --cover-deep:#0a1229; --on-cover:#dfe6f7;
     --paper:#1a2030; --paper-2:#232b3e; --print:#dfe4ef; --print-2:#a1abc2; --rule:#3d4a67; --rule-2:#2d3751;
     --pen:#93acff; --stamp:#bd9cf5; --ok:#68d69a; --red:#ff8475; --orange:#f3a660;
-    --postit:#e9d25e; --fold:#b49b34; --on-postit:#221d08; --star:#f2c64f; --crumb:#6f6474; --shade:rgba(0,0,0,.5); --desk:#070a12; --staple-a:.55; --go:#2b4db0;
+    --crumb:#6f6474; --shade:rgba(0,0,0,.5); --desk:#070a12; --staple-a:.55; --go:#2b4db0;
   }
 }
 [data-theme="dark"]{
   color-scheme:dark;
+  --fundo:#10312d; --cartao:#1a4640; --texto:#fff4de; --balao:#fff4de; --no-balao:#10231f; --botao-sombra:#c99a1e;
+  --feito:#8fe3a4; --sobe:#8fe3a4; --trilho:#2c655c; --festa:#ffd35c;
   --cover:#101b3b; --cover-deep:#0a1229; --on-cover:#dfe6f7;
   --paper:#1a2030; --paper-2:#232b3e; --print:#dfe4ef; --print-2:#a1abc2; --rule:#3d4a67; --rule-2:#2d3751;
   --pen:#93acff; --stamp:#bd9cf5; --ok:#68d69a; --red:#ff8475; --orange:#f3a660;
-  --postit:#e9d25e; --fold:#b49b34; --on-postit:#221d08; --star:#f2c64f; --crumb:#6f6474; --shade:rgba(0,0,0,.5); --desk:#070a12; --staple-a:.55; --go:#2b4db0;
+  --crumb:#6f6474; --shade:rgba(0,0,0,.5); --desk:#070a12; --staple-a:.55; --go:#2b4db0;
   --up:var(--ok); --keep:var(--stamp); --down:var(--orange); --free:var(--pen);
 }

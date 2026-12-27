@@ -7,6 +7,12 @@ export const exercicioDe = (caderno, wid, eid) => treinoDe(caderno, wid)?.exerci
 export const registrosDoExercicio = (caderno, eid) => caderno.logs.filter((registro) => registro.eid === eid);
 export const ultimoRegistro = (caderno, eid) => registrosDoExercicio(caderno, eid).at(-1);
 
+/** "Treino C · Pernas" vira { titulo: 'Pernas', rotulo: 'Treino C' }. Os outros nomes ficam inteiros no título. */
+export function nomeEmPartes({ name }) {
+  const [, rotulo, titulo] = /^(treino \S+)\s+[·:–-]\s+(.+)$/i.exec(name.trim()) || [];
+  return titulo ? { titulo, rotulo } : { titulo: name.trim() || 'Treino sem nome', rotulo: '' };
+}
+
 const numerosDaTecnica = (tech) => {
   const { blocks, reps, rest, goal } = TECNICAS[tech];
   return { blocks, reps: reps || 4, rest, goal };

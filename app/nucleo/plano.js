@@ -42,3 +42,6 @@ export function planoDeHoje(caderno, exercicio) {
   }
   return { carga: ultimo.load, ...repete(cfg, ultimo, quando, comCarga) };
 }
+
+/** Só para e prepara na primeira vez do exercício, para escolher a carga, e no cardio. */
+export const precisaPreparar = (caderno, exercicio) => configuracao(exercicio).mode === 'time' || !planoDeHoje(caderno, exercicio).hoje;

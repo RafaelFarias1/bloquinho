@@ -7,5 +7,4 @@
 .compare-t td{white-space:normal;word-break:keep-all;font:400 calc(var(--fs-sm) * var(--hand-k))/1.05 var(--font-hand);color:var(--pen)}
 .compare-t td:has(.delta),.compare-t td:has(.del),.compare-t td .t-muted{font:600 var(--fs-sm)/1 var(--font-print);white-space:nowrap}
 .compare-t th:last-child,.compare-t td:last-child{text-align:right}
-.compare-t .kr span{display:block;white-space:nowrap}
 .compare-t tbody tr:last-child>*{border-bottom:0}

@@ -60,14 +60,13 @@ export const textoDasReps = (cfg) => (cfg.repsMin ? `${cfg.repsMin} a ${cfg.reps
 /** Abaixo destas reps a série conta como falha. */
 export const minimoDeReps = (cfg) => (cfg.mode === 'sets' && cfg.repsMin ? cfg.repsMin : cfg.reps);
 
-export function resumoDaTecnica(cfg) {
-  if (cfg.mode === 'time') return `meta de ${cfg.goal} min`;
-  const descanso = `${tempoDeDescanso(cfg.rest)} de descanso`;
-  if (cfg.mode === 'count') return `${cfg.blocks} blocos até a falha · ${descanso} · meta de ${cfg.goal} reps`;
-  return `${cfg.blocks} ${cfg.mode === 'sets' ? 'séries' : 'blocos'} × ${textoDasReps(cfg)} reps · ${descanso}`;
+/** Cabe numa linha pequena: "4 × 8", "3 × 5 a 9", "3 blocos" ou "20 min". */
+export function resumoCurto(cfg) {
+  if (cfg.mode === 'time') return `${cfg.goal} min`;
+  return cfg.mode === 'count' ? `${cfg.blocks} blocos` : `${cfg.blocks} × ${textoDasReps(cfg)}`;
 }
 
 /** Bloco é masculino, série é feminina: as frases mudam junto. */
-const BLOCO = { um: 'bloco', varios: 'blocos', letra: 'B', proximo: 'próximo', ultimo: 'o último', fim: 'Fim da série!', fimFalado: 'Fim da série.', unico: 'Bloco único. Vai!' };
-const SERIE = { um: 'série', varios: 'séries', letra: 'S', proximo: 'próxima', ultimo: 'a última', fim: 'Fim do exercício!', fimFalado: 'Fim do exercício.', unico: 'Série única. Vai!' };
+const BLOCO = { um: 'bloco', fimFalado: 'Fim da série.', unico: 'Bloco único. Vai!' };
+const SERIE = { um: 'série', fimFalado: 'Fim do exercício.', unico: 'Série única. Vai!' };
 export const unidadeDe = (cfg) => (cfg.mode === 'sets' ? SERIE : BLOCO);

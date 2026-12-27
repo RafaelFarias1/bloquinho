@@ -60,19 +60,6 @@ export function desenhaQuadro(quadro, { espera = 0, duracao = 750 } = {}) {
   requestAnimationFrame(passo);
 }
 
-/** Cada linha aparece como se fosse escrita, uma depois da outra. */
-export function escreveLinhas(linhas) {
-  if (menosMovimento()) return;
-  linhas.forEach((linha, i) => {
-    linha.style.animationDelay = `${i * 110}ms`;
-    linha.classList.add('write-in');
-    linha.addEventListener('animationend', () => {
-      linha.classList.remove('write-in');
-      linha.style.animationDelay = '';
-    }, { once: true });
-  });
-}
-
 /** O traço embaixo do campo se risca. */
 export function riscaCampo(campo) {
   if (!campo || menosMovimento()) return;

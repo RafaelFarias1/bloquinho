@@ -104,6 +104,12 @@ class Pagina {
     await this.passa(1);
   }
 
+  /** Os botões grandes não ouvem dois toques seguidos: espera meio segundo e toca. */
+  async tocaComCalma(acao, dados = {}) {
+    await this.passa(500);
+    await this.toca(acao, dados);
+  }
+
   async escreve(campo, valor, lugar = 0) {
     const target = this.#procura('data-in', campo, {}, lugar);
     target.value = valor;

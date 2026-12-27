@@ -1,0 +1,53 @@
+/* A página das telas do Kilo: fundo liso, sem folha, lombada nem capa. */
+html[data-kilo],html[data-kilo] body{background:var(--fundo)}
+html[data-kilo] :is(.spine,.stack){display:none}
+html[data-kilo] .sheet{max-width:480px;margin:0 auto;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:22px 22px 28px;border-radius:0;background:none;box-shadow:none}
+html[data-kilo] body[data-tabs] .sheet{padding-bottom:calc(var(--tabbar-h) + 28px)}
+html[data-kilo] :focus-visible{outline:4px solid var(--texto);outline-offset:3px}
+
+.tela{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0;color:var(--texto);font:500 18px/1.25 var(--letra-kilo)}
+.tela :is(h1,h2,h3){font-weight:700;overflow-wrap:anywhere}
+.tela .ic,.folha .ic{width:1.1em;height:1.1em;flex:none}
+/* o que vem daqui para baixo encosta no pé da tela */
+.empurra{margin-top:auto}
+.pilha{display:flex;flex-direction:column;gap:18px}
+.lado-a-lado{display:flex;gap:10px}
+.lado-a-lado>*{flex:1}
+
+/* os cartões sobem um depois do outro */
+.entra{animation:sobe .42s cubic-bezier(.2,.9,.3,1.25) both}
+.tela>.entra:nth-child(2){animation-delay:.045s}
+.tela>.entra:nth-child(3){animation-delay:.09s}
+.tela>.entra:nth-child(4){animation-delay:.135s}
+.tela>.entra:nth-child(5){animation-delay:.18s}
+.tela>.entra:nth-child(6){animation-delay:.225s}
+.tela>.entra:nth-child(n+7){animation-delay:.27s}
+.tela ol>.entra:nth-child(2){animation-delay:.045s}
+.tela ol>.entra:nth-child(3){animation-delay:.09s}
+.tela ol>.entra:nth-child(n+4){animation-delay:.135s}
+.pilha>.entra{animation-delay:.18s}
+
+.topo{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.topo-meio{font-size:20px;font-weight:600}
+
+.cartao{box-sizing:border-box;padding:18px 20px;border-radius:28px;background:var(--cartao)}
+.linha{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.linha>:first-child{min-width:0;overflow-wrap:anywhere}
+.linha>:last-child{white-space:nowrap}
+.segue{display:flex;align-items:center;gap:4px;min-height:44px;font-size:20px;font-weight:600;text-align:left}
+.etiqueta{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:12px;background:var(--feito);color:var(--kilo-tinta);font-size:17px;font-weight:600;line-height:1.2;vertical-align:middle}
+.pergunta{font-size:25px;font-weight:600;line-height:1.15;text-align:center}
+.dica{font-size:19px;font-weight:500}
+
+/* o peso novo: a seta se risca e o número carimba */
+.seta path{stroke-dasharray:1;animation:risca .3s ease-out .5s both}
+.seta path + path{animation-delay:.7s}
+.conquista{display:inline-block;color:var(--sobe);animation:conquista .42s .95s cubic-bezier(.3,.9,.4,1) both}
+.carimba{display:flex;animation:carimba .36s cubic-bezier(.3,.9,.4,1) .42s both}
+
+/* o recado curto fica no alto, longe dos botões */
+html[data-kilo] .toast{top:calc(80px + env(safe-area-inset-top,0px));bottom:auto;padding:12px 20px;border:0;border-radius:24px;background:var(--balao);color:var(--no-balao);font:600 19px/1.2 var(--letra-kilo);box-shadow:none;transform:translate(-50%,-12px)}
+html[data-kilo] .toast.show{transform:translate(-50%,0)}
+
+/* redesenhada sem mudar de assunto, a tela não entra de novo */
+[data-parada] :is(.entra,.balao,.folha,.k-cai,.k-espia,.k-joia,.carimba,.conquista,.seta path,.fundo-da-folha){animation:none}

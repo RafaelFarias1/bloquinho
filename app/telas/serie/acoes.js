@@ -1,94 +1,78 @@
 import { liberaAvisos } from '../../celular/avisos.js';
-import { seguraTelaAcesa } from '../../celular/tela-acesa.js';
 import { calaVoz } from '../../celular/voz.js';
-import { apagaComBorracha } from '../../casca/apaga.js';
-import { confirmaToque } from '../../casca/confirma.js';
-import { desenha, desenhaNoMesmoCampo } from '../../casca/desenho.js';
+import { confirmaToque, esqueceToque } from '../../casca/confirma.js';
+import { desenha } from '../../casca/desenho.js';
 import { estado } from '../../casca/estado.js';
 import { mudaAjustes } from '../../dados/caderno.js';
 import { apagaRascunho, guardaRascunho } from '../../dados/rascunho.js';
+import { fechaRodadasParadas } from '../../dados/rodadas.js';
 import { leNumero, limita } from '../../nucleo/numeros.js';
 import { repsProvaveis } from '../../nucleo/registro.js';
-import { unidadeDe } from '../../nucleo/tecnicas.js';
+import { proximoExercicio, rodadaAberta } from '../../nucleo/rodadas.js';
 import { treinoDe, ultimoRegistro } from '../../nucleo/treinos.js';
 import {
-  abreSerie, acabaDescanso, avisaDaSerie, comecaDescanso, configuracaoDaVez, exercicioDaVez, guardaEDesenha, ligaRelogio, marcaBloco,
-  mudaFase, noCronometro, paraRelogio, saiSemAnotar, termina,
+  abreSerie, acabaDescanso, comecaDescanso, comecaSerie, configuracaoDaVez, exercicioDaVez, guardaEDesenha, ligaRelogio, marcaBloco,
+  mudaFase, noCronometro, paraRelogio, preparaContagem, saiSemAnotar, termina,
 } from './andamento.js';
 import { anotaNoCaderno } from './anota.js';
-import { descolaPostIt } from './post-it.js';
-import { desenha as desenhaSerie, folhaDaFalha } from './tela.js';
+import { desenha as desenhaSerie, desenhaFolha } from './tela.js';
 
 const TOQUE_SEM_QUERER = 400;
 
-/** Dois toques seguidos no post-it valem um. */
-const podeTerminar = () => estado.serie?.phase === 'work' && !estado.ocupado && Date.now() - estado.serie.phaseAt >= TOQUE_SEM_QUERER;
+/** O botão grande fica no mesmo lugar de uma fase para a outra: dois toques seguidos valem um. */
+const semQuerer = (acao) => (elemento) => {
+  if (estado.serie && Date.now() - estado.serie.phaseAt >= TOQUE_SEM_QUERER) acao(elemento);
+};
 
 const repsDoBloco = (cfg, i) => (cfg.mode === 'count' ? repsProvaveis(ultimoRegistro(estado.caderno, estado.serie.eid), estado.serie.reps, i) : cfg.reps);
 
-/** Zera a contagem e pega a carga que está escrita no campo. */
-function preparaSerie(cfg) {
-  const { serie } = estado, campo = document.getElementById('loadIn');
-  if (campo) serie.load = leNumero(campo.value);
-  serie.reps = [];
-  serie.loads = cfg.mode === 'sets' ? [] : undefined;
+function comecaTreino({ dataset }) {
+  fechaRodadasParadas();
+  const treino = treinoDe(estado.caderno, dataset.w), proximo = treino && proximoExercicio(estado.caderno, treino, rodadaAberta(estado.caderno, treino.id));
+  if (proximo) abreSerie(treino.id, proximo.id);
 }
 
-function comeca() {
-  const cfg = configuracaoDaVez();
-  preparaSerie(cfg);
-  liberaAvisos();
-  seguraTelaAcesa();
-  estado.serie.goalHit = false;
-  mudaFase('work');
-  estado.serie.slap = true;
-  if (cfg.mode === 'time') avisaDaSerie('cronometro');
-  else avisaDaSerie('comeca', { n: 1, ultimo: cfg.blocks === 1, unidade: unidadeDe(cfg) });
-  guardaEDesenha();
-  window.scrollTo(0, 0);
-}
-
-/** Anotar sem cronometrar: já abre a conferência com o plano preenchido. */
+/** Anotar sem cronometrar: o que já foi feito fica, e o que falta vem com as reps do plano e a carga da vez. */
 function soAnota() {
   const cfg = configuracaoDaVez();
-  preparaSerie(cfg);
+  if (estado.serie.phase === 'ready') preparaContagem(cfg);
   if (cfg.mode === 'time') Object.assign(estado.serie, { minutes: cfg.goal, km: null });
-  else for (let i = 0; i < cfg.blocks; i++) marcaBloco(repsDoBloco(cfg, i));
+  else for (let i = estado.serie.reps.length; i < cfg.blocks; i++) marcaBloco(repsDoBloco(cfg, i));
   termina(true);
 }
 
-function terminaBloco(postIt) {
-  if (!podeTerminar()) return;
-  const cfg = configuracaoDaVez(), i = estado.serie.reps.length;
-  liberaAvisos();
-  descolaPostIt(postIt);
-  marcaBloco(repsDoBloco(cfg, i));
-  if (i === cfg.blocks - 1) termina();
+/** A série acabou com estas reps. Falhar num bloco acaba o exercício. Nas séries normais, ainda tem as próximas. */
+function acabaBloco(cfg, reps, falhou = false) {
+  marcaBloco(reps);
+  if (estado.serie.reps.length >= cfg.blocks || (falhou && cfg.mode !== 'sets')) termina();
   else comecaDescanso();
+}
+
+function terminaBloco() {
+  if (estado.serie.phase !== 'work') return;
+  const cfg = configuracaoDaVez();
+  liberaAvisos();
+  acabaBloco(cfg, repsDoBloco(cfg, estado.serie.reps.length));
 }
 
 function desfaz() {
   const { serie } = estado;
   if (!serie?.reps.length) return;
   paraRelogio();
-  const quadrinho = document.querySelectorAll('.blocks .cell')[serie.reps.length - 1];
-  apagaComBorracha(quadrinho?.querySelector('.t, .cell-v'), { duracao: 480 }, () => {
-    serie.reps.pop();
-    if (serie.loads?.length) serie.load = serie.loads.pop();
-    mudaFase('work');
-    serie.slap = true;
-    guardaEDesenha();
-  });
+  serie.reps.pop();
+  if (serie.loads?.length) serie.load = serie.loads.pop();
+  serie.ask = null;
+  mudaFase('work');
+  guardaEDesenha();
 }
 
-function tiraBloco(botao) {
+function tiraBloco() {
   const { serie } = estado;
   if (serie.reps.length <= 1) return;
-  apagaComBorracha(botao.closest('.rrow'), { duracao: 480, fecha: true }, () => {
-    serie.reps.pop();
-    serie.loads?.pop();
-    guardaEDesenha();
-  });
+  serie.reps.pop();
+  serie.loads?.pop();
+  serie.ask = null;
+  guardaEDesenha();
 }
 
 function poeBloco() {
@@ -99,10 +83,12 @@ function poeBloco() {
   guardaEDesenha();
 }
 
+/** Com i, corrige a carga de uma série feita. Sem i, muda a da vez. */
 function mudaCarga({ dataset }) {
-  const { serie } = estado, campo = document.getElementById('loadIn');
-  const atual = leNumero(campo ? campo.value : serie.load) ?? 0;
-  serie.load = Math.max(0, Math.round((atual + parseFloat(dataset.d)) * 10) / 10);
+  const { serie } = estado, { i, d } = dataset, atual = (i == null ? serie.load : serie.loads[i]) ?? 0;
+  const nova = Math.max(0, Math.round((atual + parseFloat(d)) * 10) / 10);
+  if (i == null) serie.load = nova;
+  else serie.loads[i] = nova;
   guardaEDesenha();
 }
 
@@ -114,9 +100,17 @@ function mudaSom() {
   desenha();
 }
 
-function mudaPergunta(ask) {
+/** Fechar a folha também desarma o que ela pediu para confirmar. */
+function pergunta(ask) {
+  esqueceToque();
   estado.serie.ask = ask;
   desenha();
+}
+
+function sai(botao) {
+  if (!estado.serie) return;
+  const { phase, reps } = estado.serie, perdeAlgo = reps.length > 0 || phase === 'done' || noCronometro();
+  if (!perdeAlgo || confirmaToque(botao, 'sai-da-serie', 'Sair sem anotar?')) saiSemAnotar();
 }
 
 function escreveNaSerie(muda) {
@@ -127,8 +121,11 @@ function escreveNaSerie(muda) {
 
 export const serie = {
   nome: 'serie',
+  kilo: true,
   desenha: desenhaSerie,
-  folha: (tudo) => (tudo.serie?.ask ? folhaDaFalha(tudo) : null),
+  folha: desenhaFolha,
+  /** Cada fase entra com os seus movimentos. Mudar um número dentro dela não mexe em nada. */
+  momento: ({ serie: { eid, phase, reps, ask } }) => [eid, phase, phase === 'done' || reps.length, ask?.nome === 'falha'].join(),
   antes() {
     if (exercicioDaVez()) {
       if (configuracaoDaVez().mode === 'sets') estado.serie.loads ??= estado.serie.reps.map(() => estado.serie.load ?? null);
@@ -136,36 +133,34 @@ export const serie = {
     }
     if (estado.serie) apagaRascunho();
     estado.serie = null;
-    return { nome: 'caderno' };
+    return { nome: 'hoje' };
   },
-  /** As animações rodam uma vez só: o próximo desenho já vem parado. */
-  depois() {
-    Object.assign(estado.serie, { animIdx: -1, slap: false, fresh: false });
-    ligaRelogio();
-  },
+  depois: ligaRelogio,
   aoTocar: {
-    'faz-exercicio'({ dataset }) { abreSerie(estado.tela.wid, dataset.e); },
-    'comeca-treino'() {
-      const treino = treinoDe(estado.caderno, estado.tela.wid);
-      if (treino?.exercises.length) abreSerie(treino.id, treino.exercises[0].id);
+    'faz-exercicio'({ dataset }) {
+      fechaRodadasParadas();
+      abreSerie(estado.tela.wid, dataset.e);
     },
-    'comeca-serie': comeca,
+    'comeca-treino': comecaTreino,
+    'comeca-serie': semQuerer(() => {
+      comecaSerie();
+      guardaEDesenha();
+    }),
     'so-anotar': soAnota,
-    terminou: terminaBloco,
-    'terminou-tempo'(postIt) {
-      if (!podeTerminar()) return;
-      descolaPostIt(postIt);
-      termina();
-    },
-    falhei() { mudaPergunta('fail'); },
-    'nao-falhei'() { mudaPergunta(null); },
+    terminou: semQuerer(terminaBloco),
+    'terminou-tempo': semQuerer(() => { if (noCronometro()) termina(); }),
+    falhei() { pergunta({ nome: 'falha' }); },
     'falhei-com'({ dataset }) {
-      marcaBloco(+dataset.v);
-      termina();
+      estado.serie.ask = null;
+      acabaBloco(configuracaoDaVez(), +dataset.v, true);
     },
+    'abre-mais'() { pergunta({ nome: 'mais' }); },
+    'abre-carga'() { pergunta({ nome: 'carga' }); },
+    'corrige-serie'({ dataset }) { pergunta({ nome: 'corrige', i: +dataset.i }); },
+    'fecha-pergunta'() { pergunta(null); },
     'encerra-serie'() { termina(); },
     desfaz,
-    'ja-vou': acabaDescanso,
+    'ja-vou': semQuerer(acabaDescanso),
     'muda-rep'({ dataset }) {
       const { reps } = estado.serie, i = +dataset.i;
       reps[i] = limita((reps[i] || 0) + +dataset.d, 0, 99);
@@ -178,17 +173,9 @@ export const serie = {
     'muda-carga': mudaCarga,
     'tira-bloco': tiraBloco,
     'poe-bloco': poeBloco,
-    'anota-exercicio': anotaNoCaderno,
-    descarta(botao) {
-      if (!confirmaToque(botao, 'descarta', 'toca de novo pra descartar')) return;
-      apagaComBorracha(document.querySelector('.stage'), { duracao: 700 }, saiSemAnotar);
-    },
-    'sai-da-serie'(botao) {
-      if (!estado.serie) return; // tocou duas vezes enquanto a folha virava
-      const { phase, reps } = estado.serie, perdeAlgo = phase !== 'ready' && (reps.length > 0 || noCronometro());
-      if (perdeAlgo && !confirmaToque(botao, 'sai-da-serie', 'sair sem anotar?')) return;
-      saiSemAnotar();
-    },
+    'anota-exercicio': semQuerer(anotaNoCaderno),
+    descarta(botao) { if (confirmaToque(botao, 'descarta', 'Toca de novo pra descartar')) saiSemAnotar(); },
+    'sai-da-serie': sai,
     som: mudaSom,
   },
   aoEscrever: {
@@ -196,5 +183,4 @@ export const serie = {
     'carga-da-serie'({ value, dataset }) { escreveNaSerie((atual) => { if (atual.loads) atual.loads[+dataset.i] = leNumero(value); }); },
     distancia({ value }) { escreveNaSerie((atual) => { atual.km = leNumero(value); }); },
   },
-  aoMudar: { 'carga-da-serie': desenhaNoMesmoCampo, distancia: desenhaNoMesmoCampo },
 };

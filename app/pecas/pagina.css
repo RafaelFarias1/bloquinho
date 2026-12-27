@@ -15,10 +15,7 @@
 .stack{position:absolute;inset:0;pointer-events:none;box-shadow:var(--sh-stack);view-transition-name:stack}
 #app{flex:1;display:flex;flex-direction:column;min-width:0}
 .crumbs{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--sp-3);padding-block:0 var(--sp-2)}
-.crumbs>.runhead,.crumbs>.t-note{align-self:center}
-.runhead{font:600 var(--fs-sm)/1.2 var(--font-print);color:var(--print-2);text-align:center;font-variant-numeric:tabular-nums}
-.runhead--run{text-align:left;margin-bottom:-8px}
-.spacer{flex:1}
+.crumbs>.t-note{align-self:center}
 .empty{margin-top:var(--sp-4)}
 @media (min-width:600px){
   html,body{background-color:var(--desk);background-image:none}

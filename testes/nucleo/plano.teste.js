@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { planoDeHoje } from '../../app/nucleo/plano.js';
+import { planoDeHoje, precisaPreparar } from '../../app/nucleo/plano.js';
 import { configuracao } from '../../app/nucleo/tecnicas.js';
 import { caderno, exercicio, registro } from '../apoio/caderno.js';
 
@@ -39,4 +39,13 @@ test('blocos, rest-pause e cardio', () => {
   const cardio = { ...doJeito('time'), load: null, reps: [], total: 15, km: 2 };
   assert.equal(texto(plano(exercicio('time'), { ...cardio, verdict: 'keep' })), 'Em 20/10: 15 min · 2 km. Hoje: tenta chegar nos 20 min.');
   assert.equal(texto(plano(exercicio('time'), { ...cardio, verdict: 'up' })), 'Em 20/10: 15 min · 2 km. Hoje: mantém a meta e tenta ir mais longe.');
+});
+
+test('o preparo só aparece na primeira vez e no cardio', () => {
+  const prepara = (atual, ...ultimos) => precisaPreparar(caderno({ logs: ultimos.map(registro) }), atual);
+  assert.equal(prepara(exercicio()), true);
+  assert.equal(prepara(exercicio(), {}), false);
+  assert.equal(prepara(exercicio(), { load: null, next: null }), false, 'exercício sem peso também já foi feito');
+  assert.equal(prepara(exercicio('time'), { ...doJeito('time'), total: 20, reps: [] }), true);
+  assert.equal(prepara(exercicio(), { ...doJeito('time'), total: 20, reps: [] }), true, 'primeira vez desse jeito');
 });

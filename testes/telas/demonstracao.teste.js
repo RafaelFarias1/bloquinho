@@ -1,4 +1,4 @@
-// Passo 1 da ficha: a demonstração inteira, do treino à Conta. Os textos e números são os que o app mostrava antes da arrumação.
+// A demonstração inteira, de Hoje à Conta. Os números são os que o app mostrava com o visual antigo.
 import assert from 'node:assert/strict';
 import { before, test } from 'node:test';
 import { abreApp } from '../apoio/pagina.js';
@@ -9,68 +9,96 @@ const guardado = () => JSON.parse(pagina.aparelho.getItem('bloquinho:u:demo'));
 
 before(async () => { pagina = await abreApp({ busca: '?demo' }); });
 
-test('a capa mostra a semana, os treinos e a cola das técnicas', () => {
-  mostra('Bloquinho caderno de treino Nome demo', '18 a 24 de out', '5 dias de treino nesta semana.');
-  mostra('nº 1 Treino A · Peito e ombro', 'Séries normais + Muscle Round + Rest-pause + Tempo (cardio) · último: 21/10 +24%', 'Cola das técnicas', 'folha 1 de 3');
+test('Hoje põe um treino em destaque, com os outros e os dois botões no fim', () => {
+  mostra('Kilo 5 treinos na semana', 'Hoje é dia de peito e ombro. Bora?', 'Peito e ombro Treino A, 5 exercícios Bora! Costas Pernas Novo treino Entender as técnicas Treino Calendário Conta');
 });
 
-test('o treino B vai do começo ao fim', async () => {
+test('a explicação das técnicas abre numa folha', async () => {
+  await pagina.toca('abre-tecnicas');
+  mostra('Eu te explico cada uma', 'Muscle Round 6 blocos de 4 reps com 10 s de descanso.', 'Tempo (cardio) Esteira');
+  await pagina.toca('fecha-folha');
+});
+
+test('o cartão abre a lista, e começar vai direto para a série com a carga sugerida', async () => {
   await pagina.toca('abre-treino', { w: 'wB' });
-  mostra('treino nº 2 de 3', 'Treino fechado!', 'Começar treino de novo', 'Volume é carga × reps somadas.');
+  mostra('Costas Treino B. O último foi em 22/10.', 'Puxada frontal 3 × 10, 69,5 kg', 'Remada baixa 3 × 8 a 12, 64,5 kg', 'Resultado de 22/10');
   await pagina.toca('comeca-treino');
-  mostra('Treino B · Costas, exercício 1 de 4', 'Plano de hoje', 'Começar a 1ª série', '3 séries × 10 reps · 1 min 30 s de descanso');
+  mostra('Lista 1 de 4 Mais Puxada frontal 69,5 kg 10 reps Série 1 de 3', 'Terminei! Falhei antes Só anotar');
+});
+
+test('a carga muda no toque do número, e a da próxima no descanso', async () => {
+  await pagina.toca('abre-carga');
+  mostra('Quantos quilos?', 'Hoje: 69,5 kg.');
   await pagina.escreve('carga', '60');
-  await pagina.toca('comeca-serie');
-  mostra('série 1 /3', '10 reps · 60 kg', 'Terminei a série');
-  await pagina.passa(500);
-  await pagina.toca('terminou');
-  mostra('descansa… próxima: série 2', 'Quantas reps saíram na série 1?', 'Carga da 2ª série');
+  await pagina.toca('fecha-pergunta');
+  mostra('Puxada frontal 60 kg');
+  await pagina.tocaComCalma('terminou');
+  mostra('1:30 Boa! Quantas reps saíram? 10 Depois: série 2 60 kg Já vou');
+  await pagina.toca('abre-carga');
   await pagina.toca('muda-carga', { d: '2.5' });
+  await pagina.toca('fecha-pergunta');
+  mostra('Depois: série 2 62,5 kg');
   await pagina.passa(90e3);
-  mostra('série 2 /3', '10 reps · 62,5 kg');
+  mostra('62,5 kg 10 reps Série 2 de 3');
+});
+
+test('dois toques seguidos no botão grande valem um', async () => {
   await pagina.toca('terminou');
-  mostra('série 2 /3');
-  await pagina.passa(500);
-  await pagina.toca('terminou');
+  mostra('Série 2 de 3');
+  await pagina.tocaComCalma('terminou');
   await pagina.toca('ja-vou');
-  await pagina.passa(500);
-  await pagina.toca('terminou');
-  mostra('Fim do exercício! 30 reps', 'Sobe a carga Fechou 3 × 10. Próximo treino: 63 kg.', 'Anotar no caderno');
+  mostra('Já vou');
+  await pagina.tocaComCalma('ja-vou');
+  await pagina.tocaComCalma('terminou');
+  mostra('Fechou todas! Vai subir. Puxada frontal, na próxima 60 63 kg Suas reps de hoje 10 60 kg 10 62,5 kg 10 62,5 kg');
   await pagina.toca('anota-exercicio');
+  assert.notEqual(guardado().logs.at(-1).day, '2026-10-24', 'ainda não anotou');
+});
+
+test('anotar guarda o exercício e abre sozinho o próximo', async () => {
+  await pagina.tocaComCalma('anota-exercicio');
   assert.equal(pagina.aviso, 'Anotado. −8,6% vs. 22/10, bola pra frente.');
-  mostra('começou hoje às 19:30 · 1 de 4 feitos', 'Próximo: Remada curvada', 'encerrar o treino por aqui');
+  mostra('Lista 2 de 4 Mais Remada curvada', 'Bloco 1 de 5');
   const { loads, reps, day, verdict, next } = guardado().logs.at(-1);
   assert.deepEqual({ loads, reps, day, verdict, next }, { loads: [60, 62.5, 62.5], reps: [10, 10, 10], day: '2026-10-24', verdict: 'up', next: 63 });
 });
 
-test('falhar no meio de um bloco vai direto para a conferência', async () => {
-  await pagina.toca('faz-exercicio', {}, 0);
-  await pagina.toca('comeca-serie');
+test('falhar no meio de um bloco acaba o exercício', async () => {
   await pagina.toca('falhei');
-  mostra('Quantas reps saíram no bloco 1?');
+  mostra('Sem problema. Acontece! Quantas reps saíram? 0 1 2 Voltar, ainda não falhei');
   await pagina.toca('falhei-com', { v: 2 });
-  mostra('Fim da série! 2 reps', 'Baixa a carga Falhou já no 1º bloco.');
-  await pagina.toca('anota-exercicio');
+  mostra('Pesou hoje. Acontece!', 'Falhou já no 1º bloco.');
+  await pagina.tocaComCalma('anota-exercicio');
+  mostra('Lista 3 de 4');
 });
 
-test('só anotar fecha o treino, e o app pergunta o motivo da queda', async () => {
+test('só anotar fecha o treino, e o dia fraco deixa contar o que rolou', async () => {
   for (let i = 0; i < 2; i++) {
-    await pagina.toca('faz-exercicio', {}, 0);
     await pagina.toca('so-anotar');
-    await pagina.toca('anota-exercicio');
+    await pagina.tocaComCalma('anota-exercicio');
   }
-  assert.equal(pagina.aviso, 'Treino fechado! Tudo anotado.');
-  await pagina.passa(1300);
-  mostra('O que rolou hoje? Ficou', 'abaixo do treino de 22/10. Acontece.');
+  mostra('Tem dia que é assim. Você veio, e isso conta.', '% menos que no treino de 22/10', 'Na próxima, baixa o peso Remada curvada', 'Na próxima, põe mais Puxada frontal 60 63 kg');
+  await pagina.toca('abre-motivo');
+  mostra('O que rolou hoje? Marca um ou mais. Dormi mal');
   await pagina.toca('marca-motivo', { k: 'sono' });
   await pagina.escreve('nota-do-motivo', 'dormi <4 horas');
   await pagina.toca('anota-motivo');
-  mostra('Hoje vs. 22/10', 'motivo dormi mal · “dormi <4 horas” mudar');
+  mostra('Dormi mal · “dormi <4 horas” Mudar o que rolou');
   assert.ok(pagina.html.includes('dormi &lt;4 horas'));
 });
 
+test('ver série por série compara com a vez passada', async () => {
+  await pagina.toca('abre-series');
+  mostra('Série por série Puxada frontal −8,6% 10 × 60 kg 10 × 62,5 kg 10 × 62,5 kg Em 22/10:');
+  await pagina.toca('fecha-folha');
+});
+
+test('fechado o treino, o Kilo dorme e mostra o próximo', async () => {
+  await pagina.toca('fecha-resultado');
+  mostra('6 treinos na semana', 'Feito! Agora descansa.', 'Costas −', 'O próximo é Pernas', 'Fiz outra atividade Novo treino Entender as técnicas');
+});
+
 test('o calendário mostra o dia de hoje e anota jiu-jitsu', async () => {
-  await pagina.toca('volta-ao-caderno');
   await pagina.toca('aba', { v: 'calendario' });
   mostra('dias de treino em outubro.', 'Sábado, 24 de outubro', '4 de 4 exercícios', 'Puxada frontal 60–62,5 kg · 10·10·10 reps');
   await pagina.toca('nova-atividade');
@@ -85,7 +113,7 @@ test('o calendário mostra o dia de hoje e anota jiu-jitsu', async () => {
 });
 
 test('o histórico mostra o registro novo e apaga só no segundo toque', async () => {
-  await pagina.toca('aba', { v: 'caderno' });
+  await pagina.toca('aba', { v: 'hoje' });
   await pagina.toca('abre-treino', { w: 'wB' });
   await pagina.toca('historico', {}, 0);
   mostra('Séries normais · 7 registros', '24/10 60–62,5 10·10·10 = 30');
@@ -103,9 +131,9 @@ test('a edição muda nome, técnica e números, e cria treino', async () => {
   await pagina.toca('tecnica', { t: 'time' }, 0);
   await pagina.escreve('numero-do-exercicio', '999', 0);
   await pagina.toca('edicao-pronta');
-  mostra('Costas e bíceps', 'Puxada frontal Tempo (cardio)');
+  mostra('Costas e bíceps', 'Puxada frontal 300 min');
   assert.equal(guardado().workouts[1].exercises[0].goal, 300);
-  await pagina.toca('volta-ao-caderno');
+  await pagina.toca('volta-para-hoje');
   await pagina.toca('novo-treino');
   await pagina.toca('edicao-pronta');
   assert.equal(guardado().workouts.length, 3, 'treino sem nada escrito não fica');

@@ -2,11 +2,12 @@
 import { outraAbaGuardou, recebeDaOutraAba } from '../dados/caderno.js';
 import { treinoDe } from '../nucleo/treinos.js';
 import { ABAS, abas } from '../pecas/abas.js';
+import { emCompasso } from '../pecas/movimento.js';
 import { estado } from './estado.js';
 import { folhaDe, telaDe } from './registro.js';
 import { aplicaTema } from './tema.js';
 
-let focoDepois = null, depois = [], faltaDesenhar = false, folhaNaPagina = '';
+let focoDepois = null, depois = [], faltaDesenhar = false, folhaNaPagina = '', folhaDaVez = null, momentoDaVez = null, desenhouEm = 0;
 
 /** Roda uma vez só, no próximo desenho, com a tela já na página. */
 export const depoisDeDesenhar = (funcao) => depois.push(funcao);
@@ -31,14 +32,25 @@ function desenhaAbas() {
   document.getElementById('tabLayer').innerHTML = naAba ? abas(estado.tela.nome) : '';
 }
 
-export function desenhaFolha() {
+/** Sem mudar de assunto, a tela e a folha se redesenham paradas: os movimentos de entrada não rodam de novo. */
+function ficaParada(elemento, parada) {
+  elemento.toggleAttribute('data-parada', parada);
+  emCompasso();
+}
+
+/** deNovo desenha mesmo que nada tenha mudado, para desfazer o que um toque escreveu direto na página. */
+export function desenhaFolha(deNovo = false) {
   const folha = folhaDe(estado.folha?.nome);
   if (folha?.vale && !folha.vale(estado)) estado.folha = null;
   const daTela = telaDe(estado.tela.nome)?.folha?.(estado);
   const pagina = String(daTela || (estado.folha && folha.desenha(agora())) || '');
-  if (pagina === folhaNaPagina) return;
-  document.getElementById('sheetLayer').innerHTML = pagina;
+  if (pagina === folhaNaPagina && !deNovo) return;
+  const nome = daTela ? estado.serie?.ask?.nome : estado.folha?.nome, camada = document.getElementById('sheetLayer'), campo = document.activeElement?.id;
+  camada.innerHTML = pagina;
+  ficaParada(camada, Boolean(pagina) && nome === folhaDaVez);
+  if (campo) document.getElementById(campo)?.focus();
   folhaNaPagina = pagina;
+  folhaDaVez = pagina ? nome : null;
 }
 
 /** dados é o que a folha precisa para abrir, como a rodada ou o dia. */
@@ -61,11 +73,18 @@ function foca() {
   campo?.select?.();
 }
 
+const momentoDe = (tela) => JSON.stringify([estado.tela.nome, estado.tela.wid, estado.tela.sid, tela.momento?.(estado)]);
+export const quandoDesenhou = () => desenhouEm;
+
 export function desenha() {
   recebeDaOutraAba(esperaParaReceber);
-  aplicaTema();
-  const tela = escolheTela();
-  document.getElementById('app').innerHTML = tela.desenha(agora());
+  const tela = escolheTela(), pagina = document.getElementById('app'), momento = momentoDe(tela);
+  document.documentElement.toggleAttribute('data-kilo', Boolean(tela.kilo));
+  aplicaTema(tela.kilo);
+  pagina.innerHTML = tela.desenha(agora());
+  ficaParada(pagina, momento === momentoDaVez);
+  momentoDaVez = momento;
+  desenhouEm = Date.now();
   document.body.dataset.view = estado.tela.nome;
   desenhaAbas();
   desenhaFolha();
@@ -97,12 +116,3 @@ export function desenhaSemAtropelar() {
 }
 
 export const desenhaSeFaltou = () => { if (faltaDesenhar) desenhaSemAtropelar(); };
-
-/** Desenha de novo sem tirar a pessoa do campo em que ela está. */
-export function desenhaNoMesmoCampo() {
-  setTimeout(() => {
-    const id = document.activeElement?.id;
-    desenha();
-    if (id) document.getElementById(id)?.focus();
-  }, 0);
-}

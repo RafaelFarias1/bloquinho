@@ -9,8 +9,7 @@ import {
 } from '../../dados/treinos.js';
 import { treinoDe } from '../../nucleo/treinos.js';
 import { mostraAviso } from '../../pecas/aviso.js';
-import { cartaoDoTreino } from '../../pecas/cartao-treino.js';
-import { desenhaQuadro, escreveLinhas, riscaCampo } from '../../pecas/lapis.js';
+import { desenhaQuadro, riscaCampo } from '../../pecas/lapis.js';
 import { desenha as desenhaEditar } from './tela.js';
 
 const elemento = (id) => document.getElementById(id);
@@ -18,8 +17,6 @@ const aberto = () => estado.tela.wid;
 
 function novoTreino() {
   const treino = criaTreino(), [exercicio] = treino.exercises;
-  estado.recente.treino = treino.id;
-  estado.recente.exercicios.add(exercicio.id);
   focaDepois('wname');
   depoisDeDesenhar(() => {
     riscaCampo(elemento('fw-wname'));
@@ -29,43 +26,15 @@ function novoTreino() {
 }
 
 function edicaoPronta() {
-  const wid = aberto(), { recente } = estado, novos = [...recente.exercicios];
-  recente.exercicios.clear();
-  if (descartaSeVazio(wid)) {
-    if (recente.treino === wid) recente.treino = null;
-    vaiPara({ nome: 'caderno' });
-    return;
-  }
-  depoisDeDesenhar(() => setTimeout(() => escreveLinhas(novos.map((id) => elemento(`row-${id}`)).filter(Boolean)), 380));
-  vaiPara({ nome: 'treino', wid });
-}
-
-/** O cartão aparece na capa, e a borracha apaga ele lá. */
-function apagaNaCapa(cartao, lugar) {
-  const capa = document.querySelector('.cards');
-  if (!capa) return;
-  const molde = document.createElement('div');
-  molde.innerHTML = cartao;
-  const apagado = molde.firstElementChild, outros = capa.querySelectorAll('.wcard');
-  apagado.removeAttribute('data-a');
-  apagado.setAttribute('aria-hidden', 'true');
-  apagado.tabIndex = -1;
-  if (!outros.length) capa.innerHTML = '';
-  capa.insertBefore(apagado, outros[lugar] || null);
-  setTimeout(() => apagaComBorracha(apagado, { fecha: true }, () => {
-    desenha();
-    mostraAviso('Treino apagado.');
-  }), 450);
+  const wid = aberto();
+  vaiPara(descartaSeVazio(wid) ? { nome: 'hoje' } : { nome: 'treino', wid });
 }
 
 function apagaTreinoAberto(botao) {
   if (!confirmaToque(botao, 'apaga-treino', 'apagar o treino inteiro?')) return;
-  const { caderno, recente } = estado, treino = treinoDe(caderno, aberto()), lugar = caderno.workouts.indexOf(treino);
-  const cartao = cartaoDoTreino(caderno, treino);
-  apagaTreino(treino.id);
-  if (recente.treino === treino.id) recente.treino = null;
-  depoisDeDesenhar(() => apagaNaCapa(cartao, lugar));
-  vaiPara({ nome: 'caderno' });
+  apagaTreino(aberto());
+  vaiPara({ nome: 'hoje' });
+  mostraAviso('Treino apagado.');
 }
 
 function mudaNumero(campo) {
@@ -80,7 +49,7 @@ function mudaNumero(campo) {
 export const editar = {
   nome: 'editar',
   desenha: desenhaEditar,
-  antes: ({ caderno, tela }) => (treinoDe(caderno, tela.wid) ? null : { nome: 'caderno' }),
+  antes: ({ caderno, tela }) => (treinoDe(caderno, tela.wid) ? null : { nome: 'hoje' }),
   aoTocar: {
     'novo-treino': novoTreino,
     'edicao-pronta': edicaoPronta,
@@ -90,7 +59,6 @@ export const editar = {
     'sobe-exercicio'({ dataset }) { if (poeAntes(aberto(), dataset.e)) desenha(); },
     'novo-exercicio'() {
       const { id } = acrescentaExercicio(aberto());
-      estado.recente.exercicios.add(id);
       focaDepois(`exn-${id}`);
       depoisDeDesenhar(() => desenhaQuadro(elemento(`ed-${id}`), { espera: 80 }));
       desenha();
@@ -99,7 +67,6 @@ export const editar = {
       const { e } = botao.dataset, wid = aberto();
       if (!confirmaToque(botao, `apaga-exercicio:${e}`, 'apagar mesmo?')) return;
       apagaComBorracha(elemento(`ed-${e}`), { fecha: true }, () => {
-        estado.recente.exercicios.delete(e);
         apagaExercicio(wid, e);
         desenha();
       });

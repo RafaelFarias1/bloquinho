@@ -1,30 +1,26 @@
 import { confirmaToque } from '../../casca/confirma.js';
-import { desenha } from '../../casca/desenho.js';
 import { estado } from '../../casca/estado.js';
 import { vaiPara } from '../../casca/navegacao.js';
-import { comemoraFim } from '../../casca/fim-do-treino.js';
 import { encerraTreino, fechaRodadasParadas } from '../../dados/rodadas.js';
 import { treinoDe } from '../../nucleo/treinos.js';
-import { desenha as desenhaTreino } from './tela.js';
+import { desenha } from './tela.js';
 
 export const treino = {
   nome: 'treino',
-  desenha: desenhaTreino,
+  kilo: true,
+  desenha,
   antes({ caderno, tela }) {
-    if (!treinoDe(caderno, tela.wid)) return { nome: 'caderno' };
+    if (!treinoDe(caderno, tela.wid)) return { nome: 'hoje' };
     fechaRodadasParadas();
     return null;
   },
   aoTocar: {
     'abre-treino'({ dataset }) { vaiPara({ nome: 'treino', wid: dataset.w }); },
-    'edita-treino'() { vaiPara({ nome: 'editar', wid: estado.tela.wid }); },
+    'edita-treino'({ dataset }) { vaiPara({ nome: 'editar', wid: dataset.w }); },
     'encerra-treino'(botao) {
-      if (!confirmaToque(botao, 'encerra-treino', 'toca de novo pra encerrar')) return;
-      const rodada = encerraTreino(estado.tela.wid);
-      if (!rodada) return;
-      comemoraFim(rodada, { quadro: 120, motivo: 900 });
-      window.scrollTo(0, 0);
-      desenha();
+      if (!confirmaToque(botao, 'encerra-treino', 'Toca de novo pra encerrar')) return;
+      const { wid } = estado.tela, rodada = encerraTreino(wid);
+      if (rodada) vaiPara({ nome: 'fim', wid, sid: rodada.id });
     },
   },
 };

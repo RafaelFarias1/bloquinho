@@ -15,7 +15,7 @@ let pagina;
 before(async () => { pagina = await abreApp({ busca: '?demo' }); });
 
 test('todo nome escrito na página tem resposta', () => {
-  const toques = nomes(/data-a="([\w-]+)"/g, /\bacao: '([\w-]+)'/g, /(?:botaoGrande|postIt)\('([\w-]+)'/g, /fecha: '([\w-]+)'/g);
+  const toques = nomes(/data-a="([\w-]+)"/g, /\bacao: '([\w-]+)'/g, /(?:botaoGrande|botaoLiso)\('([\w-]+)'/g, /(?:fecha|volta): '([\w-]+)'/g);
   assert.ok(toques.length > 45, `achou só ${toques.length}`);
   assert.deepEqual(toques.filter((nome) => !respostaDe('toque', nome)), []);
   assert.deepEqual(nomes(/data-in="([\w-]+)"/g).filter((nome) => !respostaDe('escrita', nome) && !respostaDe('mudanca', nome)), []);
@@ -34,9 +34,9 @@ test('deslizar troca de aba, e puxar da beirada volta', async () => {
   await desliza(300, 260);
   assert.match(pagina.texto, /Frequência de outubro/, 'dedo curto não troca');
   await desliza(100, 300);
-  assert.match(pagina.texto, /Meus treinos/);
+  assert.match(pagina.texto, /Novo treino Entender as técnicas/);
   await desliza(100, 300);
-  assert.match(pagina.texto, /Meus treinos/, 'antes da primeira aba não tem nada');
+  assert.match(pagina.texto, /Novo treino Entender as técnicas/, 'antes da primeira aba não tem nada');
 });
 
 test('Esc fecha a folha de baixo', async () => {
