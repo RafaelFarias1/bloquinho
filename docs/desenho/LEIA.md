@@ -24,9 +24,11 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 | Editar o treino | `K-Editar` |
 | Conta e técnicas | `K-Conta`, `K-Tecnicas` |
 | Pôr na tela do celular | `K-Instalar` |
-| Ícone do app | `K-Icone` |
+| Ícone do app | `K-Icone`, com os arquivos prontos em `icones/` |
 
 Tela ou estado que não está aqui (cardio, técnicas por bloco, esqueci a senha, sem internet, treino em andamento) usa as mesmas peças: fundo, cartões, botões e o Kilo.
+
+Os arquivos de `icones/` têm os mesmos nomes dos ícones de hoje e entram no lugar deles na etapa 4: `logo.svg` na raiz, os outros em `icons/`.
 
 ## As regras do desenho
 - Letra Fredoka. Nenhum texto menor que 17 px. Pouco texto por tela.
