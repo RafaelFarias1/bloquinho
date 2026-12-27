@@ -21,15 +21,31 @@ const MOVIMENTOS = le('docs/desenho/movimento.css'), CORES = le('app/estilo/core
 /** O Kilo de um desenho: o primeiro svg com esse nome e essa moldura. */
 const kiloDe = (tela, moldura = '-30 10 300 250') => desenho(tela).match(new RegExp(`<svg[^>]*viewBox="${moldura}"[\\s\\S]*?</svg>`))[0];
 const curvas = (svg) => [...String(svg).matchAll(/ d="([^"]+)"/g)].map(([, d]) => d).sort();
+/** O contorno do kimono é do app: a ficha pediu depois do desenho. */
+const semContorno = (svg) => String(svg).replace(/<path class="k-contorno[^>]*>/g, '');
 const bolas = (svg) => [...String(svg).matchAll(/cx="([\d.-]+)" cy="([\d.-]+)" r[x]?="([\d.]+)"/g)].map((bola) => bola.slice(1).join()).sort();
 
 test('cada pose tem as mesmas partes do desenho', () => {
   const poses = { 'K-Hoje': ACENA, 'K-Treino': APONTA, 'K-Descanso': DESCANSA, 'K-Feito': DORME, 'K-Fraco': EMBALA, 'K-Conferir': JOIA, 'K-Fim': PULA, 'K-Serie': TREINA, 'K-Jiu': GINGA, 'K-Atividade': APONTA, 'K-Tecnicas': APONTA, 'K-Entrar': ACENA, 'K-Instalar': ACENA, 'K-Historico': JOIA };
   for (const [tela, pose] of Object.entries(poses)) {
-    assert.deepEqual(curvas(pose), curvas(kiloDe(tela)), tela);
+    assert.deepEqual(curvas(semContorno(pose)), curvas(kiloDe(tela)), tela);
     assert.deepEqual(bolas(pose), bolas(kiloDe(tela)), tela);
   }
   for (const tela of ['K-Hoje', 'K-Conta']) assert.deepEqual(curvas(CABECA), curvas(kiloDe(tela, '30 8 180 232')), tela);
+});
+
+test('no claro, o kimono tem contorno em volta do corpo e das mangas em cima do cartão, e no escuro nada aparece', () => {
+  const desenhado = String(GINGA), contornos = [...desenhado.matchAll(/<path class="k-contorno[^>]*? d="([^"]+)"/g)].map(([, d]) => d);
+  const mangas = [...desenhado.matchAll(/<path class="k-manga" d="([^"]+)"/g)].map(([, d]) => d);
+  assert.deepEqual(contornos, [desenhado.match(/<path class="k-pele" d="([^"]+)"/)[1], ...mangas]);
+  assert.ok(desenhado.lastIndexOf('k-contorno') < desenhado.indexOf('class="k-pele"'), 'por trás do Kilo');
+  const largura = (seletor) => parseFloat(estilo('pecas/kilo/kilo.css', seletor, 'stroke-width'));
+  assert.ok(largura('.k-contorno--manga') > largura('.k-manga'));
+  assert.equal(estilo('pecas/kilo/kilo.css', '.k-contorno', 'stroke'), null, 'fora do cartão não aparece');
+  assert.equal(estilo('pecas/kilo/kilo.css', '.cartao .k-contorno', 'stroke'), 'var(--kimono-contorno)');
+  const cores = ['/* O Kilo: as cores que não mudam', '[data-theme="light"]{', ':root:not([data-theme="light"])', '[data-theme="dark"]{']
+    .map((comeco) => CORES.slice(CORES.indexOf(comeco)).match(/--kimono-contorno:([^;]+);/)[1]);
+  assert.deepEqual(cores, ['#7c8d88', '#7c8d88', 'transparent', 'transparent']);
 });
 
 test('cada pose se mexe com os movimentos do desenho', () => {

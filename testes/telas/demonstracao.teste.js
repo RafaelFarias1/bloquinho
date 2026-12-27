@@ -149,7 +149,7 @@ test('a edição muda nome, técnica e números, e cria treino', async () => {
 
 test('a Conta troca o tema e os avisos', async () => {
   await pagina.toca('aba', { v: 'conta' });
-  mostra('Sua conta demo@bloquinho.app Tudo salvo na sua conta. Cores Automático Claro Escuro Quando acaba o descanso Bipe Voz do Kilo', 'Pôr na tela do celular Entender as técnicas Sair da conta');
+  mostra('Sua conta demo@kilo.app Tudo salvo na sua conta. Cores Automático Claro Escuro Quando acaba o descanso Bipe Voz do Kilo', 'Pôr na tela do celular Entender as técnicas Sair da conta');
   await pagina.toca('abre-tecnicas');
   mostra('Conta Técnicas Eu te explico cada uma.');
   await pagina.toca('aba', { v: 'conta' });

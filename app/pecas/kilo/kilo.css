@@ -23,6 +23,10 @@
 .k-faixa{fill:var(--faixa)}
 .k-ponta{stroke:var(--faixa);stroke-width:10}
 .k-manga{stroke:var(--kimono);stroke-width:22}
+/* no claro o kimono é da cor do cartão: 5 de contorno para fora dele */
+.k-contorno{fill:none;stroke-width:10}
+.k-contorno--manga{stroke-width:32;stroke-linecap:round}
+.cartao .k-contorno{stroke:var(--kimono-contorno)}
 .k-gota{fill:var(--kilo-suor)}
 .k-chao{fill:var(--kilo-sombra);opacity:.3}
 

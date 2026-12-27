@@ -31,7 +31,7 @@ const ENVIA = {
     }
     abre('entrar');
     await entraNoCaderno(pessoa);
-    mostraAviso('Conta criada! O caderno é seu.');
+    mostraAviso('Conta criada! Bora treinar.');
   },
   async esqueci({ email }) {
     await nuvem.mandaLinkDaSenha(email);

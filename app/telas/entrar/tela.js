@@ -41,7 +41,7 @@ const modoNaAba = (modo, aberto, titulo) => opcao('modo-de-entrar', titulo, modo
 function entrarOuCriar(entrada) {
   const criando = entrada.modo === 'criar';
   return html`${ACENA}
-    <div class="nome-do-app entra"><h1>Bloquinho</h1><p>Seu parceiro de treino</p></div>
+    <div class="nome-do-app entra"><h1>Kilo</h1><p>Seu parceiro de treino</p></div>
     <div class="cartao modos entra" role="group" aria-label="Entrar ou criar conta">${modoNaAba('entrar', entrada.modo, 'Entrar')}${modoNaAba('criar', entrada.modo, 'Criar conta')}</div>
     ${formulario(html`${campoEmail(entrada)}${criando ? campoCelular(entrada) : ''}${campoSenha(entrada, 'Senha', criando)}
       ${erroDe(entrada)}${criando ? botao(entrada, 'Criar minha conta', 'Criando a conta…') : botao(entrada, 'Entrar', 'Entrando…')}`)}
