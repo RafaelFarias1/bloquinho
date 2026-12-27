@@ -1,6 +1,6 @@
 import { ehAndroid, ehIphone, escutaInstalacao, jaInstalado, mostraConvite, temConvite } from '../../celular/instalacao.js';
 import { estado } from '../../casca/estado.js';
-import { NOMES, guarda, le } from '../../dados/aparelho.js';
+import { conviteJaFoiFechado, marcaConviteFechado } from '../../dados/convite.js';
 import { mostraAviso } from '../../pecas/aviso.js';
 import { desenha } from './tela.js';
 
@@ -18,14 +18,14 @@ function mostra(aberto) {
 /** Fechou uma vez, o app não oferece mais sozinho. */
 function fecha() {
   mostra(false);
-  guarda(NOMES.avisoDeInstalar, '1');
+  marcaConviteFechado();
 }
 
 /** Oferece uma vez, a quem abriu pelo navegador do celular e não está no meio de uma série. */
 export function ofereceInstalar() {
   if (jaOfereceu) return;
   jaOfereceu = true;
-  if (jaInstalado() || aparelho() === 'outro' || le(NOMES.avisoDeInstalar) || estado.serie) return;
+  if (jaInstalado() || aparelho() === 'outro' || conviteJaFoiFechado() || estado.serie) return;
   setTimeout(() => mostra(true), ESPERA_OFERECER);
 }
 

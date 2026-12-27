@@ -1,6 +1,7 @@
 // Modo demonstração: abre com ?demo no endereço, sem conta e sem nuvem.
 // ?demo=novo começa de novo com o caderno de exemplo.
 import { NOMES, apaga, guarda, le } from './aparelho.js';
+import { marcaConviteFechado } from './convite.js';
 import { cadernoDeExemplo } from './exemplo.js';
 
 const PESSOA = { id: 'demo', email: 'demo@bloquinho.app' };
@@ -36,7 +37,7 @@ export const trocaDeMentira = {
 
 export function preparaExemplo(busca) {
   const guardado = NOMES.caderno(PESSOA.id);
-  guarda(NOMES.avisoDeInstalar, '1');
+  marcaConviteFechado();
   if (new URLSearchParams(busca).get('demo') === 'novo') {
     apaga(guardado);
     apaga(NOMES.serie);

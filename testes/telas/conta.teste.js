@@ -91,3 +91,49 @@ test('esqueci a senha manda o link sem dizer se a conta existe', async () => {
   await pagina.envia('entrar');
   assert.match(pagina.texto, /Se ninguem@teste\.app tiver conta, chegou um link/);
 });
+
+test('sair com um treino ainda sem subir envia antes de limpar o aparelho', async () => {
+  await pagina.toca('modo-de-entrar', { m: 'entrar' });
+  await entra('123456');
+  await pagina.toca('abre-treino');
+  await pagina.toca('faz-exercicio', {}, 2);
+  await pagina.toca('so-anotar');
+  await pagina.toca('anota-exercicio');
+  assert.equal(banco.linhas('exercise_logs', EMAIL).length, 2, 'o terceiro ainda não subiu');
+  let cadernoNaSubida = null;
+  banco.antesDe = ({ tabela, acao }) => {
+    if (tabela === 'exercise_logs' && acao === 'grava') cadernoNaSubida = pagina.aparelho.getItem('bloquinho:u:pessoa-1');
+  };
+  await sai();
+  assert.ok(cadernoNaSubida, 'subiu com o caderno ainda no aparelho');
+  assert.equal(banco.linhas('exercise_logs', EMAIL).length, 3);
+  assert.deepEqual(nomesGuardados(), ['bloquinho:theme']);
+});
+
+test('esconder o app sobe na hora o que falta', async () => {
+  banco.antesDe = () => {};
+  await entra('123456');
+  await pagina.toca('abre-treino');
+  await pagina.toca('faz-exercicio', {}, 3);
+  await pagina.toca('so-anotar');
+  await pagina.toca('anota-exercicio');
+  assert.equal(banco.linhas('exercise_logs', EMAIL).length, 3, 'o quarto ainda não subiu');
+  document.visibilityState = 'hidden';
+  pagina.avisa('visibilitychange');
+  await pagina.passa(1);
+  document.visibilityState = 'visible';
+  assert.equal(banco.linhas('exercise_logs', EMAIL).length, 4);
+});
+
+test('sair sem internet não apaga nada da conta quando a internet volta', async () => {
+  await pagina.toca('volta-ao-caderno');
+  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('liga-aviso', { k: 'sound' });
+  banco.semInternet = true;
+  await sai();
+  await pagina.passa(5000);
+  assert.deepEqual(nomesGuardados(), ['bloquinho:theme']);
+  banco.semInternet = false;
+  await pagina.passa(120e3);
+  assert.equal(banco.linhas('exercise_logs', EMAIL).length, 4);
+});

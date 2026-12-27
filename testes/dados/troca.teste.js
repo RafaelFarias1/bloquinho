@@ -66,6 +66,30 @@ test('apagado num aparelho some no outro', async () => {
   assert.deepEqual([tablet.meu.workouts, tablet.meu.sessions, tablet.meu.logs], [[], [], []]);
 });
 
+test('apagado aqui sem internet não volta quando o app abre de novo, e sai da conta', async () => {
+  const celular = aparelho(comTreino());
+  await celular.busca();
+  celular.meu.logs = [];
+  banco.semInternet = true;
+  await celular.sobe();
+  banco.semInternet = false;
+  assert.equal(banco.linhas('exercise_logs', EMAIL).length, 1, 'ainda está na conta');
+  celular.liga();
+  assert.deepEqual(await celular.busca(), { ok: true, mudou: false, contaVazia: false });
+  assert.deepEqual([celular.meu.logs, banco.linhas('exercise_logs', EMAIL)], [[], []]);
+});
+
+test('apagado em outro aparelho, mas mexido aqui depois da última troca: fica o daqui', async () => {
+  const celular = aparelho(comTreino()), tablet = aparelho();
+  await celular.busca();
+  await tablet.busca();
+  tablet.meu.workouts = [];
+  await tablet.sobe();
+  celular.meu.workouts[0].name = 'Peito e ombro';
+  await celular.busca();
+  assert.deepEqual([celular.meu.workouts.map(({ name }) => name), nomes('workouts')], [['Peito e ombro'], ['Peito e ombro']]);
+});
+
 test('os dois mexeram na mesma coisa: vale o último que subiu', async () => {
   const celular = aparelho(comTreino()), tablet = aparelho();
   await celular.busca();
@@ -127,6 +151,14 @@ test('sair da conta no meio da troca não deixa cópia para trás nem apaga nada
   assert.equal(banco.linhas('exercise_logs', EMAIL).length, 1);
 });
 
+test('sair da conta no meio da busca não traz os treinos de volta para o aparelho', async () => {
+  await aparelho(comTreino()).busca();
+  const celular = aparelho();
+  banco.antesDe = ({ tabela }) => { if (tabela === 'exercise_logs') celular.troca.para(); };
+  assert.deepEqual(await celular.busca(), { ok: false });
+  assert.deepEqual([celular.meu.workouts, celular.meu.logs, celular.copia()], [[], [], null]);
+});
+
 test('voltar à conta num aparelho limpo traz tudo e não apaga nada', async () => {
   await aparelho(comTreino()).busca();
   const limpo = aparelho();
@@ -145,6 +177,15 @@ test('os ajustes: o que mudou aqui sobe, e o que mudou lá desce', async () => {
   await tablet.sobe();
   await celular.busca();
   assert.equal(celular.meu.settings.theme, 'light');
+});
+
+test('o ajuste mudado aqui e ainda não enviado ganha do que está na conta', async () => {
+  const celular = aparelho(comTreino());
+  await celular.busca();
+  assert.equal(banco.perfis[0].settings.theme, 'auto');
+  celular.meu.settings.theme = 'dark';
+  await celular.busca();
+  assert.deepEqual([celular.meu.settings.theme, banco.perfis[0].settings.theme], ['dark', 'dark']);
 });
 
 test('mais de mil registros sobem em partes e voltam todos', async () => {
