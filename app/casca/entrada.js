@@ -1,13 +1,13 @@
 // Entrar e sair da conta, e trazer o que está nela.
 import { NOMES, apaga } from '../dados/aparelho.js';
-import { abreCaderno, caderno, fechaCaderno, poeExemploSeVazio, salva, trazDeAntesDaConta } from '../dados/caderno.js';
+import { abreCaderno, caderno, fechaCaderno, poeExemploSeVazio, recebeDaOutraAba, salva, trazDeAntesDaConta } from '../dados/caderno.js';
 import { nuvem, troca } from '../dados/conta.js';
 import { apagaRascunho, guardaRascunho, leRascunho } from '../dados/rascunho.js';
 import { daRodadaAosAntigos } from '../nucleo/fechamento.js';
 import { soltaTelaAcesa } from '../celular/tela-acesa.js';
 import { mostraAviso } from '../pecas/aviso.js';
 import { situacaoDaTroca } from '../pecas/troca.js';
-import { desenha, desenhaSemAtropelar, escrevendo } from './desenho.js';
+import { desenha, desenhaSemAtropelar, escrevendo, esperaParaReceber, mostraNovidades } from './desenho.js';
 import { entradaEmBranco, estado } from './estado.js';
 import { vaiPara } from './navegacao.js';
 
@@ -49,7 +49,7 @@ async function buscaDaConta(primeira) {
   if (!pessoa || buscando === pessoa) return;
   buscando = pessoa;
   try {
-    const { ok, mudou, contaVazia } = await troca.busca();
+    const { ok, mudou, contaVazia } = await troca.busca(primeira ? undefined : esperaParaReceber);
     if (caderno.pessoa !== pessoa) return;
     if (ok) juntaComOAparelho(mudou, primeira, contaVazia);
     else if (primeira && !caderno.workouts.length && !caderno.logs.length) mostraAviso('Sem internet: seus treinos aparecem quando conectar.');
@@ -59,12 +59,13 @@ async function buscaDaConta(primeira) {
 }
 
 function juntaComOAparelho(mudou, primeira, contaVazia) {
+  const recebeu = recebeDaOutraAba(primeira ? undefined : esperaParaReceber);
   const trouxe = primeira && !nuvem.deMentira && trazDeAntesDaConta(contaVazia);
   if (trouxe) mostraAviso('Trouxe os treinos deste aparelho pra sua conta.');
   daRodadaAosAntigos(caderno, Date.now());
   const pos = poeExemploSeVazio();
   salva();
-  if (!retomaSerie() && (mudou || trouxe || pos)) desenhaSemAtropelar();
+  if (!retomaSerie() && (mudou || recebeu || trouxe || pos)) desenhaSemAtropelar();
 }
 
 /** Com os treinos da conta no caderno, abre a série que parou no meio. Diz se abriu. */
@@ -133,9 +134,13 @@ export function ouveEntrada(evento, sessao) {
   }
 }
 
-/** Ao esconder o app, sobe o que falta. Ao voltar, busca o que mudou em outro aparelho. */
+/** Ao esconder o app, sobe o que falta. Ao voltar, mostra o que mudou em outra aba e busca o que mudou em outro aparelho. */
 export function mudouDeVista() {
   if (!caderno.pessoa) return;
-  if (document.visibilityState === 'hidden') troca.sobe(0);
-  else if (troca.desdeAUltimaBusca() > UM_MINUTO) buscaDaConta(false);
+  if (document.visibilityState === 'hidden') {
+    troca.sobe(0);
+    return;
+  }
+  mostraNovidades();
+  if (troca.desdeAUltimaBusca() > UM_MINUTO) buscaDaConta(false);
 }

@@ -1,6 +1,6 @@
 // A cópia das linhas que a conta confirmou por último, guardada no aparelho.
-// Linha que está nela e não está no caderno é linha que a pessoa apagou aqui. Isso só vale se o caderno foi guardado antes dela.
-import { NOMES, apaga, guarda, leObjeto } from './aparelho.js';
+// Linha que está nela, falta no caderno e está anotada nele como apagada ainda precisa sair da conta. As outras que faltam voltam de lá.
+import { NOMES, apaga, guarda, le, leObjeto } from './aparelho.js';
 import { TABELAS, emLinhas, emTexto } from './linhas.js';
 
 // tenant, rows e settings são os nomes guardados, por isso não mudam
@@ -26,14 +26,33 @@ function tiraOQueFalta(rows, caderno) {
  * A versão anterior guardava a cópia mesmo quando o caderno não cabia no aparelho, e não punha o selo.
  * Sem o selo certo não dá para saber se a pessoa apagou o que falta no caderno.
  */
-export function leCopia(conta, caderno) {
+function leGuardada(conta, caderno) {
   const guardada = leObjeto(NOMES.nuvem(conta));
   if (guardada?.v !== 1) return emBranco();
   if (guardada.selo !== seloDe(guardada.rows)) tiraOQueFalta(guardada.rows, caderno);
   return guardada;
 }
 
-/** Só depois de guardar o caderno. */
-export const guardaCopia = (conta, copia) => guarda(NOMES.nuvem(conta), { ...copia, selo: seloDe(copia.rows) });
+/** Devolve { copia, texto }. ultima é a que esta aba já tem: ela vale até outra aba guardar uma mais nova. */
+export function leCopia(conta, caderno, ultima = null) {
+  const texto = le(NOMES.nuvem(conta));
+  return ultima?.texto === texto ? ultima : { copia: leGuardada(conta, caderno), texto };
+}
+
+/** Só depois de guardar o caderno. Devolve como leCopia. */
+export function guardaCopia(conta, copia) {
+  guarda(NOMES.nuvem(conta), { ...copia, selo: seloDe(copia.rows) });
+  return { copia, texto: le(NOMES.nuvem(conta)) };
+}
+
+/**
+ * As linhas da cópia que servem para juntar o que veio da conta: antes é a cópia do começo da busca, e agora a do fim.
+ * O que outra aba subiu ou apagou no meio pode não ter vindo na busca, então não conta como apagado em outro aparelho.
+ * O que falta no caderno sem ninguém ter apagado também fica de fora: para o app é novo na conta, e desce.
+ */
+export const paraJuntar = (antes, agora, linhas, apagados) => Object.fromEntries(TABELAS.map((tabela) => {
+  const juntas = Object.entries({ ...agora[tabela], ...antes[tabela] });
+  return [tabela, Object.fromEntries(juntas.filter(([id]) => (linhas[tabela].has(id) ? antes[tabela][id] === agora[tabela][id] : apagados.has(id))))];
+}));
 
 export const esqueceCopia = (conta) => apaga(NOMES.nuvem(conta));

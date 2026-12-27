@@ -1,7 +1,7 @@
 // Deixa o app abrir sem internet e na hora, com a versão que já está no aparelho.
 // A versão nova é buscada inteira por trás e só entra na próxima vez que a pessoa abrir:
 // ninguém fica com metade do app velho e metade do novo, e o app nunca recarrega no meio do treino.
-const VERSAO = 'kilo-a44d56c9';
+const VERSAO = 'kilo-ad98c8fb';
 const LETRAS = 'kilo-letras';
 
 const ARQUIVOS = [
@@ -27,6 +27,7 @@ const ARQUIVOS = [
   '/app/celular/tela-acesa.js',
   '/app/celular/voz.js',
   '/app/dados/aparelho.js',
+  '/app/dados/caderno-guardado.js',
   '/app/dados/caderno.js',
   '/app/dados/configuracao.js',
   '/app/dados/conta.js',
@@ -35,6 +36,7 @@ const ARQUIVOS = [
   '/app/dados/demonstracao.js',
   '/app/dados/erros.js',
   '/app/dados/exemplo.js',
+  '/app/dados/juncao-das-abas.js',
   '/app/dados/juncao.js',
   '/app/dados/linhas.js',
   '/app/dados/novo-id.js',
@@ -43,6 +45,7 @@ const ARQUIVOS = [
   '/app/dados/rodadas.js',
   '/app/dados/treinos.js',
   '/app/dados/troca.js',
+  '/app/dados/uma-aba-por-vez.js',
   '/app/estilo/base.css',
   '/app/estilo/cores.css',
   '/app/estilo/letras.css',
