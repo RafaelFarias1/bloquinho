@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { exercicioDe, mudaFaixa, mudaNumero, mudaTecnica, novoExercicio, sobeExercicio, treinoDe, treinoDeExemplo, ultimoRegistro } from '../../app/nucleo/treinos.js';
+import { exercicioDe, mudaFaixa, mudaNumero, mudaTecnica, nomeEmPartes, novoExercicio, sobeExercicio, treinoDe, treinoDeExemplo, ultimoRegistro } from '../../app/nucleo/treinos.js';
 import { caderno, exercicio, registro } from '../apoio/caderno.js';
 
 test('acha o treino, o exercício e o último registro', () => {
@@ -61,4 +61,13 @@ test('subir troca com o de cima, e o primeiro não sobe', () => {
   assert.equal(sobeExercicio(treino, 'b'), true);
   assert.deepEqual(treino.exercises.map(({ id }) => id), ['b', 'a']);
   assert.equal(sobeExercicio(treino, 'b'), false);
+});
+
+test('o nome se divide em título e rótulo só quando começa com "Treino X ·"', () => {
+  const partes = (name) => Object.values(nomeEmPartes({ name }));
+  assert.deepEqual(partes('Treino C · Pernas'), ['Pernas', 'Treino C']);
+  assert.deepEqual(partes('treino 2 - Peito e ombro'), ['Peito e ombro', 'treino 2']);
+  assert.deepEqual(partes('Treino A'), ['Treino A', '']);
+  assert.deepEqual(partes('Costas - pesado'), ['Costas - pesado', '']);
+  assert.deepEqual(partes('  '), ['Treino sem nome', '']);
 });

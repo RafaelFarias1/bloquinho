@@ -18,7 +18,7 @@ const jeito = (rodada, agora) => `${torto(rodada.id, 0.4)};--age:${idadeDaTinta(
 function fichaDoJiu(rodada, { kimono, rolas, golpes = [] }) {
   const carimbados = golpes.map((golpe) => html`<span class="hl" style="--c:var(--ok);${torto(rodada.id + golpe, 0.3)}">${golpe}</span>`);
   return html`<p class="bjj-kimono">${kimono === false ? 'sem kimono' : 'de kimono'}</p>
-    <div class="bjj-row"><span class="t-label">Rolas</span><span class="bjj-tally">${rolas ? risquinhos(rolas, 0, rodada.startedAt % 97) : html`<span class="t-muted">nenhum</span>`}</span>${rolas ? html`<b>${rolas}</b>` : ''}</div>
+    <div class="bjj-row"><span class="t-label">Rolas</span><span class="bjj-tally">${rolas ? risquinhos(rolas, rodada.startedAt % 97) : html`<span class="t-muted">nenhum</span>`}</span>${rolas ? html`<b>${rolas}</b>` : ''}</div>
     ${golpes.length ? html`<div class="bjj-row bjj-row--top"><span class="t-label">Encaixei</span><span class="bjj-golpes">${carimbados}</span></div>` : ''}`;
 }
 

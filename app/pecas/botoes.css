@@ -1,0 +1,26 @@
+/* O botão amarelo, um por tela, e os lisos. Todos afundam na hora. */
+.botao{display:flex;align-items:center;justify-content:center;width:100%;min-height:78px;padding:8px 18px;border-radius:39px;background:var(--botao);color:var(--no-botao);
+  font-family:var(--letra-kilo);font-size:30px;font-weight:700;line-height:1.05;text-align:center;box-shadow:0 7px 0 var(--botao-sombra);margin-bottom:7px;transition:transform .09s,box-shadow .09s}
+.botao:active{transform:translateY(6px);box-shadow:0 1px 0 var(--botao-sombra)}
+.botao--alto{min-height:min(108px,13dvh);border-radius:42px;font-size:34px}
+.botao--serie{min-height:min(128px,15.2dvh);border-radius:42px;font-size:46px}
+.botao--anotar{min-height:min(126px,14.9dvh);border-radius:42px;font-size:27px}
+
+.liso{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 18px;border-radius:28px;background:var(--cartao);color:var(--texto);
+  font-family:var(--letra-kilo);font-size:20px;font-weight:600;line-height:1.15;text-align:center;transition:transform .12s,background-color .16s}
+.liso:active,.redondo:active,.passo:active,.opcoes button:active,.marca-opcao:active{transform:scale(.93)}
+.liso--topo{min-height:48px;border-radius:24px;font-size:19px}
+.liso--largo{width:100%;min-height:72px;justify-content:space-between;padding-inline:22px;font-size:24px;text-align:left}
+.liso.armed{background:var(--texto)!important;color:var(--fundo)!important;border-radius:28px;padding-inline:18px!important}
+.liso svg:not(.ic){width:24px;height:24px}
+
+.redondo{flex:none;display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--cartao);color:var(--texto);font-size:30px;transition:transform .12s}
+.redondo--fundo{width:48px;height:48px;background:var(--fundo);font-size:22px}
+.mais-menos{display:flex;align-items:center;justify-content:space-between}
+.mais-menos output{font-size:86px;font-weight:700;line-height:.85;font-variant-numeric:tabular-nums}
+
+.opcoes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.opcoes button{min-height:84px;border-radius:28px;background:var(--fundo);color:var(--texto);font-size:38px;font-weight:700;text-align:center;transition:transform .12s}
+.marcaveis{display:flex;flex-wrap:wrap;gap:10px}
+.marca-opcao{min-height:48px;padding:0 17px;border-radius:24px;background:var(--fundo);color:var(--texto);font-size:19px;font-weight:600;transition:transform .12s,background-color .16s}
+.marca-opcao[aria-pressed="true"]{background:var(--feito);color:var(--kilo-tinta)}

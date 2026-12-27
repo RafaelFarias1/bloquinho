@@ -41,7 +41,7 @@ const ENVIA = {
     const pessoa = await nuvem.trocaSenha(senha);
     estado.trocandoSenha = false;
     abre('entrar');
-    if (estado.caderno.pessoa) vaiPara({ nome: 'caderno' });
+    if (estado.caderno.pessoa) vaiPara({ nome: 'hoje' });
     else await entraNoCaderno(pessoa);
     mostraAviso('Senha nova salva.');
   },

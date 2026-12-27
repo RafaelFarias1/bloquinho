@@ -7,13 +7,14 @@ Caderno de treino com cara de caderneta de papel (capa de papelão, quadrinhos i
 - **Séries normais**: séries × reps com descanso contado. As reps podem ser fixas (10) ou uma faixa (5 a 9): na faixa, sobe a carga quando chegar no topo em todas as séries. Dá pra mudar a carga de uma série pra outra; no fim ele diz se sobe, mantém ou baixa a carga.
 - **Técnicas**: Muscle Round (6 blocos de 4 reps com 10 s de descanso), Cluster set e Rest-pause, com blocos, reps e descanso ajustáveis.
 - **Tempo (cardio)**: cronômetro com meta em minutos e distância opcional. Serve pra esteira, bike, corrida, prancha.
-- **Só anotar**: "já fiz, só quero anotar" abre a conferência preenchida, sem cronômetro.
-- **Calendário**: a semana na capa e o mês inteiro numa tela, com os dias treinados circulados e a cor do resultado (progrediu, manteve, abaixo do normal). Dá pra anotar outra atividade num dia (jiu-jitsu, futebol, corrida…).
-- **Abaixo do normal**: quando o treino fecha com volume menor que o anterior, ou é encerrado antes de terminar, o app pergunta o motivo (sono, comida, cansaço, dor, pouco tempo…) e guarda junto do treino.
+- **Treino da vez**: a tela Hoje põe em destaque o treino que ficou aberto ou o próximo da lista. Depois de anotar um exercício, o seguinte abre sozinho, já com a carga sugerida.
+- **Só anotar**: guarda as séries já feitas e preenche as que faltam com o plano, sem cronômetro.
+- **Calendário**: a semana na tela Hoje e o mês inteiro numa tela, com os dias treinados circulados e a cor do resultado (progrediu, manteve, abaixo do normal). Dá pra anotar outra atividade num dia (jiu-jitsu, futebol, corrida…).
+- **Abaixo do normal**: quando o treino fecha com volume menor que o anterior, ou é encerrado antes de terminar, o app deixa contar o motivo (sono, comida, cansaço, dor, pouco tempo…) e guarda junto do treino.
 - **Progresso**: no fim de cada exercício e de cada treino, mostra quanto você progrediu em relação ao treino anterior.
 - **Conta**: criar conta com e-mail, celular e senha; entrar com e-mail e senha; "esqueci a senha" manda um link.
 - **Aba Conta**: a identificação da caderneta (nome e e-mail), sair da conta, tema (automático, claro ou escuro), bipe e voz.
-- **Abas e gestos**: as abas de baixo levam pra Caderno, Calendário e Conta; deslizar o dedo da direita pra esquerda avança de aba e o contrário volta, sempre virando a folha. Nas telas de dentro, puxar da beirada esquerda volta.
+- **Abas e gestos**: as abas de baixo levam pra Treino, Calendário e Conta; deslizar o dedo da direita pra esquerda avança de aba e o contrário volta. Nas telas de dentro, puxar da beirada esquerda volta.
 - **Diário de jiu-jitsu**: no calendário, anotar jiu-jitsu abre uma ficha com kimono ou sem kimono, quantos rolas (em risquinhos), os golpes que encaixou e o que aprendeu.
 - Funciona offline e pode ser instalado na tela do celular (PWA). O que você anota sem internet fica no aparelho e sobe quando conectar.
 
@@ -49,7 +50,7 @@ app/inicio.js         liga as partes e abre a primeira tela
 app/nucleo/           as regras do treino: só contas
 app/dados/            o que fica no aparelho, a conta no Supabase, a troca entre os dois e a demonstração (?demo)
 app/celular/          som, voz, tela acesa e instalar no celular
-app/pecas/            o que mais de uma tela usa, com as animações do lápis e da borracha
+app/pecas/            o que mais de uma tela usa, com o Kilo (`kilo/`) e as animações do lápis e da borracha
 app/casca/            troca de tela, toques e desenho na página
 app/telas/            uma pasta por tela
 app/estilo/           cores, medidas, letras e movimentos (tudo.css junta todos)
@@ -73,7 +74,7 @@ Mudou algo em `app/` ou no `index.html`? Atualize a `VERSAO` no `sw.js`, e ponha
 python3 -m http.server 8080
 ```
 
-Pra ver todas as telas sem entrar numa conta, abre com `?demo` (ex.: `http://localhost:8080/?demo`). Ele troca a nuvem por um dublê e enche o caderno com treinos de exemplo; `?demo=novo` começa o exemplo de novo. Nada sai do aparelho.
+Pra ver todas as telas sem entrar numa conta, abre com `?demo` (ex.: `http://localhost:8080/?demo`). Ele troca a nuvem por um dublê e enche o caderno com treinos de exemplo; `?demo=novo` começa o exemplo de novo. `?demo=conta-nova` abre outra demonstração, que começa sempre como uma conta recém-criada. Nada sai do aparelho.
 
 ## Deploy
 

@@ -4,9 +4,10 @@
   --font-print:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
   --font-text:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-hand:"Nanum Pen Script","Bradley Hand","Segoe Print",cursive;
+  --letra-kilo:Fredoka,"Arial Rounded MT Bold",sans-serif;
   --hand-k:1.36;        /* a letra de mão tem olho pequeno: escreve maior pra ler igual */
   --fs-xs:.75rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.25rem; --fs-xl:1.5rem;
-  --fs-2xl:2rem; --fs-3xl:2.75rem; --fs-hero:4.5rem; --fs-timer:6.25rem;
+  --fs-2xl:2rem; --fs-3xl:2.75rem;
   --lh-tight:1.08; --lh-body:1.45;
 
   /* espaço: a linha da caderneta (28px) é a unidade maior */
@@ -21,11 +22,11 @@
   --r-sticker:16px;     /* adesivo do logo */
 
   /* movimento */
-  --dur-fast:120ms; --dur:250ms; --dur-draw:750ms;
+  --dur-fast:120ms; --dur:250ms;
   --ease-out:cubic-bezier(.2,.8,.2,1); --ease-draw:cubic-bezier(.65,0,.35,1); --ease-stamp:cubic-bezier(.2,.9,.3,1);
 
   /* camadas */
   --z-draw:3; --z-tabs:40; --z-sheet:50; --z-toast:60;
-  --tabbar-h:64px;     /* altura da barra de abas */
+  --tabbar-h:88px;     /* altura da barra de abas */
 }
 @media (min-width:600px){ :root{ --gutter:28px; --spine:20px; } }

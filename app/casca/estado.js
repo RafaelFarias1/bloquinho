@@ -7,7 +7,7 @@ export const entradaEmBranco = () => ({ modo: 'entrar', email: '', celular: '', 
 export const estado = {
   caderno,
   /** A tela aberta: { nome } e o que ela precisa, como wid (treino), eid (exercício), mes e dia. */
-  tela: { nome: 'caderno' },
+  tela: { nome: 'hoje' },
   /** A série em andamento. É o mesmo formato que fica guardado no aparelho. */
   serie: null,
   /** A folha de baixo aberta: { nome } e o que a pessoa já preencheu nela. */
@@ -17,8 +17,8 @@ export const estado = {
   /** A pessoa abriu o link de "esqueci a senha". */
   trocandoSenha: false,
   troca: { situacao: 'ok', faltando: 0 },
-  /** O que acabou de acontecer, para animar uma vez só. */
-  recente: { treino: null, exercicios: new Set(), feito: null, fechou: false },
+  /** Os treinos da conta: buscando, sem-internet (não deu para buscar) ou pronta. */
+  chegada: 'pronta',
   /** A borracha está trabalhando. */
   ocupado: false,
 };

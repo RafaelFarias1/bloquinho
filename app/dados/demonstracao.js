@@ -1,10 +1,13 @@
-// Modo demonstração: abre com ?demo no endereço, sem conta e sem nuvem.
-// ?demo=novo começa de novo com o caderno de exemplo.
+// As duas demonstrações, sem conta e sem nuvem. Cada uma guarda num caderno só dela.
+// ?demo abre com quatro semanas de treino, e ?demo=novo começa essa de novo.
+// ?demo=conta-nova começa sempre como uma conta que acabou de ser criada, só com o treino de exemplo.
 import { NOMES, apaga, guarda, le } from './aparelho.js';
 import { marcaConviteFechado } from './convite.js';
 import { cadernoDeExemplo } from './exemplo.js';
 
-const PESSOA = { id: 'demo', email: 'demo@bloquinho.app' };
+const PESSOA = { id: 'demo', email: 'demo@bloquinho.app' }, CONTA_NOVA = { id: 'demo-conta-nova', email: 'nova@bloquinho.app' };
+
+let pessoa = PESSOA;
 
 export const pediuDemonstracao = (busca) => new URLSearchParams(busca).has('demo');
 
@@ -15,13 +18,13 @@ export const nuvemDeMentira = {
   recuperando: false,
   erroDoLink: null,
   explicaErro: () => 'Modo demonstração: nada sai do aparelho.',
-  criaConta: async () => ({ pessoa: PESSOA, jaEntrou: true }),
-  entra: async () => PESSOA,
+  criaConta: async () => ({ pessoa, jaEntrou: true }),
+  entra: async () => pessoa,
   sai: async () => {},
   mandaLinkDaSenha: async () => {},
-  trocaSenha: async () => PESSOA,
+  trocaSenha: async () => pessoa,
   escutaEntrada: () => {},
-  quemEntrou: () => PESSOA,
+  quemEntrou: () => pessoa,
 };
 
 /** Responde como a Troca, sem subir nem descer nada. */
@@ -37,11 +40,14 @@ export const trocaDeMentira = {
 };
 
 export function preparaExemplo(busca) {
-  const guardado = NOMES.caderno(PESSOA.id);
+  const qual = new URLSearchParams(busca).get('demo'), ehContaNova = qual === 'conta-nova';
+  pessoa = ehContaNova ? CONTA_NOVA : PESSOA;
+  const guardado = NOMES.caderno(pessoa.id);
   marcaConviteFechado();
-  if (new URLSearchParams(busca).get('demo') === 'novo') {
+  if (ehContaNova || qual === 'novo') {
     apaga(guardado);
-    apaga(NOMES.serie(PESSOA.id));
+    apaga(NOMES.serie(pessoa.id));
   }
-  if (!le(guardado)) guarda(guardado, cadernoDeExemplo(Date.now()));
+  // na conta nova, quem põe o treino de exemplo é o próprio app
+  if (!ehContaNova && !le(guardado)) guarda(guardado, cadernoDeExemplo(Date.now()));
 }

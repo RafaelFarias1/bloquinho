@@ -23,8 +23,6 @@ export const rodadasDoTreino = (caderno, wid) => caderno.sessions
   .filter((rodada) => rodada.wid === wid && registrosDaRodada(caderno, rodada.id).length)
   .sort((a, b) => a.startedAt - b.startedAt);
 
-/** A rodada que a tela do treino mostra: a aberta ou, se não tiver, a última feita. */
-export const rodadaMostrada = (caderno, wid) => rodadaAberta(caderno, wid) || rodadasDoTreino(caderno, wid).at(-1) || null;
 
 /** O último registro de cada exercício, na ordem em que apareceram. */
 export const ultimosPorExercicio = (registros) => [...new Map(registros.map((registro) => [registro.eid, registro])).values()];
@@ -42,4 +40,11 @@ export function diasTreinados(caderno) {
   }
   for (const rodadas of dias.values()) rodadas.sort((a, b) => a.startedAt - b.startedAt);
   return dias;
+}
+
+/** O próximo exercício que falta, a partir do último anotado. Os pulados voltam no fim. Sem rodada, é o primeiro da lista. */
+export function proximoExercicio(caderno, treino, rodada) {
+  const registros = rodada ? registrosDaRodada(caderno, rodada.id) : [], feitos = new Set(registros.map(({ eid }) => eid));
+  const depois = treino.exercises.findIndex(({ id }) => id === registros.at(-1)?.eid) + 1;
+  return [...treino.exercises.slice(depois), ...treino.exercises.slice(0, depois)].find(({ id }) => !feitos.has(id)) || null;
 }

@@ -16,7 +16,8 @@ export function registraRespostas({ aoTocar = {}, aoEscrever = {}, aoMudar = {},
 /**
  * tela: { nome, desenha(estado), aoTocar, aoEscrever, aoMudar, aoEnviar } e, se precisar:
  * antes(estado), que arruma o que falta ou devolve outra tela para abrir no lugar;
- * depois(), que roda com a tela já na página; aoAbrir(), quando a pessoa vem pela aba;
+ * depois(), que roda com a tela já na página; kilo, se ela já tem o visual novo;
+ * momento(estado), um texto que muda quando a tela troca de assunto e os movimentos de entrada rodam de novo;
  * folha(estado), a folha de baixo que faz parte da própria tela.
  */
 export function registraTela(tela) {

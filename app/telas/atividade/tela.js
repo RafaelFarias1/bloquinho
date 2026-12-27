@@ -16,7 +16,7 @@ const fichaDoJiu = ({ kimono, rolas, golpes, outrosGolpes, nota }) => html`<sect
       ${opcaoDeKimono('de kimono', kimono, 1)}
       ${opcaoDeKimono('sem kimono', !kimono, 0)}
     </div>
-    <div class="min-row"><span class="t-label">Rolas</span><span class="bjj-tally" aria-hidden="true">${rolas ? risquinhos(rolas, 0, 7) : ''}</span>
+    <div class="min-row"><span class="t-label">Rolas</span><span class="bjj-tally" aria-hidden="true">${rolas ? risquinhos(rolas, 7) : ''}</span>
       ${contador({ acao: 'rolas', valor: rolas, menos: 'menos um rola', mais: 'mais um rola' })}</div>
     <div class="fgroup"><span class="t-label">Golpes que encaixei</span>
       <div class="tags" role="group" aria-label="Golpes que encaixei">${GOLPES.map((golpe) => html`<button class="tag" aria-pressed="${golpes.includes(golpe)}" data-a="golpe" data-v="${golpe}">${golpe}</button>`)}</div>

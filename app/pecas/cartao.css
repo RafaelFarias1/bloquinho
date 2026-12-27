@@ -1,6 +1,4 @@
 /* Quadro impresso: todo bloco da caderneta é um quadro reto com linha fina. */
 .card{position:relative;background:var(--paper);border:var(--bw) solid var(--rule);border-radius:var(--r-box);padding:var(--sp-4)}
-.card--flat,.card--b{border-color:var(--rule)}
+.card--flat{border-color:var(--rule)}
 .hand{transform:none}
-/* o rótulo de cima vira a faixa do quadro */
-.compare>.t-label,.plan>.t-label{margin:calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4)) 0;padding:var(--sp-2) var(--sp-4) 6px;background:var(--paper-2);border-bottom:var(--bw-hair) solid var(--rule);border-radius:var(--r-box) var(--r-box) 0 0;color:var(--print)}

@@ -1,0 +1,6 @@
+/* tinta velha: num registro antigo (--age de 0 a 1) a caneta puxa pro grafite fraco e o carimbo perde tinta.
+   No máximo fica 25% caneta e 10% papel, e o contraste continua acima de 4,5:1 */
+:root{--pen-0:var(--pen)}
+.aged{--pen:color-mix(in srgb,color-mix(in srgb,var(--pen-0) calc(100% - var(--age,0) * 75%),var(--print-2)) calc(100% - var(--age,0) * 10%),var(--paper))}
+.aged .link{--pen:var(--pen-0)}
+.aged .delta,.aged .hl{opacity:calc(var(--stamp-a) * (1 - var(--age,0) * .3))}

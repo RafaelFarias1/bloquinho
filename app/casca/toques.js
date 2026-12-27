@@ -45,7 +45,7 @@ function dedoSubiu({ changedTouches }) {
 const DA_CASCA = {
   nada() {},
   aba({ dataset }) { tocaNaAba(dataset.v); },
-  'volta-ao-caderno'() { abreAba('caderno'); },
+  'volta-para-hoje'() { abreAba('hoje'); },
   'fecha-folha': fechaFolha,
 };
 

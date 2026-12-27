@@ -10,14 +10,8 @@ function risco(i, semente) {
   return `M${(x + treme(1) * 0.8).toFixed(1)} ${(3.5 + treme(2)).toFixed(1)}L${(x + treme(3) * 1.4).toFixed(1)} ${(22.5 + treme(4)).toFixed(1)}`;
 }
 
-/** feitos em tinta e faltando tracejados. animado: cada risco é traçado na hora. */
-export function risquinhos(feitos, faltando = 0, semente = 1, animado = false) {
-  const total = feitos + faltando;
-  if (!total) return html`<svg class="t" viewBox="0 0 30 26" aria-hidden="true"></svg>`;
-  const riscos = Array.from({ length: total }, (_, i) => {
-    const d = risco(i, semente);
-    if (i >= feitos) return html`<path class="g" pathLength="1" d="${d}"/>`;
-    return animado ? html`<path class="s a" style="--d:${i * 70}ms" pathLength="1" d="${d}"/>` : html`<path class="s" pathLength="1" d="${d}"/>`;
-  });
-  return html`<svg class="t" viewBox="0 0 ${Math.max(30, Math.ceil(total / 5) * 30 - 4)} 26" aria-hidden="true">${riscos}</svg>`;
+/** semente muda o jeito da mão. */
+export function risquinhos(quantos, semente = 1) {
+  const riscos = Array.from({ length: quantos }, (_, i) => html`<path pathLength="1" d="${risco(i, semente)}"/>`);
+  return html`<svg class="t" viewBox="0 0 ${Math.max(30, Math.ceil(quantos / 5) * 30 - 4)} 26" aria-hidden="true">${riscos}</svg>`;
 }

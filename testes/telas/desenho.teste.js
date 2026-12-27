@@ -2,50 +2,56 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { registraRespostas } from '../../app/casca/registro.js';
-import { desenha as desenhaCaderno } from '../../app/telas/caderno/tela.js';
 import { celularCompleto, confereEntrada, mascaraDoCelular } from '../../app/telas/entrar/campos.js';
 import { desenha as desenhaEntrar } from '../../app/telas/entrar/tela.js';
+import { desenha as desenhaHoje } from '../../app/telas/hoje/tela.js';
 import { desenha as desenhaInstalar } from '../../app/telas/instalar/tela.js';
-import { desenha as desenhaSerie, folhaDaFalha } from '../../app/telas/serie/tela.js';
+import { desenha as desenhaSerie } from '../../app/telas/serie/tela.js';
 import { desenha as desenhaTreino } from '../../app/telas/treino/tela.js';
 import { caderno, exercicio, registro } from '../apoio/caderno.js';
 
 const agora = new Date(2026, 9, 24, 19, 30).getTime();
 const texto = (pagina) => String(pagina).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
-test('caderno vazio convida a criar o primeiro treino', () => {
-  const pagina = texto(desenhaCaderno({ caderno: caderno({ workouts: [] }), agora }));
-  assert.match(pagina, /Nenhum treino nesta semana ainda\. Bora\?/);
-  assert.match(pagina, /Nenhum treino ainda\. Cria o primeiro aqui embaixo\./);
+test('quem apagou todos os treinos continua na tela Hoje, com o convite para montar outro', () => {
+  const pagina = texto(desenhaHoje({ caderno: caderno({ workouts: [], logs: [registro()] }), chegada: 'pronta', agora }));
+  assert.match(pagina, /0 treinos na semana .*Bora montar um treino\? Montar meu treino/);
+});
+
+test('enquanto os treinos da conta não chegam, o Kilo avisa em vez de dar oi', () => {
+  const pagina = (chegada) => texto(desenhaHoje({ caderno: caderno({ workouts: [], logs: [] }), chegada, agora }));
+  assert.match(pagina('buscando'), /Buscando seus treinos…/);
+  assert.match(pagina('sem-internet'), /Sem internet\. Seus treinos aparecem quando conectar\./);
+  assert.match(pagina('pronta'), /Oi! Eu sou o Kilo\./);
 });
 
 test('nome com código aparece como letra', () => {
   const treino = { id: 'x', name: '<script>alert(1)</script>', exercises: [exercicio('normal', { name: '<b>oi</b>' })] };
-  const pagina = String(desenhaTreino({ caderno: caderno({ workouts: [treino] }), tela: { wid: 'x' }, recente: {}, agora }));
+  const pagina = String(desenhaTreino({ caderno: caderno({ workouts: [treino] }), tela: { wid: 'x' } }));
   assert.ok(pagina.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
   assert.doesNotMatch(pagina, /<script|<b>oi/);
 });
 
 test('desenhar não muda o que está guardado', () => {
   const meu = caderno({ logs: [registro()] }), antes = JSON.stringify(meu);
-  desenhaCaderno({ caderno: meu, agora });
-  desenhaTreino({ caderno: meu, tela: { wid: 'peito' }, recente: {}, agora });
+  desenhaHoje({ caderno: meu, chegada: 'pronta', agora });
+  desenhaTreino({ caderno: meu, tela: { wid: 'peito' } });
   assert.equal(JSON.stringify(meu), antes);
 });
 
 test('o cronômetro do cardio mostra o tempo e a meta', () => {
   const meu = caderno({ workouts: [{ id: 'peito', name: 'Peito', exercises: [exercicio('time')] }] });
   const serie = { wid: 'peito', eid: 'supino', phase: 'work', phaseAt: agora - 65e3, reps: [] };
-  assert.match(texto(desenhaSerie({ caderno: meu, serie, agora })), /TEMPO META 20 MIN 1:05 meta: 20 min Terminei! toca aqui/);
+  assert.match(texto(desenhaSerie({ caderno: meu, serie, agora })), /1:05 A meta é 20 min\. Terminei!/);
 });
 
 test('o último bloco do Muscle Round pede o máximo, sem o botão de falhar', () => {
   const meu = caderno({ workouts: [{ id: 'peito', name: 'Peito', exercises: [exercicio('muscle')] }] });
   const serie = { wid: 'peito', eid: 'supino', phase: 'work', phaseAt: agora, load: 40, reps: [4, 4, 4, 4, 4] };
   const pagina = texto(desenhaSerie({ caderno: meu, serie, agora }));
-  assert.match(pagina, /bloco 6 \/6 último: máximo de reps!/);
+  assert.match(pagina, /40 kg máx reps Bloco 6 de 6/);
   assert.doesNotMatch(pagina, /Falhei antes/);
-  assert.match(texto(folhaDaFalha({ caderno: meu, serie: { ...serie, reps: [4] } })), /no bloco 2\? 0 1 2 3 voltar/);
+  assert.match(texto(desenhaSerie({ caderno: meu, serie: { ...serie, reps: [4], ask: { nome: 'falha' } }, agora })), /Quantas reps saíram\? 0 1 2 3 Voltar/);
 });
 
 test('cada modo de entrar tem os seus campos', () => {

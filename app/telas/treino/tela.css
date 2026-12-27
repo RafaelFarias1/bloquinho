@@ -1,31 +1,14 @@
-/* A lista de exercícios. */
-.go-next{margin-top:var(--sp-4)}
-.alldone{margin-top:var(--sp-5);font-size:var(--fs-xl)}
-.exlist{list-style:none;margin:var(--sp-5) 0 0;padding:0;display:flex;flex-direction:column;border-top:2px solid var(--print);counter-reset:ex}
-.ex{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--sp-3);align-items:center;min-height:72px;padding-block:var(--sp-2);border-bottom:var(--bw-hair) solid var(--rule);counter-increment:ex}
-.ex>.cb{width:48px;height:48px;border:var(--bw) solid var(--rule);border-radius:var(--r-box);position:relative;overflow:visible}
-.ex>.cb:empty::before{content:counter(ex);font:600 var(--fs-md)/1 var(--font-print);color:var(--print-2)}
-.ex .dstamp{position:absolute;left:1px;top:1px}
-.ex-main{display:flex;flex-direction:column;gap:3px;min-width:0;padding-block:var(--sp-1)}
-.ex-name{font:400 calc(var(--fs-lg) * var(--hand-k) * .9)/1.05 var(--font-hand);color:var(--pen);overflow-wrap:anywhere}
-.strike{background:linear-gradient(var(--print),var(--print)) 0 58%/0 2px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.ex.is-done .strike{background-size:100% 2px}
-.ex.is-done .ex-name{color:color-mix(in srgb,var(--pen) 72%,var(--paper))}
-.ex.is-next .ex-name::after{content:"próximo";display:inline-block;margin-left:var(--sp-2);vertical-align:.2em;font:700 var(--fs-xs)/1 var(--font-print);color:var(--pen);border:1.5px solid currentColor;border-radius:999px;padding:3px 7px 2px;white-space:nowrap}
-.ex-info{font-size:var(--fs-sm);color:var(--print-2)}
-.ex-info .delta{margin-left:4px}
-.compare{display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-5)}
-.end-w{margin-top:var(--sp-4);text-align:center}
-.compare-say{font-size:var(--fs-lg);line-height:1.5;color:var(--print);padding-right:var(--sp-6)}
-.teacher{position:absolute;right:-14px;top:-34px;width:96px;height:96px;color:var(--stamp);transform:rotate(14deg);pointer-events:none;opacity:.86;z-index:1}
-.teacher-star{fill:var(--star)}
-.teacher-txt{font:800 13px var(--font-print);fill:currentColor;letter-spacing:1.5px}
-.teacher-face{fill:var(--paper)}
-.teacher-smile{stroke:var(--paper);stroke-width:2.2;stroke-linecap:round}
-/* o valor de antes, riscado de caneta ao lado do novo */
-.was{position:relative;display:inline-block;margin-right:.1em;text-decoration:none;color:color-mix(in srgb,var(--pen) 60%,var(--paper))}
-.was::after{content:"";position:absolute;left:-.16em;right:-.16em;top:44%;height:2px;background:var(--pen);transform:rotate(var(--hrot,-4deg))}
-/* exercício feito: o nome é riscado a grafite e o carimbo bate no quadrinho */
-.ex.just-done .strike{animation:strike .5s .5s var(--ease-draw) both}
-.ex.just-done .dstamp{animation:slam-d .4s 1s var(--ease-stamp) both}
-.teacher.is-new{animation:teacher-slam .45s 1.25s var(--ease-stamp) both}
+/* A lista do treino. */
+.titulo h1{font-size:50px;line-height:1}
+.titulo p{margin-top:6px;font-size:20px}
+.exercicios{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.exercicio{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 20px;border-radius:26px}
+.exercicio.is-da-vez{box-shadow:inset 0 0 0 3px var(--botao)}
+.exercicio-nome{flex:1;min-width:0;min-height:48px;font-size:18px;overflow-wrap:anywhere}
+.exercicio-nome>b{display:block;font-size:21px;font-weight:600}
+.exercicio-nome span b{font-weight:700}
+.visto{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--feito);color:var(--kilo-tinta)}
+.pe-da-lista{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.pe-da-lista>div{flex:1;display:flex;flex-direction:column;gap:10px}
+.pe-da-lista .kilo{--alto:140}
+.pe-da-lista .liso{font-size:18px;padding-inline:10px}

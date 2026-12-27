@@ -1,5 +1,5 @@
 // A série andando: começar, descansar, voltar, terminar e sair. O relógio do descanso e do cardio também mora aqui.
-import { avisa } from '../../celular/avisos.js';
+import { avisa, liberaAvisos } from '../../celular/avisos.js';
 import { seguraTelaAcesa, soltaTelaAcesa } from '../../celular/tela-acesa.js';
 import { desenha } from '../../casca/desenho.js';
 import { estado } from '../../casca/estado.js';
@@ -7,17 +7,18 @@ import { vaiPara } from '../../casca/navegacao.js';
 import { apagaRascunho, guardaRascunho } from '../../dados/rascunho.js';
 import { comecaRodada, desfazRodadaVazia } from '../../dados/rodadas.js';
 import { relogio } from '../../nucleo/datas.js';
-import { planoDeHoje } from '../../nucleo/plano.js';
+import { planoDeHoje, precisaPreparar } from '../../nucleo/plano.js';
 import { configuracao, unidadeDe } from '../../nucleo/tecnicas.js';
 import { exercicioDe } from '../../nucleo/treinos.js';
-import { deslocaAnel } from './anel.js';
+import { arcoDoAnel } from './anel.js';
+import { ACABANDO, tempoQueFalta } from './descanso.js';
 
 const UM_MINUTO = 60000;
 let batida = null;
 
 export const exercicioDaVez = () => estado.serie && exercicioDe(estado.caderno, estado.serie.wid, estado.serie.eid);
 export const configuracaoDaVez = () => configuracao(exercicioDaVez());
-export const avisaDaSerie = (momento, dados) => avisa(momento, estado.caderno.settings, dados);
+const avisaDaSerie = (momento, dados) => avisa(momento, estado.caderno.settings, dados);
 
 export function noCronometro() {
   const exercicio = exercicioDaVez();
@@ -30,7 +31,11 @@ export function guardaEDesenha() {
   desenha();
 }
 
-export const mudaFase = (phase) => Object.assign(estado.serie, { phase, phaseAt: Date.now() });
+/** Cada fase começa do alto da tela. */
+export function mudaFase(phase) {
+  Object.assign(estado.serie, { phase, phaseAt: Date.now() });
+  window.scrollTo(0, 0);
+}
 
 export function paraRelogio() {
   clearInterval(batida);
@@ -44,10 +49,12 @@ export function ligaRelogio() {
   bate();
 }
 
+/** O número e o anel mudam juntos, uma vez por segundo. */
 function escreve({ tempo, parte }) {
-  const numero = document.getElementById('count'), anel = document.getElementById('ringFg');
-  if (numero && numero.textContent !== tempo) numero.textContent = tempo;
-  if (anel) anel.style.strokeDashoffset = deslocaAnel(parte);
+  const numero = document.getElementById('tempo'), arco = document.getElementById('arco');
+  if (!numero || !arco || numero.textContent === tempo) return;
+  numero.textContent = tempo;
+  arco.style.strokeDasharray = arcoDoAnel(parte);
 }
 
 function bate() {
@@ -62,8 +69,8 @@ function bateDescanso() {
     acabaDescanso();
     return;
   }
-  escreve({ tempo: String(segundos), parte: falta / serie.restMs });
-  document.getElementById('timer')?.classList.toggle('hot', segundos <= 3);
+  escreve({ tempo: tempoQueFalta(falta), parte: falta / serie.restMs });
+  document.getElementById('anel')?.classList.toggle('is-acabando', segundos <= ACABANDO);
   if (segundos === serie.lastSec) return;
   if (serie.lastSec != null && segundos <= 3) avisaDaSerie('faltaPouco');
   serie.lastSec = segundos;
@@ -75,8 +82,7 @@ function bateCronometro() {
   if (serie.goalHit || passou < meta) return;
   serie.goalHit = true;
   avisaDaSerie('meta');
-  document.getElementById('timer')?.classList.add('met');
-  guardaRascunho(serie);
+  guardaEDesenha();
 }
 
 export function comecaDescanso() {
@@ -92,53 +98,65 @@ export function acabaDescanso() {
   paraRelogio();
   const cfg = configuracaoDaVez(), n = estado.serie.reps.length + 1;
   mudaFase('work');
-  estado.serie.slap = true;
   avisaDaSerie('volta', { n, ultimo: n === cfg.blocks && (cfg.lastMax || cfg.mode === 'count'), unidade: unidadeDe(cfg) });
   guardaEDesenha();
 }
 
-/** Vai para a conferência. calado é para quem só está anotando, sem cronômetro. */
+/** Vai para o exercício feito. calado é para quem só está anotando, sem cronômetro. */
 export function termina(calado = false) {
   const { serie } = estado, cfg = configuracaoDaVez();
   paraRelogio();
   if (cfg.mode === 'time' && serie.phase === 'work') serie.minutes = Math.max(1, Math.round((Date.now() - serie.phaseAt) / UM_MINUTO));
   mudaFase('done');
-  Object.assign(serie, { ask: null, fresh: true });
+  serie.ask = null;
   if (!calado) avisaDaSerie('acabou', { unidade: unidadeDe(cfg) });
   guardaEDesenha();
-  window.scrollTo(0, 0);
 }
 
 export function marcaBloco(reps) {
   const { serie } = estado;
   serie.reps.push(reps);
   serie.loads?.push(serie.load ?? null);
-  serie.animIdx = serie.reps.length - 1;
 }
 
-/** Tocar para fazer um exercício começa a rodada, se não tiver uma aberta. */
+export const preparaContagem = (cfg) => Object.assign(estado.serie, { reps: [], loads: cfg.mode === 'sets' ? [] : undefined, goalHit: false });
+
+/** Começa a primeira série com a carga que está na série. Quem chama desenha. */
+export function comecaSerie() {
+  const cfg = configuracaoDaVez();
+  preparaContagem(cfg);
+  liberaAvisos();
+  seguraTelaAcesa();
+  mudaFase('work');
+  if (cfg.mode === 'time') avisaDaSerie('cronometro');
+  else avisaDaSerie('comeca', { n: 1, ultimo: cfg.blocks === 1, unidade: unidadeDe(cfg) });
+  guardaRascunho(estado.serie);
+}
+
+/** Vai direto para a série, com a carga sugerida, ou para o preparo. Começa a rodada, se não tiver uma aberta. */
 export function abreSerie(wid, eid) {
   const exercicio = exercicioDe(estado.caderno, wid, eid);
   if (!exercicio) return;
   const { rodada, nova } = comecaRodada(wid), { carga } = planoDeHoje(estado.caderno, exercicio);
-  estado.serie = { wid, eid, sid: rodada.id, newSession: nova, phase: 'ready', phaseAt: Date.now(), load: carga, reps: [], animIdx: -1 };
+  estado.serie = { wid, eid, sid: rodada.id, newSession: nova, phase: 'ready', phaseAt: Date.now(), load: carga, reps: [] };
+  if (!precisaPreparar(estado.caderno, exercicio)) comecaSerie();
   vaiPara({ nome: 'serie', wid });
 }
 
-/** Fecha a série e volta para o treino. */
+/** Fecha a série. Quem chama diz para onde ir. */
 export function largaSerie() {
-  const { wid } = estado.serie;
   paraRelogio();
   soltaTelaAcesa();
   estado.serie = null;
   apagaRascunho();
-  vaiPara({ nome: 'treino', wid });
 }
 
 /** Saiu sem anotar: se a rodada tinha acabado de começar, desfaz. */
 export function saiSemAnotar() {
-  if (estado.serie.newSession) desfazRodadaVazia(estado.serie.sid);
+  const { wid, sid, newSession } = estado.serie;
+  if (newSession) desfazRodadaVazia(sid);
   largaSerie();
+  vaiPara({ nome: 'treino', wid });
 }
 
 /** O celular apaga a tela e para o relógio quando o app sai de vista. */

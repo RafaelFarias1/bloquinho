@@ -40,7 +40,7 @@ export function leRascunho(jaChegaram = false) {
     if (jaChegaram) apagaRascunho();
     return null;
   }
-  const serie = { ...guardada, animIdx: -1, slap: false, fresh: false };
+  const serie = { ...guardada };
   if (serie.phase === 'rest' && Date.now() >= serie.restEnd) serie.phase = 'work';
   return serie;
 }

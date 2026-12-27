@@ -1,0 +1,54 @@
+/* O Kilo. --alto é a altura no desenho de 844: em celular baixo ele encolhe junto. */
+.kilo{display:block;flex:none;align-self:center;height:min(calc(var(--alto,183) * 1px),calc(var(--alto,183) / 844 * 100dvh));width:auto;overflow:visible}
+.kilo--cabeca{width:34px;height:44px}
+.kilo text{font-family:var(--letra-kilo)}
+
+.k-pele{fill:var(--kilo)}
+.k-bochecha{fill:var(--kilo-bochecha)}
+.k-membro,.k-asa,.k-traco{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.k-membro,.k-asa{stroke:var(--kilo-escuro);stroke-width:15}
+.k-asa{stroke-width:22}
+.k-dedo{stroke-width:12}
+.k-punho{fill:var(--kilo-escuro)}
+.k-traco{stroke:var(--kilo-tinta)}
+.k-tinta{fill:var(--kilo-tinta)}
+.k-luz{fill:var(--kilo-luz)}
+.k-claro{fill:var(--texto)}
+.k-ferro{fill:var(--balao)}
+.k-anilha{fill:var(--botao)}
+.k-gota{fill:var(--kilo-suor)}
+.k-chao{fill:var(--kilo-sombra);opacity:.3}
+
+/* cada parte se mexe sozinha. --ritmo é o compasso da pose */
+.k-cai{animation:cai .62s cubic-bezier(.3,.8,.4,1) both;transform-origin:120px 250px}
+.k-espia{animation:espia .62s cubic-bezier(.3,.8,.4,1) both;transform-origin:120px 250px}
+.k-corpo{animation:vive var(--ritmo,3.2s) ease-in-out infinite both;transform-origin:120px 248px}
+.k-alca{animation:alca var(--ritmo,3.2s) ease-in-out infinite both;transform-origin:120px 92px}
+.k-pisca{animation:pisca 4.4s ease-in-out infinite both;transform-origin:120px 150px}
+.k-olha{animation:olha 7s ease-in-out infinite both;transform-origin:120px 150px}
+.k-acena{animation:acena 3.4s ease-in-out infinite .6s both;transform-origin:186px 168px}
+.k-aponta{animation:aponta 1.3s ease-in-out infinite both;transform-origin:188px 176px}
+.kilo--treina{--ritmo:2.6s}
+.kilo--treina .k-corpo{animation-name:esforco}
+.k-bracos{animation:bracos 2.6s ease-in-out infinite both;transform-origin:120px 168px}
+.k-barra{animation:barra 2.6s ease-in-out infinite both;transform-origin:120px 80px}
+.k-suor{animation:suor 2.6s ease-in-out infinite both;transform-origin:190px 110px}
+.kilo--descansa,.kilo--dorme{--ritmo:5s}
+.kilo--descansa .k-corpo,.kilo--dorme .k-corpo{animation-name:inspira}
+.k-sopra{animation:sopra 5s ease-in-out infinite both;transform-origin:120px 177px}
+.k-ar{animation:ar 5s ease-in-out infinite both;transform-origin:200px 176px}
+.k-ar + .k-ar{animation-delay:.18s;transform-origin:212px 186px}
+.k-ar + .k-ar + .k-ar{animation-delay:.32s;transform-origin:206px 166px}
+.k-sono{animation:sono 3.6s ease-in-out infinite both;transform-origin:200px 104px}
+.k-sono + .k-sono{animation-delay:-1.6s;transform-origin:222px 74px}
+.k-joia{animation:joia .6s cubic-bezier(.3,.9,.4,1) .4s both;transform-origin:188px 170px}
+.k-brilha{animation:brilha 2.8s ease-in-out infinite both;transform-origin:240px 107px}
+.kilo--pula .k-corpo{animation:pula 1s ease-in-out infinite both}
+.kilo--pula .k-alca{animation-duration:2.4s}
+.k-chao{animation:chao 1s ease-in-out infinite;transform-origin:120px 252px}
+.k-vibra{animation:vibra .28s ease-in-out infinite alternate both}
+.k-vibra--e{transform-origin:54px 160px}
+.k-vibra--d{animation-direction:alternate-reverse;transform-origin:186px 160px}
+.kilo--embala{--ritmo:4.2s}
+.kilo--embala .k-corpo{animation-name:embala}
+.k-ombros{animation:ombros 4.2s ease-in-out infinite both;transform-origin:120px 168px}

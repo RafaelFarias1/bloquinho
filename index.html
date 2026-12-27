@@ -18,12 +18,14 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Fredoka:wght@400..700&family=Nanum+Pen+Script&display=swap">
 <script>
   // Claro ou escuro antes de a página aparecer, para a tela não piscar. Sem escolha guardada, segue o celular.
+  // Quem já entrou abre numa tela do Kilo, e quem não entrou na de entrar, que ainda é do caderno.
   try {
     const tema = localStorage.getItem('bloquinho:theme');
     if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
+    if (localStorage.getItem('bloquinho:auth') || location.search.includes('demo')) document.documentElement.dataset.kilo = '';
   } catch {}
 </script>
 <link rel="stylesheet" href="/app/estilo/tudo.css">
