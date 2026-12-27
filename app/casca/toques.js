@@ -5,6 +5,7 @@ import { desenha, desenhaSeFaltou, fechaFolha } from './desenho.js';
 import { estado } from './estado.js';
 import { abreAba, deslizou, tocaNaAba } from './navegacao.js';
 import { registraRespostas, respostaDe } from './registro.js';
+import { segurandoToques } from './toque-seguido.js';
 
 const ehCampoDeEscrever = (elemento) => Boolean(elemento.matches?.('.field-wrap .field'));
 
@@ -51,7 +52,7 @@ const DA_CASCA = {
 
 export function ligaToques() {
   registraRespostas({ aoTocar: DA_CASCA });
-  document.addEventListener('click', (evento) => responde('toque', 'a', evento));
+  document.addEventListener('click', (evento) => { if (!segurandoToques()) responde('toque', 'a', evento); });
   document.addEventListener('submit', (evento) => responde('envio', 'f', evento));
   document.addEventListener('change', (evento) => responde('mudanca', 'in', evento));
   document.addEventListener('input', (evento) => {

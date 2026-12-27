@@ -2,6 +2,7 @@
 import { outraAbaGuardou, recebeDaOutraAba } from '../dados/caderno.js';
 import { treinoDe } from '../nucleo/treinos.js';
 import { ABAS, abas } from '../pecas/abas.js';
+import { tiraAvisoDaTela } from '../pecas/aviso.js';
 import { emCompasso } from '../pecas/movimento.js';
 import { estado } from './estado.js';
 import { folhaDe, telaDe } from './registro.js';
@@ -46,6 +47,7 @@ export function desenhaFolha(deNovo = false) {
   const pagina = String(daTela || (estado.folha && folha.desenha(agora())) || '');
   if (pagina === folhaNaPagina && !deNovo) return;
   const nome = daTela ? estado.serie?.ask?.nome : estado.folha?.nome, camada = document.getElementById('sheetLayer'), campo = document.activeElement?.id;
+  if (pagina && nome !== folhaDaVez) tiraAvisoDaTela();
   camada.innerHTML = pagina;
   ficaParada(camada, Boolean(pagina) && nome === folhaDaVez);
   if (campo) document.getElementById(campo)?.focus();
@@ -81,6 +83,7 @@ export function desenha() {
   const tela = escolheTela(), pagina = document.getElementById('app'), momento = momentoDe(tela);
   document.documentElement.toggleAttribute('data-kilo', Boolean(tela.kilo));
   aplicaTema(tela.kilo);
+  if (momento !== momentoDaVez) tiraAvisoDaTela();
   pagina.innerHTML = tela.desenha(agora());
   ficaParada(pagina, momento === momentoDaVez);
   momentoDaVez = momento;

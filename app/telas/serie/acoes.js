@@ -3,6 +3,7 @@ import { calaVoz } from '../../celular/voz.js';
 import { confirmaToque, esqueceToque } from '../../casca/confirma.js';
 import { desenha } from '../../casca/desenho.js';
 import { estado } from '../../casca/estado.js';
+import { TOQUE_SEM_QUERER } from '../../casca/toque-seguido.js';
 import { mudaAjustes } from '../../dados/caderno.js';
 import { apagaRascunho, guardaRascunho } from '../../dados/rascunho.js';
 import { fechaRodadasParadas } from '../../dados/rodadas.js';
@@ -17,9 +18,7 @@ import {
 import { anotaNoCaderno } from './anota.js';
 import { desenha as desenhaSerie, desenhaFolha } from './tela.js';
 
-const TOQUE_SEM_QUERER = 400;
-
-/** O botão grande fica no mesmo lugar de uma fase para a outra: dois toques seguidos valem um. */
+/** Só o botão grande espera de uma fase para a outra. Depois de Anotar, nenhum toque responde: veja casca/toque-seguido.js. */
 const semQuerer = (acao) => (elemento) => {
   if (estado.serie && Date.now() - estado.serie.phaseAt >= TOQUE_SEM_QUERER) acao(elemento);
 };

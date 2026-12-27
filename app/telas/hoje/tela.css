@@ -18,7 +18,9 @@
 .outros>*{flex:1 1 auto}
 .fim-da-tela{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .fim-da-tela>*{flex:1 1 auto}
-.primeiro-dia .kilo,.espera .kilo{--alto:233}
+/* o Kilo do primeiro dia fica com o que sobra depois das barras do celular, das abas e dos 545px do resto, para o botão aparecer inteiro */
+.primeiro-dia .kilo{height:clamp(14dvh,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--tabbar-h) - 545px),233px)}
+.espera .kilo{--alto:233}
 .primeiro-dia h1{font-size:34px;line-height:1.08;text-align:center}
 .primeiro-dia ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
 .primeiro-dia li{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 16px;font-size:21px;font-weight:600;line-height:1.15}

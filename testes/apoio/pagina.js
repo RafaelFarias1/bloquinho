@@ -23,7 +23,11 @@ class Elemento {
   constructor(atributos = {}, acha = () => null) {
     Object.assign(this, { atributos, acha, value: atributos.value ?? '', textContent: '', style: {}, isConnected: false });
     this.dataset = Object.fromEntries(Object.entries(atributos).filter(([nome]) => nome.startsWith('data-')).map(([nome, valor]) => [nome.slice(5), valor]));
-    this.classList = { add() {}, remove() {}, toggle() {} };
+    const classes = new Set();
+    this.classList = {
+      add: (nome) => classes.add(nome), remove: (nome) => classes.delete(nome), contains: (nome) => classes.has(nome),
+      toggle: (nome, sim = !classes.has(nome)) => (sim ? classes.add(nome) : classes.delete(nome)),
+    };
   }
 
   getAttribute(nome) { return this.atributos[nome] ?? null; }
@@ -46,6 +50,8 @@ class Pagina {
     this.camadas = Object.fromEntries(CAMADAS.map((id) => [id, this.#camada()]));
     this.escutas = {};
     this.elementos = new Map();
+    /** Onde fica na tela o que o app mede: o teste põe aqui, por seletor, quem responde o topo. */
+    this.topos = {};
   }
 
   #camada() {
@@ -71,6 +77,17 @@ class Pagina {
 
   get aviso() {
     return this.camadas.toast.textContent;
+  }
+
+  /** O recado ainda está à vista. */
+  get mostraOAviso() {
+    return this.camadas.toast.classList.contains('show');
+  }
+
+  /** Só acha o que o teste disse onde fica. */
+  achaMedido(seletor) {
+    const topo = this.topos[seletor];
+    return topo ? { getBoundingClientRect: () => ({ top: topo() }) } : null;
   }
 
   acha(id) {
@@ -141,10 +158,10 @@ export async function abreApp({ busca = '', guardado = {}, supabase = null, agor
   define('navigator', { onLine: true, userAgent: 'teste' });
   define('matchMedia', (pergunta) => ({ matches: pergunta.includes('reduced-motion') }));
   define('supabase', supabase);
-  define('window', { addEventListener: escuta, scrollTo() {} });
+  define('window', { addEventListener: escuta, scrollTo() {}, scrollY: 0 });
   define('document', {
     documentElement: raiz, body: corpo, activeElement: null, visibilityState: 'visible', addEventListener: escuta,
-    getElementById: (id) => pagina.acha(id), querySelector: () => null, querySelectorAll: () => [],
+    getElementById: (id) => pagina.acha(id), querySelector: (seletor) => pagina.achaMedido(seletor), querySelectorAll: () => [],
   });
   await import('../../app/inicio.js');
   await pagina.passa(1);

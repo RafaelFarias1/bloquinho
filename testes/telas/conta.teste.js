@@ -10,7 +10,7 @@ const nomesGuardados = () => [...pagina.aparelho.dados.keys()].sort();
 
 /** Depois de anotar, o próximo exercício abre sozinho. Sem nada feito nele, a Lista sai direto. */
 async function saiDoExercicio() {
-  if (pagina.tem('sai-da-serie')) await pagina.toca('sai-da-serie');
+  if (pagina.tem('sai-da-serie')) await pagina.tocaComCalma('sai-da-serie');
   if (pagina.tem('volta-para-hoje')) await pagina.toca('volta-para-hoje');
 }
 
