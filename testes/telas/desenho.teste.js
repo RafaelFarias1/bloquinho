@@ -1,0 +1,78 @@
+// Cada tela desenhada só com o estado, sem navegador: o que os outros testes não tocam.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { registraRespostas } from '../../app/casca/registro.js';
+import { desenha as desenhaCaderno } from '../../app/telas/caderno/tela.js';
+import { celularCompleto, confereEntrada, mascaraDoCelular } from '../../app/telas/entrar/campos.js';
+import { desenha as desenhaEntrar } from '../../app/telas/entrar/tela.js';
+import { desenha as desenhaInstalar } from '../../app/telas/instalar/tela.js';
+import { desenha as desenhaSerie, folhaDaFalha } from '../../app/telas/serie/tela.js';
+import { desenha as desenhaTreino } from '../../app/telas/treino/tela.js';
+import { caderno, exercicio, registro } from '../apoio/caderno.js';
+
+const agora = new Date(2026, 9, 24, 19, 30).getTime();
+const texto = (pagina) => String(pagina).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+test('caderno vazio convida a criar o primeiro treino', () => {
+  const pagina = texto(desenhaCaderno({ caderno: caderno({ workouts: [] }), agora }));
+  assert.match(pagina, /Nenhum treino nesta semana ainda\. Bora\?/);
+  assert.match(pagina, /Nenhum treino ainda\. Cria o primeiro aqui embaixo\./);
+});
+
+test('nome com código aparece como letra', () => {
+  const treino = { id: 'x', name: '<script>alert(1)</script>', exercises: [exercicio('normal', { name: '<b>oi</b>' })] };
+  const pagina = String(desenhaTreino({ caderno: caderno({ workouts: [treino] }), tela: { wid: 'x' }, recente: {}, agora }));
+  assert.ok(pagina.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+  assert.doesNotMatch(pagina, /<script|<b>oi/);
+});
+
+test('desenhar não muda o que está guardado', () => {
+  const meu = caderno({ logs: [registro()] }), antes = JSON.stringify(meu);
+  desenhaCaderno({ caderno: meu, agora });
+  desenhaTreino({ caderno: meu, tela: { wid: 'peito' }, recente: {}, agora });
+  assert.equal(JSON.stringify(meu), antes);
+});
+
+test('o cronômetro do cardio mostra o tempo e a meta', () => {
+  const meu = caderno({ workouts: [{ id: 'peito', name: 'Peito', exercises: [exercicio('time')] }] });
+  const serie = { wid: 'peito', eid: 'supino', phase: 'work', phaseAt: agora - 65e3, reps: [] };
+  assert.match(texto(desenhaSerie({ caderno: meu, serie, agora })), /TEMPO META 20 MIN 1:05 meta: 20 min Terminei! toca aqui/);
+});
+
+test('o último bloco do Muscle Round pede o máximo, sem o botão de falhar', () => {
+  const meu = caderno({ workouts: [{ id: 'peito', name: 'Peito', exercises: [exercicio('muscle')] }] });
+  const serie = { wid: 'peito', eid: 'supino', phase: 'work', phaseAt: agora, load: 40, reps: [4, 4, 4, 4, 4] };
+  const pagina = texto(desenhaSerie({ caderno: meu, serie, agora }));
+  assert.match(pagina, /bloco 6 \/6 último: máximo de reps!/);
+  assert.doesNotMatch(pagina, /Falhei antes/);
+  assert.match(texto(folhaDaFalha({ caderno: meu, serie: { ...serie, reps: [4] } })), /no bloco 2\? 0 1 2 3 voltar/);
+});
+
+test('cada modo de entrar tem os seus campos', () => {
+  const campos = (modo) => [...String(desenhaEntrar({ entrada: { modo, email: '', celular: '', senha: '', erro: '', recado: 'Olha o e-mail' } })).matchAll(/data-in="(\w+)"/g)].map(([, campo]) => campo);
+  assert.deepEqual(['entrar', 'criar', 'esqueci', 'senha-nova', 'enviado'].map(campos), [['email', 'senha'], ['email', 'celular', 'senha'], ['email'], ['senha'], []]);
+});
+
+test('celular com DDD, com zero na frente e de outro país', () => {
+  assert.deepEqual(['(11) 98765-4321', '011987654321', '1132654321', '+351 912 345 678', '98765-4321', '+0123456789'].map(celularCompleto), ['+5511987654321', '+5511987654321', '+551132654321', '+351912345678', null, null]);
+  assert.deepEqual(['1', '1198', '1132654321', '11987654321', '+35191'].map(mascaraDoCelular), ['(1', '(11) 98', '(11) 3265-4321', '(11) 98765-4321', '+35191']);
+});
+
+test('a senha nova precisa de 6 letras, e a de entrar não', () => {
+  assert.equal(confereEntrada({ modo: 'entrar', email: 'a@b.co', senha: '1' }), null);
+  assert.equal(confereEntrada({ modo: 'senha-nova', email: '', senha: '12345' }).campo, 'aPass');
+  assert.equal(confereEntrada({ modo: 'esqueci', email: 'sem-arroba', senha: '' }).recado, 'Confere o e-mail.');
+});
+
+test('o passo a passo de instalar muda com o aparelho', () => {
+  const passos = (aparelho, temConvite = false) => texto(desenhaInstalar({ aparelho, temConvite, endereco: 'app.teste' }));
+  assert.match(passos('iphone'), /Adicionar à Tela de Início/);
+  assert.match(passos('android'), /Toca no menu ⋮ do Chrome/);
+  assert.match(passos('android', true), /Instalar o Bloquinho/);
+  assert.match(passos('outro'), /app\.teste/);
+});
+
+test('dois toques com o mesmo nome em telas diferentes não passam', () => {
+  registraRespostas({ aoTocar: { repetido() {} } });
+  assert.throws(() => registraRespostas({ aoTocar: { repetido() {} } }), /Duas telas respondem a repetido/);
+});

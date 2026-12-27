@@ -1,0 +1,12 @@
+/* Montar o treino. */
+.edlist{display:flex;flex-direction:column;gap:var(--sp-4)}
+.ed{display:flex;flex-direction:column;gap:var(--sp-4);padding-bottom:var(--sp-2)}
+.ed-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:var(--sp-2)}
+.ed-n{font:700 var(--fs-xl)/1.4 var(--font-print);color:var(--print-2);font-variant-numeric:tabular-nums}
+.params{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-5)}
+.range-pick{flex:1 0 100%}
+.range-pick .tp{font-size:var(--fs-sm)}
+.ed-actions{display:flex;justify-content:space-between;border-top:var(--bw-hair) dashed var(--rule);padding-top:var(--sp-1)}
+.ed-add{margin-top:var(--sp-4)}
+.ed-foot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);margin-top:var(--sp-5)}
+.crumbs>.t-note{font:600 var(--fs-sm) var(--font-print)}

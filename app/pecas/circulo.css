@@ -1,0 +1,7 @@
+/* Círculo de caneta: o número que merece atenção, verde no progresso. */
+.circ{position:absolute;inset:-9px -7px;width:calc(100% + 14px);height:calc(100% + 18px);color:var(--red);pointer-events:none;overflow:visible}
+.circ path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.circled{position:relative;display:inline-block;padding-inline:.3em;font:700 1.08em/1 var(--font-print);color:var(--print);white-space:nowrap}
+.circled .circ{color:var(--ok)}
+.circled{margin-inline:.3em}
+.circled .circ path{stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s .25s var(--ease-draw) forwards}

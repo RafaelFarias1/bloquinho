@@ -1,0 +1,16 @@
+/* Títulos, rótulos e textos. */
+.t-hero{font:700 var(--fs-3xl)/.95 var(--font-print);letter-spacing:-.01em;color:var(--on-cover)}
+.t-title{font:400 calc(var(--fs-2xl) * var(--hand-k))/1 var(--font-hand);color:var(--pen);text-wrap:balance;overflow-wrap:anywhere;padding-bottom:4px;border-bottom:var(--bw-hair) solid var(--rule)}
+.t-section{font:700 var(--fs-lg)/var(--lh-tight) var(--font-print);color:var(--print);margin-block:var(--sp-6) var(--sp-3);padding-bottom:6px;border-bottom:2px solid var(--print);text-wrap:balance}
+.t-title--print{font:700 var(--fs-2xl)/1.05 var(--font-print);color:var(--print);letter-spacing:-.01em}
+.t-card{font:400 calc(var(--fs-xl) * var(--hand-k))/1 var(--font-hand);color:var(--pen);overflow-wrap:anywhere;text-wrap:balance}
+.t-label{display:block;font:600 var(--fs-sm)/1.2 var(--font-print);letter-spacing:.01em;color:var(--print-2)}
+.t-note{font-size:var(--fs-sm);color:var(--print-2)}
+.t-muted{color:var(--print-2)}
+.under{background:none}
+/* carimbo de linha: o destaque é sempre um carimbo, na tinta --c */
+.hl{display:inline-block;color:var(--c,var(--stamp));font:800 .9em/1.1 var(--font-print);letter-spacing:.04em;text-transform:uppercase;padding:.14em .5em .1em;
+  border:2px solid currentColor;border-radius:var(--r-stamp);box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3.5px currentColor;
+  transform:rotate(var(--hrot,-2.5deg));filter:url(#ink);opacity:var(--stamp-a);white-space:nowrap}
+.hl--swipe{animation:slam-hl .42s .15s var(--ease-stamp) both}
+.page-top{margin-top:var(--sp-5)}

@@ -1,0 +1,16 @@
+/* O lápis contornando um quadro novo e escrevendo o que está dentro. */
+.draw-svg{position:absolute;left:-12px;top:-12px;width:calc(100% + 24px);height:calc(100% + 24px);overflow:visible;pointer-events:none;z-index:var(--z-draw);transition:opacity .3s}
+.draw-svg.fade{opacity:0}
+.draw-line{fill:none;stroke:var(--print);stroke-width:var(--bw);stroke-linecap:round;stroke-linejoin:round}
+.draw-svg .pencil{transition:opacity var(--dur)}
+.draw-svg .pencil.lift{opacity:0}
+.is-drawing{border-color:transparent!important;box-shadow:none!important}
+.is-drawing>:not(.draw-svg):not(.teacher){opacity:0}
+.is-drawing.is-revealing>:not(.draw-svg):not(.teacher){animation:write-in .5s var(--ease-out) forwards}
+.is-drawing.is-revealing>:nth-child(2){animation-delay:70ms}
+.is-drawing.is-revealing>:nth-child(3){animation-delay:140ms}
+.is-drawing.is-revealing>:nth-child(4){animation-delay:210ms}
+.is-drawing.is-revealing>:nth-child(5){animation-delay:280ms}
+.write-in{animation:write-in .55s var(--ease-out) both}
+.field-wrap.line-in::after{animation:line-in .6s var(--ease-draw) both}
+.field-pen.scribble svg{animation:scribble .22s ease-in-out}

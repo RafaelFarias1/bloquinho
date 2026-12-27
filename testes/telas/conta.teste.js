@@ -1,0 +1,93 @@
+// Passo 2 da ficha: criar a conta, anotar, sair e entrar de novo. A conta é de mentira e mora na memória.
+import assert from 'node:assert/strict';
+import { before, test } from 'node:test';
+import { abreApp } from '../apoio/pagina.js';
+import { criaBanco, criaSupabaseFalso } from '../apoio/supabase-falso.js';
+
+const EMAIL = 'ana@teste.app', banco = criaBanco();
+let pagina;
+const nomesGuardados = () => [...pagina.aparelho.dados.keys()].sort();
+
+async function sai() {
+  if (pagina.tem('volta-ao-caderno')) await pagina.toca('volta-ao-caderno');
+  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('sai-da-conta');
+  await pagina.toca('sai-da-conta');
+}
+
+async function entra(senha) {
+  await pagina.escreve('email', EMAIL);
+  await pagina.escreve('senha', senha);
+  await pagina.envia('entrar');
+}
+
+before(async () => { pagina = await abreApp({ supabase: criaSupabaseFalso(banco) }); });
+
+test('sem conta, abre a tela de entrar e confere os campos', async () => {
+  assert.match(pagina.texto, /Entrar Criar conta E-mail Senha/);
+  await pagina.toca('modo-de-entrar', { m: 'criar' });
+  await pagina.envia('entrar');
+  assert.match(pagina.texto, /Falta o e-mail\./);
+  await pagina.escreve('email', ` ${EMAIL.toUpperCase()} `);
+  await pagina.escreve('celular', '1198765');
+  await pagina.escreve('senha', '123456');
+  await pagina.envia('entrar');
+  assert.match(pagina.texto, /Põe o celular com DDD/);
+});
+
+test('cria a conta e ganha o treino de exemplo', async () => {
+  await pagina.escreve('celular', '11987654321');
+  await pagina.envia('entrar');
+  assert.equal(pagina.aviso, 'Conta criada! O caderno é seu.');
+  assert.match(pagina.texto, /Nome ana .* Treino A exemplo/);
+  assert.equal(banco.perfis[0].phone, '+5511987654321');
+});
+
+test('o treino anotado sobe para a conta', async () => {
+  await pagina.toca('abre-treino');
+  await pagina.toca('comeca-treino');
+  await pagina.escreve('carga', '20');
+  await pagina.toca('so-anotar');
+  await pagina.toca('anota-exercicio');
+  await pagina.passa(1000);
+  assert.deepEqual(banco.linhas('exercise_logs', EMAIL).map(({ name, load, total }) => [name, load, total]), [['Supino inclinado com halteres', 20, 30]]);
+});
+
+test('ao sair, o aparelho fica sem nada da conta', async () => {
+  await sai();
+  assert.equal(pagina.aviso, 'Você saiu da conta.');
+  assert.match(pagina.texto, /Entrar Criar conta/);
+  assert.deepEqual(nomesGuardados(), ['bloquinho:theme']);
+});
+
+test('senha errada não entra, e a certa traz o treino de volta', async () => {
+  await entra('errada');
+  assert.match(pagina.texto, /E-mail ou senha não conferem\./);
+  await entra('123456');
+  await pagina.toca('abre-treino');
+  assert.match(pagina.texto, /1 de 5 feitos/);
+  assert.match(pagina.texto, /Supino inclinado com halteres Séries normais · agora: 20 kg · 30 reps sobe/);
+  assert.equal(banco.linhas('exercise_logs', EMAIL).length, 1);
+});
+
+test('sem internet o treino fica no aparelho e a Conta avisa', async () => {
+  banco.semInternet = true;
+  await pagina.toca('faz-exercicio', {}, 1);
+  await pagina.toca('so-anotar');
+  await pagina.toca('anota-exercicio');
+  await pagina.passa(1000);
+  await pagina.toca('volta-ao-caderno');
+  await pagina.toca('aba', { v: 'conta' });
+  assert.match(pagina.texto, /Sem internet: \d alteraç\S+ esperando pra subir\. Tá tudo guardado no aparelho\./);
+  banco.semInternet = false;
+  await pagina.passa(31e3);
+  assert.equal(banco.linhas('exercise_logs', EMAIL).length, 2);
+});
+
+test('esqueci a senha manda o link sem dizer se a conta existe', async () => {
+  await sai();
+  await pagina.toca('modo-de-entrar', { m: 'esqueci' });
+  await pagina.escreve('email', 'ninguem@teste.app');
+  await pagina.envia('entrar');
+  assert.match(pagina.texto, /Se ninguem@teste\.app tiver conta, chegou um link/);
+});

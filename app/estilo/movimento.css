@@ -1,0 +1,31 @@
+/* folha virando ao trocar de tela: a página gira na lombada, os grampos e a pilha ficam */
+::view-transition-group(page){animation:none}
+::view-transition-image-pair(page){isolation:auto;perspective:1600px}
+::view-transition-old(page),::view-transition-new(page){animation:none;mix-blend-mode:normal;transform-origin:0 50%;backface-visibility:hidden}
+html[data-nav="fwd"]::view-transition-old(page){animation:turn-away .46s var(--ease-draw) both;z-index:2}
+html[data-nav="back"]::view-transition-new(page){animation:turn-back .46s var(--ease-draw) both;z-index:2}
+::view-transition-old(spine),::view-transition-new(spine),::view-transition-group(spine){animation:none}
+::view-transition-group(stack),::view-transition-new(stack){animation:none}
+::view-transition-old(stack){display:none}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(tabbar),::view-transition-old(tabbar),::view-transition-new(tabbar){animation:none}
+
+@keyframes write-in{from{opacity:1;clip-path:inset(-30% 100% -30% -4%)}to{opacity:1;clip-path:inset(-30% -4% -30% -4%)}}
+@keyframes line-in{from{transform:scaleX(0)}}
+@keyframes scribble{30%{transform:rotate(-9deg) translateY(-1px)}65%{transform:rotate(5deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes sheet-up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes postit-in{from{transform:translateY(-36px) rotate(-7deg) scale(1.06);opacity:0}65%{transform:translateY(3px) rotate(-.5deg) scale(.99);opacity:1}to{transform:rotate(-1.1deg)}}
+@keyframes slam{from{transform:scale(1.9) rotate(-10deg);opacity:0}60%{transform:scale(.96) rotate(-2.6deg);opacity:var(--stamp-a)}to{transform:rotate(-3deg);opacity:var(--stamp-a)}}
+@keyframes slam-hl{from{transform:scale(1.9) rotate(-9deg);opacity:0}60%{transform:scale(.96) rotate(var(--hrot,-2.5deg));opacity:var(--stamp-a)}to{transform:rotate(var(--hrot,-2.5deg));opacity:var(--stamp-a)}}
+@keyframes slam-d{from{transform:translate(var(--hx,0px),0) scale(2.1) rotate(calc(var(--hrot,-8deg) - 14deg));opacity:0}60%{transform:translate(var(--hx,0px),0) scale(.94) rotate(var(--hrot,-8deg));opacity:var(--stamp-a)}to{transform:translate(var(--hx,0px),0) rotate(var(--hrot,-8deg));opacity:var(--stamp-a)}}
+@keyframes teacher-slam{from{transform:scale(2.4) rotate(-20deg);opacity:0}70%{transform:scale(.94) rotate(16deg);opacity:.86}to{transform:rotate(14deg);opacity:.86}}
+@keyframes strike{from{background-size:0 2px}}
+@keyframes turn-away{from{transform:rotateY(0)}60%{filter:brightness(.9)}to{transform:rotateY(-96deg);filter:brightness(.8)}}
+@keyframes turn-back{from{transform:rotateY(-96deg);filter:brightness(.8)}40%{filter:brightness(.9)}to{transform:rotateY(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,::view-transition-old(page),::view-transition-new(page){animation:none!important;transition:none!important}
+  .t .a,.circled .circ path,.ex.just-done .cb path{stroke-dashoffset:0}
+}

@@ -1,0 +1,11 @@
+/* ficha do treino: quadro impresso com a faixa do cabeçalho, nome e exercícios de caneta nas linhas */
+.wcard{display:flex;flex-direction:column;width:100%;padding:0;overflow:hidden;text-align:left;box-shadow:var(--sh-lift);transition:box-shadow var(--dur-fast),transform var(--dur-fast) var(--ease-out)}
+.cards>.wcard:active{transform:translateY(1px);box-shadow:var(--sh-press)}
+.wcard-head{display:flex;align-items:baseline;gap:var(--sp-2) var(--sp-3);padding:var(--sp-2) var(--sp-3) 4px;background:var(--paper-2);border-bottom:var(--bw-hair) solid var(--rule)}
+.wcard-no{flex:0 0 auto;font:600 var(--fs-sm)/1 var(--font-print);color:var(--print-2);font-variant-numeric:tabular-nums}
+.wcard-head .t-card{flex:1;min-width:0}
+.wcard-head .chip{flex:0 0 auto}
+.wcard-list{display:flex;flex-direction:column;overflow-wrap:anywhere;padding:2px var(--sp-3) 0}
+.wcard-list>span{font:400 calc(var(--fs-md) * var(--hand-k))/var(--line) var(--font-hand);color:var(--pen);border-bottom:var(--bw-hair) solid var(--rule-2);padding-top:3px}
+.wcard-list>.t-muted{color:var(--print-2)}
+.wcard-meta{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);flex-wrap:wrap;font-size:var(--fs-sm);color:var(--print-2);padding:var(--sp-2) var(--sp-3) var(--sp-3)}

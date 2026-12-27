@@ -1,0 +1,85 @@
+/* Toda cor do app sai daqui, clara e escura. No resto do estilo, use o nome: var(--pen).
+   O mundo é uma caderneta: capa de papelão, formulário impresso, caneta azul e carimbo violeta. */
+:root{
+  color-scheme:light;
+  /* cor: a caderneta */
+  --cover:#1f3c88;      /* capa de papelão azul */
+  --cover-deep:#172e6c; /* dobra e sombra da capa */
+  --on-cover:#eef2fb;   /* letra impressa em cima da capa */
+  --paper:#f2f4ec;      /* página: branco esverdeado de gráfica */
+  --paper-2:#e6eadd;    /* faixa impressa de formulário (cabeçalho de quadro) */
+  --print:#283044;      /* impressão: texto do formulário */
+  --print-2:#59647c;    /* impressão fraca: rótulos e notas */
+  --rule:#b0bcd3;       /* linhas e quadros impressos */
+  --rule-2:#d2d9e5;     /* linha fina de preencher */
+  --pen:#2348c4;        /* caneta esferográfica azul: tudo que você escreve */
+  --stamp:#6b3fa6;      /* carimbo violeta: datas, descanso, ações */
+  --ok:#1e7f49;         /* carimbo verde */
+  --red:#cf3528;        /* caneta vermelha: correção e perigo */
+  --orange:#b0560f;     /* carimbo laranja */
+  --postit:#ffe36e; --fold:#e5c43f; --on-postit:#2b2510;
+  --star:#f4b81e;       /* estrelinha dourada */
+  --crumb:#cdb8bf;      /* farelo de borracha */
+  --shade:rgba(18,30,68,.2);
+  --desk:#cdd3c6;       /* mesa onde a caderneta fica (só em tela larga) */
+  --staple-a:1;
+  --go:#1f3c88;         /* botão principal: um pedaço da capa */
+  /* papelão da capa: manchas largas, fibras curtas e pintas; uma folha grande que não repete dentro da capa */
+  --cardboard:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1600'%3E%3Cfilter id='m' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0 0 0 -1.5 .95'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22 .6' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3.2 -2.05'/%3E%3C/filter%3E%3Cfilter id='s' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3.6 -2.4'/%3E%3C/filter%3E%3Crect width='1600' height='1600' filter='url(%23m)'/%3E%3Crect width='1600' height='1600' filter='url(%23f)' opacity='.1'/%3E%3Crect width='1600' height='1600' filter='url(%23s)' opacity='.26'/%3E%3C/svg%3E");
+
+  /* semântica do veredito e do progresso: cada uma é uma tinta de carimbo */
+  --up:var(--ok); --keep:var(--stamp); --down:var(--orange); --free:var(--pen);   /* vermelho fica só pra corrigir e apagar */
+
+  --sticker-edge:#fbfcf6; /* borda do adesivo do logo */
+
+  /* sombras de material: papel colado, capa gasta, caderneta na mesa, grampo */
+  --sh-page:0 1px 2px rgba(18,30,68,.18),0 18px 34px -14px rgba(18,30,68,.45);
+  --sh-lift:0 1px 1px rgba(18,30,68,.14),0 6px 14px -6px var(--shade);
+  --sh-press:inset 0 2px 5px rgba(10,20,50,.28);
+  --sh-sticker:0 1px 2px rgba(0,0,0,.35);
+  --sh-label:0 1px 2px rgba(0,0,0,.4),0 2px 0 rgba(0,0,0,.08);
+  --sh-desk:0 34px 60px -22px rgba(10,18,40,.55);
+  --sh-cover-band:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -10px 14px -10px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.18);
+  --sh-cover-wear:inset 0 0 70px rgba(0,0,0,.32);
+  --sh-emboss:0 1px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(0,0,0,.25);
+  --sh-tabbar:0 -1px 0 rgba(0,0,0,.22),0 -12px 18px -14px rgba(10,18,40,.6);
+  --sh-tab-open:0 4px 7px -4px rgba(0,0,0,.4);
+  --sh-tab-hang:0 4px 6px -5px var(--shade);
+  --sh-postit:drop-shadow(0 10px 8px rgba(18,30,68,.2));
+  --sh-peel:drop-shadow(0 18px 14px rgba(18,30,68,.24));
+  --sh-eraser:drop-shadow(1px 2px 0 rgba(0,0,0,.25));
+  --spine-shade:linear-gradient(90deg,rgba(18,30,68,.2),rgba(18,30,68,.05) 60%,transparent);
+  --spine-crease:rgba(18,30,68,.08);
+  --staple-metal:linear-gradient(90deg,#7d8596,#eef0f4 40%,#a7adba 70%,#7d8596);
+  --sh-staple:0 0 0 1px rgba(0,0,0,.18),1px 2px 2px rgba(0,0,0,.3);
+  /* as folhas de baixo aparecendo na borda da frente e no pé da folha: papel, filete, papel, filete */
+  --sh-stack:2px 2px 0 -1px color-mix(in srgb,var(--paper) 95%,var(--cover-deep)),2px 2px 0 0 var(--rule),4px 4px 0 -1px color-mix(in srgb,var(--paper) 91%,var(--cover-deep)),4px 4px 0 0 var(--rule),6px 5px 0 -1px color-mix(in srgb,var(--paper) 87%,var(--cover-deep)),6px 5px 0 0 color-mix(in srgb,var(--rule) 80%,var(--cover-deep));
+}
+
+/* tema escolhido na aba Conta: data-theme no html (ou num pedaço da página, como as miniaturas do tema) */
+[data-theme="light"]{
+  color-scheme:light;
+  --cover:#1f3c88; --cover-deep:#172e6c; --on-cover:#eef2fb;
+  --paper:#f2f4ec; --paper-2:#e6eadd; --print:#283044; --print-2:#59647c; --rule:#b0bcd3; --rule-2:#d2d9e5;
+  --pen:#2348c4; --stamp:#6b3fa6; --ok:#1e7f49; --red:#cf3528; --orange:#b0560f;
+  --postit:#ffe36e; --fold:#e5c43f; --on-postit:#2b2510; --star:#f4b81e; --crumb:#cdb8bf; --shade:rgba(18,30,68,.2); --desk:#cdd3c6; --staple-a:1; --go:#1f3c88;
+  --up:var(--ok); --keep:var(--stamp); --down:var(--orange); --free:var(--pen);
+}
+/* modo escuro: a mesma caderneta de capa marinho, página grafite e tinta clara */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --cover:#101b3b; --cover-deep:#0a1229; --on-cover:#dfe6f7;
+    --paper:#1a2030; --paper-2:#232b3e; --print:#dfe4ef; --print-2:#a1abc2; --rule:#3d4a67; --rule-2:#2d3751;
+    --pen:#93acff; --stamp:#bd9cf5; --ok:#68d69a; --red:#ff8475; --orange:#f3a660;
+    --postit:#e9d25e; --fold:#b49b34; --on-postit:#221d08; --star:#f2c64f; --crumb:#6f6474; --shade:rgba(0,0,0,.5); --desk:#070a12; --staple-a:.55; --go:#2b4db0;
+  }
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --cover:#101b3b; --cover-deep:#0a1229; --on-cover:#dfe6f7;
+  --paper:#1a2030; --paper-2:#232b3e; --print:#dfe4ef; --print-2:#a1abc2; --rule:#3d4a67; --rule-2:#2d3751;
+  --pen:#93acff; --stamp:#bd9cf5; --ok:#68d69a; --red:#ff8475; --orange:#f3a660;
+  --postit:#e9d25e; --fold:#b49b34; --on-postit:#221d08; --star:#f2c64f; --crumb:#6f6474; --shade:rgba(0,0,0,.5); --desk:#070a12; --staple-a:.55; --go:#2b4db0;
+  --up:var(--ok); --keep:var(--stamp); --down:var(--orange); --free:var(--pen);
+}

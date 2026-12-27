@@ -1,0 +1,4 @@
+// Carimbo de professora: estrela sorrindo e "MUITO BEM!" em volta.
+import { html } from '../../pecas/html.js';
+
+export const MUITO_BEM = html`<defs><path id="muito-bem" d="M17 60a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><g filter="url(#rough)"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="2"/><text class="teacher-txt"><textPath href="#muito-bem" textLength="266" lengthAdjust="spacing">MUITO BEM! • MUITO BEM! •</textPath></text><path class="teacher-star" d="M60 34L66.5 51.1L84.7 52L70.5 63.4L75.3 81L60 71L44.7 81L49.5 63.4L35.3 52L53.5 51.1Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="55" cy="57" r="2.1" class="teacher-face"/><circle cx="65" cy="57" r="2.1" class="teacher-face"/><path d="M54 63.5q6 5 12 0" fill="none" class="teacher-smile"/></g>`;

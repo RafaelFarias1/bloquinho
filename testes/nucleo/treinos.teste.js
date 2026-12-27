@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { exercicioDe, mudaFaixa, mudaNumero, mudaTecnica, novoExercicio, sobeExercicio, treinoDe, treinoDeExemplo, ultimoRegistro } from '../../app/nucleo/treinos.js';
+import { caderno, exercicio, registro } from '../apoio/caderno.js';
+
+test('acha o treino, o exercício e o último registro', () => {
+  const meu = caderno({ logs: [registro({ id: 'a' }), registro({ id: 'b' }), registro({ id: 'c', eid: 'outro' })] });
+  assert.equal(treinoDe(meu, 'peito').name, 'Peito');
+  assert.equal(exercicioDe(meu, 'peito', 'supino').name, 'Supino');
+  assert.equal(exercicioDe(meu, 'sumiu', 'supino'), undefined);
+  assert.equal(ultimoRegistro(meu, 'supino').id, 'b');
+});
+
+test('exercício novo vem com os números da técnica', () => {
+  assert.deepEqual(novoExercicio('x', 'Rosca'), { id: 'x', name: 'Rosca', tech: 'normal', blocks: 3, reps: 10, rest: 90, goal: 0 });
+  assert.equal(novoExercicio('x', '', 'time').reps, 4);
+});
+
+test('o treino de exemplo tem cinco exercícios, cada um com o seu id', () => {
+  let n = 0;
+  const { example, exercises } = treinoDeExemplo(() => `id${++n}`);
+  assert.equal(example, true);
+  assert.equal(new Set(exercises.map(({ id }) => id)).size, 5);
+});
+
+test('trocar a técnica troca os números', () => {
+  const rosca = exercicio('normal', { goal: 5, reps: 9 });
+  mudaTecnica(rosca, 'restpause');
+  assert.deepEqual([rosca.tech, rosca.blocks, rosca.reps, rosca.rest, rosca.goal], ['restpause', 3, 4, 15, 20]);
+});
+
+test('ligar a faixa põe o mínimo 4 reps abaixo, e desligar tira', () => {
+  const rosca = exercicio();
+  mudaFaixa(rosca, true);
+  assert.deepEqual([rosca.goal, rosca.reps], [6, 10]);
+  mudaFaixa(rosca, false);
+  assert.equal(rosca.goal, 0);
+  const curta = exercicio('normal', { reps: 1 });
+  mudaFaixa(curta, true);
+  assert.deepEqual([curta.goal, curta.reps], [1, 2]);
+});
+
+test('os números respeitam o limite, e letra não muda nada', () => {
+  const rosca = exercicio();
+  mudaNumero(rosca, 'blocks', 99);
+  mudaNumero(rosca, 'rest', 0);
+  mudaNumero(rosca, 'reps', NaN);
+  assert.deepEqual([rosca.blocks, rosca.rest, rosca.reps], [12, 3, 10]);
+});
+
+test('na faixa, o mínimo fica sempre abaixo do máximo', () => {
+  const rosca = exercicio('normal', { goal: 5, reps: 9 });
+  mudaNumero(rosca, 'goal', 12);
+  assert.deepEqual([rosca.goal, rosca.reps], [8, 9], 'o mínimo volta');
+  mudaNumero(rosca, 'reps', 3);
+  assert.deepEqual([rosca.goal, rosca.reps], [8, 9], 'o máximo volta');
+});
+
+test('subir troca com o de cima, e o primeiro não sobe', () => {
+  const treino = { exercises: [{ id: 'a' }, { id: 'b' }] };
+  assert.equal(sobeExercicio(treino, 'b'), true);
+  assert.deepEqual(treino.exercises.map(({ id }) => id), ['b', 'a']);
+  assert.equal(sobeExercicio(treino, 'b'), false);
+});

@@ -283,7 +283,7 @@ O descanso também muda de tinta: violeta correndo, laranja (`.hot`) nos último
 - **Estrelinha** (`star`): miolo da estrela do carimbo da professora.
 - **Mesa** (`desk`): fundo atrás da caderneta a partir de 600px.
 
-O tema é escolhido na tela Conta (automático, claro ou escuro) e vai junto com a conta. Escolhido, ele vira `data-theme="light"` ou `"dark"` no `<html>`; no automático o atributo sai e vale `prefers-color-scheme`. `js/theme.js` aplica a última escolha (guardada no aparelho) antes da primeira pintura, e as metas `theme-color` acompanham (`#172e6c` claro, `#0a1229` escuro). No escuro os mesmos tokens viram capa `#101b3b`, página `#1a2030`, impressão `#dfe4ef`, caneta `#93acff`, carimbo `#bd9cf5`, verde `#68d69a`, laranja `#f3a660`, vermelho `#ff8475`, botão principal `#2b4db0`, e os grampos ficam a 55%.
+O tema é escolhido na tela Conta (automático, claro ou escuro) e vai junto com a conta. Escolhido, ele vira `data-theme="light"` ou `"dark"` no `<html>`; no automático o atributo sai e vale `prefers-color-scheme`. Um script no `index.html` aplica a última escolha (guardada no aparelho) antes da primeira pintura, e as metas `theme-color` acompanham (`#172e6c` claro, `#0a1229` escuro). No escuro os mesmos tokens viram capa `#101b3b`, página `#1a2030`, impressão `#dfe4ef`, caneta `#93acff`, carimbo `#bd9cf5`, verde `#68d69a`, laranja `#f3a660`, vermelho `#ff8475`, botão principal `#2b4db0`, e os grampos ficam a 55%.
 
 ### Named Rules
 **A Regra do Vermelho que Corrige.** Vermelho é só caneta de correção: apagar, descartar, remover, erro. "Baixo", "caiu" e "abaixo do normal" são laranja (`--down` → `--orange`), nunca vermelho; uma série fraca não é um erro.
@@ -292,7 +292,7 @@ O tema é escolhido na tela Conta (automático, claro ou escuro) e vai junto com
 
 **A Regra da Tinta com Dono.** Caneta azul é só do usuário; violeta é só do que aconteceu. Se um texto não foi escrito nem carimbado, ele é impresso em grafite.
 
-**A Regra da Tinta Velha.** Registro com data envelhece: a idade (`--age`) vai de 0 hoje a 1 com 30 dias ou mais (`ageOf` em `js/app.js`). Num quadro antigo (classe `.aged` com `--age` no `style`: linha do histórico, ficha do dia no calendário) a caneta puxa pro grafite fraco, no máximo um quarto de caneta e três quartos de `print-2`, com 10% de papel, e os carimbos de dentro perdem até 30% da tinta. Carimbo de data solto (datador, dia do calendário) desbota pelo terceiro argumento de `FX.hand(chave, força, idade)`. No máximo o contraste da caneta velha continua acima de 4,5:1. Link dentro de quadro antigo não envelhece: é o caderno falando, não tinta sua.
+**A Regra da Tinta Velha.** Registro com data envelhece: a idade (`--age`) vai de 0 hoje a 1 com 30 dias ou mais (`idadeDaTinta` em `app/nucleo/datas.js`). Num quadro antigo (classe `.aged` com `--age` no `style`: linha do histórico, ficha do dia no calendário) a caneta puxa pro grafite fraco, no máximo um quarto de caneta e três quartos de `print-2`, com 10% de papel, e os carimbos de dentro perdem até 30% da tinta. Carimbo de data solto (datador, dia do calendário) desbota pelo terceiro argumento de `torto(chave, força, idade)`. No máximo o contraste da caneta velha continua acima de 4,5:1. Link dentro de quadro antigo não envelhece: é o caderno falando, não tinta sua.
 
 ## Typography
 
@@ -317,7 +317,7 @@ A base é `html{font-size:18px}`, então 1rem = 18px.
 
 Faixa de reps: na célula planejada vai com meia-risca ("8–12"), na frase vai por extenso ("8 a 12 reps"). Carga que mudou entre séries também usa meia-risca ("40–45").
 
-Riscar e reescrever: quando a caneta compara o de antes com o de agora (a tabela de progresso do treino), não há seta. O valor de antes sai riscado (`.was`): caneta a 60% sobre o papel com um risco de 2px de caneta por cima, um pouco mais comprido que o número e girado por `FX.hand(chave, 0.6)`; o valor novo vem em seguida, inteiro. Para o leitor de tela fica "de 26 para 27 kg". Frase impressa do app (o resumo embaixo do veredito) continua com a seta.
+Riscar e reescrever: quando a caneta compara o de antes com o de agora (a tabela de progresso do treino), não há seta. O valor de antes sai riscado (`.was`): caneta a 60% sobre o papel com um risco de 2px de caneta por cima, um pouco mais comprido que o número e girado por `torto(chave, 0.6)`; o valor novo vem em seguida, inteiro. Para o leitor de tela fica "de 26 para 27 kg". Frase impressa do app (o resumo embaixo do veredito) continua com a seta.
 
 ### Named Rules
 **A Regra do `--hand-k`.** A Nanum Pen Script tem olho pequeno, então todo tamanho de caneta é multiplicado por `--hand-k` (1.36) para ler igual ao impresso ao lado. Nunca use a fonte de caneta num tamanho cru da escala.
@@ -342,7 +342,7 @@ Grades de quadrinhos (semana com 7 dias, séries com `--n` colunas, calendário 
 
 ## Elevation & Depth
 
-A página é plana; profundidade é só de papel. A folha inteira tem uma sombra (`--sh-page`) sobre a capa, botões e fichas tocáveis levantam um milímetro (`--sh-lift`) e, ao apertar, afundam 1px com sombra interna (`--sh-press`). O post-it tem sombra de papel solto (drop-shadow de 10px). A capa tem sombra interna para parecer papelão grosso. Carimbos e molduras impressas (como a da identificação) não têm sombra: são tinta. Toda sombra de material é um token `--sh-*` em `css/tokens.css`.
+A página é plana; profundidade é só de papel. A folha inteira tem uma sombra (`--sh-page`) sobre a capa, botões e fichas tocáveis levantam um milímetro (`--sh-lift`) e, ao apertar, afundam 1px com sombra interna (`--sh-press`). O post-it tem sombra de papel solto (drop-shadow de 10px). A capa tem sombra interna para parecer papelão grosso. Carimbos e molduras impressas (como a da identificação) não têm sombra: são tinta. Toda sombra de material é um token `--sh-*` em `app/estilo/cores.css`.
 
 ### Shadow Vocabulary
 - **Folha** (`box-shadow: 0 1px 2px rgba(18,30,68,.18), 0 18px 34px -14px rgba(18,30,68,.45)`): a página sobre a capa e a folha de baixo.
@@ -372,7 +372,7 @@ A moldura impressa (a da identificação, `.ident`, e a da etiqueta de entrar, `
 Linhas: 1px (`--bw-hair`) entre itens, 1.5px (`--bw`) em quadros e botões, 2 a 2.5px em carimbos e títulos de seção. Tracejado é sempre "secundário ou ainda não escolhido": botão fantasma, opção não marcada (inclusive tema), separador interno do carimbo, costura do botão principal.
 
 ### Named Rules
-**A Regra do Carimbo Torto.** Todo carimbo sai girado, deslocado e com tinta desigual. `FX.hand(chave, força)` sorteia a partir do id de cada coisa a inclinação (3 a 11° para um lado ou outro), o deslocamento (até ±2.5px) e a força da tinta (`--stamp-a` entre 0.64 e 0.94); o mesmo dia sai sempre igual, dois dias nunca. Carimbo reto ou a 100% de tinta não existe.
+**A Regra do Carimbo Torto.** Todo carimbo sai girado, deslocado e com tinta desigual. `torto(chave, força)` sorteia a partir do id de cada coisa a inclinação (3 a 11° para um lado ou outro), o deslocamento (até ±2.5px) e a força da tinta (`--stamp-a` entre 0.64 e 0.94); o mesmo dia sai sempre igual, dois dias nunca. Carimbo reto ou a 100% de tinta não existe.
 
 ## Components
 
@@ -427,21 +427,21 @@ Ver Layout: filete, "Bloquinho" e "folha N de 3", no fim das três telas princip
 ### Diário de jiu-jitsu
 Quando a "outra atividade" do calendário tem nome que bate com jiu ou bjj, a folha de baixo ganha a seção `.bjj` (separada por um filete tracejado), e ela aparece ou some enquanto o nome é escrito:
 - "de kimono / sem kimono": escolha circulada de caneta (`.tp`), uma só.
-- "Rolas": botões redondos − + com o número e, ao lado, os risquinhos de contagem em caneta (`tally`) que acompanham o valor ao vivo.
+- "Rolas": botões redondos − + com o número e, ao lado, os risquinhos de contagem em caneta (`risquinhos`) que acompanham o valor ao vivo.
 - "Golpes que encaixei": etiquetas de escolha múltipla (`.tag`, lista fixa `BJJ_GOLPES`) e um campo de caneta para outro golpe, separado por vírgula.
 - "O que aprendi hoje": área de escrever pautada (`textarea.lined`), ver Inputs.
 Redesenhar a folha de baixo enquanto ela está aberta usa `.bsheet--still`, que não repete a subida.
 
-No dia do calendário a sessão vira a ficha do diário (`.sess--bjj`): a escolha de kimono escrita de caneta (`.bjj-kimono`), rolas em risquinhos com o número de caneta ao lado, golpes encaixados como carimbinhos verdes pequenos (`.hl` em `--ok`, 0.75rem, cada um girado por `FX.hand`), e "O que aprendi" em caneta sobre linhas pautadas. O rodapé diz "diário de jiu-jitsu" no lugar de "outra atividade". Os dados vão em `session.details` (`tipo: 'bjj'`, kimono, rolas, golpes), gravados como JSON em `below_note` nas sessões `free`; o texto aprendido é a nota da sessão.
+No dia do calendário a sessão vira a ficha do diário (`.sess--bjj`): a escolha de kimono escrita de caneta (`.bjj-kimono`), rolas em risquinhos com o número de caneta ao lado, golpes encaixados como carimbinhos verdes pequenos (`.hl` em `--ok`, 0.75rem, cada um girado por `torto`), e "O que aprendi" em caneta sobre linhas pautadas. O rodapé diz "diário de jiu-jitsu" no lugar de "outra atividade". Os dados vão em `session.details` (`tipo: 'bjj'`, kimono, rolas, golpes), gravados como JSON em `below_note` nas sessões `free`; o texto aprendido é a nota da sessão.
 
 ### Carimbo datador (signature)
-Redondo, violeta, 44px (42 na semana, 30 no quadrinho), borda dupla, número Barlow Condensed 800 com o mês em 9px embaixo, `#ink` e `FX.hand`. Bate no quadrinho da série terminada e no dia treinado da semana e do calendário.
+Redondo, violeta, 44px (42 na semana, 30 no quadrinho), borda dupla, número Barlow Condensed 800 com o mês em 9px embaixo, `#ink` e `torto`. Bate no quadrinho da série terminada e no dia treinado da semana e do calendário.
 
 ### Quadrinhos das séries
 A grade de doses da caderneta de vacina: uma coluna por série, número "S1" impresso no canto, série atual com o valor circulado de caneta, série feita com reps × carga de caneta e o carimbo de data no canto, série que falhou em laranja.
 
 ### Post-it da série
-Botão gigante que ocupa o resto da tela: amarelo, girado −1.1°, canto inferior direito dobrado (`postit-fold`), "Terminei a série" em caneta e "toca aqui" impresso. Ao terminar o bloco ele descola e voa (`peelOff`); o próximo cola caindo de cima (`postit-in`, 420ms).
+Botão gigante que ocupa o resto da tela: amarelo, girado −1.1°, canto inferior direito dobrado (`postit-fold`), "Terminei a série" em caneta e "toca aqui" impresso. Ao terminar o bloco ele descola e voa (`descolaPostIt`); o próximo cola caindo de cima (`postit-in`, 420ms).
 
 ### Carimbo do descanso
 Anel violeta de 300px: aro grosso que some conforme o tempo passa, filete interno, "DESCANSO" e "SÉRIE 2 DE 3" em arco, duas estrelas e o número a 6.25rem, tudo com tinta irregular.
@@ -450,16 +450,16 @@ Anel violeta de 300px: aro grosso que some conforme o tempo passa, filete intern
 Veredito: caixa alta, borda dupla retangular, girado −3°, na tinta do resultado, batendo (`slam`: entra a 190% e assenta em 420ms). Treino fechado com progresso: o percentual ganha um círculo de caneta verde desenhado e o carimbo redondo "MUITO BEM! •" com estrela dourada bate no canto do quadro.
 
 ### Movimento
-Tudo em `js/fx.js`, com cara de mão mexendo na caderneta: lápis contorna o quadro novo e o conteúdo aparece escrito (`drawIn`, 750ms); borracha escolar esfrega, solta farelo (`--crumb`) e o espaço fecha (`eraseOut`, 640ms); post-it descola (`peelOff`); a folha vira (`flipPage`); carimbos batem e param, sem quicar (`--ease-stamp`); exercício feito tem o nome riscado em grafite e o carimbo de data no quadradinho; cada risquinho de rep é traçado na hora (`tally`). Toque 120ms, transição 250ms. Folha de baixo redesenhada sem fechar não sobe de novo (`.bsheet--still`). Com "reduzir movimento", nada anima e tudo aparece pronto.
+Tudo em `app/pecas/`, com cara de mão mexendo na caderneta: lápis contorna o quadro novo e o conteúdo aparece escrito (`desenhaQuadro`, 750ms); borracha escolar esfrega, solta farelo (`--crumb`) e o espaço fecha (`passaBorracha`, 640ms); post-it descola (`peelOff`); a folha vira (`viraFolha`); carimbos batem e param, sem quicar (`--ease-stamp`); exercício feito tem o nome riscado em grafite e o carimbo de data no quadradinho; cada risquinho de rep é traçado na hora (`tally`). Toque 120ms, transição 250ms. Folha de baixo redesenhada sem fechar não sobe de novo (`.bsheet--still`). Com "reduzir movimento", nada anima e tudo aparece pronto.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** tirar toda cor, tamanho, espaço, raio e sombra de `css/tokens.css`; nenhuma regra de componente usa valor solto. Sombra de material nova vira um token `--sh-*`; raio novo cabe em `--r-box`, `--r-stamp`, `--r-sticker` ou `--r-cover`.
+- **Do** tirar toda cor, tamanho, espaço, raio e sombra de `app/estilo/cores.css` e `app/estilo/medidas.css`; nenhuma regra de componente usa valor solto. Sombra de material nova vira um token `--sh-*`; raio novo cabe em `--r-box`, `--r-stamp`, `--r-sticker` ou `--r-cover`.
 - **Do** fechar cada tela principal com o rodapé de folha (`.folio`) e mostrar dado do usuário como campo já preenchido: rótulo impresso, valor de caneta na linha.
 - **Do** escrever em caneta (`--font-hand` × `--hand-k`, cor `--pen`) tudo que veio do usuário, e só isso.
-- **Do** carimbar em violeta (`--stamp`, `#ink`, opacidade `--stamp-a`, girado por `FX.hand`) o que aconteceu: datas, descanso, avisos, vereditos.
-- **Do** passar a idade do registro a todo carimbo de data (`FX.hand(chave, força, ageOf(ts))`) e marcar `.aged` com `--age` no quadro que mostra registro antigo de caneta.
+- **Do** carimbar em violeta (`--stamp`, `#ink`, opacidade `--stamp-a`, girado por `torto`) o que aconteceu: datas, descanso, avisos, vereditos.
+- **Do** passar a idade do registro a todo carimbo de data (`torto(chave, força, idadeDaTinta(quando, agora))`) e marcar `.aged` com `--age` no quadro que mostra registro antigo de caneta.
 - **Do** riscar de caneta (`.was`) o valor de antes quando a caneta compara antes e agora, em vez de seta.
 - **Do** usar `--up` / `--keep` / `--down` / `--free` para qualquer resultado, ponto de gráfico ou bolinha do calendário.
 - **Do** manter quadros retos (3px) com linhas `rule`, e cabeçalhos de quadro na faixa `paper-band`.
