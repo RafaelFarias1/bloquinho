@@ -12,7 +12,7 @@ let banco, pessoa, abas;
 /** Uma aba com uma corrida anotada no dia 20, já na conta. */
 async function comCorrida() {
   const aba = await abre();
-  aba.anotaAtividade({ ...fichaEmBranco('2026-10-20'), atividade: 'Corrida', nota: 'nota antiga' });
+  aba.anotaAtividade({ ...fichaEmBranco('2026-10-20', 'Corrida'), nota: 'nota antiga' });
   await aba.troca.busca();
   return aba;
 }
@@ -44,7 +44,7 @@ afterEach(() => {
 
 test('fica uma atividade só, no mesmo dia, e a antiga some do aparelho e da conta', async () => {
   const aba = await comCorrida();
-  assert.deepEqual(naConta(), [['Corrida', 'nota antiga', 60, 20]]);
+  assert.deepEqual(naConta(), [['Corrida', 'nota antiga', 30, 20]]);
   const { id, startedAt } = aba.caderno.sessions[0];
   assert.equal(corrige(aba, { atividade: 'Bike', minutos: 45, nota: 'nota nova' }), true);
   await aba.troca.busca();
@@ -63,12 +63,28 @@ test('de corrida para jiu-jitsu e de volta: a ficha entra e sai junto', async ()
   assert.equal(aba.caderno.sessions[0].details, null);
 });
 
+test('a distância e o esforço sobem com a atividade, voltam em outro aparelho e saem quando não fazem mais sentido', async () => {
+  const aba = await comCorrida();
+  corrige(aba, { metros: 5200, esforco: 'medio' });
+  await aba.troca.busca();
+  assert.deepEqual(JSON.parse(banco.linhas('sessions', EMAIL)[0].below_note), { metros: 5200, esforco: 'medio' });
+  globalThis.localStorage = criaAparelho();
+  const noutro = await abre();
+  await noutro.troca.busca();
+  const { metros, esforco, nota } = fichaDaAtividade(noutro.caderno.sessions[0]);
+  assert.deepEqual([metros, esforco, nota], [5200, 'medio', 'nota antiga']);
+  corrige(noutro, { atividade: 'Yoga' });
+  assert.deepEqual(noutro.caderno.sessions[0].details, { esforco: 'medio' }, 'a yoga não tem distância');
+  corrige(noutro, { atividade: 'Leitura' });
+  assert.equal(noutro.caderno.sessions[0].details, null);
+});
+
 test('a outra aba aberta não traz a antiga de volta', async () => {
   const uma = await comCorrida(), outra = await abre();
   corrige(uma, { atividade: 'Bike', nota: 'nota nova' });
   outra.mudaAjustes({ sound: false });
   await outra.troca.busca();
-  assert.deepEqual(naConta(), [['Bike', 'nota nova', 60, 20]]);
+  assert.deepEqual(naConta(), [['Bike', 'nota nova', 30, 20]]);
   assert.doesNotMatch(noAparelho(), /nota antiga/);
 });
 

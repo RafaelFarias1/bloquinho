@@ -1,0 +1,10 @@
+/* A meta batida. */
+.tela--batida{gap:12px}
+.tela--batida .kilo{--alto:190}
+.tela--batida h1{font-size:48px;line-height:1.05;text-align:center}
+.tela--batida .cartao{padding:8px 20px}
+.tela--batida .linha{min-height:54px;font-size:20px;font-weight:600}
+.tela--batida .linha b{display:flex;align-items:center;gap:8px;font-weight:700}
+.subiu-para{font-size:26px;color:var(--sobe)}
+.tela--batida .botao{min-height:min(100px,11.8dvh);border-radius:42px;font-size:36px}
+.tela--batida .pilha{gap:14px}

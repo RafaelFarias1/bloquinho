@@ -30,6 +30,19 @@ body[data-tabs] .sheet{padding-bottom:calc(var(--tabbar-h) + 28px)}
 .topo .liso{min-width:0;overflow-wrap:anywhere}
 .topo>.liso:last-child:not(:first-child){flex:none}
 .topo-meio{font-size:20px;font-weight:600}
+/* na Hoje, na água e nas telas da meta o texto destes botões é do app e sempre curto: nenhum quebra a palavra */
+:is(.do-alto,.tela--agua,.tela--meta,.tela--batida,.tela--plano,.tela--escolher) .liso--topo{flex:none;white-space:nowrap}
+@media (max-width:380px){
+  :is(.tela--agua,.tela--meta,.tela--batida,.tela--plano,.tela--escolher) .liso--topo{gap:6px;padding-inline:12px;font-size:17px}
+  .topo-meio{min-width:0;font-size:17px;text-align:center}
+}
+
+.quem{display:flex;align-items:center;gap:16px}
+.quem>span{flex:none;display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:var(--cartao)}
+.quem>div{min-width:0}
+.quem .kilo{width:46px;height:59px}
+.quem h1{font-size:32px;line-height:1.08}
+.quem p{margin-top:3px;font-size:19px;overflow-wrap:anywhere}
 
 .cartao{box-sizing:border-box;padding:18px 20px;border-radius:28px;background:var(--cartao);--dentro:var(--fundo)}
 .linha{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}

@@ -1,0 +1,30 @@
+/* O Kilo na forja e na rede. */
+.kilo--forja{--alto:258;--ritmo:2.6s}
+.kilo--forja .k-alca{animation-duration:3.2s}
+.k-halo{opacity:.13}
+.k-pedra{fill:var(--pedra)}
+.k-pedra-escura{fill:var(--pedra-escura)}
+.k-bigorna{fill:var(--ferro)}
+.k-bigorna-pe{fill:var(--ferro-escuro)}
+.k-aco{fill:var(--aco)}
+.k-cabo,.k-poste,.k-borda{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.k-cabo{stroke:var(--cabo);stroke-width:7}
+.k-mao{stroke-width:12}
+.k-poste{stroke:var(--madeira);stroke-width:13}
+.k-pano{fill:var(--outra)}
+.k-borda{stroke:var(--rede-borda);stroke-width:9}
+
+.k-chama{animation:n-chama 1.5s ease-in-out infinite both;transform-origin:0 0}
+.k-chama + .k-chama{animation-duration:1.1s;animation-delay:-.4s}
+.k-chama + .k-chama + .k-chama{animation-duration:.9s;animation-delay:-.2s}
+.k-fagulha{animation:n-fagulha 1.8s ease-out infinite both;transform-origin:202px 130px}
+.k-fagulha + .k-fagulha{animation-delay:-.6s}
+.k-fagulha + .k-fagulha + .k-fagulha{animation-delay:-1.2s}
+.k-fumaca{animation:n-fumaca 3.2s ease-out infinite both;transform-origin:202px 190px}
+.k-fumaca + .k-fumaca{animation-delay:-1.1s}
+.k-fumaca + .k-fumaca + .k-fumaca{animation-delay:-2.1s}
+.k-quente{animation:n-quente 1.3s ease-in-out infinite both;transform-origin:143px 190px}
+.k-martelo{animation:n-martelo 1.3s cubic-bezier(.5,0,.6,1) infinite both;transform-origin:104px 191px}
+.k-faisca{animation:n-faisca 1.3s ease-out infinite both;transform-origin:143px 184px}
+.kilo--rede{--ritmo:5s}
+.k-balanca{animation:n-rede 4.6s ease-in-out infinite both;transform-origin:120px 248px}

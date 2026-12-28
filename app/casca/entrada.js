@@ -1,13 +1,15 @@
 // Entrar e sair da conta, e trazer o que está nela.
+import { guardaAjustesAteVoltar, trazAjustesQueEsperaram } from '../dados/ajustes-que-esperam.js';
 import { NOMES, apaga } from '../dados/aparelho.js';
 import { abreCaderno, caderno, fechaCaderno, poeExemploSeVazio, recebeDaOutraAba, salva, trazDeAntesDaConta } from '../dados/caderno.js';
-import { nuvem, troca } from '../dados/conta.js';
+import { nuvem, troca, trocaDosCuidados } from '../dados/conta.js';
+import { abreCuidados, limpaCuidados } from '../dados/cuidados.js';
 import { apagaRascunho, guardaRascunho, leRascunho } from '../dados/rascunho.js';
 import { daRodadaAosAntigos } from '../nucleo/fechamento.js';
 import { soltaTelaAcesa } from '../celular/tela-acesa.js';
 import { mostraAviso } from '../pecas/aviso.js';
 import { linhaDaTroca } from '../pecas/troca.js';
-import { desenha, desenhaSemAtropelar, escrevendo, esperaParaReceber, mostraNovidades, quandoDesenhou } from './desenho.js';
+import { desenha, desenhaSemAtropelar, escrevendo, esperaParaReceber, mostraCuidados, mostraNovidades, naTelaDosCuidados, quandoDesenhou } from './desenho.js';
 import { entradaEmBranco, estado } from './estado.js';
 import { vaiPara } from './navegacao.js';
 
@@ -35,7 +37,10 @@ export async function entraNoCaderno({ id, email }) {
     return;
   }
   abreCaderno({ id, email: email || '' });
+  abreCuidados();
+  trazAjustesQueEsperaram();
   troca.comeca(id, caderno, mostraTroca);
+  trocaDosCuidados.comeca(id, mostraCuidados);
   estado.serie = leRascunho();
   serieEsperando = !estado.serie;
   estado.tela = estado.serie ? { nome: 'serie', wid: estado.serie.wid } : { nome: 'hoje' };
@@ -49,18 +54,23 @@ async function buscaDaConta(primeira) {
   const { pessoa } = caderno;
   if (!pessoa || buscando === pessoa) return;
   buscando = pessoa;
+  estado.conferindo = true;
   try {
     const { ok, mudou, contaVazia } = await troca.busca(primeira ? undefined : esperaParaReceber);
     if (caderno.pessoa !== pessoa) return;
-    const vazio = !caderno.workouts.length && !caderno.logs.length, esperava = vazio && estado.chegada !== 'pronta';
+    estado.conferindo = false;
+    const vazio = !caderno.workouts.length && !caderno.logs.length, esperava = estado.tela.nome === 'hoje' || (vazio && estado.chegada !== 'pronta');
     if (ok || primeira) estado.chegada = ok ? 'pronta' : 'sem-internet';
     if (ok) juntaComOAparelho(mudou || esperava, primeira, contaVazia);
-    else if (primeira && vazio) {
-      desenhaSemAtropelar();
-      mostraAviso('Sem internet: seus treinos aparecem quando conectar.');
+    else {
+      if (esperava) desenhaSemAtropelar();
+      if (primeira && vazio) mostraAviso('Sem internet: seus treinos aparecem quando conectar.');
     }
   } finally {
-    if (buscando === pessoa) buscando = null;
+    if (buscando === pessoa) {
+      buscando = null;
+      estado.conferindo = false;
+    }
   }
 }
 
@@ -99,25 +109,28 @@ function guardaAteVoltar(pessoa) {
 export async function saiPorVontade() {
   const { pessoa } = caderno;
   querSair = pessoa;
-  if (troca.faltando()) await troca.sobe(ESPERA_SUBIR);
+  await Promise.all([troca.faltando() ? troca.sobe(ESPERA_SUBIR) : null, trocaDosCuidados.sobe(ESPERA_SUBIR)]);
   if (caderno.pessoa === pessoa) await saiDaConta();
 }
 
 async function saiDaConta() {
   const { pessoa } = caderno;
   if (!pessoa) return;
-  const porVontade = querSair === pessoa;
+  const porVontade = querSair === pessoa, porSubir = troca.ajustesPorSubir();
   if (porVontade) apagaRascunho();
   else guardaAteVoltar(pessoa);
+  limpaCuidados();
   caderno.pessoa = null; // o aviso de "saiu" do Supabase chega depois e não repete isto
   soltaTelaAcesa();
   estado.serie = null;
   estado.folha = null;
   troca.para();
+  trocaDosCuidados.para();
   if (porVontade) {
     await nuvem.sai();
     limpaOAparelho(pessoa);
   }
+  guardaAjustesAteVoltar(pessoa.id, porSubir);
   fechaCaderno();
   estado.entrada = entradaEmBranco();
   desenha();
@@ -140,14 +153,16 @@ export function ouveEntrada(evento, sessao) {
   }
 }
 
-/** Ao esconder o app, sobe o que falta. Ao voltar, mostra o que mudou em outra aba e busca o que mudou em outro aparelho. */
+/** Ao esconder o app, sobe o que falta. Ao voltar, começa a buscar o que mudou em outro aparelho e já mostra o que mudou em outra aba. */
 export function mudouDeVista() {
   if (!caderno.pessoa) return;
   if (document.visibilityState === 'hidden') {
     troca.sobe(0);
+    trocaDosCuidados.sobe(0);
     return;
   }
-  if (Date.now() - quandoDesenhou() > UM_MINUTO && estado.tela.nome === 'hoje' && !estado.folha) desenhaSemAtropelar(); // o dia pode ter virado
-  mostraNovidades();
+  trocaDosCuidados.agenda(0);
   if (troca.desdeAUltimaBusca() > UM_MINUTO) buscaDaConta(false);
+  if (Date.now() - quandoDesenhou() > UM_MINUTO && naTelaDosCuidados() && !estado.folha) desenhaSemAtropelar(); // o dia pode ter virado
+  mostraNovidades();
 }

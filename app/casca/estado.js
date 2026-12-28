@@ -19,4 +19,6 @@ export const estado = {
   troca: { situacao: 'ok', faltando: 0 },
   /** Os treinos da conta: buscando, sem-internet (não deu para buscar) ou pronta. */
   chegada: 'pronta',
+  /** Está olhando se algo mudou na conta. A tela Hoje espera o fim para dizer que o fogo apagou ou que é hora do deload. */
+  conferindo: false,
 };

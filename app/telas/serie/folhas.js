@@ -20,12 +20,12 @@ function mais({ caderno, serie, exercicio, cfg }) {
     ${noMeio ? html`${botaoLiso('encerra-serie', 'Encerrar aqui')}${botaoLiso('desfaz', `Desfazer ${cfg.mode === 'sets' ? 'a' : 'o'} ${unidadeDe(cfg).um} ${feitas}`)}` : ''}
     ${serie.phase === 'done' ? botaoLiso('descarta', 'Descartar o exercício') : ''}
     ${botaoLiso('som', html`${iconeDoSom(temSom)}${temSom ? 'Desligar som e voz' : 'Ligar som e voz'}`)}
-    <div class="poco"><h3>${tecnica.nome}</h3><p>${tecnica.regra(cfg)}</p></div>
+    <div class="poco"><h3>${tecnica.nome}</h3><p>${tecnica.regra(cfg)}</p>${cfg.leve && cfg.mode !== 'time' ? html`<p>Hoje é leve: o peso não muda.</p>` : ''}</div>
     ${botaoGrande('fecha-pergunta', 'Fechar')}`);
 }
 
 function carga({ caderno, serie, exercicio }) {
-  const { antes, hoje } = planoDeHoje(caderno, exercicio);
+  const { antes, hoje } = planoDeHoje(caderno, exercicio, serie.leve);
   return folha('Quantos quilos?', html`${escolheCarga({ carga: serie.load, nome: 'Carga da próxima série' })}<p>${antes} ${hoje}</p>${PRONTO}`);
 }
 

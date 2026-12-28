@@ -18,13 +18,40 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 | Fim do treino, progrediu | `K-Fim` (claro: `L-Fim`) |
 | Fim do treino, dia fraco | `K-Fraco` |
 | O que rolou (motivo) | `K-Motivo` |
-| Calendário | `K-Calendario` |
-| Outra atividade e jiu-jitsu | `K-Atividade`, `K-Jiu` |
+| Jiu-jitsu | `K-Jiu` (`K-Atividade` é a lista antiga, que saiu do app) |
 | Histórico do exercício | `K-Historico` |
 | Editar o treino | `K-Editar` |
 | Conta e técnicas | `K-Conta`, `K-Tecnicas` |
 | Pôr na tela do celular | `K-Instalar` |
 | Ícone do app | `K-Icone`, com os arquivos prontos em `icones/` |
+| Início, com o fogo no alto | `K-HojeFogo` |
+| O fogo da semana | `K-Fogo` (claro: `L-Fogo`) |
+| Fechou a semana | `K-FogoSubiu` |
+| O Kilo avisa a semana de deload | `K-Deload` |
+| Início, na semana de deload | `K-HojeDeload` |
+| O fogo apagou | `K-FogoApagou` |
+| Os seis tamanhos do fogo | `M-Fogo` (é uma folha com todos, não é uma tela) |
+| Início, com a meta e o fogo no alto | `K-HojeMeta` |
+| Escolher a meta e o prazo | `K-MetaEscolher` |
+| O plano da meta | `K-MetaPlanoDia` (`K-MetaPlano` é o plano antigo, que saiu do app) |
+| A meta andando | `K-MetaDia` (`K-Meta` e `L-Meta` são a tela antiga, que saiu do app) |
+| Fechou a semana, com meta | `K-MetaAnilha` |
+| Meta batida | `K-MetaBatida` |
+| Escolher o tema | `K-Temas` |
+| Início, com o dia inteiro | `K-Dia`, `K-DiaManha`, `K-DiaNoite`, `K-DiaCompleto` |
+| Início, quando falta sono ou comida | `K-DiaCansado`, `K-DiaFome` |
+| Água | `K-Agua`, `K-AguaMeta` (também em `N-` e `C-`) |
+| Sono | `K-Sono`, `K-Dormindo`, `K-Acordei` |
+| Respirar | `K-Respira` |
+| Comida, sem dieta | `K-Comida`, `K-ComidaFeita` |
+| A dieta da pessoa | `K-DietaInicio`, `K-DietaMontar`, `K-DietaPor`, `K-DietaDia` |
+| Comida, com dieta | `K-ComidaDieta`, `K-ComidaOutra` |
+| Outras atividades | `K-Mais`, `K-Correr` |
+| Hábitos | `K-Habito` |
+| No que o Kilo ajuda | `K-Cuidados` |
+| Calendário, semana e mês | `K-Semana` (também em `N-` e `C-`), `K-Mes` (`K-Calendario` é o mês antigo, que saiu do app) |
+| A cara do Kilo | `K-Cara` (serve para experimentar, não é uma tela do app) e `M-Cara` (as oito caras) |
+| Os movimentos novos | `M-Agua`, `M-Sono`, `M-Corpo`, `M-Reacao` (folhas, com o momento de cada um) |
 
 Tela ou estado que não está aqui (cardio, técnicas por bloco, esqueci a senha, sem internet, treino em andamento) usa as mesmas peças: fundo, cartões, botões e o Kilo.
 
@@ -34,7 +61,19 @@ Os arquivos de `icones/` são os que o app usa, com os mesmos nomes: `logo.svg` 
 - Letra Fredoka. Nenhum texto menor que 17 px. Pouco texto por tela.
 - Uma ação principal por tela: botão amarelo grande, com a sombra embaixo. As outras são botões de fundo liso. Nada de texto solto clicável.
 - Botão com pelo menos 44 px de altura. O da série é o maior da tela.
-- As cores do escuro estão nos arquivos `K-` e as do claro nos `L-`. O automático segue o celular.
+- As cores do escuro (tema Floresta) estão nos arquivos `K-` e as do claro (tema Menta) nos `L-`. O automático segue o celular, com esses dois.
+- O tema Noite está nos arquivos `N-` e o tema Céu nos `C-`. O Kilo e o botão amarelo têm as mesmas cores em todos.
+
+| Cor | Noite | Céu |
+|---|---|---|
+| Fundo | `#1e1940` | `#cbe4ff` |
+| Cartão | `#312a63` | `#ffffff` |
+| Trilho | `#5a4fa0` | `#97c0ec` |
+| Texto | `#f7f1ff` | `#10264a` |
+| Balão e texto do balão | `#f7f1ff` e `#10231f` | `#10264a` e `#ffffff` |
+| Feito | `#7fe3dc` | `#63d3a4` |
+| Sobe | `#7fe3dc` | `#0b6b4b` |
+| Sombra do botão | `#c99a1e` | `#cf9a10` |
 
 ## Os movimentos
 Estão todos em `movimento.css`. O Kilo é feito de partes: alça, corpo, olhos, boca, braços e pernas. Cada parte se mexe sozinha, e é isso que dá vida.
@@ -52,6 +91,10 @@ Estão todos em `movimento.css`. O Kilo é feito de partes: alça, corpo, olhos,
 | Depois do treino | Dorme, e o Z sobe |
 | Jiu-jitsu | Ginga e troca a guarda |
 | Histórico | A linha se desenha e os pontos carimbam |
+| Fogo da semana | O Kilo bate o martelo, saem faíscas, a anilha brilha e a chama dança. Quanto mais semanas, maior a chama |
+| Meta | O Kilo ergue a barra se espremendo. As anilhas que faltam ficam apagadas. Barra cheia: ele sorri e cai confete |
+| Fogo apagado | O martelo fica no chão e só sobe fumaça |
+| Semana de deload | O Kilo balança na rede |
 | Folha de baixo | Sobe com uma mola curta, e o Kilo espia por trás |
 | Tocar num botão | Afunda na hora e volta |
 

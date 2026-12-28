@@ -37,11 +37,13 @@ test('fechar a folha de um registro e abrir de novo faz a pergunta voltar', asyn
 
 test('no calendário, mudar de mês e voltar faz a pergunta voltar', async () => {
   await pagina.toca('aba', { v: 'calendario' });
+  await pagina.toca('abre-mes');
   await pagina.toca('nova-atividade');
+  await pagina.toca('fiz-outra-coisa');
   await pagina.toca('escolhe-atividade', { v: 'Yoga' });
-  await pagina.toca('anota-atividade');
+  await pagina.tocaComCalma('anota-atividade');
   const antes = guardado().sessions.length;
-  await pagina.toca('apaga-atividade');
+  await pagina.tocaComCalma('apaga-atividade');
   await pagina.toca('muda-mes', { d: -1 });
   await pagina.toca('muda-mes', { d: 1 });
   await pagina.toca('apaga-atividade');
@@ -50,20 +52,24 @@ test('no calendário, mudar de mês e voltar faz a pergunta voltar', async () =>
 
 test('no calendário, salvar uma correção faz a pergunta voltar', async () => {
   await pagina.toca('aba', { v: 'calendario' });
+  await pagina.toca('escolhe-dia', { d: '2026-10-24' });
   const antes = guardado().sessions.length;
   await pagina.toca('apaga-atividade');
   await pagina.toca('corrige-atividade');
   await pagina.toca('anota-atividade');
-  await pagina.toca('apaga-atividade');
+  await pagina.tocaComCalma('apaga-atividade');
   assert.equal(guardado().sessions.length, antes);
   await pagina.toca('apaga-atividade');
   assert.equal(guardado().sessions.length, antes - 1);
 });
 
 test('na conta, trocar o tema faz a pergunta de sair voltar', async () => {
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   await pagina.toca('sai-da-conta');
-  await pagina.toca('tema', { v: 'dark' });
+  await pagina.toca('abre-temas');
+  await pagina.toca('prova-tema', { v: 'dark' });
+  await pagina.toca('usa-tema');
   await pagina.toca('sai-da-conta');
   assert.ok(pagina.tem('sai-da-conta'), 'continua na conta');
 });

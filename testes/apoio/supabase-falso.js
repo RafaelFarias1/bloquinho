@@ -1,6 +1,8 @@
 // Um Supabase de mentira, inteiro na memória: contas, tabelas e as regras do banco que importam para a troca.
 // Nada aqui fala com a internet nem usa conta de verdade.
-const TABELAS = ['workouts', 'exercises', 'sessions', 'exercise_logs'];
+import { juntaCopos } from '../../app/nucleo/agua.js';
+
+const TABELAS = ['workouts', 'exercises', 'sessions', 'exercise_logs', 'cuidados'];
 /** De quem cada linha depende: sem o dono, o banco recusa. Apagado o dono, a linha vai junto. */
 const DONO = { exercises: ['workout_id', 'workouts'], exercise_logs: ['session_id', 'sessions'] };
 const DATAS = ['started_at', 'closed_at', 'done_at'];
@@ -13,8 +15,9 @@ const comoOBancoGuarda = (linha) => Object.fromEntries(Object.entries(copia(linh
   return [coluna, valor];
 }));
 
+/** semCuidados é o banco antes de o dono aplicar a mudança: a tabela dos cuidados não existe. */
 export function criaBanco() {
-  const banco = { contas: [], perfis: [], tabelas: Object.fromEntries(TABELAS.map((nome) => [nome, []])), semInternet: false, pedidos: [] };
+  const banco = { contas: [], perfis: [], tabelas: Object.fromEntries(TABELAS.map((nome) => [nome, []])), semInternet: false, semCuidados: false, pedidos: [] };
   /** Roda antes de cada pedido. Serve para mudar algo no meio de uma troca. */
   banco.antesDe = () => {};
   banco.criaConta = (email, senha, telefone = null) => {
@@ -31,6 +34,26 @@ export function criaBanco() {
 }
 
 const mesmaLinha = (a, b) => a.tenant_id === b.tenant_id && a.id === b.id;
+
+let vezes = 0;
+/** Como o updated_at do banco: muda a cada gravação da linha. */
+const marcaAHora = (linha) => Object.assign(linha, { updated_at: `2026-10-24T10:00:00.${String(++vezes).padStart(6, '0')}+00:00` });
+
+/** Como o gatilho junta_agua, do banco: a linha nova se junta com a que já está lá. */
+function gravaCuidados(banco, novas) {
+  for (const nova of novas) {
+    const linha = banco.tabelas.cuidados.find(({ user_id: conta, dia }) => conta === nova.user_id && dia === nova.dia);
+    if (linha) marcaAHora(linha).agua = juntaCopos(linha.agua, copia(nova.agua));
+    else banco.tabelas.cuidados.push(marcaAHora({ agua: {}, sono: null, ...comoOBancoGuarda(nova) }));
+  }
+  return { data: null, error: null };
+}
+
+/** Só a tabela dos cuidados usa: a linha que já existe não é trocada. */
+function poeLinha(banco, nova) {
+  const jaTem = banco.tabelas.cuidados.some(({ user_id: conta, dia }) => conta === nova.user_id && dia === nova.dia);
+  return jaTem ? { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint' } } : gravaCuidados(banco, [nova]);
+}
 
 function grava(banco, tabela, novas) {
   const [coluna, pai] = DONO[tabela] || [];
@@ -64,11 +87,13 @@ class Pedido {
   select() { return this; }
   order() { return this; }
   eq(coluna, valor) { this.filtros.push((linha) => linha[coluna] === valor); return this; }
+  gte(coluna, valor) { this.filtros.push((linha) => linha[coluna] >= valor); return this; }
   in(coluna, valores) { this.filtros.push((linha) => valores.includes(linha[coluna])); return this; }
   range(de, ate) { return Object.assign(this, { de, ate }); }
   single() { return Object.assign(this, { um: true }); }
   upsert(dados) { return Object.assign(this, { acao: 'grava', dados }); }
   update(dados) { return Object.assign(this, { acao: 'muda', dados }); }
+  insert(dados) { return Object.assign(this, { acao: 'poe', dados }); }
   delete() { return Object.assign(this, { acao: 'apaga' }); }
 
   async then(pronto, falhou) {
@@ -81,10 +106,13 @@ class Pedido {
     await banco.antesDe({ tabela, acao });
     banco.pedidos.push({ tabela, acao, quantos: dados?.length });
     if (banco.semInternet) return { data: null, error: { message: 'TypeError: Failed to fetch' } };
+    if (tabela === 'cuidados' && banco.semCuidados) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.cuidados' in the schema cache" } };
+    if (tabela === 'cuidados' && acao === 'grava') return gravaCuidados(banco, dados);
+    if (acao === 'poe') return poeLinha(banco, dados);
     if (acao === 'grava') return grava(banco, tabela, dados);
     if (acao === 'apaga') return apaga(banco, tabela, vale);
     const linhas = (tabela === 'profiles' ? banco.perfis : banco.tabelas[tabela]).filter(vale);
-    if (acao === 'muda') linhas.forEach((linha) => Object.assign(linha, copia(dados)));
+    if (acao === 'muda') linhas.forEach((linha) => Object.assign(tabela === 'cuidados' ? marcaAHora(linha) : linha, comoOBancoGuarda(dados)));
     return { data: copia(this.um ? linhas[0] : linhas.slice(this.de, this.ate + 1)), error: null };
   }
 }

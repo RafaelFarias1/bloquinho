@@ -52,8 +52,11 @@ function dosBlocos(cfg, ev, reps) {
   return { titulo: mantem(ev), texto: `Falhou no ${falhou}º bloco.${zona} Mesma carga no próximo treino, tenta ${alvo}.` };
 }
 
+const LEVE = { titulo: 'Boa! Hoje é leve mesmo.', texto: 'Treino leve não muda o peso.' };
+
 export function explicaVeredito(cfg, ev, reps, km) {
   if (cfg.mode === 'time') return doTempo(cfg, ev, km);
+  if (cfg.leve) return LEVE;
   if (cfg.mode === 'sets') return dasSeries(cfg, ev, reps);
   return cfg.mode === 'count' ? daSoma(cfg, ev) : dosBlocos(cfg, ev, reps);
 }

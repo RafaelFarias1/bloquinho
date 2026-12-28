@@ -1,19 +1,24 @@
-// O treino de hoje já foi: o Kilo dorme até a meia-noite.
+// O treino de hoje já foi: o Kilo dorme até a meia-noite. Se falta água, comida ou sono, a cara dele mostra. Com os cuidados ligados em dia, o dia está completo e ele ergue o troféu.
+import { caraDoDia } from '../../nucleo/cara.js';
 import { resultadoDe, comparaRodada } from '../../nucleo/comparacao.js';
 import { chaveDoDia } from '../../nucleo/datas.js';
 import { treinoEmDestaque } from '../../nucleo/destaque.js';
+import { oQueCompletou } from '../../nucleo/dia.js';
 import { porcento } from '../../nucleo/numeros.js';
-import { estaCompleta, exerciciosFeitos } from '../../nucleo/rodadas.js';
+import { ehRodadaLeve, estaCompleta, exerciciosFeitos } from '../../nucleo/rodadas.js';
 import { nomeEmPartes, treinoDe } from '../../nucleo/treinos.js';
 import { balao } from '../../pecas/balao.js';
-import { botaoLiso } from '../../pecas/botoes.js';
+import { botaoGrande, botaoLiso } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
 import { ICONE } from '../../pecas/icones.js';
-import { DORME } from '../../pecas/kilo/dorme.js';
-import { FIM_DA_TELA, nomeComEtiqueta, outrosTreinos } from './outros-treinos.js';
-import { semana } from './semana.js';
+import { kiloDeHoje } from '../../pecas/kilo-de-hoje.js';
+import { kiloDoDia, oQueFalta } from './cara.js';
+import { fileira } from './fileira.js';
+import { FIM_DA_TELA, caminhoDoTreino, outrosTreinos } from './outros-treinos.js';
+import { alto, semana } from './semana.js';
 
 function comoFoi(caderno, treino, rodada) {
+  if (ehRodadaLeve(caderno, rodada.id)) return 'leve';
   if (!estaCompleta(caderno, treino, rodada)) return `${exerciciosFeitos(caderno, rodada.id)} de ${treino.exercises.length}`;
   const { parte } = comparaRodada(caderno, treino, rodada), resultado = resultadoDe(caderno, rodada);
   if (parte == null) return '1ª vez';
@@ -21,7 +26,7 @@ function comoFoi(caderno, treino, rodada) {
 }
 
 /** O treino pode ter sido apagado depois de feito: fica só o nome dele. */
-function cartaoDoFeito(caderno, rodada) {
+export function cartaoDoFeito(caderno, rodada) {
   const treino = treinoDe(caderno, rodada.wid);
   if (!treino) return html`<div class="cartao entra"><p class="linha"><b class="feito-nome">${nomeEmPartes({ name: rodada.name || 'Treino' }).titulo}</b></p></div>`;
   return html`<div class="cartao entra">
@@ -30,15 +35,35 @@ function cartaoDoFeito(caderno, rodada) {
     </div>`;
 }
 
-export function feito({ caderno, agora }, rodada) {
+/** A semana, o próximo treino, os outros e os botões do fim. */
+export function depoisDoTreino({ caderno, agora }) {
   const proximo = treinoEmDestaque(caderno);
-  return html`<section class="tela">
-    ${semana({ caderno, agora })}
-    ${balao('Feito! Agora descansa.')}${DORME}
-    ${cartaoDoFeito(caderno, rodada)}
-    ${proximo ? html`<div class="proximo entra"><h2>O próximo é</h2>${botaoLiso('abre-treino', html`<span>${nomeComEtiqueta(proximo)}</span>${ICONE.segue}`, { dados: html` data-w="${proximo.id}"`, classe: ' liso--largo' })}</div>` : ''}
+  return html`${semana({ caderno, agora })}
+    ${caminhoDoTreino('O próximo é', proximo)}
     ${outrosTreinos(caderno, proximo)}
     ${botaoLiso('nova-atividade', 'Fiz outra atividade', { dados: html` data-d="${chaveDoDia(agora)}"`, classe: ' entra' })}
-    ${FIM_DA_TELA}
+    ${FIM_DA_TELA}`;
+}
+
+/** Só cansado, ele descansa do mesmo jeito. Com sede ou fome, o cartão que resolve vem antes do resultado. */
+export function feito({ caderno, agora }, rodada) {
+  const cara = caraDoDia(caderno, agora);
+  return html`<section class="tela${cara.botao ? ' tela--hoje' : ''}">
+    ${alto({ caderno, agora })}
+    ${cara.falta === 'sono' ? html`${balao('Feito, mesmo cansado! Agora descansa.')}${kiloDeHoje(caderno, agora)}` : kiloDoDia({ caderno, agora }, cara, 'Feito! Agora descansa.')}
+    ${oQueFalta(cara, caderno)}
+    ${cartaoDoFeito(caderno, rodada)}
+    ${fileira({ caderno, agora })}
+    ${depoisDoTreino({ caderno, agora })}
   </section>`;
 }
+
+/** O texto cita só o que a pessoa ligou. */
+export const completo = ({ caderno, agora }, rodada) => html`<section class="tela tela--hoje">
+    ${alto({ caderno, agora })}
+    ${balao('Fechou tudo! Que orgulho!')}${kiloDeHoje(caderno, agora)}
+    <div class="cartao destaque entra"><h2>Dia completo</h2><p>${oQueCompletou(caderno, agora)}</p>${botaoGrande('calendario', 'Ver a semana')}</div>
+    ${fileira({ caderno, agora })}
+    ${cartaoDoFeito(caderno, rodada)}
+    ${depoisDoTreino({ caderno, agora })}
+  </section>`;

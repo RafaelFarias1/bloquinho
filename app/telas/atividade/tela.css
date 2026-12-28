@@ -1,4 +1,33 @@
-/* A ficha de outra atividade e do jiu-jitsu. */
+/* A tela de uma atividade e a folha do jiu-jitsu. */
+/* o Kilo fica com o que sobra depois das barras do celular e dos 615px do resto, para o Anotar aparecer sem rolar */
+.tela--atividade>.kilo{height:clamp(110px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 615px),233px)}
+.tela--atividade h1{font-size:44px;line-height:1.05;text-align:center}
+.quanto-fez{padding:8px 13px}
+.quanto-fez .contador{gap:6px;min-height:64px;font-size:21px}
+/* o nome nunca quebra: quem cede é o espaço do número, que fica no meio dos dois botões */
+.quanto-fez .contador>span:first-child{flex:none;white-space:nowrap}
+.quanto-fez .contador>span:last-child{flex:0 1 210px;min-width:0;gap:8px}
+.quanto-fez .redondo--fundo{width:50px;height:50px}
+.quanto-fez output,.com-unidade{flex:1;min-width:0;font-size:25px}
+.com-unidade{display:flex;align-items:center;justify-content:center;gap:4px;min-height:46px;font-weight:700}
+/* a largura do campo acompanha o que está escrito: veja larguraDoCampo */
+.contador .com-unidade input{min-width:0;font-size:inherit}
+.com-unidade input::placeholder{color:inherit;opacity:1}
+.tela--atividade .rotulo{margin-bottom:9px;font-size:20px}
+.tela--atividade .marca-opcao{padding-inline:8px;text-align:center}
+.tela--atividade .botao{min-height:min(98px,11.6dvh);font-size:36px}
+@media (max-width:389px){
+  .quanto-fez{padding-inline:12px}
+  .quanto-fez .contador{font-size:19px}
+  .quanto-fez .contador>span:last-child{gap:4px}
+  .quanto-fez .redondo--fundo{width:44px;height:44px}
+  .quanto-fez output,.com-unidade{font-size:22px}
+}
+/* no mais estreito, o nome fica numa linha e o número na outra */
+@media (max-width:350px){
+  .quanto-fez .contador{flex-wrap:wrap;padding-block:6px}
+  .quanto-fez .contador>span:is(:first-child,:last-child){flex-basis:100%}
+}
 .dia-da-ficha{font-size:20px;font-weight:600}
 .folha .encaixei{font-size:20px;font-weight:600}
 .campo--alto{height:auto;min-height:96px;padding-block:14px;line-height:1.25;resize:vertical}

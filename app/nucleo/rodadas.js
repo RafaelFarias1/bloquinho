@@ -3,11 +3,14 @@
 // foram anotados, quando a pessoa encerra ou depois de 6 horas parada.
 // Atividades avulsas (kind: 'free') são rodadas sem treino, só para o calendário.
 import { chaveDoDia } from './datas.js';
+import { ehLeve } from './tecnicas.js';
 
 export const ehAvulsa = (rodada) => rodada.kind === 'free';
 
 export const rodadaDe = (caderno, sid) => caderno.sessions.find((rodada) => rodada.id === sid);
 export const registrosDaRodada = (caderno, sid) => caderno.logs.filter((registro) => registro.sid === sid);
+/** Basta um exercício leve para o treino inteiro ser leve. */
+export const ehRodadaLeve = (caderno, sid) => registrosDaRodada(caderno, sid).some(ehLeve);
 export const ultimaAtividade = (caderno, rodada) =>
   Math.max(rodada.startedAt, ...registrosDaRodada(caderno, rodada.id).map((registro) => registro.ts));
 
@@ -23,6 +26,11 @@ export const rodadasDoTreino = (caderno, wid) => caderno.sessions
   .filter((rodada) => rodada.wid === wid && registrosDaRodada(caderno, rodada.id).length)
   .sort((a, b) => a.startedAt - b.startedAt);
 
+/** Os treinos encerrados com pelo menos um exercício anotado. */
+export function rodadasFeitas(caderno) {
+  const comRegistro = new Set(caderno.logs.map((registro) => registro.sid));
+  return caderno.sessions.filter((rodada) => rodada.closedAt && !ehAvulsa(rodada) && comRegistro.has(rodada.id));
+}
 
 /** O último registro de cada exercício, na ordem em que apareceram. */
 export const ultimosPorExercicio = (registros) => [...new Map(registros.map((registro) => [registro.eid, registro])).values()];

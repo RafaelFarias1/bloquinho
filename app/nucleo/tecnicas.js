@@ -44,16 +44,21 @@ export const tecnicaDe = (exercicio) => TECNICAS[exercicio.tech] || TECNICAS.nor
 
 /**
  * A técnica com os números deste exercício. É o que fica guardado em cada registro.
+ * No treino leve são metade das séries ou dos blocos, para cima. O cardio não muda.
  * Séries normais podem ter faixa de reps (5 a 9): o mínimo mora em goal, que essa técnica não usa (0 = reps fixas).
  */
-export function configuracao(exercicio) {
+export function configuracao(exercicio, leve = false) {
   const tecnica = tecnicaDe(exercicio), reps = exercicio.reps || 4;
   const temFaixa = tecnica.mode === 'sets' && exercicio.goal > 0 && exercicio.goal < reps;
+  const blocks = leve && tecnica.mode !== 'time' ? Math.ceil(exercicio.blocks / 2) : exercicio.blocks;
   return {
-    tech: exercicio.tech, mode: tecnica.mode, lastMax: tecnica.lastMax, blocks: exercicio.blocks, reps, rest: exercicio.rest,
-    goal: exercicio.goal || tecnica.goal, repsMin: temFaixa ? exercicio.goal : null,
+    tech: exercicio.tech, mode: tecnica.mode, lastMax: tecnica.lastMax, blocks, reps, rest: exercicio.rest,
+    goal: exercicio.goal || tecnica.goal, repsMin: temFaixa ? exercicio.goal : null, ...(leve ? { leve } : {}),
   };
 }
+
+/** O registro foi feito num treino leve: não entra em nenhuma comparação. */
+export const ehLeve = (registro) => Boolean(registro.cfg?.leve);
 
 export const textoDasReps = (cfg) => (cfg.repsMin ? `${cfg.repsMin} a ${cfg.reps}` : `${cfg.reps}`);
 

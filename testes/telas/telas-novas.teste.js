@@ -23,26 +23,32 @@ test('1: as telas da lista têm o visual novo', async () => {
   confereVisual('Técnicas', 'aponta');
   await pagina.toca('aba', { v: 'hoje' });
   await pagina.toca('aba', { v: 'calendario' });
-  confereVisual('Calendário');
+  confereVisual('Calendário', 'joia');
+  await pagina.toca('escolhe-dia', { d: '2026-10-24' });
   await pagina.toca('nova-atividade');
-  confereVisual('Outra atividade', 'aponta');
-  mostra('Voltar O que você fez hoje? Corrida Jiu-jitsu Bike Natação Futebol Caminhada Yoga Alongamento Tempo 60 min Anotar');
+  confereVisual('Outra atividade', 'trota');
+  mostra('Voltar O que você fez? Correr Pedalar Nadar Jiu-jitsu Futebol Corda Alongar Dançar Ler Fiz outra coisa Criar um hábito');
   await pagina.toca('escolhe-atividade', { v: 'Jiu-jitsu' });
   confereVisual('Jiu-jitsu', 'ginga');
-  await pagina.toca('fecha-folha');
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.tocaComCalma('fecha-folha');
+  await pagina.toca('sai-das-atividades');
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   confereVisual('Conta', 'cabeca');
   await pagina.toca('abre-instalar');
   confereVisual('Pôr na tela do celular', 'acena');
   await pagina.toca('fecha-instalar');
+  await pagina.toca('aba', { v: 'cuidados' });
   assert.doesNotMatch(casca, /spine|stack|Barlow|Nanum|data-kilo/);
 });
 
 test('2: o dia tem a cor do treino, e corrigir troca a anotação no mesmo dia', async () => {
   await pagina.toca('aba', { v: 'calendario' });
+  await pagina.toca('abre-mes');
+  await pagina.toca('filtra-mes', { v: 'treino' });
   mostra('Subiu Igual Dia fraco Outra');
-  assert.match(pagina.html, /class="dia-do-mes is-feito cor-free" data-a="escolhe-dia" data-d="2026-10-17"/);
-  assert.match(pagina.html, /class="dia-do-mes is-feito cor-down" /);
+  assert.match(pagina.html, /data-d="2026-10-17"[^>]*><svg[^>]*><circle class="anel-inteiro is-cheia cor-free"/);
+  assert.match(pagina.html, /<circle class="anel-inteiro is-cheia cor-down"/);
   await pagina.toca('escolhe-dia', { d: '2026-10-17' });
   const antes = guardado().sessions.find(({ kind, startedAt }) => kind === 'free' && new Date(startedAt).getDate() === 17);
   await pagina.toca('corrige-atividade', { s: antes.id });
@@ -63,31 +69,37 @@ test('2: o dia tem a cor do treino, e corrigir troca a anotação no mesmo dia',
 
 test('2: a correção pode trocar a atividade, e sair sem salvar não muda nada', async () => {
   const antes = JSON.stringify(guardado().sessions);
-  await pagina.toca('corrige-atividade');
+  await pagina.tocaComCalma('corrige-atividade');
   await pagina.toca('troca-de-atividade');
-  mostra('O que você fez? Sábado, 17 de outubro');
+  mostra('Voltar Sábado, 17 O que você fez? Correr');
+  assert.equal(pagina.tem('cria-um-habito'), false, 'aqui só se troca a atividade');
   await pagina.toca('escolhe-atividade', { v: 'Natação' });
-  mostra('Tempo 95 min');
-  await pagina.toca('fecha-folha');
+  mostra('Voltar Sábado, 17 Natação Tempo 95 min');
+  await pagina.tocaComCalma('sai-da-atividade');
+  await pagina.toca('sai-das-atividades');
+  mostra('Sábado, 17 Treino: Jiu-jitsu', 'Jiu-jitsu 95 min');
   assert.equal(JSON.stringify(guardado().sessions), antes);
   await pagina.toca('corrige-atividade');
   await pagina.toca('troca-de-atividade');
+  await pagina.toca('fiz-outra-coisa');
   await pagina.escreve('nome-da-atividade', '  ');
-  await pagina.toca('anota-atividade');
+  await pagina.toca('escolhe-a-escrita');
   assert.equal(pagina.aviso, 'Escreve o que você fez.');
   await pagina.escreve('nome-da-atividade', 'Natação');
-  await pagina.toca('anota-atividade');
+  await pagina.toca('escolhe-a-escrita');
+  await pagina.tocaComCalma('anota-atividade');
   mostra('Natação 95 min soltar o quadril Corrigir Apagar');
 });
 
 test('2: com mais de uma coisa no dia aparece o pontinho, e apagar pede um segundo toque', async () => {
-  await pagina.toca('nova-atividade');
+  await pagina.tocaComCalma('nova-atividade');
+  await pagina.toca('fiz-outra-coisa');
   await pagina.toca('escolhe-atividade', { v: 'Yoga' });
-  await pagina.toca('anota-atividade');
-  assert.match(pagina.html, /cor-free tem-mais" data-a="escolhe-dia" data-d="2026-10-17"/);
-  mostra('Yoga 60 min Corrigir Apagar Natação 95 min');
+  await pagina.tocaComCalma('anota-atividade');
+  assert.match(pagina.html, /class="dia-do-mes tem-mais" data-a="escolhe-dia" data-d="2026-10-17"/);
+  mostra('Yoga 30 min Corrigir Apagar Natação 95 min');
   const quantas = guardado().sessions.length;
-  await pagina.toca('apaga-atividade', {}, 0);
+  await pagina.tocaComCalma('apaga-atividade');
   assert.equal(guardado().sessions.length, quantas);
   await pagina.toca('apaga-atividade', {}, 0);
   assert.equal(guardado().sessions.length, quantas - 1);

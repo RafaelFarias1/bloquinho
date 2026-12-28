@@ -1,7 +1,7 @@
 // A conta na nuvem. Só este arquivo fala com o Supabase.
 import { NOMES, apaga, leObjeto } from './aparelho.js';
 import { SUPABASE } from './configuracao.js';
-import { explicaErro } from './erros.js';
+import { explicaErro, jaExiste } from './erros.js';
 
 const COLUNAS = {
   workouts: 'id,name,position,example',
@@ -33,6 +33,16 @@ async function semErro(pedido) {
   const { data, error } = await pedido;
   if (error) throw error;
   return data;
+}
+
+/** O banco responde no máximo uma página por vez. pedido() monta a mesma pergunta, sempre em ordem. */
+async function todasAsPaginas(pedido) {
+  const linhas = [];
+  for (let de = 0; ; de += PAGINA) {
+    const pagina = await semErro(pedido().range(de, de + PAGINA - 1));
+    linhas.push(...pagina);
+    if (pagina.length < PAGINA) return linhas;
+  }
 }
 
 export class Nuvem {
@@ -99,13 +109,8 @@ export class Nuvem {
     return semErro(this.#supabase.from('profiles').select('tenant_id,settings').eq('id', conta).single());
   }
 
-  async linhasDe(tabela, caderno) {
-    const linhas = [];
-    for (let de = 0; ; de += PAGINA) {
-      const pagina = await semErro(this.#supabase.from(tabela).select(COLUNAS[tabela]).eq('tenant_id', caderno).order('id').range(de, de + PAGINA - 1));
-      linhas.push(...pagina);
-      if (pagina.length < PAGINA) return linhas;
-    }
+  linhasDe(tabela, caderno) {
+    return todasAsPaginas(() => this.#supabase.from(tabela).select(COLUNAS[tabela]).eq('tenant_id', caderno).order('id'));
   }
 
   gravaLinhas(tabela, caderno, linhas) {
@@ -115,6 +120,34 @@ export class Nuvem {
 
   apagaLinhas(tabela, caderno, ids) {
     return semErro(this.#supabase.from(tabela).delete().eq('tenant_id', caderno).in('id', ids));
+  }
+
+  /** Os cuidados dos dias de desde em diante: [{ dia, agua }]. */
+  cuidadosDesde(conta, desde) {
+    return todasAsPaginas(() => this.#supabase.from('cuidados').select('dia,agua').eq('user_id', conta).gte('dia', desde).order('dia'));
+  }
+
+  /** O banco junta estas linhas com as que já tem: veja supabase/migrations. */
+  gravaCuidados(conta, linhas) {
+    return semErro(this.#supabase.from('cuidados').upsert(linhas.map((linha) => ({ user_id: conta, ...linha })), { onConflict: 'user_id,dia' }));
+  }
+
+  /** Uma coluna que o banco não junta, como sono, comida ou habitos, com a última vez que cada linha mudou: [{ dia, sono, updated_at }]. */
+  colunaDesde(coluna, conta, desde) {
+    return todasAsPaginas(() => this.#supabase.from('cuidados').select(`dia,${coluna},updated_at`).eq('user_id', conta).gte('dia', desde).order('dia'));
+  }
+
+  /** Grava só se a linha ainda é a de quando, ou se ela continua sem existir. Diz se gravou. */
+  async gravaColuna(coluna, conta, { dia, [coluna]: valor }, quando) {
+    const cuidados = this.#supabase.from('cuidados');
+    if (quando) return (await semErro(cuidados.update({ [coluna]: valor }).eq('user_id', conta).eq('dia', dia).eq('updated_at', quando).select('dia'))).length > 0;
+    try {
+      await semErro(cuidados.insert({ user_id: conta, dia, [coluna]: valor }));
+      return true;
+    } catch (erro) {
+      if (jaExiste(erro)) return false;
+      throw erro;
+    }
   }
 
   gravaAjustes(conta, settings) {

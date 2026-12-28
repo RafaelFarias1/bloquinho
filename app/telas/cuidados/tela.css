@@ -1,0 +1,13 @@
+/* No que o Kilo ajuda. */
+.tela--cuidados h1{font-size:26px;line-height:1.05}
+.tela--cuidados .quem p{margin-top:4px;font-size:18px}
+.cuidados{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.cuidado{display:flex;align-items:center;gap:14px;min-height:76px;padding:0 16px;border-radius:26px;background:var(--cartao);font-size:21px}
+.cuidado .chave{gap:14px;min-height:76px}
+.cuidado b{flex:1;min-width:0;font-weight:600;text-align:left}
+.cuidado small{display:block;font-size:17px;font-weight:500}
+/* a linha dos hábitos tem dois botões: o que abre a lista e a chave */
+.abre-o-cuidado{flex:1;display:flex;align-items:center;gap:14px;min-width:0;min-height:76px}
+.abre-o-cuidado b{overflow-wrap:anywhere}
+.abre-o-cuidado + .chave{flex:none;width:auto}
+.tela--cuidados .botao{min-height:82px;border-radius:41px;font-size:28px}

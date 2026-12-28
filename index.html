@@ -20,10 +20,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&display=swap">
 <script>
-  // Claro ou escuro antes de a página aparecer, para a tela não piscar. Sem escolha guardada, segue o celular.
+  // O tema antes de a página aparecer, para a tela e a barra do celular não piscarem. Sem escolha guardada, segue o celular.
   try {
-    const tema = localStorage.getItem('bloquinho:theme');
-    if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
+    const FUNDO = { light: '#d3efdf', dark: '#10312d', noite: '#1e1940', ceu: '#cbe4ff' }, tema = localStorage.getItem('bloquinho:theme');
+    if (tema in FUNDO) {
+      document.documentElement.dataset.theme = tema;
+      for (const barra of document.querySelectorAll('meta[name="theme-color"]')) barra.content = FUNDO[tema];
+    }
   } catch {}
 </script>
 <link rel="stylesheet" href="/app/estilo/tudo.css">

@@ -1,0 +1,30 @@
+/* A tela Sono, a lista dos últimos dias e a folha de anotar. */
+.tela--sono>.kilo{--alto:196}
+.hora-de-acordar{text-align:center}
+.hora-de-acordar h2{font-size:21px;font-weight:600}
+.hora-de-acordar .mais-menos{margin:6px 0 4px}
+.hora-de-acordar .redondo{width:60px;height:60px}
+.hora-de-acordar output{font-size:72px;line-height:1;white-space:nowrap}
+.hora-de-acordar--cochilo output{font-size:54px;line-height:72px}
+.hora-de-acordar p{font-size:20px}
+.hora-de-acordar .aviso-do-alarme{margin-top:8px;font-size:18px}
+.tela--sono .botao{font-size:36px}
+.sonos{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.sonos h2{font-size:24px}
+.sonos .cartao{padding-block:14px 8px}
+.sonos h3{font-size:20px}
+.sonos h3 b{font-size:22px}
+.sono-anotado{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;text-align:left}
+.sono-anotado b{display:block;font-size:20px;font-weight:600}
+.sono-anotado small{font-size:17px}
+.hora-do-sono{display:block;min-width:0}
+.hora-do-sono .campo{padding-inline:14px}
+.resultado-do-sono{display:flex;flex-direction:column;gap:2px;min-height:48px;font-size:18px;text-align:center}
+.resultado-do-sono b{font-size:24px}
+.nao-deu,.resultado-do-sono .nao-deu{font-size:19px;font-weight:600;text-align:center}
+@media (max-width:380px){
+  .hora-de-acordar .redondo{width:52px;height:52px}
+  .hora-de-acordar output{font-size:50px;line-height:72px}
+  .hora-de-acordar--cochilo output{font-size:38px}
+  .tela--sono .lado-a-lado .liso{padding-inline:10px;font-size:18px}
+}

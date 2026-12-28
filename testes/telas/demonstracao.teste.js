@@ -10,7 +10,7 @@ const guardado = () => JSON.parse(pagina.aparelho.getItem('bloquinho:u:demo'));
 before(async () => { pagina = await abreApp({ busca: '?demo' }); });
 
 test('Hoje põe um treino em destaque, com os outros e os dois botões no fim', () => {
-  mostra('Kilo 5 treinos na semana', 'Hoje é dia de peito e ombro. Bora?', 'Peito e ombro Treino A, 5 exercícios Bora! Costas Pernas Novo treino Entender as técnicas Treino Calendário Conta');
+  mostra('Kilo Escolher meta 4 Hoje é dia de peito e ombro. Bora? Peito e ombro Treino A, 5 exercícios Bora! Água 6 de 8 Comida 3 de 4 Sono 0 h Mais Fiz algo Ler 10 páginas 3 de 7 D S T Q Q S S Costas Pernas Novo treino Entender as técnicas Hoje Calendário Conta');
 });
 
 test('Hoje abre as três primeiras técnicas, e as outras aparecem no botão', async () => {
@@ -100,20 +100,22 @@ test('ver série por série compara com a vez passada', async () => {
 
 test('fechado o treino, o Kilo dorme e mostra o próximo', async () => {
   await pagina.toca('fecha-resultado');
-  mostra('6 treinos na semana', 'Feito! Agora descansa.', 'Costas −', 'O próximo é Pernas', 'Fiz outra atividade Novo treino Entender as técnicas');
+  mostra('Kilo Escolher meta 4 Feito! Agora descansa.', 'Costas −', 'Ver o resultado Água 6 de 8 Comida 3 de 4 Sono 0 h Mais Fiz algo Ler 10 páginas 3 de 7 D S T Q Q S S O próximo é Pernas', 'Fiz outra atividade Novo treino Entender as técnicas');
 });
 
 test('o calendário mostra o dia de hoje e anota jiu-jitsu', async () => {
   await pagina.toca('aba', { v: 'calendario' });
-  mostra('Outubro', 'dias de treino em outubro de 2026.', 'Sábado, 24 de outubro Costas −', 'Às 19:30, 4 de 4 exercícios.', 'Puxada frontal 60–62,5 kg · 10·10·10 reps', 'Dormi mal · “dormi <4 horas” Mudar o que rolou Abrir o treino');
+  await pagina.toca('abre-mes');
+  await pagina.toca('filtra-mes', { v: 'treino' });
+  mostra('Outubro', 'dias de treino em outubro de 2026.', 'Sábado, 24', 'Treino: Costas Água: 6 de 8 copos', 'Costas −', 'Às 19:30, 4 de 4 exercícios.', 'Puxada frontal 60–62,5 kg · 10·10·10 reps', 'Dormi mal · “dormi <4 horas” Mudar o que rolou Abrir o treino');
   await pagina.toca('nova-atividade');
   await pagina.toca('escolhe-atividade', { v: 'Jiu-jitsu' });
   mostra('Jiu-jitsu Hoje De kimono Sem kimono Tempo 90 min', 'Rolas 0', 'Encaixei Armlock');
-  await pagina.toca('rolas', { d: 1 });
+  await pagina.tocaComCalma('rolas', { d: 1 });
   await pagina.toca('golpe', { v: 'Queda' });
   await pagina.toca('anota-atividade');
   mostra('Jiu-jitsu 90 min De kimono, 1 rola. Encaixei queda. Corrigir Apagar');
-  await pagina.toca('muda-mes', { d: -1 });
+  await pagina.tocaComCalma('muda-mes', { d: -1 });
   mostra('Setembro', 'em setembro de 2026');
 });
 
@@ -148,12 +150,16 @@ test('a edição muda nome, técnica e números, e cria treino', async () => {
 });
 
 test('a Conta troca o tema e os avisos', async () => {
-  await pagina.toca('aba', { v: 'conta' });
-  mostra('Sua conta demo@kilo.app Tudo salvo na sua conta. Cores Automático Claro Escuro Quando acaba o descanso Bipe Voz do Kilo', 'Pôr na tela do celular Entender as técnicas Sair da conta');
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
+  mostra('Sua conta demo@kilo.app Tudo salvo na sua conta. Cores Junto com o celular Quando acaba o descanso Bipe Voz do Kilo', 'Pôr na tela do celular Entender as técnicas Sair da conta');
   await pagina.toca('abre-tecnicas');
   mostra('Conta Técnicas Eu te explico cada uma.');
   await pagina.toca('aba', { v: 'conta' });
-  await pagina.toca('tema', { v: 'dark' });
+  await pagina.toca('abre-temas');
+  await pagina.toca('prova-tema', { v: 'dark' });
+  await pagina.toca('usa-tema');
+  mostra('Cores Floresta Quando acaba o descanso');
   await pagina.toca('liga-aviso', { k: 'sound' });
   assert.deepEqual([guardado().settings.theme, guardado().settings.sound, pagina.aparelho.getItem('bloquinho:theme')], ['dark', true, 'dark']);
 });

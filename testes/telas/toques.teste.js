@@ -15,7 +15,7 @@ let pagina;
 before(async () => { pagina = await abreApp({ busca: '?demo' }); });
 
 test('todo nome escrito na página tem resposta', () => {
-  const toques = nomes(/data-a="([\w-]+)"/g, /\bacao: '([\w-]+)'/g, /(?:botaoGrande|botaoLiso|opcao|seta|caminho)\('([\w-]+)'/g, /(?:fecha|volta): '([\w-]+)'/g);
+  const toques = nomes(/data-a="([\w-]+)"/g, /\bacao: '([\w-]+)'/g, /(?:botaoGrande|botaoLiso|opcao|seta|caminho|chave)\('([\w-]+)'/g, /(?:fecha|volta): '([\w-]+)'/g);
   assert.ok(toques.length > 45, `achou só ${toques.length}`);
   assert.deepEqual(toques.filter((nome) => !respostaDe('toque', nome)), []);
   assert.deepEqual(nomes(/data-in="([\w-]+)"/g).filter((nome) => !respostaDe('escrita', nome) && !respostaDe('mudanca', nome)), []);
@@ -30,9 +30,9 @@ test('deslizar troca de aba, e puxar da beirada volta', async () => {
     await pagina.passa(1);
   };
   await desliza(300, 100);
-  assert.match(pagina.texto, /dias de treino em outubro/);
+  assert.match(pagina.texto, /Sua semana/);
   await desliza(300, 260);
-  assert.match(pagina.texto, /dias de treino em outubro/, 'dedo curto não troca');
+  assert.match(pagina.texto, /Sua semana/, 'dedo curto não troca');
   await desliza(100, 300);
   assert.match(pagina.texto, /Novo treino Entender as técnicas/);
   await desliza(100, 300);
@@ -40,9 +40,11 @@ test('deslizar troca de aba, e puxar da beirada volta', async () => {
 });
 
 test('Esc fecha a folha de baixo', async () => {
-  await pagina.toca('aba', { v: 'calendario' });
-  await pagina.toca('nova-atividade');
-  assert.match(pagina.texto, /O que você fez hoje\?/);
+  await pagina.toca('calendario', { d: '2026-10-24' });
+  await pagina.toca('muda-semana', { d: -1 });
+  await pagina.toca('escolhe-dia', { d: '2026-10-17' });
+  await pagina.toca('corrige-atividade');
+  assert.match(pagina.texto, /De kimono Sem kimono/);
   pagina.avisa('keydown', { key: 'Escape', target: {} });
-  assert.doesNotMatch(pagina.texto, /O que você fez/);
+  assert.doesNotMatch(pagina.texto, /De kimono Sem kimono/);
 });

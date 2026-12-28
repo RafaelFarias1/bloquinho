@@ -1,5 +1,6 @@
 // Desenha a tela aberta na página.
 import { outraAbaGuardou, recebeDaOutraAba } from '../dados/caderno.js';
+import { recebeCuidados } from '../dados/cuidados.js';
 import { treinoDe } from '../nucleo/treinos.js';
 import { ABAS, abas } from '../pecas/abas.js';
 import { tiraAvisoDaTela } from '../pecas/aviso.js';
@@ -82,6 +83,7 @@ export const quandoDesenhou = () => desenhouEm;
 
 export function desenha() {
   recebeDaOutraAba(esperaParaReceber);
+  recebeCuidados();
   const tela = escolheTela(), pagina = document.getElementById('app'), momento = momentoDe(tela);
   aplicaTema();
   if (momento !== momentoDaVez) tiraAvisoDaTela();
@@ -106,6 +108,7 @@ export const esperaParaReceber = (novo) => Boolean(estado.serie || escrevendo() 
 
 /** Mostra o que outra aba guardou. O que precisa esperar aparece no próximo desenho em que já der. */
 export function mostraNovidades() {
+  if (recebeCuidados()) mostraCuidados();
   if (recebeDaOutraAba(esperaParaReceber)) desenha();
   else if (escrevendo() && outraAbaGuardou()) faltaDesenhar = true;
 }
@@ -116,6 +119,14 @@ export const escrevendo = () => Boolean(document.activeElement?.matches?.('input
 export function desenhaSemAtropelar() {
   faltaDesenhar = escrevendo();
   if (!faltaDesenhar) desenha();
+}
+
+/** Onde os copos, o sono, as refeições ou as marcas dos hábitos aparecem, e onde o dia pode ter virado. */
+export const naTelaDosCuidados = () => ['hoje', 'calendario', 'agua', 'comida', 'sono', 'dormindo', 'que-horas-acordou', 'acordei', 'habito', 'meta'].includes(estado.tela.nome);
+
+/** Chegaram copos, um sono, uma refeição ou uma marca de outra aba ou de outro aparelho. Nas outras telas eles não aparecem, e nada precisa mudar. */
+export function mostraCuidados() {
+  if (naTelaDosCuidados()) desenhaSemAtropelar();
 }
 
 export const desenhaSeFaltou = () => { if (faltaDesenhar) desenhaSemAtropelar(); };

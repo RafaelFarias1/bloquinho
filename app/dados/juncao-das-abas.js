@@ -1,6 +1,7 @@
 // Junta o que esta aba mudou com o que outra aba do mesmo aparelho já guardou.
 // São três cadernos: o desta aba, o que ela tinha na última vez que guardou ou recebeu, e o que está guardado agora.
 // O que difere entre os dois primeiros é o que a pessoa mudou aqui, e isso ganha. No resto vale o guardado.
+import { juntaEscolhas } from './juncao.js';
 import { TABELAS, emLinhas, emTexto } from './linhas.js';
 
 const porId = (itens) => new Map(itens.map((item) => [item.id, item]));
@@ -72,16 +73,12 @@ function juntaRodadas(daqui, guardado, { vale, apagouLa, eNovo }) {
   return { logs, sessions };
 }
 
-const juntaAjustes = (daqui, antes, guardados) => ({
-  ...daqui, ...guardados, ...Object.fromEntries(Object.entries(daqui).filter(([nome, valor]) => valor !== antes[nome])),
-});
-
 /** guardado.apagados diz o que alguma aba apagou. Devolve um caderno novo e não muda nenhum dos três. */
 export function juntaAbas(daqui, antes, guardado) {
   const escolha = fazEscolha(daqui, antes, guardado);
   return {
     workouts: juntaTreinos(daqui, antes, guardado, escolha),
     ...juntaRodadas(daqui, guardado, escolha),
-    settings: juntaAjustes(daqui.settings, antes.settings, guardado.settings),
+    settings: juntaEscolhas(daqui.settings, antes.settings, guardado.settings),
   };
 }

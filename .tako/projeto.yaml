@@ -7,3 +7,5 @@ repositorios:
 # Quem conversa com você e escreve as fichas. A reserva entra quando a cota do titular acaba.
 conversa:
   entrevistador: { titular: "claude:claude-opus-5-6@medium" }
+limites:
+  esperando_voce: 20

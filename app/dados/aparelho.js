@@ -12,6 +12,12 @@ export const NOMES = {
   caderno: (conta) => `bloquinho:u:${conta}`,
   nuvem: (conta) => `bloquinho:u:${conta}:nuvem`,
   serie: (conta) => `bloquinho:u:${conta}:run`,
+  cuidados: (conta) => `bloquinho:u:${conta}:cuidados`,
+  sono: (conta) => `bloquinho:u:${conta}:sono`,
+  comida: (conta) => `bloquinho:u:${conta}:comida`,
+  habitos: (conta) => `bloquinho:u:${conta}:habitos`,
+  /** A dieta e os hábitos que não subiram antes de a pessoa sair da conta. O nome é de quando só a dieta esperava. */
+  dieta: (conta) => `bloquinho:u:${conta}:dieta`,
 };
 
 export function le(nome) {

@@ -3,9 +3,9 @@ import { html } from './html.js';
 import { ICONE } from './icones.js';
 
 export const ABAS = [
-  { nome: 'hoje', titulo: 'Treino', icone: ICONE.treino },
+  { nome: 'hoje', titulo: 'Hoje', icone: ICONE.casa },
   { nome: 'calendario', titulo: 'Calendário', icone: ICONE.calendario },
-  { nome: 'conta', titulo: 'Conta', icone: ICONE.pessoa },
+  { nome: 'cuidados', titulo: 'Conta', icone: ICONE.pessoa },
 ];
 export const lugarDaAba = (nome) => ABAS.findIndex((aba) => aba.nome === nome);
 

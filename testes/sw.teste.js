@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { runInNewContext } from 'node:vm';
+import { createContext, runInContext } from 'node:vm';
 
 const CODIGO = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const VERSAO = CODIGO.match(/VERSAO = '(.+)'/)[1];
@@ -49,7 +49,9 @@ function celular() {
     class Request {
       constructor(url, opcoes) { Object.assign(this, { url, ...opcoes }); }
     }
-    runInNewContext(CODIGO.replace(VERSAO, versao), { self, caches, URL, Request, fetch: internet.busca });
+    const lugar = createContext({ self, caches, URL, Request, fetch: internet.busca });
+    lugar.importScripts = (arquivo) => runInContext(readFileSync(new URL(`..${arquivo}`, import.meta.url), 'utf8'), lugar);
+    runInContext(CODIGO.replace(VERSAO, versao), lugar);
     const espera = async (nome) => {
       let trabalho;
       escutas[nome]({ waitUntil: (promessa) => { trabalho = promessa; } });
@@ -79,7 +81,7 @@ test('sem internet o app abre inteiro, também na demonstração', async () => {
   const { internet, app } = await comApp();
   internet.ligada = false;
   for (const endereco of ['/', '/?demo', '/index.html']) assert.equal(await app.pede(endereco, 'navigate'), `v1 ${SITE}/`);
-  const arquivos = [...CODIGO.match(/ARQUIVOS = \[([\s\S]*?)\]/)[1].matchAll(/'(.+)'/g)].map(([, arquivo]) => arquivo);
+  const arquivos = [...CODIGO.match(/ARQUIVOS = \[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map(([, arquivo]) => arquivo);
   assert.ok(arquivos.includes('/app/inicio.js'));
   for (const arquivo of arquivos) assert.equal(await app.pede(arquivo), `v1 ${SITE}${arquivo}`);
 });

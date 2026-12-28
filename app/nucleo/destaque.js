@@ -1,6 +1,6 @@
 // Qual treino a tela Hoje mostra em destaque, e o que já foi feito no dia.
 import { mesmoDia } from './datas.js';
-import { ehAvulsa, rodadaAberta, registrosDaRodada, ultimaAtividade } from './rodadas.js';
+import { rodadaAberta, rodadasFeitas, ultimaAtividade } from './rodadas.js';
 
 /** Os treinos da pessoa na ordem da lista. O de exemplo fica no fim. */
 export const treinosNaOrdem = ({ workouts }) => [...workouts.filter(({ example }) => !example), ...workouts.filter(({ example }) => example)];
@@ -8,9 +8,8 @@ export const treinosNaOrdem = ({ workouts }) => [...workouts.filter(({ example }
 /** Quem ainda não montou treino nem anotou exercício. */
 export const ehPrimeiroDia = ({ workouts, logs }) => !logs.length && workouts.every(({ example }) => example);
 
-/** A última rodada encerrada com pelo menos um exercício anotado. vale(rodada) escolhe quais contam. */
-const ultimaFeita = (caderno, vale) => caderno.sessions
-  .filter((rodada) => rodada.closedAt && !ehAvulsa(rodada) && vale(rodada) && registrosDaRodada(caderno, rodada.id).length)
+/** O último treino feito. vale(rodada) escolhe quais contam. */
+const ultimaFeita = (caderno, vale) => rodadasFeitas(caderno).filter(vale)
   .reduce((ultima, rodada) => (!ultima || rodada.closedAt >= ultima.closedAt ? rodada : ultima), null);
 
 /** Quem pode ficar em destaque: os da pessoa e, se ela não tem nenhum, o de exemplo. Treino vazio só se todos estão vazios. */

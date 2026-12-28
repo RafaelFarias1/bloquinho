@@ -32,9 +32,33 @@ export function juntaLinhas(daqui, daNuvem, copia) {
   return { juntas, copiaNova, contaVazia };
 }
 
-/** Os ajustes da conta valem, a não ser que a pessoa tenha mudado aqui depois da última troca. */
-export function juntaAjustes(daqui, daNuvem, copia) {
-  const temNaNuvem = Object.keys(daNuvem).length > 0;
-  const mudouAqui = copia == null ? !temNaNuvem : emTexto(daqui) !== copia;
-  return mudouAqui ? daqui : { ...daqui, ...daNuvem };
+const ehGrupo = (valor) => Boolean(valor) && typeof valor === 'object' && !Array.isArray(valor);
+
+/** A meta com prazo tem id. Se ela foi encerrada ou trocada lá, o que mudou aqui na antiga não a traz de volta. */
+const saiuLa = (meu, antes, outro) => Boolean(meu?.id) && meu.id === antes?.id && meu.id !== outro?.id;
+
+/** A escolha que guarda a hora, como a meta da água: vale a última que a pessoa fez, em qualquer aparelho. */
+const temHora = (um, outro) => Boolean(um?.quando && outro?.quando);
+
+/** O hábito que a pessoa apagou, em qualquer aparelho, fica apagado: mudar ele em outro não o traz de volta. */
+const oApagado = (um, outro) => [um, outro].find((valor) => valor?.apagado === true);
+
+/**
+ * Junta um por um: o que mudou aqui desde antes ganha, e no resto valem os outros. As metas e os deloads se juntam semana por semana,
+ * e a mesma meta com prazo campo por campo, para quem escolhe em dois aparelhos ou em duas abas não perder nenhuma escolha.
+ */
+export function juntaEscolhas(daqui, antes, outros) {
+  const juntas = { ...daqui, ...outros };
+  for (const [nome, valor] of Object.entries(daqui)) {
+    if (saiuLa(valor, antes?.[nome], outros[nome])) continue;
+    const apagado = oApagado(valor, outros[nome]);
+    if (apagado) juntas[nome] = apagado;
+    else if (temHora(valor, outros[nome])) juntas[nome] = valor.quando > outros[nome].quando ? valor : outros[nome];
+    else if (ehGrupo(valor) && ehGrupo(outros[nome]) && valor.id === outros[nome].id) juntas[nome] = juntaEscolhas(valor, antes?.[nome], outros[nome]);
+    else if (emTexto(valor) !== emTexto(antes?.[nome])) juntas[nome] = valor;
+  }
+  return juntas;
 }
+
+/** Sem a cópia não dá para saber o que mudou aqui: valem os ajustes da conta, se ela tem algum. */
+export const juntaAjustes = (daqui, daNuvem, copia) => juntaEscolhas(daqui, copia == null ? daqui : JSON.parse(copia), daNuvem);

@@ -1,0 +1,4 @@
+/* Os papéis que caem por trás do Kilo. */
+.com-papeis{position:relative;isolation:isolate}
+.papeis{position:absolute;left:50%;top:-22px;z-index:-1;width:390px;margin-left:-195px;pointer-events:none}
+.papeis i{position:absolute;border-radius:4px;animation:confete 3s linear infinite both}

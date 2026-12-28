@@ -1,0 +1,14 @@
+/* O fogo da semana e o fogo apagado. */
+.semanas-seguidas{text-align:center;font-size:20px}
+.semanas-seguidas h1{font-size:30px;font-weight:600;line-height:1}
+.semanas-seguidas b{font-size:92px;font-weight:700}
+.escolhe-meta{padding:10px 12px 10px 16px}
+/* sem vão, para o nome caber numa linha */
+.escolhe-meta .contador,.escolhe-meta .contador>span:last-child{gap:0}
+.escolhe-meta output{min-width:42px;font-size:24px}
+.escolhe-meta p{margin-top:4px;font-size:18px}
+.tela--fogo .botao{min-height:min(96px,11.4dvh);border-radius:42px;font-size:36px}
+.is-apagado h1{font-size:32px;line-height:1.05;text-align:center}
+.is-apagado .balao svg{left:77px;margin-left:0}
+.como-acende{font-size:21px;text-align:center}
+.is-apagado .botao{min-height:min(112px,13.3dvh);font-size:40px}

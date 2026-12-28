@@ -1,0 +1,26 @@
+/* O Kilo que bebe, o que boia, o que tem sede e o do dia completo. */
+.kilo--bebe .k-corpo{animation:n-suga 4s ease-in-out infinite both}
+.kilo--bebe .k-pisca{transform-origin:120px 152px}
+.k-vidro{opacity:.5}
+.k-canudo,.k-beirada,.k-asa-do-trofeu{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.k-canudo{stroke:var(--botao);stroke-width:7}
+.k-beirada{stroke:var(--kilo-luz);stroke-width:4}
+.k-gole{animation:n-gole 4s ease-in-out infinite both;transform-origin:184px 200px}
+
+.kilo--boia .k-corpo{animation:n-boia 3s ease-in-out infinite both}
+.k-listra{fill:var(--boia)}
+
+.kilo--sede .k-corpo{animation:n-murcha 2.6s ease-in-out infinite both}
+.kilo--sede .k-alca{animation-duration:5s}
+.kilo--sede .k-suor{transform-origin:66px 120px}
+.k-ofega{animation:n-lingua .9s ease-in-out infinite both;transform-origin:120px 174px}
+.k-pensa{fill:var(--trilho);animation:n-pensa 1.8s ease-in-out infinite both;transform-origin:224px 58px}
+
+.kilo--orgulho .k-corpo{animation:n-orgulho 1.6s ease-in-out infinite both}
+.kilo--orgulho .k-alca{animation-duration:2.4s}
+.k-ergue{animation:n-ergue 1.6s ease-in-out infinite both;transform-origin:188px 168px}
+.k-trofeu{fill:var(--trofeu)}
+.k-asa-do-trofeu{stroke:var(--trofeu);stroke-width:7}
+.kilo--orgulho .k-brilha{animation-duration:2.4s;transform-origin:164px 34px}
+.kilo--orgulho .k-brilha + .k-brilha{animation-delay:-.8s;transform-origin:262px 112px}
+.kilo--orgulho .k-brilha + .k-brilha + .k-brilha{animation-delay:-1.5s;transform-origin:30px 92px}

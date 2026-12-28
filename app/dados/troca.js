@@ -2,6 +2,7 @@
 // Tudo fica no aparelho e sobe quando dá. O que mudou em outro aparelho desce.
 // Se dois aparelhos mexem na mesma coisa, vale o último que subiu.
 // Sobe o caderno guardado no aparelho junto com o desta aba, porque outra aba pode ter mudado algo.
+import { osQueEsperam, osQueSePerdem } from '../nucleo/ajustes-que-esperam.js';
 import { guardaCaderno, juntaComGuardado, trocaCaderno } from './caderno-guardado.js';
 import { esqueceCopia, guardaCopia, leCopia, paraJuntar } from './copia.js';
 import { semInternet } from './erros.js';
@@ -22,6 +23,8 @@ const mudadas = (linhas, copia, tabela) => [...linhas[tabela].values()].filter((
 
 /** O que ainda está na conta e a pessoa apagou. O que falta sem estar anotado como apagado não conta: volta na próxima busca. */
 const tiradas = (linhas, apagados, copia, tabela) => Object.keys(copia.rows[tabela]).filter((id) => !linhas[tabela].has(id) && apagados.has(id));
+
+const ajustesDaCopia = ({ settings }) => JSON.parse(settings || '{}');
 
 export class Troca {
   #nuvem;
@@ -51,9 +54,26 @@ export class Troca {
 
   /** Quantas mudanças ainda não subiram. */
   faltando() {
+    return this.#conta((ajustes) => ajustes);
+  }
+
+  /** Quantas a pessoa perde se sair da conta sem elas subirem. A dieta e os hábitos não contam: eles esperam no aparelho. */
+  perdeAoSair() {
+    return this.#conta(osQueSePerdem);
+  }
+
+  /** A dieta e os hábitos, se a conta ainda não tem eles como estão aqui. */
+  ajustesPorSubir() {
+    if (!this.#quem) return null;
+    const { tudo, copia } = this.#agora(this.#quem), daqui = osQueEsperam(tudo.settings);
+    return emTexto(daqui) === emTexto(osQueEsperam(ajustesDaCopia(copia))) ? null : daqui;
+  }
+
+  /** queContam recebe os ajustes e devolve os que entram na conta. */
+  #conta(queContam) {
     if (!this.#quem) return 0;
     const { tudo, linhas, apagados, copia } = this.#agora(this.#quem);
-    let quantas = emTexto(tudo.settings) === copia.settings ? 0 : 1;
+    let quantas = copia.settings && emTexto(queContam(tudo.settings)) === emTexto(queContam(ajustesDaCopia(copia))) ? 0 : 1;
     for (const tabela of TABELAS) quantas += mudadas(linhas, copia, tabela).length + tiradas(linhas, apagados, copia, tabela).length;
     return quantas;
   }
@@ -155,19 +175,26 @@ export class Troca {
   }
 
   async #sobeTudo(quem) {
-    const { conta } = quem;
     if (!this.#agora(quem).copia.tenant) {
-      const { tenant_id: tenant } = await this.#nuvem.perfil(conta);
+      const { tenant_id: tenant } = await this.#nuvem.perfil(quem.conta);
       if (this.#quem !== quem) return;
       this.#confirma(quem, (copia) => { copia.tenant = tenant; });
     }
     const { tudo, linhas } = this.#agora(quem);
     for (const tabela of TABELAS) if (!await this.#gravaMudadas(quem, linhas, tabela)) return;
     for (const tabela of [...TABELAS].reverse()) if (!await this.#apagaTiradas(quem, tabela)) return;
-    const ajustes = emTexto(tudo.settings);
-    if (this.#agora(quem).copia.settings === ajustes) return;
-    await this.#nuvem.gravaAjustes(conta, tudo.settings);
-    if (this.#quem === quem) this.#confirma(quem, (copia) => { copia.settings = ajustes; });
+    if (this.#agora(quem).copia.settings !== emTexto(tudo.settings)) await this.#gravaAjustes(quem);
+  }
+
+  /** Os ajustes sobem todos juntos. Por isso olha os da conta antes: outro aparelho pode ter mudado a meta ou o deload depois da última busca. */
+  async #gravaAjustes(quem) {
+    const { settings } = await this.#nuvem.perfil(quem.conta);
+    if (this.#quem !== quem) return;
+    const { tudo, copia } = this.#agora(quem), juntos = juntaAjustes(tudo.settings, settings || {}, copia.settings), ajustes = emTexto(juntos);
+    quem.caderno.settings = juntos;
+    guardaCaderno(quem.conta, quem.caderno);
+    if (ajustes !== emTexto(settings || {})) await this.#nuvem.gravaAjustes(quem.conta, juntos);
+    if (this.#quem === quem) this.#confirma(quem, (nova) => { nova.settings = ajustes; });
   }
 
   /** Diz se dá para continuar: false quando a pessoa saiu da conta no meio. */

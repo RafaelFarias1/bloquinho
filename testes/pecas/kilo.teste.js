@@ -8,7 +8,7 @@ import { CABECA } from '../../app/pecas/kilo/cabeca.js';
 import { DESCANSA } from '../../app/pecas/kilo/descansa.js';
 import { DORME } from '../../app/pecas/kilo/dorme.js';
 import { EMBALA } from '../../app/pecas/kilo/embala.js';
-import { GINGA } from '../../app/pecas/kilo/ginga.js';
+import { GINGA_ESPIANDO } from '../../app/pecas/kilo/ginga.js';
 import { JOIA } from '../../app/pecas/kilo/joia.js';
 import { PULA } from '../../app/pecas/kilo/pula.js';
 import { TREINA } from '../../app/pecas/kilo/treina.js';
@@ -26,7 +26,7 @@ const semContorno = (svg) => String(svg).replace(/<path class="k-contorno[^>]*>/
 const bolas = (svg) => [...String(svg).matchAll(/cx="([\d.-]+)" cy="([\d.-]+)" r[x]?="([\d.]+)"/g)].map((bola) => bola.slice(1).join()).sort();
 
 test('cada pose tem as mesmas partes do desenho', () => {
-  const poses = { 'K-Hoje': ACENA, 'K-Treino': APONTA, 'K-Descanso': DESCANSA, 'K-Feito': DORME, 'K-Fraco': EMBALA, 'K-Conferir': JOIA, 'K-Fim': PULA, 'K-Serie': TREINA, 'K-Jiu': GINGA, 'K-Atividade': APONTA, 'K-Tecnicas': APONTA, 'K-Entrar': ACENA, 'K-Instalar': ACENA, 'K-Historico': JOIA };
+  const poses = { 'K-Hoje': ACENA, 'K-Treino': APONTA, 'K-Descanso': DESCANSA, 'K-Feito': DORME, 'K-Fraco': EMBALA, 'K-Conferir': JOIA, 'K-Fim': PULA, 'K-Serie': TREINA, 'K-Jiu': GINGA_ESPIANDO, 'K-Atividade': APONTA, 'K-Tecnicas': APONTA, 'K-Entrar': ACENA, 'K-Instalar': ACENA, 'K-Historico': JOIA };
   for (const [tela, pose] of Object.entries(poses)) {
     assert.deepEqual(curvas(semContorno(pose)), curvas(kiloDe(tela)), tela);
     assert.deepEqual(bolas(pose), bolas(kiloDe(tela)), tela);
@@ -35,7 +35,7 @@ test('cada pose tem as mesmas partes do desenho', () => {
 });
 
 test('no claro, o kimono tem contorno em volta do corpo e das mangas em cima do cartão, e no escuro nada aparece', () => {
-  const desenhado = String(GINGA), contornos = [...desenhado.matchAll(/<path class="k-contorno[^>]*? d="([^"]+)"/g)].map(([, d]) => d);
+  const desenhado = String(GINGA_ESPIANDO), contornos = [...desenhado.matchAll(/<path class="k-contorno[^>]*? d="([^"]+)"/g)].map(([, d]) => d);
   const mangas = [...desenhado.matchAll(/<path class="k-manga" d="([^"]+)"/g)].map(([, d]) => d);
   assert.deepEqual(contornos, [desenhado.match(/<path class="k-pele" d="([^"]+)"/)[1], ...mangas]);
   assert.ok(desenhado.lastIndexOf('k-contorno') < desenhado.indexOf('class="k-pele"'), 'por trás do Kilo');
@@ -43,7 +43,7 @@ test('no claro, o kimono tem contorno em volta do corpo e das mangas em cima do 
   assert.ok(largura('.k-contorno--manga') > largura('.k-manga'));
   assert.equal(estilo('pecas/kilo/kilo.css', '.k-contorno', 'stroke'), null, 'fora do cartão não aparece');
   assert.equal(estilo('pecas/kilo/kilo.css', '.cartao .k-contorno', 'stroke'), 'var(--kimono-contorno)');
-  const cores = ['/* O Kilo: as cores que não mudam', '[data-theme="light"]{', ':root:not([data-theme="light"])', '[data-theme="dark"]{']
+  const cores = ['/* O Kilo: as cores que não mudam', '[data-theme="light"]{', ':root:not([data-theme])', '[data-theme="dark"]{']
     .map((comeco) => CORES.slice(CORES.indexOf(comeco)).match(/--kimono-contorno:([^;]+);/)[1]);
   assert.deepEqual(cores, ['#7c8d88', '#7c8d88', 'transparent', 'transparent']);
 });
@@ -79,7 +79,7 @@ test('as cores do escuro são as dos desenhos K, e as do claro as dos L', () => 
     for (const [nome, cor] of Object.entries(cores)) assert.ok(daLetra(letra).includes(cor), `${nome} ${cor} não está nos desenhos ${letra}`);
     assert.ok(daLetra(letra).includes(`overflow: hidden; background: ${cores.fundo}; color: ${cores.texto}`));
   }
-  assert.deepEqual(so(coresDe(':root:not([data-theme="light"])')), escuro, 'o automático no celular escuro');
+  assert.deepEqual(so(coresDe(':root:not([data-theme])')), escuro, 'o automático no celular escuro');
   assert.deepEqual(so(coresDe('/* O Kilo: as cores que não mudam')), claro, 'o automático no celular claro');
 });
 
@@ -93,8 +93,8 @@ test('nenhuma letra das telas do Kilo é menor que 17 px', () => {
 test('nenhum botão das telas é menor que 44 px, nem o dia do calendário', () => {
   const alturas = [
     ['pecas/botoes.css', '.liso', 'min-height'], ['pecas/botoes.css', '.liso--topo', 'min-height'], ['pecas/botoes.css', '.redondo--fundo', 'height'], ['pecas/botoes.css', '.marca-opcao', 'min-height'],
-    ['pecas/exercicios.css', '.exercicio-nome', 'min-height'], ['telas/calendario/tela.css', '.dia-do-mes', 'width'], ['telas/calendario/tela.css', '.dia-do-mes', 'height'], ['telas/calendario/tela.css', '.pe-da-anotacao .liso', 'min-height'],
-    ['telas/historico/tela.css', '.ultimos button', 'min-height'], ['telas/conta/tela.css', '.chave', 'min-height'], ['telas/entrar/tela.css', '.senha button', 'height'], ['telas/editar/tela.css', '.aberto .liso', 'min-height'],
+    ['pecas/exercicios.css', '.exercicio-nome', 'min-height'], ['telas/calendario/tela.css', '.dia-do-mes', 'min-width'], ['telas/calendario/tela.css', '.dia-do-mes', 'height'], ['telas/calendario/tela.css', '.pe-da-anotacao .liso', 'min-height'], ['telas/calendario/tela.css', '.vistas button', 'height'], ['telas/calendario/tela.css', '.filtros button', 'height'], ['telas/calendario/tela.css', '.linha-da-semana', 'min-height'],
+    ['telas/historico/tela.css', '.ultimos button', 'min-height'], ['pecas/chave.css', '.chave', 'min-height'], ['telas/temas/tela.css', '.tela--temas .chave', 'min-height'], ['telas/entrar/tela.css', '.senha button', 'height'], ['telas/editar/tela.css', '.aberto .liso', 'min-height'],
   ];
   assert.deepEqual(alturas.filter(([arquivo, seletor, medida]) => !(parseFloat(estilo(arquivo, seletor, medida)) >= 44)), []);
 });
