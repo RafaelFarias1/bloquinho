@@ -1,7 +1,7 @@
 // A conta na nuvem. Só este arquivo fala com o Supabase.
 import { NOMES, apaga, leObjeto } from './aparelho.js';
 import { SUPABASE } from './configuracao.js';
-import { explicaErro } from './erros.js';
+import { explicaErro, jaExiste } from './erros.js';
 
 const COLUNAS = {
   workouts: 'id,name,position,example',
@@ -125,6 +125,24 @@ export class Nuvem {
   /** O banco junta estas linhas com as que já tem: veja supabase/migrations. */
   gravaCuidados(conta, linhas) {
     return semErro(this.#supabase.from('cuidados').upsert(linhas.map((linha) => ({ user_id: conta, ...linha })), { onConflict: 'user_id,dia' }));
+  }
+
+  /** O sono das linhas de desde em diante, com a última vez que cada uma mudou: [{ dia, sono, updated_at }]. */
+  sonoDesde(conta, desde) {
+    return semErro(this.#supabase.from('cuidados').select('dia,sono,updated_at').eq('user_id', conta).gte('dia', desde));
+  }
+
+  /** Grava só se a linha ainda é a de quando, ou se ela continua sem existir. Diz se gravou. */
+  async gravaSono(conta, { dia, sono }, quando) {
+    const cuidados = this.#supabase.from('cuidados');
+    if (quando) return (await semErro(cuidados.update({ sono }).eq('user_id', conta).eq('dia', dia).eq('updated_at', quando).select('dia'))).length > 0;
+    try {
+      await semErro(cuidados.insert({ user_id: conta, dia, sono }));
+      return true;
+    } catch (erro) {
+      if (jaExiste(erro)) return false;
+      throw erro;
+    }
   }
 
   gravaAjustes(conta, settings) {

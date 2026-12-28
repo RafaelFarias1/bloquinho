@@ -10,7 +10,7 @@ const guardado = () => JSON.parse(pagina.aparelho.getItem('bloquinho:u:demo'));
 before(async () => { pagina = await abreApp({ busca: '?demo' }); });
 
 test('Hoje põe um treino em destaque, com os outros e os dois botões no fim', () => {
-  mostra('Kilo Escolher meta 4 Hoje é dia de peito e ombro. Bora? Peito e ombro Treino A, 5 exercícios Bora! Água 0 de 8 Mais Fiz algo D S T Q Q S S Costas Pernas Novo treino Entender as técnicas Hoje Calendário Conta');
+  mostra('Kilo Escolher meta 4 Hoje é dia de peito e ombro. Bora? Peito e ombro Treino A, 5 exercícios Bora! Água 0 de 8 Sono 0 h Mais Fiz algo D S T Q Q S S Costas Pernas Novo treino Entender as técnicas Hoje Calendário Conta');
 });
 
 test('Hoje abre as três primeiras técnicas, e as outras aparecem no botão', async () => {
@@ -100,7 +100,7 @@ test('ver série por série compara com a vez passada', async () => {
 
 test('fechado o treino, o Kilo dorme e mostra o próximo', async () => {
   await pagina.toca('fecha-resultado');
-  mostra('Kilo Escolher meta 4 Feito! Agora descansa.', 'Costas −', 'Ver o resultado Água 0 de 8 Mais Fiz algo D S T Q Q S S O próximo é Pernas', 'Fiz outra atividade Novo treino Entender as técnicas');
+  mostra('Kilo Escolher meta 4 Feito! Agora descansa.', 'Costas −', 'Ver o resultado Água 0 de 8 Sono 0 h Mais Fiz algo D S T Q Q S S O próximo é Pernas', 'Fiz outra atividade Novo treino Entender as técnicas');
 });
 
 test('o calendário mostra o dia de hoje e anota jiu-jitsu', async () => {

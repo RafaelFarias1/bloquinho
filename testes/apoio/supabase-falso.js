@@ -35,14 +35,24 @@ export function criaBanco() {
 
 const mesmaLinha = (a, b) => a.tenant_id === b.tenant_id && a.id === b.id;
 
+let vezes = 0;
+/** Como o updated_at do banco: muda a cada gravação da linha. */
+const marcaAHora = (linha) => Object.assign(linha, { updated_at: `2026-10-24T10:00:00.${String(++vezes).padStart(6, '0')}+00:00` });
+
 /** Como o gatilho junta_agua, do banco: a linha nova se junta com a que já está lá. */
 function gravaCuidados(banco, novas) {
   for (const nova of novas) {
     const linha = banco.tabelas.cuidados.find(({ user_id: conta, dia }) => conta === nova.user_id && dia === nova.dia);
-    if (linha) linha.agua = juntaCopos(linha.agua, copia(nova.agua));
-    else banco.tabelas.cuidados.push(comoOBancoGuarda(nova));
+    if (linha) marcaAHora(linha).agua = juntaCopos(linha.agua, copia(nova.agua));
+    else banco.tabelas.cuidados.push(marcaAHora({ agua: {}, sono: null, ...comoOBancoGuarda(nova) }));
   }
   return { data: null, error: null };
+}
+
+/** Só a tabela dos cuidados usa: a linha que já existe não é trocada. */
+function poeLinha(banco, nova) {
+  const jaTem = banco.tabelas.cuidados.some(({ user_id: conta, dia }) => conta === nova.user_id && dia === nova.dia);
+  return jaTem ? { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint' } } : gravaCuidados(banco, [nova]);
 }
 
 function grava(banco, tabela, novas) {
@@ -83,6 +93,7 @@ class Pedido {
   single() { return Object.assign(this, { um: true }); }
   upsert(dados) { return Object.assign(this, { acao: 'grava', dados }); }
   update(dados) { return Object.assign(this, { acao: 'muda', dados }); }
+  insert(dados) { return Object.assign(this, { acao: 'poe', dados }); }
   delete() { return Object.assign(this, { acao: 'apaga' }); }
 
   async then(pronto, falhou) {
@@ -97,10 +108,11 @@ class Pedido {
     if (banco.semInternet) return { data: null, error: { message: 'TypeError: Failed to fetch' } };
     if (tabela === 'cuidados' && banco.semCuidados) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.cuidados' in the schema cache" } };
     if (tabela === 'cuidados' && acao === 'grava') return gravaCuidados(banco, dados);
+    if (acao === 'poe') return poeLinha(banco, dados);
     if (acao === 'grava') return grava(banco, tabela, dados);
     if (acao === 'apaga') return apaga(banco, tabela, vale);
     const linhas = (tabela === 'profiles' ? banco.perfis : banco.tabelas[tabela]).filter(vale);
-    if (acao === 'muda') linhas.forEach((linha) => Object.assign(linha, copia(dados)));
+    if (acao === 'muda') linhas.forEach((linha) => Object.assign(tabela === 'cuidados' ? marcaAHora(linha) : linha, comoOBancoGuarda(dados)));
     return { data: copia(this.um ? linhas[0] : linhas.slice(this.de, this.ate + 1)), error: null };
   }
 }

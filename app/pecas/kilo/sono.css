@@ -1,0 +1,32 @@
+/* O Kilo que boceja, o que dorme na cama e o que medita. */
+.kilo--boceja{--ritmo:4.6s}
+.kilo--boceja .k-corpo{animation-name:n-estica}
+.k-bocejo{animation:n-bocejo 4.6s ease-in-out infinite both;transform-origin:120px 180px}
+.k-solta{animation:n-solta 4.6s ease-in-out infinite both;transform-origin:188px 176px}
+.k-tapa{animation:n-tapa 4.6s ease-in-out infinite both;transform-origin:188px 176px}
+.k-lagrima{animation:n-lagrima 4.6s ease-in-out infinite 1.6s both;transform-origin:158px 150px}
+
+.kilo--na-cama{--ritmo:5s}
+.kilo--na-cama .k-corpo{animation-name:inspira}
+.k-gorro{animation:n-gorro 5s ease-in-out infinite both;transform-origin:120px 90px}
+.k-pano-do-gorro{fill:var(--gorro)}
+.k-barra-do-gorro,.k-dobra-do-cobertor{fill:none;stroke:var(--kilo-luz);stroke-linecap:round;stroke-linejoin:round}
+.k-barra-do-gorro{stroke-width:15}
+.k-dobra-do-cobertor{stroke-width:11}
+.k-cobertor{fill:var(--agua)}
+.k-travesseiro{fill:var(--texto);opacity:.9}
+.k-maos .k-membro{stroke-width:14}
+.kilo--na-cama .k-sono{transform-origin:216px 70px}
+.kilo--na-cama .k-sono + .k-sono{transform-origin:236px 44px}
+
+.kilo--medita{--ritmo:5s}
+.kilo--medita .k-corpo{animation-name:n-levita}
+.k-halo-que-abre{fill:none;stroke:var(--feito);stroke-width:6;animation:n-halo 5s ease-in-out infinite both;transform-origin:120px 150px}
+.k-halo-que-abre + .k-halo-que-abre{animation-delay:-1.7s}
+.k-halo-que-abre + .k-halo-que-abre + .k-halo-que-abre{animation-delay:-3.4s}
+.k-sombra{fill:var(--kilo-sombra);opacity:.25}
+
+/* sem movimento, o bocejo fica no meio: a boca aberta e a mão nela, e não os dois braços */
+@media (prefers-reduced-motion:reduce){
+  .k-solta,.k-lagrima{opacity:0}
+}

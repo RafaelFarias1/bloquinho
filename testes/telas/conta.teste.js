@@ -47,7 +47,7 @@ test('cria a conta e ganha o treino de exemplo', async () => {
   await pagina.escreve('celular', '11987654321');
   await pagina.envia('entrar');
   assert.equal(pagina.aviso, 'Conta criada! Bora treinar.');
-  assert.match(pagina.texto, /Oi! Eu sou o Kilo\. .*Montar meu treino Água 0 de 8 Mais Fiz algo Ver o treino de exemplo/);
+  assert.match(pagina.texto, /Oi! Eu sou o Kilo\. .*Montar meu treino Água 0 de 8 Sono 0 h Mais Fiz algo Ver o treino de exemplo/);
   assert.equal(banco.perfis[0].phone, '+5511987654321');
 });
 

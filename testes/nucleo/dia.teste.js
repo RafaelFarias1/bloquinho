@@ -5,9 +5,10 @@ import { caderno, registro, rodada } from '../apoio/caderno.js';
 
 const HOJE = '2026-10-24', as = (hora, minuto = 0) => new Date(2026, 9, 24, hora, minuto).getTime();
 const agua = (copos) => ({ cuidados: { [HOJE]: { agua: { cel: copos } } } });
-const DESLIGADA = { settings: { aguaLigada: { valor: false, quando: 1 } } };
+const SEM_SONO = { sonoLigado: { valor: false, quando: 1 } }, DESLIGADA = { settings: { ...SEM_SONO, aguaLigada: { valor: false, quando: 1 } } };
 const treinou = (mudancas = {}) => ({ sessions: [rodada({ startedAt: as(8), closedAt: as(9), ...mudancas })], logs: [registro({ ts: as(8, 30) })] });
-const momento = (partes, quando = as(9, 30)) => momentoDoDia(caderno(Object.assign({}, ...partes)), quando);
+/** O Sono começa desligado aqui: os casos com ele estão no fim. */
+const momento = (partes, quando = as(9, 30)) => momentoDoDia(caderno(Object.assign({ settings: SEM_SONO }, ...partes)), quando);
 
 test('a manhã vai até o meio-dia, sem nenhum copo', () => {
   assert.equal(momento([], as(0, 1)), 'manha');
@@ -38,4 +39,28 @@ test('outra atividade, como jiu-jitsu, não vale como o treino do dia', () => {
   const jiu = { sessions: [rodada({ kind: 'free', wid: null, name: 'Jiu-jitsu', startedAt: as(8), closedAt: as(8) })] };
   assert.equal(momento([jiu, agua(8)], as(19)), 'treino');
   assert.equal(momento([jiu]), 'manha');
+});
+
+const COM_SONO = { settings: {} };
+const dormiu = (deitou, acordou, mudancas) => ({ sonos: { s1: { dia: HOJE, deitou, acordou, meta: 420, quando: 1, como: null, respondeu: 0, ...mudancas } } });
+
+test('com o Sono ligado, o dia completo pede também um sono anotado no dia, de qualquer tamanho', () => {
+  const cheio = [treinou(), agua(8), COM_SONO];
+  assert.equal(momento(cheio, as(19)), 'feito');
+  assert.equal(momento([...cheio, dormiu(as(3), as(4))], as(19)), 'completo', 'dormir pouco não tira a festa');
+  assert.equal(momento([...cheio, dormiu(as(3), undefined, { semHora: true })], as(19)), 'feito', 'sem a hora de acordar ainda não conta');
+  assert.equal(momento([...cheio, dormiu(as(-30), as(-20))], as(19)), 'feito', 'a noite de ontem é de ontem');
+});
+
+test('a hora de deitar vem no lugar da manhã, do treino, do treino feito e do dia completo', () => {
+  const noite = dormiu(as(1), as(5));
+  assert.equal(momento([COM_SONO], as(22, 59)), 'treino');
+  for (const partes of [[COM_SONO], [treinou(), COM_SONO], [treinou(), agua(8), COM_SONO, noite], [{ workouts: [] }, COM_SONO]]) assert.equal(momento(partes, as(23)), 'noite');
+  assert.equal(momento([COM_SONO], as(6, 59)), 'noite');
+  assert.equal(momento([COM_SONO], as(7)), 'manha');
+  assert.equal(momento([], as(23)), 'treino', 'com o Sono desligado não aparece');
+});
+
+test('com um treino em andamento, a hora de deitar não muda a tela', () => {
+  assert.equal(momento([treinou({ closedAt: null }), COM_SONO], as(23)), 'treino');
 });

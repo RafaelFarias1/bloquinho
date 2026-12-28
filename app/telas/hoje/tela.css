@@ -42,6 +42,7 @@
 .anel-do-dia circle{fill:none;stroke-width:7}
 .anel-do-dia .trilho{stroke:var(--trilho);opacity:.55}
 .anel-do-dia .quanto-foi{stroke:var(--agua);stroke-linecap:round}
+.cuidado-do-dia--sono .quanto-foi{stroke:var(--sono)}
 .outros{display:flex;flex-wrap:wrap;gap:10px}
 .outros>*{flex:1 1 auto}
 .fim-da-tela{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}

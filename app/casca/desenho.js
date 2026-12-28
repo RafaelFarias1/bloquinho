@@ -121,9 +121,12 @@ export function desenhaSemAtropelar() {
   if (!faltaDesenhar) desenha();
 }
 
-/** Chegaram copos de outra aba ou de outro aparelho. Nas outras telas eles não aparecem, e nada precisa mudar. */
+/** Onde os copos e o sono aparecem, e onde o dia pode ter virado. */
+export const naTelaDosCuidados = () => ['hoje', 'agua', 'sono', 'dormindo', 'que-horas-acordou', 'acordei'].includes(estado.tela.nome);
+
+/** Chegaram copos ou um sono de outra aba ou de outro aparelho. Nas outras telas eles não aparecem, e nada precisa mudar. */
 export function mostraCuidados() {
-  if (['hoje', 'agua'].includes(estado.tela.nome)) desenhaSemAtropelar();
+  if (naTelaDosCuidados()) desenhaSemAtropelar();
 }
 
 export const desenhaSeFaltou = () => { if (faltaDesenhar) desenhaSemAtropelar(); };

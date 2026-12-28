@@ -1,7 +1,7 @@
 // Deixa o app abrir sem internet e na hora, com a versão que já está no aparelho.
 // A versão nova é buscada inteira por trás e só entra na próxima vez que a pessoa abrir:
 // ninguém fica com metade do app velho e metade do novo, e o app nunca recarrega no meio do treino.
-const VERSAO = 'kilo-2f5b3d50';
+const VERSAO = 'kilo-56cd1021';
 const LETRAS = 'kilo-letras';
 
 const ARQUIVOS = [
@@ -16,16 +16,20 @@ const ARQUIVOS = [
   '/app/casca/estado.js',
   '/app/casca/navegacao.js',
   '/app/casca/registro.js',
+  '/app/casca/relogio.js',
+  '/app/casca/sono-aberto.js',
   '/app/casca/tema.js',
   '/app/casca/toque-seguido.js',
   '/app/casca/toques.js',
   '/app/celular/avisos.js',
+  '/app/celular/guardados.js',
   '/app/celular/instalacao.js',
   '/app/celular/som.js',
   '/app/celular/tela-acesa.js',
   '/app/celular/versoes-velhas.js',
   '/app/celular/voz.js',
   '/app/dados/aparelho.js',
+  '/app/dados/avisos-dos-cuidados.js',
   '/app/dados/caderno-guardado.js',
   '/app/dados/caderno.js',
   '/app/dados/configuracao.js',
@@ -42,11 +46,14 @@ const ARQUIVOS = [
   '/app/dados/juncao.js',
   '/app/dados/linhas.js',
   '/app/dados/meta-com-prazo.js',
+  '/app/dados/noites-de-exemplo.js',
   '/app/dados/novo-id.js',
   '/app/dados/nuvem.js',
   '/app/dados/rascunho.js',
   '/app/dados/rodadas.js',
+  '/app/dados/sono.js',
   '/app/dados/treinos.js',
+  '/app/dados/troca-do-sono.js',
   '/app/dados/troca-dos-cuidados.js',
   '/app/dados/troca.js',
   '/app/dados/uma-aba-por-vez.js',
@@ -66,8 +73,10 @@ const ARQUIVOS = [
   '/app/nucleo/destaque.js',
   '/app/nucleo/dia.js',
   '/app/nucleo/fechamento.js',
+  '/app/nucleo/ficha-do-sono.js',
   '/app/nucleo/fogo.js',
   '/app/nucleo/historico.js',
+  '/app/nucleo/hora-de-dormir.js',
   '/app/nucleo/meta-com-prazo.js',
   '/app/nucleo/numeros.js',
   '/app/nucleo/palavras.js',
@@ -77,11 +86,13 @@ const ARQUIVOS = [
   '/app/nucleo/proxima-vez.js',
   '/app/nucleo/registro.js',
   '/app/nucleo/rodadas.js',
+  '/app/nucleo/sono.js',
   '/app/nucleo/tecnicas.js',
   '/app/nucleo/treinos.js',
   '/app/nucleo/veredito.js',
   '/app/pecas/abas.css',
   '/app/pecas/abas.js',
+  '/app/pecas/aviso-do-alarme.js',
   '/app/pecas/aviso.css',
   '/app/pecas/aviso.js',
   '/app/pecas/balao.css',
@@ -93,6 +104,7 @@ const ARQUIVOS = [
   '/app/pecas/chama.js',
   '/app/pecas/chave.css',
   '/app/pecas/chave.js',
+  '/app/pecas/como-acordou.js',
   '/app/pecas/contador.css',
   '/app/pecas/contador.js',
   '/app/pecas/exercicios.css',
@@ -106,6 +118,7 @@ const ARQUIVOS = [
   '/app/pecas/kilo/aponta.js',
   '/app/pecas/kilo/barra.js',
   '/app/pecas/kilo/bebe.js',
+  '/app/pecas/kilo/boceja.js',
   '/app/pecas/kilo/boia.js',
   '/app/pecas/kilo/cabeca.js',
   '/app/pecas/kilo/corpo.js',
@@ -120,12 +133,15 @@ const ARQUIVOS = [
   '/app/pecas/kilo/ginga.js',
   '/app/pecas/kilo/joia.js',
   '/app/pecas/kilo/kilo.css',
+  '/app/pecas/kilo/medita.js',
   '/app/pecas/kilo/metas.css',
+  '/app/pecas/kilo/na-cama.js',
   '/app/pecas/kilo/oculos.js',
   '/app/pecas/kilo/orgulho.js',
   '/app/pecas/kilo/pula.js',
   '/app/pecas/kilo/rede.js',
   '/app/pecas/kilo/sede.js',
+  '/app/pecas/kilo/sono.css',
   '/app/pecas/kilo/temas.css',
   '/app/pecas/kilo/treina.js',
   '/app/pecas/kilo/trota.js',
@@ -140,6 +156,7 @@ const ARQUIVOS = [
   '/app/pecas/plano-curto.js',
   '/app/pecas/quanto.js',
   '/app/pecas/quem.js',
+  '/app/pecas/sono.css',
   '/app/pecas/tela.css',
   '/app/pecas/temas.js',
   '/app/pecas/topo.js',
@@ -147,6 +164,9 @@ const ARQUIVOS = [
   '/app/pecas/treinos-da-semana.css',
   '/app/pecas/treinos-da-semana.js',
   '/app/pecas/troca.js',
+  '/app/telas/acordei/acoes.js',
+  '/app/telas/acordei/tela.css',
+  '/app/telas/acordei/tela.js',
   '/app/telas/agua/acoes.js',
   '/app/telas/agua/tela.css',
   '/app/telas/agua/tela.js',
@@ -166,6 +186,9 @@ const ARQUIVOS = [
   '/app/telas/deload/acoes.js',
   '/app/telas/deload/tela.css',
   '/app/telas/deload/tela.js',
+  '/app/telas/dormindo/acoes.js',
+  '/app/telas/dormindo/tela.css',
+  '/app/telas/dormindo/tela.js',
   '/app/telas/editar/aberto.js',
   '/app/telas/editar/acoes.js',
   '/app/telas/editar/setas.js',
@@ -195,6 +218,7 @@ const ARQUIVOS = [
   '/app/telas/hoje/acoes.js',
   '/app/telas/hoje/feito.js',
   '/app/telas/hoje/fileira.js',
+  '/app/telas/hoje/noite.js',
   '/app/telas/hoje/outros-treinos.js',
   '/app/telas/hoje/primeiro-dia.js',
   '/app/telas/hoje/semana.js',
@@ -218,6 +242,9 @@ const ARQUIVOS = [
   '/app/telas/meta/tela.js',
   '/app/telas/motivo/acoes.js',
   '/app/telas/motivo/tela.js',
+  '/app/telas/respirar/acoes.js',
+  '/app/telas/respirar/tela.css',
+  '/app/telas/respirar/tela.js',
   '/app/telas/serie/acoes.js',
   '/app/telas/serie/andamento.js',
   '/app/telas/serie/anel.js',
@@ -232,6 +259,11 @@ const ARQUIVOS = [
   '/app/telas/serie/reps.js',
   '/app/telas/serie/tela.css',
   '/app/telas/serie/tela.js',
+  '/app/telas/sono/acoes.js',
+  '/app/telas/sono/ficha.js',
+  '/app/telas/sono/lista.js',
+  '/app/telas/sono/tela.css',
+  '/app/telas/sono/tela.js',
   '/app/telas/tecnicas/acoes.js',
   '/app/telas/tecnicas/tela.css',
   '/app/telas/tecnicas/tela.js',
@@ -245,7 +277,9 @@ const ARQUIVOS = [
 
 const ehLetra = (endereco) => ['fonts.googleapis.com', 'fonts.gstatic.com'].includes(new URL(endereco).host);
 const ehDoAppAntigo = (nome) => nome.startsWith('bloquinho-');
+const daInternet = (pedido) => fetch(pedido);
 
+importScripts('/app/celular/guardados.js');
 importScripts('/app/celular/versoes-velhas.js');
 
 self.addEventListener('install', (evento) => evento.waitUntil(guardaTudo()));
@@ -258,38 +292,3 @@ self.addEventListener('fetch', (evento) => {
   else if (origin === self.location.origin) evento.respondWith(respondeDoApp(request, request.mode === 'navigate', pathname));
   // a conta (Supabase) fica em outro endereço e nunca passa por aqui
 });
-
-/** Ou guarda a lista inteira, ou a versão nova não vale e a de antes continua. */
-async function guardaTudo() {
-  const guardados = await caches.open(VERSAO);
-  await guardados.addAll(ARQUIVOS.map((arquivo) => new Request(arquivo, { cache: 'reload' })));
-  // Quem vem do app antigo já está vendo esta versão, porque ele busca a página na internet.
-  // Só neste caso a troca é na hora. Nas próximas, a versão nova espera o app fechar.
-  if ((await caches.keys()).some(ehDoAppAntigo)) await self.skipWaiting();
-}
-
-/** Abrir o app em qualquer endereço dele, como /?demo, usa a mesma página. */
-async function respondeDoApp(pedido, ehPagina, caminho) {
-  const guardados = await caches.open(VERSAO);
-  const guardado = await guardados.match(ehPagina && caminho === '/index.html' ? '/' : pedido, { ignoreSearch: ehPagina });
-  if (guardado) return guardado;
-  try {
-    return await fetch(pedido);
-  } catch (semInternet) {
-    const pagina = ehPagina && await guardados.match('/');
-    if (pagina) return pagina;
-    throw semInternet;
-  }
-}
-
-/** Responde com a letra guardada e busca a de agora por trás. */
-async function respondeLetra(evento) {
-  const letras = await caches.open(LETRAS), guardada = await letras.match(evento.request);
-  const busca = fetch(evento.request).then(async (resposta) => {
-    if (resposta.ok || resposta.type === 'opaque') await letras.put(evento.request, resposta.clone());
-    return resposta;
-  });
-  if (!guardada) return busca;
-  evento.waitUntil(busca.catch(() => {}));
-  return guardada;
-}

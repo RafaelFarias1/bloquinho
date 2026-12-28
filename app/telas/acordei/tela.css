@@ -1,0 +1,8 @@
+/* Acordei: quanto dormiu e como acordou. */
+.tela--acordei>.kilo{--alto:250}
+.quanto-dormiu{text-align:center}
+.quanto-dormiu h1{font-size:84px;line-height:1;white-space:nowrap}
+.quanto-dormiu p{font-size:22px;font-weight:600}
+@media (max-width:380px){
+  .quanto-dormiu h1{font-size:68px}
+}

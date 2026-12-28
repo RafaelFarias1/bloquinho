@@ -19,8 +19,11 @@ python3 -m http.server 8080
 - `/?demo=agua-manha` abre na manhã, sem nenhum copo.
 - `/?demo=agua-metade` abre com o treino por fazer e a água pela metade.
 - `/?demo=agua-quase` abre com o treino feito, a um copo do dia completo.
+- `/?demo=sono-noite` abre na hora de deitar, com o dia cheio.
+- `/?demo=sono-dormindo` abre dormindo, antes da hora de acordar.
+- `/?demo=sono-faltou` abre na noite em que faltou o "Acordei!".
 
-As três do fogo, as quatro da meta, as três da água e a da conta nova começam de novo cada vez que a página abre.
+As três do fogo, as quatro da meta, as três da água, as três do sono e a da conta nova começam de novo cada vez que a página abre.
 
 ## Mudar o código
 Leia o [AGENTS.md](../AGENTS.md) e o [arquitetura.md](arquitetura.md). As telas estão desenhadas em [desenho](desenho/LEIA.md).

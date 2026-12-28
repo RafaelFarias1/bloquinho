@@ -1,0 +1,43 @@
+// As noites das demonstrações do sono. A hora de acordar se acerta com a hora de agora: assim cada uma abre no mesmo ponto a qualquer hora.
+import { MINUTO, noMinuto } from '../nucleo/hora-de-dormir.js';
+import { montaSono, responde } from '../nucleo/sono.js';
+
+const QUARTO_DE_HORA = 15, HORA = 60 * MINUTO, SETE_E_VINTE = 440 * MINUTO, SEM_AJUSTES = { settings: {} };
+
+/** A hora do relógio, de 15 em 15 minutos, logo depois deste momento. */
+function quartoDepoisDe(quando) {
+  const data = new Date(quando), minutos = data.getHours() * 60 + data.getMinutes();
+  data.setHours(0, (Math.floor(minutos / QUARTO_DE_HORA) + 1) * QUARTO_DE_HORA, 0, 0);
+  return data.getTime();
+}
+const horaDe = (quando) => new Date(quando).getHours() * 60 + new Date(quando).getMinutes();
+const noite = (deitou, resto) => montaSono(SEM_AJUSTES, { deitou: noMinuto(deitou), ...resto }, noMinuto(deitou));
+
+/** Ontem e anteontem, das 23:20 às 6:40. */
+function passadas(agora) {
+  const as = (atras, horas, minutos) => {
+    const data = new Date(agora);
+    data.setDate(data.getDate() - atras);
+    return data.setHours(horas, minutos, 0, 0);
+  };
+  const deOntem = noite(as(2, 23, 20), { acordou: as(1, 6, 40) }), deAnteontem = noite(as(3, 23, 20), { acordou: as(2, 6, 40) });
+  return { ontem: responde(deOntem, 'normal', agora), anteontem: responde(deAnteontem, 'novo', agora) };
+}
+
+/** Falta um pouco mais que a meta para acordar, e a pessoa já dormiu hoje. */
+export function noiteDeitar(agora) {
+  const deManha = new Date(agora).setHours(6, 40, 0, 0), acordou = deManha < agora ? deManha : new Date(agora).setHours(0, 0, 0, 0);
+  return { hora: horaDe(quartoDepoisDe(agora + 7.25 * HORA)), sonos: { ...passadas(agora), hoje: noite(acordou - SETE_E_VINTE, { acordou }) } };
+}
+
+/** Deitou há 7 horas e 20, e falta pelo menos meia hora para acordar. */
+export function noiteDormindo(agora) {
+  const ate = quartoDepoisDe(agora + HORA / 2);
+  return { hora: horaDe(ate), sonos: { ...passadas(agora), aberta: noite(agora - SETE_E_VINTE, { ate }) } };
+}
+
+/** Passou da hora de acordar há menos de uma hora. */
+export function noiteFaltou(agora) {
+  const ate = quartoDepoisDe(agora - HORA);
+  return { hora: horaDe(ate), sonos: { ...passadas(agora), aberta: noite(ate - 7 * HORA, { ate }) } };
+}

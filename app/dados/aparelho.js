@@ -13,6 +13,7 @@ export const NOMES = {
   nuvem: (conta) => `bloquinho:u:${conta}:nuvem`,
   serie: (conta) => `bloquinho:u:${conta}:run`,
   cuidados: (conta) => `bloquinho:u:${conta}:cuidados`,
+  sono: (conta) => `bloquinho:u:${conta}:sono`,
 };
 
 export function le(nome) {

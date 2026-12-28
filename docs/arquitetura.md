@@ -7,7 +7,7 @@ app/
   inicio.js      liga as partes e abre a primeira tela
   nucleo/        as regras do treino: só contas. Sem tela, sem internet, sem relógio escondido
   dados/         o que o app guarda: no aparelho, na conta e a troca entre os dois
-  celular/       som, voz, tela acesa, pôr na tela de início e a limpeza das versões velhas, que é do sw.js
+  celular/       som, voz, tela acesa, pôr na tela de início e, para o sw.js, o app guardado e a limpeza das versões velhas
   pecas/         o que mais de uma tela usa: botão, cartão, balão, folha de baixo, abas
     kilo/        o personagem: o corpo, uma pose por arquivo e os movimentos
   casca/         troca de tela, toques e desenho na página
@@ -62,7 +62,7 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 ## Dados
 - Só `app/dados/aparelho.js` fala com o `localStorage`. Só `app/dados/nuvem.js` fala com o Supabase.
 - As telas mudam os dados por funções com nome de ação, como `anotaExercicio` e `encerraTreino`. Nunca mexem direto no que está guardado.
-- Nomes que não podem mudar: `bloquinho:v1`, `bloquinho:v1:levado`, `bloquinho:run`, `bloquinho:auth`, `bloquinho:theme`, `bloquinho:install-seen`, `bloquinho:u:<conta>`, `bloquinho:u:<conta>:nuvem`, `bloquinho:u:<conta>:run` e `bloquinho:u:<conta>:cuidados`.
+- Nomes que não podem mudar: `bloquinho:v1`, `bloquinho:v1:levado`, `bloquinho:run`, `bloquinho:auth`, `bloquinho:theme`, `bloquinho:install-seen`, `bloquinho:u:<conta>`, `bloquinho:u:<conta>:nuvem`, `bloquinho:u:<conta>:run`, `bloquinho:u:<conta>:cuidados` e `bloquinho:u:<conta>:sono`.
 - A série em andamento fica em `bloquinho:u:<conta>:run`, uma por conta. `bloquinho:run` é onde a versão anterior guardava: o app só lê e passa para a conta que tem o exercício.
 - `bloquinho:u:<conta>:nuvem` é a cópia do que a conta confirmou, e só é guardada depois do caderno. Se o selo dela não confere, o app não sabe o que a pessoa apagou, e o treino fica na conta.
 - O app pode estar aberto em mais de uma aba. Só `app/dados/caderno-guardado.js` guarda o caderno: ele junta o que mudou nesta aba com o que outra já guardou. O que muda nas duas vale para a última que guardou, e só naquele item.
@@ -70,12 +70,21 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - Guardar não muda o que a aba mostra. As novidades da outra entram no desenho seguinte, menos com a pessoa escrevendo, no meio de uma série ou com o treino apagado ainda aberto na tela.
 
 ## Os cuidados do dia
-- A aba Conta é a tela `cuidados`, com o que o Kilo ajuda. A tela `conta` abre por ela. Por enquanto, o único cuidado é a água.
+- A aba Conta é a tela `cuidados`, com o que o Kilo ajuda. A tela `conta` abre por ela. Os cuidados são a água e o sono, e cada um tem a sua chave.
 - Os copos não ficam no caderno. Moram em `bloquinho:u:<conta>:cuidados` e na tabela `cuidados`, com uma linha por pessoa e por dia. Quem mexe neles é `app/dados/cuidados.js`.
 - A água de um dia se guarda em partes que só crescem: `{ "k3x": 5, "k3x-a9b": 1 }` são cinco copos postos por uma abertura do app, e um deles tirado por outra. Cada abertura tem o seu nome, e ganha outro para o próximo copo depois que alguém tira da parte dela: senão, o que dois aparelhos tiraram a mais levaria o copo novo. Juntar é ficar com o maior de cada parte, no aparelho e no banco (o gatilho `junta_agua`), então nada se perde nem conta em dobro.
 - `naConta`, no mesmo lugar, são os dias como a conta confirmou. O que passa disso falta subir. Quem sai da conta com copos por subir deixa eles no aparelho, no nome dela.
-- `app/dados/troca-dos-cuidados.js` roda à parte da troca dos treinos. Sem a tabela no banco, a água fica no aparelho e os treinos sobem.
+- `app/dados/troca-dos-cuidados.js` roda à parte da troca dos treinos. Sem a tabela no banco, a água e o sono ficam no aparelho e os treinos sobem.
+- O que outra aba guarda aparece na hora: o navegador avisa (`storage`, em `inicio.js`). `app/dados/avisos-dos-cuidados.js` lembra se algo já entrou na memória e ainda não apareceu na tela.
 - A chave (`aguaLigada`) e as metas (`metasDaAgua`, desde qual dia cada uma vale) são ajustes. As duas guardam `quando`: entre dois aparelhos, vale a última que a pessoa mudou.
+
+## O sono
+- Cada noite ou cochilo tem um `id` e mora em `bloquinho:u:<conta>:sono` e na coluna `sono` da tabela `cuidados`, na linha do dia em que a pessoa deitou. Essa linha não muda nunca. O dia em que o sono conta é outro, o de acordar: veja `diaDoSono`, em `app/nucleo/sono.js`.
+- O sono aberto tem `ate`, a hora de acordar. Ele termina com `acordou` ou, se a pessoa não lembra, com `semHora`. Enquanto está aberto, a tela Hoje e a Sono dão lugar à Dormindo ou à pergunta: `app/casca/sono-aberto.js`.
+- Juntar é por `id`: valem as últimas horas (`quando`) e a última resposta (`respondeu`), cada uma por si. O apagado fica como `{ apagado: true }`, sem as horas, e não volta.
+- O banco junta os copos, mas não o sono: ele troca a coluna inteira. Por isso `app/dados/troca-do-sono.js` só grava a linha se o `updated_at` ainda é o que o app viu. Se outro aparelho gravou no meio, o app busca, junta e tenta de novo.
+- Nos ajustes ficam `sonoLigado`, `horaDeAcordar` e `metasDoSono`, com `quando`, como na água. Cada sono guarda a `meta` que valia nele.
+- `app/casca/relogio.js` redesenha a Hoje, a Sono e a Dormindo a cada minuto: a hora de deitar chega, e a de acordar passa, com o app aberto.
 
 ## O fogo e o deload
 - O número do fogo e o recorde não ficam guardados: `app/nucleo/fogo.js` conta os dois nos treinos anotados. A semana é a chave do domingo dela, como `2026-10-18`.
@@ -92,7 +101,7 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 ## Sem internet e versão nova
 `sw.js` guarda a lista inteira de arquivos de `app/` de uma vez. Assim ninguém fica com metade do app velho e metade do novo. Não use `?v=` nos endereços.
 - A lista tem um endereço por linha, em aspas simples: `'/app/inicio.js',`.
-- O `sw.js` puxa `app/celular/versoes-velhas.js` com `importScripts`. Ele não é um módulo e nenhuma tela o usa.
+- O `sw.js` puxa `app/celular/guardados.js` e `app/celular/versoes-velhas.js` com `importScripts`. Eles não são módulos e nenhuma tela os usa.
 - A versão se escreve `const VERSAO = 'kilo-xxxxxxxx';` e sai do conteúdo dos arquivos. O teste acusa a que está velha e diz a certa.
 
 ## O tema antes da primeira pintura

@@ -1,4 +1,5 @@
-// O treino de hoje já foi: o Kilo dorme até a meia-noite. Com a meta da água batida, o dia está completo e ele ergue o troféu.
+// O treino de hoje já foi: o Kilo dorme até a meia-noite. Com a água e o sono em dia, o dia está completo e ele ergue o troféu.
+import { sonoLigado } from '../../nucleo/hora-de-dormir.js';
 import { resultadoDe, comparaRodada } from '../../nucleo/comparacao.js';
 import { chaveDoDia } from '../../nucleo/datas.js';
 import { treinoEmDestaque } from '../../nucleo/destaque.js';
@@ -24,7 +25,7 @@ function comoFoi(caderno, treino, rodada) {
 }
 
 /** O treino pode ter sido apagado depois de feito: fica só o nome dele. */
-function cartaoDoFeito(caderno, rodada) {
+export function cartaoDoFeito(caderno, rodada) {
   const treino = treinoDe(caderno, rodada.wid);
   if (!treino) return html`<div class="cartao entra"><p class="linha"><b class="feito-nome">${nomeEmPartes({ name: rodada.name || 'Treino' }).titulo}</b></p></div>`;
   return html`<div class="cartao entra">
@@ -34,7 +35,7 @@ function cartaoDoFeito(caderno, rodada) {
 }
 
 /** A semana, o próximo treino, os outros e os botões do fim. */
-function oResto({ caderno, agora }) {
+export function depoisDoTreino({ caderno, agora }) {
   const proximo = treinoEmDestaque(caderno);
   return html`${semana({ caderno, agora })}
     ${caminhoDoTreino('O próximo é', proximo)}
@@ -48,15 +49,15 @@ export const feito = ({ caderno, agora }, rodada) => html`<section class="tela">
     ${balao('Feito! Agora descansa.')}${DORME}
     ${cartaoDoFeito(caderno, rodada)}
     ${fileira({ caderno, agora })}
-    ${oResto({ caderno, agora })}
+    ${depoisDoTreino({ caderno, agora })}
   </section>`;
 
-/** Só com a água ligada: por isso o texto cita os dois. */
+/** Só com a água ligada. O texto cita o que a pessoa ligou. */
 export const completo = ({ caderno, agora }, rodada) => html`<section class="tela tela--hoje">
     ${alto({ caderno, agora })}
     ${balao('Fechou tudo! Que orgulho!')}${ORGULHO}
-    <div class="cartao destaque entra"><h2>Dia completo</h2><p>Treino e água.</p>${botaoGrande('calendario', 'Ver a semana')}</div>
+    <div class="cartao destaque entra"><h2>Dia completo</h2><p>${sonoLigado(caderno) ? 'Treino, água e sono.' : 'Treino e água.'}</p>${botaoGrande('calendario', 'Ver a semana')}</div>
     ${fileira({ caderno, agora })}
     ${cartaoDoFeito(caderno, rodada)}
-    ${oResto({ caderno, agora })}
+    ${depoisDoTreino({ caderno, agora })}
   </section>`;

@@ -1,8 +1,7 @@
 // Os passos 1, 2 e 3 de "Como testar". Cada demonstração abre no ponto certo a qualquer hora, então o app abre à noite.
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import { before, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { noutroApp } from '../apoio/outro-app.js';
 import { abreApp } from '../apoio/pagina.js';
 
 let pagina;
@@ -104,18 +103,6 @@ test('à meia-noite o dia vira: a água de hoje zera, e o copo tocado na tela de
   await pagina.toca('agua-de-ontem');
   mostra('24 de 10 copos');
 });
-
-/** Abre outra demonstração num processo só dela, porque cada um abre o app uma vez. */
-function noutroApp(busca, hora, toques) {
-  const apoio = new URL('../apoio/pagina.js', import.meta.url).href;
-  const codigo = `import { abreApp } from ${JSON.stringify(apoio)};
-    const pagina = await abreApp({ busca: ${JSON.stringify(busca)}, agora: new Date(2026, 9, 24, ${hora}).getTime() }), vistos = [pagina.texto];
-    for (const [acao, dados] of ${JSON.stringify(toques)}) { await pagina.toca(acao, dados); vistos.push(pagina.texto); }
-    console.log(JSON.stringify(vistos)); process.exit(0);`;
-  const { stdout, stderr } = spawnSync(process.execPath, ['--input-type=module', '-e', codigo], { cwd: fileURLToPath(new URL('../..', import.meta.url)), encoding: 'utf8' });
-  assert.ok(stdout, stderr);
-  return JSON.parse(stdout.trim().split('\n').at(-1));
-}
 
 test('as três abrem no mesmo ponto a qualquer hora, também logo depois da meia-noite', () => {
   for (const hora of ['0, 4', '9', '15', '23, 50']) {

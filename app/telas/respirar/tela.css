@@ -1,0 +1,13 @@
+/* A pausa para respirar. A roda e as palavras têm o mesmo compasso. */
+.tela--respirar [role="timer"]{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.roda-do-ar{position:relative;display:flex;align-items:center;justify-content:center;margin-block:auto;min-height:min(360px,42.7dvh)}
+.roda-do-ar i{position:absolute;height:min(360px,42.7dvh);aspect-ratio:1;border-radius:50%;background:var(--cartao);animation:n-roda 8s ease-in-out infinite}
+.roda-do-ar .kilo{--alto:225;position:relative}
+.puxa-e-solta{position:relative;height:50px;font-size:38px;font-weight:700;text-align:center}
+.puxa-e-solta span{position:absolute;inset-inline:0;animation:n-puxa 8s ease-in-out infinite both}
+.puxa-e-solta span + span{animation-name:n-solta2}
+/* sem movimento, as duas instruções aparecem, uma embaixo da outra */
+@media (prefers-reduced-motion:reduce){
+  .puxa-e-solta{height:auto;font-size:30px}
+  .puxa-e-solta span{position:static;display:block}
+}

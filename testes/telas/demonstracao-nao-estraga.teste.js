@@ -24,7 +24,7 @@ before(async () => {
 });
 
 test('a demonstração abre sem o exercício da pessoa e sem o caderno de antes da conta', () => {
-  assert.match(pagina.texto, /Hoje é dia de|Primeiro copo/, 'até o meio-dia, a água vem antes');
+  assert.match(pagina.texto, /Hoje é dia de|Primeiro copo|Hora de deitar/, 'até o meio-dia a água vem antes, e de noite a hora de deitar');
   assert.equal(pagina.tem('sai-da-serie'), false);
   assert.doesNotMatch(pagina.texto, /Treino antigo/);
   assert.equal(leObjeto(NOMES.caderno('demo')).workouts.some(({ id }) => id === 'velho'), false);

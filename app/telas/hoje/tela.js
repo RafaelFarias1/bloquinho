@@ -1,4 +1,4 @@
-// A primeira aba. Mostra o primeiro copo da manhã, o treino em destaque, o que já foi feito no dia ou a tela do primeiro dia.
+// A primeira aba. Mostra o primeiro copo da manhã, a hora de deitar, o treino em destaque, o que já foi feito no dia ou a tela do primeiro dia.
 import { emDeload } from '../../nucleo/deload.js';
 import { ehPrimeiroDia, rodadaFeitaHoje, treinoEmDestaque } from '../../nucleo/destaque.js';
 import { momentoDoDia } from '../../nucleo/dia.js';
@@ -15,7 +15,8 @@ import { REDE } from '../../pecas/kilo/rede.js';
 import { treinarAgora } from '../../pecas/treinar-agora.js';
 import { completo, feito } from './feito.js';
 import { fileira } from './fileira.js';
-import { FIM_DA_TELA, caminhoDoTreino, nomeComEtiqueta, outrosTreinos } from './outros-treinos.js';
+import { noite } from './noite.js';
+import { FIM_DA_TELA, nomeComEtiqueta, outrosTreinos, treinoPorFazer } from './outros-treinos.js';
 import { espera, primeiroDia } from './primeiro-dia.js';
 import { alto, semana } from './semana.js';
 
@@ -39,19 +40,13 @@ function destaque(treino, aberto, leve) {
 }
 
 /** O treino fica logo abaixo da fileira, para quem quiser treinar antes de beber. */
-function manha({ caderno, agora }) {
-  const treino = treinoEmDestaque(caderno);
-  return html`<section class="tela tela--hoje">
+const manha = ({ caderno, agora }) => html`<section class="tela tela--hoje">
     ${alto({ caderno, agora })}
     ${balao('Bom dia! Primeiro, a água.')}${BEBE}
     <div class="cartao destaque entra"><h2>Primeiro copo</h2><p>Acordar dá sede.</p>${botaoGrande('primeiro-copo', 'Bebi!')}</div>
     ${fileira({ caderno, agora })}
-    ${caminhoDoTreino('O treino de hoje é', treino)}
-    ${semana({ caderno, agora })}
-    ${outrosTreinos(caderno, treino)}
-    ${FIM_DA_TELA}
+    ${treinoPorFazer({ caderno, agora })}
   </section>`;
-}
 
 function treinoDoDia({ caderno, agora }) {
   const treino = treinoEmDestaque(caderno), aberto = Boolean(treino && rodadaAberta(caderno, treino.id)), leve = emDeload(caderno, agora);
@@ -66,10 +61,11 @@ function treinoDoDia({ caderno, agora }) {
   </section>`;
 }
 
-const DO_DIA = { manha, treino: treinoDoDia, feito, completo };
+const DO_DIA = { noite, manha, treino: treinoDoDia, feito, completo };
 
 export function desenha({ caderno, chegada, agora }) {
   if (chegada !== 'pronta' && !caderno.workouts.length && !caderno.logs.length) return espera({ caderno, chegada, agora });
-  if (ehPrimeiroDia(caderno)) return primeiroDia({ caderno, agora });
-  return DO_DIA[momentoDoDia(caderno, agora)]({ caderno, agora }, rodadaFeitaHoje(caderno, agora));
+  const momento = momentoDoDia(caderno, agora);
+  if (momento !== 'noite' && ehPrimeiroDia(caderno)) return primeiroDia({ caderno, agora });
+  return DO_DIA[momento]({ caderno, agora }, rodadaFeitaHoje(caderno, agora));
 }

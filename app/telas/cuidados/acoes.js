@@ -1,18 +1,23 @@
 import { estado } from '../../casca/estado.js';
 import { ligaAgua } from '../../dados/cuidados.js';
+import { ligaSono } from '../../dados/sono.js';
 import { aguaLigada } from '../../nucleo/agua.js';
+import { sonoLigado } from '../../nucleo/hora-de-dormir.js';
 import { desenha } from './tela.js';
+
+/** Muda só a chave, sem redesenhar a tela: é assim que ela desliza. */
+const liga = (ligado, muda) => (botao) => {
+  const agora = !ligado(estado.caderno);
+  muda(agora);
+  botao.setAttribute('aria-checked', agora);
+};
 
 /** É a aba Conta. */
 export const cuidados = {
   nome: 'cuidados',
   desenha,
   aoTocar: {
-    /** Muda só a chave, sem redesenhar a tela: é assim que ela desliza. */
-    'liga-agua'(botao) {
-      const ligada = !aguaLigada(estado.caderno);
-      ligaAgua(ligada);
-      botao.setAttribute('aria-checked', ligada);
-    },
+    'liga-agua': liga(aguaLigada, ligaAgua),
+    'liga-sono': liga(sonoLigado, ligaSono),
   },
 };

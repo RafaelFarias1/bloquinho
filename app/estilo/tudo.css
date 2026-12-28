@@ -19,6 +19,8 @@
 @import "../pecas/kilo/metas.css";
 @import "../pecas/kilo/temas.css";
 @import "../pecas/kilo/dia.css";
+@import "../pecas/kilo/sono.css";
+@import "../pecas/sono.css";
 @import "../pecas/papeis.css";
 @import "../pecas/treinos-da-semana.css";
 @import "../pecas/abas.css";
@@ -26,6 +28,10 @@
 
 @import "../telas/hoje/tela.css";
 @import "../telas/agua/tela.css";
+@import "../telas/sono/tela.css";
+@import "../telas/dormindo/tela.css";
+@import "../telas/acordei/tela.css";
+@import "../telas/respirar/tela.css";
 @import "../telas/fogo/tela.css";
 @import "../telas/festa/tela.css";
 @import "../telas/deload/tela.css";
