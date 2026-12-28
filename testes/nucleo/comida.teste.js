@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { anotaPorCima, anotada, comidaDoDia, comidaLigada, daParaMudar, falaDaComida, juntaComidas, juntaRefeicao, quantoComeu, queFaltam, resumoDaRefeicao, semResposta } from '../../app/nucleo/comida.js';
+import { anotaPorCima, anotada, boasDoDia, comidaDoDia, comidaEncheu, comidaLigada, daParaMudar, falaDaComida, juntaComidas, juntaRefeicao, quantoComeu, queFaltam, resumoDaRefeicao, semResposta } from '../../app/nucleo/comida.js';
 
 const HOJE = '2026-10-24', AGORA = new Date(2026, 9, 24, 19).getTime();
 const livre = (como, prato = [], quando = 1) => ({ quando, como, prato });
@@ -17,6 +17,15 @@ test('o dia conta as anotadas com qualquer resposta, e a que ficou sem anotar n�
   assert.deepEqual(queFaltam(caderno, HOJE).map(({ id }) => id), ['almoco', 'lanche']);
   assert.equal(anotada(caderno, HOJE, 'almoco'), null);
   assert.deepEqual(comidaDoDia({ settings: {} }, HOJE).anotadas, 0, 'sem nenhuma refeição guardada');
+});
+
+test('a parte da comida enche com 3 boas: Caprichei, Normal ou a lista toda da dieta, mesmo com outra coisa além dela', () => {
+  const comDieta = (marcas, outra = '', noLugar = false) => ({ quando: 1, lista: lista(...marcas), outra, noLugar }), encheu = (refeicoes) => [boasDoDia(dia(refeicoes), HOJE), comidaEncheu(dia(refeicoes), HOJE)];
+  assert.deepEqual(encheu({ cafe: livre('caprichei'), almoco: livre('normal') }), [2, false]);
+  assert.deepEqual(encheu({ cafe: livre('caprichei'), almoco: livre('normal'), lanche: livre('besteira'), janta: livre('normal') }), [3, true]);
+  assert.deepEqual(encheu({ cafe: livre('nada'), almoco: livre('besteira'), lanche: { quando: 2, apagada: true } }), [0, false]);
+  assert.deepEqual(encheu({ cafe: comDieta([true, true]), almoco: comDieta([true, true], 'Pudim'), lanche: livre('normal') }), [3, true]);
+  assert.deepEqual(encheu({ cafe: comDieta([true, false]), almoco: comDieta([false, false], 'Pizza', true), lanche: comDieta([true]) }), [1, false]);
 });
 
 test('só hoje e ontem mudam', () => {

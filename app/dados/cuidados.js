@@ -4,19 +4,23 @@
 import { jaTiraramDa, juntaCopos, metaDaAgua, metasComNova, poeCopos, tiraCopo } from '../nucleo/agua.js';
 import { chaveDoDia } from '../nucleo/datas.js';
 import { ultimosDias } from '../nucleo/sono.js';
-import { NOMES, apaga, guarda, leObjeto } from './aparelho.js';
-import { chegouNovidade, cuidou, mostraNovidade, naoGuardou, temNovidade } from './avisos-dos-cuidados.js';
+import { NOMES, apaga } from './aparelho.js';
+import { chegouNovidade, cuidou, mostraNovidade, temNovidade } from './avisos-dos-cuidados.js';
 import { caderno, mudaAjustes } from './caderno.js';
 import { abreComida, juntaComidaGuardada, limpaComida } from './comida.js';
 import { abreMarcas, juntaMarcasGuardadas, limpaMarcas } from './habitos.js';
+import { Guardado, soEstes } from './guardado.js';
 import { emTexto } from './linhas.js';
 import { novoId } from './novo-id.js';
+import { Olhada } from './olhada.js';
 import { abreSono, juntaSonoGuardado, limpaSono } from './sono.js';
 
 /** parte é onde entram os copos desta abertura do app. Troca de nome quando alguém tira dela. naConta tem os dias como a conta confirmou, no mesmo formato de caderno.cuidados. */
 let parte = null, naConta = {};
 
-const nomeDaVez = () => NOMES.cuidados(caderno.pessoa.id);
+const nomeDaVez = () => NOMES.cuidados(caderno.pessoa.id), guardado = new Guardado(nomeDaVez);
+/** As telas mudam hoje e ontem, e outro aparelho pode subir atrasado o que anotou nestes dias. */
+const olhada = new Olhada((agora) => ultimosDias(agora).at(-1));
 const aguaDe = (dias, dia) => dias[dia]?.agua || {};
 const iguais = (um, outro) => emTexto(um) === emTexto(outro);
 
@@ -29,17 +33,16 @@ function juntaDias(uns, outros) {
 /** Os dias com copos que a conta ainda não tem: ['2026-10-24']. */
 const diasPorSubir = () => Object.keys(caderno.cuidados).filter((dia) => !iguais(aguaDe(naConta, dia), juntaCopos(aguaDe(naConta, dia), aguaDe(caderno.cuidados, dia))));
 
-function guardaTudo() {
-  if (!guarda(nomeDaVez(), { dias: caderno.cuidados, naConta })) naoGuardou();
-}
+const guardaTudo = () => guardado.guarda({ dias: caderno.cuidados, naConta, veioTudo: caderno.veioTudo });
 
 /** Traz para a memória os copos que outra aba guardou. */
 function juntaGuardados() {
-  const guardado = leObjeto(nomeDaVez()), antes = caderno.cuidados;
-  if (!guardado) return;
-  naConta = juntaDias(naConta, guardado.naConta || {});
-  caderno.cuidados = juntaDias(antes, guardado.dias || {});
-  chegouNovidade(!iguais(antes, caderno.cuidados));
+  const novo = guardado.novidade(), antes = caderno.cuidados, jaTinhaTudo = caderno.veioTudo;
+  if (!novo) return;
+  naConta = juntaDias(naConta, novo.naConta || {});
+  caderno.cuidados = juntaDias(antes, novo.dias || {});
+  caderno.veioTudo = jaTinhaTudo || novo.veioTudo === true;
+  chegouNovidade(caderno.veioTudo !== jaTinhaTudo || !iguais(antes, caderno.cuidados));
 }
 
 /** Traz o que outra aba guardou, porque a tela vai se desenhar. Diz se tinha algo que ela ainda não mostrava. */
@@ -52,25 +55,19 @@ export function recebeCuidados() {
   return mostraNovidade();
 }
 
-/** As telas mostram hoje e ontem, e a sede do Kilo olha se a pessoa anotou algo nos últimos 7 dias. */
-export const aguaDesde = () => ultimosDias(Date.now()).at(-1);
+/** De qual dia em diante buscar os copos na conta. */
+export const aguaDesde = () => olhada.desde();
 
-/** Roda logo depois de abrir o caderno da pessoa. Dos dias mais velhos, só ficam os que ainda não subiram. */
+/** Roda logo depois de abrir o caderno da pessoa. */
 export function abreCuidados() {
   parte = novoId();
   naConta = {};
+  guardado.esquece();
+  olhada.recomeca();
   abreSono();
   abreComida();
   abreMarcas();
   juntaGuardados();
-  const desde = aguaDesde(), ficam = new Set(diasPorSubir());
-  const velhos = Object.keys(caderno.cuidados).filter((dia) => dia < desde && !ficam.has(dia));
-  if (!velhos.length) return;
-  for (const dia of velhos) {
-    delete caderno.cuidados[dia];
-    delete naConta[dia];
-  }
-  guardaTudo();
 }
 
 function mudaAgua(dia, muda) {
@@ -103,9 +100,10 @@ export const cuidadosPorSubir = () => diasPorSubir().map((dia) => ({ dia, agua: 
 
 const emDias = (linhas) => Object.fromEntries(linhas.map(({ dia, agua }) => [dia, { agua: agua || {} }]));
 
-/** A conta tem estas linhas, porque vieram dela ou porque acabaram de subir. Diz se falta mostrar algo nesta aba, também o que outra aba guardou antes. */
-export function confirmaCuidados(linhas) {
+/** A conta tem estas linhas, porque vieram dela, desde o dia inicio, ou porque acabaram de subir. Diz se falta mostrar algo nesta aba, também o que outra aba guardou antes. */
+export function confirmaCuidados(linhas, inicio = null) {
   juntaGuardados();
+  if (inicio) olhada.olhou();
   const antes = caderno.cuidados, dias = emDias(linhas), jaNaConta = naConta;
   naConta = juntaDias(naConta, dias);
   caderno.cuidados = juntaDias(antes, dias);
@@ -115,12 +113,21 @@ export function confirmaCuidados(linhas) {
   return temNovidade();
 }
 
-/** A pessoa está saindo da conta. O que não subiu espera no aparelho, no nome desta conta, até ela voltar. */
+/** A água, o sono, a comida e as marcas chegaram inteiros da conta, desde o primeiro dia. Só então o Calendário sabe o que é recorde. Diz se isso é novo. */
+export function chegouTudo() {
+  if (caderno.veioTudo) return false;
+  caderno.veioTudo = true;
+  guardaTudo();
+  return true;
+}
+
+/** A pessoa está saindo da conta. Só o que não subiu espera no aparelho, no nome desta conta, até ela voltar. */
 export function limpaCuidados() {
   limpaSono();
   limpaComida();
   limpaMarcas();
   juntaGuardados();
-  if (diasPorSubir().length) guardaTudo();
+  const ficam = diasPorSubir();
+  if (ficam.length) guardado.guarda({ dias: soEstes(caderno.cuidados, ficam), naConta: soEstes(naConta, ficam) });
   else apaga(nomeDaVez());
 }

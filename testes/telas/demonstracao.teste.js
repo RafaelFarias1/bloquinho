@@ -10,7 +10,7 @@ const guardado = () => JSON.parse(pagina.aparelho.getItem('bloquinho:u:demo'));
 before(async () => { pagina = await abreApp({ busca: '?demo' }); });
 
 test('Hoje põe um treino em destaque, com os outros e os dois botões no fim', () => {
-  mostra('Kilo Escolher meta 4 Hoje é dia de peito e ombro. Bora? Peito e ombro Treino A, 5 exercícios Bora! Água 0 de 8 Comida 0 de 4 Sono 0 h Mais Fiz algo Ler 10 páginas 3 de 7 D S T Q Q S S Costas Pernas Novo treino Entender as técnicas Hoje Calendário Conta');
+  mostra('Kilo Escolher meta 4 Hoje é dia de peito e ombro. Bora? Peito e ombro Treino A, 5 exercícios Bora! Água 6 de 8 Comida 3 de 4 Sono 0 h Mais Fiz algo Ler 10 páginas 3 de 7 D S T Q Q S S Costas Pernas Novo treino Entender as técnicas Hoje Calendário Conta');
 });
 
 test('Hoje abre as três primeiras técnicas, e as outras aparecem no botão', async () => {
@@ -100,12 +100,14 @@ test('ver série por série compara com a vez passada', async () => {
 
 test('fechado o treino, o Kilo dorme e mostra o próximo', async () => {
   await pagina.toca('fecha-resultado');
-  mostra('Kilo Escolher meta 4 Feito! Agora descansa.', 'Costas −', 'Ver o resultado Água 0 de 8 Comida 0 de 4 Sono 0 h Mais Fiz algo Ler 10 páginas 3 de 7 D S T Q Q S S O próximo é Pernas', 'Fiz outra atividade Novo treino Entender as técnicas');
+  mostra('Kilo Escolher meta 4 Feito! Agora descansa.', 'Costas −', 'Ver o resultado Água 6 de 8 Comida 3 de 4 Sono 0 h Mais Fiz algo Ler 10 páginas 3 de 7 D S T Q Q S S O próximo é Pernas', 'Fiz outra atividade Novo treino Entender as técnicas');
 });
 
 test('o calendário mostra o dia de hoje e anota jiu-jitsu', async () => {
   await pagina.toca('aba', { v: 'calendario' });
-  mostra('Outubro', 'dias de treino em outubro de 2026.', 'Sábado, 24 de outubro Costas −', 'Às 19:30, 4 de 4 exercícios.', 'Puxada frontal 60–62,5 kg · 10·10·10 reps', 'Dormi mal · “dormi <4 horas” Mudar o que rolou Abrir o treino');
+  await pagina.toca('abre-mes');
+  await pagina.toca('filtra-mes', { v: 'treino' });
+  mostra('Outubro', 'dias de treino em outubro de 2026.', 'Sábado, 24', 'Treino: Costas Água: 6 de 8 copos', 'Costas −', 'Às 19:30, 4 de 4 exercícios.', 'Puxada frontal 60–62,5 kg · 10·10·10 reps', 'Dormi mal · “dormi <4 horas” Mudar o que rolou Abrir o treino');
   await pagina.toca('nova-atividade');
   await pagina.toca('escolhe-atividade', { v: 'Jiu-jitsu' });
   mostra('Jiu-jitsu Hoje De kimono Sem kimono Tempo 90 min', 'Rolas 0', 'Encaixei Armlock');

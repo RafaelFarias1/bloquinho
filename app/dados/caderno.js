@@ -1,6 +1,7 @@
 // O caderno aberto: a pessoa, os treinos, as rodadas, os registros e os ajustes.
 // Cada conta tem o próprio caderno no aparelho.
 // workouts, logs, sessions e settings são os nomes guardados, por isso não mudam. cuidados, com a água de cada dia, sonos, comidas e marcas, dos hábitos, se guardam à parte: veja cuidados.js, sono.js, comida.js e habitos.js.
+// veioTudo diz que este aparelho já tem os cuidados da conta desde o primeiro dia.
 import { daRodadaAosAntigos } from '../nucleo/fechamento.js';
 import { treinoDeExemplo } from '../nucleo/treinos.js';
 import { NOMES, apaga, guarda, leObjeto, pedeParaNaoLimpar } from './aparelho.js';
@@ -8,7 +9,7 @@ import { comecaAVer, guardaCaderno, leCaderno, pegaNovidades, temNovidades } fro
 import { novoId } from './novo-id.js';
 
 const AJUSTES = { sound: true, voice: true, hideHow: false, seeded: false, theme: 'auto' };
-const emBranco = () => ({ workouts: [], logs: [], sessions: [], settings: { ...AJUSTES }, cuidados: {}, sonos: {}, comidas: {}, marcas: {} });
+const emBranco = () => ({ workouts: [], logs: [], sessions: [], settings: { ...AJUSTES }, cuidados: {}, sonos: {}, comidas: {}, marcas: {}, veioTudo: false });
 const porData = (a, b) => a.ts - b.ts;
 
 export const caderno = { pessoa: null, ...emBranco() };

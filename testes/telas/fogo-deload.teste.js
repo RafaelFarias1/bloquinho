@@ -49,7 +49,9 @@ test('o treino leve não muda o peso e termina na tela calma, sem porcentagem ne
 
 test('no calendário o dia fica com a cor de Igual', async () => {
   await pagina.toca('aba', { v: 'calendario' });
-  assert.match(pagina.html, /cor-keep is-hoje" data-a="escolhe-dia" data-d="2026-10-28"/);
+  await pagina.toca('abre-mes');
+  await pagina.toca('filtra-mes', { v: 'treino' });
+  assert.match(pagina.html, /is-hoje" data-a="escolhe-dia" data-d="2026-10-28"[^>]*><svg[^>]*><circle class="anel-inteiro is-cheia cor-keep"/);
   mostra('Peito e ombro leve Às 19:30, 1 de 5 exercícios.');
   assert.equal(pagina.tem('abre-motivo'), false);
 });

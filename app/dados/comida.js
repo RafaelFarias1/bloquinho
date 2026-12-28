@@ -6,7 +6,7 @@ import { NOMES } from './aparelho.js';
 import { mudaAjustes } from './caderno.js';
 import { AnotadoPorDia } from './por-dia.js';
 
-/** As telas mostram hoje e ontem, e a fome do Kilo olha se a pessoa anotou algo nos últimos 7 dias. */
+/** As telas mudam hoje e ontem, e outro aparelho pode subir atrasado o que anotou nestes dias. */
 const refeicoes = new AnotadoPorDia({ nome: NOMES.comida, campo: 'comidas', coluna: 'comida', junta: juntaComidas, primeiroDia: (agora) => ultimosDias(agora).at(-1) });
 
 export const abreComida = () => refeicoes.abre();
@@ -15,7 +15,7 @@ export const limpaComida = () => refeicoes.sai();
 /** Para a troca com a conta: veja troca-de-uma-coluna.js. */
 export const comidaDesde = () => refeicoes.desde();
 export const comidaPorSubir = () => refeicoes.porSubir();
-export const confirmaComida = (linhas) => refeicoes.confirma(linhas);
+export const confirmaComida = (linhas, inicio) => refeicoes.confirma(linhas, inicio);
 
 /** resposta é o que a ficha montou: veja nucleo/ficha-da-comida.js. A de antes não fica guardada. */
 export const anotaRefeicao = (dia, id, resposta) => refeicoes.muda(dia, id, (antes) => anotaPorCima(antes, resposta, Date.now()));

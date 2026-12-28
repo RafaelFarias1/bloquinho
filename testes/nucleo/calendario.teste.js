@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { domingoDe, folhaDoMes, mudaMes, semanaDe, semanasEntre, somaSemanas } from '../../app/nucleo/calendario.js';
+import { diasDaSemana, domingoDe, folhaDoMes, mudaMes, semanaDe, semanasEntre, somaSemanas } from '../../app/nucleo/calendario.js';
 import { chaveDoDia } from '../../app/nucleo/datas.js';
 
 test('a semana vai de domingo a sábado, também na virada do mês', () => {
   const semana = semanaDe(new Date(2026, 9, 28, 23, 59).getTime()).map(chaveDoDia);
   assert.deepEqual([semana.length, semana[0], semana[6]], [7, '2026-10-25', '2026-10-31']);
+  assert.deepEqual(diasDaSemana('2026-10-25'), semana, 'os mesmos dias, a partir do domingo');
   assert.equal(chaveDoDia(semanaDe(new Date(2026, 9, 25, 0, 1).getTime())[0]), '2026-10-25', 'no domingo a semana é a dele');
 });
 

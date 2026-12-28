@@ -18,7 +18,6 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 | Fim do treino, progrediu | `K-Fim` (claro: `L-Fim`) |
 | Fim do treino, dia fraco | `K-Fraco` |
 | O que rolou (motivo) | `K-Motivo` |
-| Calendário | `K-Calendario` |
 | Jiu-jitsu | `K-Jiu` (`K-Atividade` é a lista antiga, que saiu do app) |
 | Histórico do exercício | `K-Historico` |
 | Editar o treino | `K-Editar` |
@@ -51,7 +50,7 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 | Hábitos | `K-Habito` |
 | No que o Kilo ajuda | `K-Cuidados` |
 | A meta, com o dia inteiro | `K-MetaPlanoDia`, `K-MetaDia` |
-| Calendário, semana e mês | `K-Semana` (também em `N-` e `C-`), `K-Mes` |
+| Calendário, semana e mês | `K-Semana` (também em `N-` e `C-`), `K-Mes` (`K-Calendario` é o mês antigo, que saiu do app) |
 | A cara do Kilo | `K-Cara` (serve para experimentar, não é uma tela do app) e `M-Cara` (as oito caras) |
 | Os movimentos novos | `M-Agua`, `M-Sono`, `M-Corpo`, `M-Reacao` (folhas, com o momento de cada um) |
 

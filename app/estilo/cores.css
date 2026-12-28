@@ -14,40 +14,42 @@
   --comida:#ff9d5e; --maca:#ef4e4e; --folha-da-maca:#5fd08a; --panela:#5b6b72; --gema:#ffc531; --dobra-do-chapeu:#c9d4d1; --capa-do-livro:#8fe3a4; --pagina:#eef4f2;
   --outra:#7db8ff;      /* outra atividade no calendário */
   --fundo:#d3efdf; --cartao:#ffffff; --texto:#10231f; --balao:#10312d; --no-balao:#fff4de; --botao-sombra:#d09c12;
-  --feito:#5fd08a; --sobe:#0b6b3b; --trilho:#a5d3ba; --sonho:#10312d; --festa:#10231f; --kimono-contorno:#7c8d88;
+  --feito:#5fd08a; --sobe:#0b6b3b; --trilho:#a5d3ba; --apagado:#c2dfcf; --sonho:#10312d; --festa:#10231f; --kimono-contorno:#7c8d88;
   --dormir:#10312d; --cartao-de-dormir:#1a4640; --no-dormir:#fff4de;
 }
+
+/* --trilho é o anel que ainda vai encher, e --apagado, mais fraco no claro, a parte vazia do anel de cada dia do mês. */
 
 /* O tema escolhido: data-theme no html, ou no quadro que mostra o tema na tela de escolher. light é o Menta e dark é o Floresta. */
 [data-theme="light"]{
   color-scheme:light;
   --fundo:#d3efdf; --cartao:#ffffff; --texto:#10231f; --balao:#10312d; --no-balao:#fff4de; --botao-sombra:#d09c12;
-  --feito:#5fd08a; --sobe:#0b6b3b; --trilho:#a5d3ba; --sonho:#10312d; --festa:#10231f; --kimono-contorno:#7c8d88;
+  --feito:#5fd08a; --sobe:#0b6b3b; --trilho:#a5d3ba; --apagado:#c2dfcf; --sonho:#10312d; --festa:#10231f; --kimono-contorno:#7c8d88;
   --dormir:#10312d; --cartao-de-dormir:#1a4640; --no-dormir:#fff4de;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme]){
     color-scheme:dark;
     --fundo:#10312d; --cartao:#1a4640; --texto:#fff4de; --balao:#fff4de; --no-balao:#10231f; --botao-sombra:#c99a1e;
-    --feito:#8fe3a4; --sobe:#8fe3a4; --trilho:#2c655c; --sonho:#2c655c; --festa:#ffd35c; --kimono-contorno:transparent;
+    --feito:#8fe3a4; --sobe:#8fe3a4; --trilho:#2c655c; --apagado:#2c655c; --sonho:#2c655c; --festa:#ffd35c; --kimono-contorno:transparent;
     --dormir:#091d1a; --cartao-de-dormir:#1a4640; --no-dormir:#fff4de;
   }
 }
 [data-theme="dark"]{
   color-scheme:dark;
   --fundo:#10312d; --cartao:#1a4640; --texto:#fff4de; --balao:#fff4de; --no-balao:#10231f; --botao-sombra:#c99a1e;
-  --feito:#8fe3a4; --sobe:#8fe3a4; --trilho:#2c655c; --sonho:#2c655c; --festa:#ffd35c; --kimono-contorno:transparent;
+  --feito:#8fe3a4; --sobe:#8fe3a4; --trilho:#2c655c; --apagado:#2c655c; --sonho:#2c655c; --festa:#ffd35c; --kimono-contorno:transparent;
   --dormir:#091d1a; --cartao-de-dormir:#1a4640; --no-dormir:#fff4de;
 }
 [data-theme="noite"]{
   color-scheme:dark;
   --fundo:#1e1940; --cartao:#312a63; --texto:#f7f1ff; --balao:#f7f1ff; --no-balao:#10231f; --botao-sombra:#c99a1e;
-  --feito:#7fe3dc; --sobe:#7fe3dc; --trilho:#5a4fa0; --sonho:#5a4fa0; --festa:#ffd35c; --kimono-contorno:transparent;
+  --feito:#7fe3dc; --sobe:#7fe3dc; --trilho:#5a4fa0; --apagado:#5a4fa0; --sonho:#5a4fa0; --festa:#ffd35c; --kimono-contorno:transparent;
   --dormir:#110e28; --cartao-de-dormir:#312a63; --no-dormir:#f7f1ff;
 }
 [data-theme="ceu"]{
   color-scheme:light;
   --fundo:#cbe4ff; --cartao:#ffffff; --texto:#10264a; --balao:#10264a; --no-balao:#ffffff; --botao-sombra:#cf9a10;
-  --feito:#63d3a4; --sobe:#0b6b4b; --trilho:#97c0ec; --sonho:#10264a; --festa:#10264a; --kimono-contorno:#7c8d88;
+  --feito:#63d3a4; --sobe:#0b6b4b; --trilho:#97c0ec; --apagado:#b9cbdd; --sonho:#10264a; --festa:#10264a; --kimono-contorno:#7c8d88;
   --dormir:#10264a; --cartao-de-dormir:#23437a; --no-dormir:#ffffff;
 }

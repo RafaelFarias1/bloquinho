@@ -1,7 +1,7 @@
 // Deixa o app abrir sem internet e na hora, com a versão que já está no aparelho.
 // A versão nova é buscada inteira por trás e só entra na próxima vez que a pessoa abrir:
 // ninguém fica com metade do app velho e metade do novo, e o app nunca recarrega no meio do treino.
-const VERSAO = 'kilo-6f00ee0f';
+const VERSAO = 'kilo-9ac97903';
 const LETRAS = 'kilo-letras';
 
 const ARQUIVOS = [
@@ -39,12 +39,14 @@ const ARQUIVOS = [
   '/app/dados/conta.js',
   '/app/dados/convite.js',
   '/app/dados/copia.js',
+  '/app/dados/cuidados-de-exemplo.js',
   '/app/dados/cuidados.js',
   '/app/dados/demonstracao.js',
   '/app/dados/dieta.js',
   '/app/dados/erros.js',
   '/app/dados/exemplo.js',
   '/app/dados/fogo.js',
+  '/app/dados/guardado.js',
   '/app/dados/habitos-de-exemplo.js',
   '/app/dados/habitos.js',
   '/app/dados/historias.js',
@@ -55,6 +57,7 @@ const ARQUIVOS = [
   '/app/dados/noites-de-exemplo.js',
   '/app/dados/novo-id.js',
   '/app/dados/nuvem.js',
+  '/app/dados/olhada.js',
   '/app/dados/por-dia.js',
   '/app/dados/rascunho.js',
   '/app/dados/rodadas.js',
@@ -73,6 +76,7 @@ const ARQUIVOS = [
   '/app/inicio.js',
   '/app/nucleo/agua.js',
   '/app/nucleo/ajustes-que-esperam.js',
+  '/app/nucleo/assuntos.js',
   '/app/nucleo/atividades.js',
   '/app/nucleo/calendario.js',
   '/app/nucleo/cansaco.js',
@@ -134,6 +138,7 @@ const ARQUIVOS = [
   '/app/pecas/habito.css',
   '/app/pecas/html.js',
   '/app/pecas/icones.js',
+  '/app/pecas/kilo-de-hoje.js',
   '/app/pecas/kilo/abraca.js',
   '/app/pecas/kilo/acena.js',
   '/app/pecas/kilo/alonga.js',
@@ -208,7 +213,7 @@ const ARQUIVOS = [
   '/app/telas/acordei/acoes.js', '/app/telas/acordei/tela.css', '/app/telas/acordei/tela.js',
   '/app/telas/agua/acoes.js', '/app/telas/agua/tela.css', '/app/telas/agua/tela.js',
   '/app/telas/atividade/acoes.js', '/app/telas/atividade/jiu.js', '/app/telas/atividade/tela.css', '/app/telas/atividade/tela.js', '/app/telas/atividade/tempo.js',
-  '/app/telas/calendario/acoes.js', '/app/telas/calendario/cartao.js', '/app/telas/calendario/tela.css', '/app/telas/calendario/tela.js',
+  '/app/telas/calendario/acoes.js', '/app/telas/calendario/alto.js', '/app/telas/calendario/anel.js', '/app/telas/calendario/cartao.js', '/app/telas/calendario/dia.js', '/app/telas/calendario/mes.js', '/app/telas/calendario/semana.js', '/app/telas/calendario/tela.css', '/app/telas/calendario/tela.js',
   '/app/telas/comida/acoes.js', '/app/telas/comida/anotar.js', '/app/telas/comida/botao-da-dieta.js', '/app/telas/comida/do-dia.js', '/app/telas/comida/outra-coisa.js', '/app/telas/comida/tela.css', '/app/telas/comida/tela.js',
   '/app/telas/conta/acoes.js', '/app/telas/conta/tela.css', '/app/telas/conta/tela.js',
   '/app/telas/cuidados/acoes.js', '/app/telas/cuidados/tela.css', '/app/telas/cuidados/tela.js',

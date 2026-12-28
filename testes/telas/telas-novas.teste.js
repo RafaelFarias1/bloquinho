@@ -23,7 +23,8 @@ test('1: as telas da lista têm o visual novo', async () => {
   confereVisual('Técnicas', 'aponta');
   await pagina.toca('aba', { v: 'hoje' });
   await pagina.toca('aba', { v: 'calendario' });
-  confereVisual('Calendário');
+  confereVisual('Calendário', 'joia');
+  await pagina.toca('escolhe-dia', { d: '2026-10-24' });
   await pagina.toca('nova-atividade');
   confereVisual('Outra atividade', 'trota');
   mostra('Voltar O que você fez? Correr Pedalar Nadar Jiu-jitsu Futebol Corda Alongar Dançar Ler Fiz outra coisa Criar um hábito');
@@ -43,9 +44,11 @@ test('1: as telas da lista têm o visual novo', async () => {
 
 test('2: o dia tem a cor do treino, e corrigir troca a anotação no mesmo dia', async () => {
   await pagina.toca('aba', { v: 'calendario' });
+  await pagina.toca('abre-mes');
+  await pagina.toca('filtra-mes', { v: 'treino' });
   mostra('Subiu Igual Dia fraco Outra');
-  assert.match(pagina.html, /class="dia-do-mes is-feito cor-free" data-a="escolhe-dia" data-d="2026-10-17"/);
-  assert.match(pagina.html, /class="dia-do-mes is-feito cor-down" /);
+  assert.match(pagina.html, /data-d="2026-10-17"[^>]*><svg[^>]*><circle class="anel-inteiro is-cheia cor-free"/);
+  assert.match(pagina.html, /<circle class="anel-inteiro is-cheia cor-down"/);
   await pagina.toca('escolhe-dia', { d: '2026-10-17' });
   const antes = guardado().sessions.find(({ kind, startedAt }) => kind === 'free' && new Date(startedAt).getDate() === 17);
   await pagina.toca('corrige-atividade', { s: antes.id });
@@ -74,7 +77,7 @@ test('2: a correção pode trocar a atividade, e sair sem salvar não muda nada'
   mostra('Voltar Sábado, 17 Natação Tempo 95 min');
   await pagina.tocaComCalma('sai-da-atividade');
   await pagina.toca('sai-das-atividades');
-  mostra('Sábado, 17 de outubro Jiu-jitsu 95 min');
+  mostra('Sábado, 17 Treino: Jiu-jitsu', 'Jiu-jitsu 95 min');
   assert.equal(JSON.stringify(guardado().sessions), antes);
   await pagina.toca('corrige-atividade');
   await pagina.toca('troca-de-atividade');
@@ -93,7 +96,7 @@ test('2: com mais de uma coisa no dia aparece o pontinho, e apagar pede um segun
   await pagina.toca('fiz-outra-coisa');
   await pagina.toca('escolhe-atividade', { v: 'Yoga' });
   await pagina.tocaComCalma('anota-atividade');
-  assert.match(pagina.html, /cor-free tem-mais" data-a="escolhe-dia" data-d="2026-10-17"/);
+  assert.match(pagina.html, /class="dia-do-mes tem-mais" data-a="escolhe-dia" data-d="2026-10-17"/);
   mostra('Yoga 30 min Corrigir Apagar Natação 95 min');
   const quantas = guardado().sessions.length;
   await pagina.tocaComCalma('apaga-atividade');

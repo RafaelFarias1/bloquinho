@@ -75,6 +75,9 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - Os copos não ficam no caderno. Moram em `bloquinho:u:<conta>:cuidados` e na tabela `cuidados`, com uma linha por pessoa e por dia. Quem mexe neles é `app/dados/cuidados.js`.
 - A água de um dia se guarda em partes que só crescem: `{ "k3x": 5, "k3x-a9b": 1 }` são cinco copos postos por uma abertura do app, e um deles tirado por outra. Cada abertura tem o seu nome, e ganha outro para o próximo copo depois que alguém tira da parte dela: senão, o que dois aparelhos tiraram a mais levaria o copo novo. Juntar é ficar com o maior de cada parte, no aparelho e no banco (o gatilho `junta_agua`), então nada se perde nem conta em dobro.
 - `naConta`, no mesmo lugar, são os dias como a conta confirmou. O que passa disso falta subir. Quem sai da conta com copos por subir deixa eles no aparelho, no nome dela.
+- O aparelho guarda os cuidados desde o primeiro dia anotado, porque o Calendário mostra tudo, também sem internet. Cada abertura do app busca uma vez a conta inteira e, depois disso, só os dias que ainda mudam: `app/dados/olhada.js`. Quem sai da conta só deixa no aparelho o que não subiu.
+- `caderno.veioTudo` diz que os quatro já chegaram inteiros da conta. Fica guardado junto com os copos.
+- Para não ler e juntar anos de anotações a cada desenho, `app/dados/guardado.js` só lê de novo o que outra aba mudou.
 - `app/dados/troca-dos-cuidados.js` roda à parte da troca dos treinos. Sem a tabela no banco, a água, o sono, a comida e as marcas dos hábitos ficam no aparelho e os treinos sobem.
 - O que outra aba guarda aparece na hora: o navegador avisa (`storage`, em `inicio.js`). `app/dados/avisos-dos-cuidados.js` lembra se algo já entrou na memória e ainda não apareceu na tela.
 - A chave (`aguaLigada`) e as metas (`metasDaAgua`, desde qual dia cada uma vale) são ajustes. As duas guardam `quando`: entre dois aparelhos, vale a última que a pessoa mudou.
@@ -97,13 +100,22 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 ## A cara do Kilo
 - `caraDoDia`, em `app/nucleo/cara.js`, junta a sede (`agua.js`), a fome (`fome.js`) e o cansaço (`cansaco.js`), e diz quem fica com o botão grande da tela Hoje. Ela sai do que já foi anotado e não guarda nada.
 - A sede tem uma regra só, `coposQueFaltam`, na tela Hoje e na da água.
-- Quem passa 7 dias sem anotar água ou comida deixa de ser cobrado. Por isso o aparelho guarda e busca da conta os últimos 7 dias dos dois, e não só hoje e ontem.
+- Quem passa 7 dias sem anotar água ou comida deixa de ser cobrado.
+- A pose de hoje sai de um lugar só, `app/pecas/kilo-de-hoje.js`: a tela Hoje e o Calendário mostram sempre a mesma.
+- Num dia que já passou vale outra regra, `caraDoDiaPassado`: só falta o que foi anotado e ficou abaixo da meta, e a fome pede 2 refeições que não foram boas.
 - O treino disputa o botão perto da hora de costume: `app/nucleo/hora-do-treino.js`.
 - `settings.sempreAs` é só das demonstrações: é a hora do dia que vale para a manhã, a sede, a fome e o treino, para elas abrirem no mesmo ponto a qualquer hora.
 - As sete caras de quem está mal se montam por partes, em `app/pecas/kilo/cara.js`. A de tudo em ordem é a de `exibe.js`.
 
+## O Calendário
+- Abre na semana. `tela.ver` é `mes` no mês, e `tela.semana` (o domingo) e `tela.mes` só existem fora da semana e do mês de agora: assim a tela aberta acompanha a virada do dia.
+- O que enche cada assunto num dia está em `app/nucleo/assuntos.js`: qualquer treino ou atividade, a meta inteira de água e de sono daquele dia, e 3 das 4 refeições boas. Não é a conta do "Dia completo", que só pede tudo anotado.
+- O recorde compara o mesmo assunto com todas as outras semanas. Na primeira semana da pessoa, e na água, na comida e no sono enquanto `veioTudo` é falso, o Kilo não diz que é recorde.
+- As linhas dos hábitos saem de `habitosDaSemana`, em `app/nucleo/habitos.js`, com os dias e as pausas que valiam em cada data.
+- O dia escolhido é o mesmo na semana e no mês: `app/telas/calendario/dia.js`. Ele só mostra a água, a comida e o sono. Quem corrige é a tela de cada um.
+
 ## As atividades fora do treino
-- Uma atividade é uma rodada com `kind: 'free'`. Ela entra no calendário, e não conta para o fogo, para a meta nem para o "Dia completo".
+- Uma atividade é uma rodada com `kind: 'free'`. Ela enche a parte do treino no Calendário, e não conta para o fogo, para a meta nem para o "Dia completo".
 - A distância, sempre em metros, e o esforço ficam em `details`: `{ metros: 5200, esforco: 'medio' }`. No banco vão em `below_note`, onde já ia a ficha do jiu-jitsu.
 - O nome anotado diz o que a atividade tem: `unidadeDaDistancia`, em `app/nucleo/distancia.js`, e `temEsforco`, em `app/nucleo/atividades.js`. Por isso os nomes da lista não mudam.
 - A tela `mais` escolhe a atividade e a `atividade` preenche. O jiu-jitsu é uma folha que sobe por cima da tela em que a pessoa está.
@@ -112,7 +124,7 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - Os hábitos moram nos ajustes, em `habitos`, um por `id`. O nome e a figura têm `quando`. `dias` e `pausas` dizem o que vale desde cada data: mudar os dias não mexe na conta do que passou.
 - As marcas moram em `bloquinho:u:<conta>:habitos` e na coluna `habitos` da tabela `cuidados`, na linha do dia: `{ "k3x": { feito, quando } }`. Vale a de maior `quando`.
 - A conta da semana é sobre os dias que valeram, na época de cada um. Dia pausado ou de antes de o hábito existir não conta. Dia marcado conta sempre.
-- O hábito apagado vira `{ apagado: true }`, sem o nome, e ganha de qualquer mudança feita em outro aparelho. É por ele que cada aparelho sabe quais marcas tirar. A primeira troca de cada abertura do app procura elas na conta inteira: `app/dados/habitos.js`.
+- O hábito apagado vira `{ apagado: true }`, sem o nome, e ganha de qualquer mudança feita em outro aparelho. É por ele que cada aparelho sabe quais marcas tirar. Depois de apagar, a troca procura elas na conta inteira: `app/dados/habitos.js`.
 - A comida e as marcas se guardam do mesmo jeito: `app/dados/por-dia.js`.
 
 ## O fogo e o deload

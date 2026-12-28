@@ -37,6 +37,7 @@ test('fechar a folha de um registro e abrir de novo faz a pergunta voltar', asyn
 
 test('no calendário, mudar de mês e voltar faz a pergunta voltar', async () => {
   await pagina.toca('aba', { v: 'calendario' });
+  await pagina.toca('abre-mes');
   await pagina.toca('nova-atividade');
   await pagina.toca('fiz-outra-coisa');
   await pagina.toca('escolhe-atividade', { v: 'Yoga' });
@@ -51,6 +52,7 @@ test('no calendário, mudar de mês e voltar faz a pergunta voltar', async () =>
 
 test('no calendário, salvar uma correção faz a pergunta voltar', async () => {
   await pagina.toca('aba', { v: 'calendario' });
+  await pagina.toca('escolhe-dia', { d: '2026-10-24' });
   const antes = guardado().sessions.length;
   await pagina.toca('apaga-atividade');
   await pagina.toca('corrige-atividade');

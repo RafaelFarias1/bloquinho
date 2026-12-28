@@ -230,7 +230,7 @@ test('entrar de novo e beber sem internet soma com o que já estava na conta', a
   assert.deepEqual([copos(depois), naConta()], [3, 3]);
 });
 
-test('dias velhos saem do aparelho só depois de subir, e ontem continua', async () => {
+test('os dias velhos sobem e continuam no aparelho, para o Calendário abrir sem internet', async () => {
   const uma = await abre(celular);
   banco.semInternet = true;
   uma.bebeCopos(SEMANA_PASSADA, 5);
@@ -243,8 +243,8 @@ test('dias velhos saem do aparelho só depois de subir, e ontem continua', async
   nova.fecha();
   nova = await abre(celular);
   assert.deepEqual([naConta(SEMANA_PASSADA), naConta(ONTEM)], [5, 4]);
-  assert.deepEqual(Object.keys(nova.caderno.cuidados), [ONTEM]);
-  assert.deepEqual(Object.keys(leObjeto(NOMES.cuidados(ANA.id)).dias), [ONTEM]);
+  assert.deepEqual(Object.keys(nova.caderno.cuidados).sort(), [SEMANA_PASSADA, ONTEM]);
+  assert.deepEqual(Object.keys(leObjeto(NOMES.cuidados(ANA.id)).dias).sort(), [SEMANA_PASSADA, ONTEM]);
 });
 
 test('os últimos 7 dias ficam no aparelho e vêm da conta, para o Kilo saber se a pessoa ainda anota a água', async () => {

@@ -48,6 +48,22 @@ export function semanaDoHabito(caderno, id, agora) {
   return { feitos: feitos.length, total: valeram.length };
 }
 
+/** Os hábitos feitos neste dia, também os de agora pausados. */
+export const habitosFeitos = (caderno, dia) => (habitosLigados(caderno) ? habitosDe(caderno, dia).filter(({ id }) => foiFeito(caderno, id, dia)) : []);
+
+/**
+ * Uma linha por hábito, com os sete dias da semana: [{ id, nome, dias }]. Cada dia é 'feito', mesmo fora do combinado, 'faltou', se era dia dele e não foi marcado, ou null.
+ * O hábito aparece se em algum dia da semana ele já existia e não estava pausado, ou se tem marca nela.
+ */
+export function habitosDaSemana(caderno, semana) {
+  if (!habitosLigados(caderno)) return [];
+  return habitosDe(caderno, semana.at(-1)).map(({ id, nome }) => {
+    const habito = caderno.settings.habitos[id], valia = (dia) => Boolean(valiaEm(habito.dias, dia)) && !pausadoEm(habito, dia);
+    const comoFoi = (dia) => (foiFeito(caderno, id, dia) ? 'feito' : valia(dia) && valeNoDia(habito, dia) ? 'faltou' : null);
+    return { id, nome, dias: semana.map(comoFoi), valeu: semana.some(valia) };
+  }).filter(({ dias, valeu }) => valeu || dias.includes('feito')).map(({ id, nome, dias }) => ({ id, nome, dias }));
+}
+
 /** "Todo dia", "Só sábado" ou "Seg, qua e sex". */
 export function diasEscritos(dias) {
   if (dias.length === DIAS_POR_EXTENSO.length) return 'Todo dia';
@@ -90,9 +106,9 @@ function juntaMarca(uma, outra) {
 export const juntaMarcas = (umas, outras) => juntaPorDia(umas, outras, juntaMarca);
 
 export const idsApagados = ({ settings }) => Object.entries(settings.habitos || {}).filter(([, { apagado }]) => apagado).map(([id]) => id);
-/** As marcas sem as dos hábitos que a pessoa apagou. */
+/** As marcas sem as dos hábitos que a pessoa apagou. Se não tem nenhuma, são as mesmas. */
 export function semAsDosApagados(caderno, marcas) {
   const apagados = new Set(idsApagados(caderno));
-  if (!apagados.size) return marcas;
+  if (!Object.values(marcas).some((doDia) => Object.keys(doDia).some((id) => apagados.has(id)))) return marcas;
   return Object.fromEntries(Object.entries(marcas).map(([dia, doDia]) => [dia, Object.fromEntries(Object.entries(doDia).filter(([id]) => !apagados.has(id)))]));
 }

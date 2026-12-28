@@ -82,9 +82,9 @@ test('os treinos e as atividades antigas estão no calendário e no histórico',
   await pagina.toca('abre-treino');
   await pagina.toca('volta-para-hoje');
   await pagina.toca('calendario', { d: '2026-10-22' });
-  assert.match(pagina.texto, /Quinta-feira, 22 de outubro Peito/);
+  assert.match(pagina.texto, /Quinta, 22 Treino: Peito .*Peito Às 12:00, 1 de 1 exercícios\./);
   await pagina.toca('escolhe-dia', { d: '2026-10-20' });
-  assert.match(pagina.texto, /Terça-feira, 20 de outubro Corrida 45 min/);
+  assert.match(pagina.texto, /Terça, 20 Treino: Corrida .*Corrida 45 min/);
 });
 
 test('se a sessão acabar, o app avisa e a conta continua com tudo', async () => {

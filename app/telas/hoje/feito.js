@@ -11,9 +11,7 @@ import { balao } from '../../pecas/balao.js';
 import { botaoGrande, botaoLiso } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
 import { ICONE } from '../../pecas/icones.js';
-import { CARAS } from '../../pecas/kilo/cara.js';
-import { DORME } from '../../pecas/kilo/dorme.js';
-import { ORGULHO } from '../../pecas/kilo/orgulho.js';
+import { kiloDeHoje } from '../../pecas/kilo-de-hoje.js';
 import { kiloDoDia, oQueFalta } from './cara.js';
 import { fileira } from './fileira.js';
 import { FIM_DA_TELA, caminhoDoTreino, outrosTreinos } from './outros-treinos.js';
@@ -47,14 +45,12 @@ export function depoisDoTreino({ caderno, agora }) {
     ${FIM_DA_TELA}`;
 }
 
-const FEITO = { fala: 'Feito! Agora descansa.', kilo: DORME };
-
 /** Só cansado, ele descansa do mesmo jeito. Com sede ou fome, o cartão que resolve vem antes do resultado. */
 export function feito({ caderno, agora }, rodada) {
   const cara = caraDoDia(caderno, agora);
   return html`<section class="tela${cara.botao ? ' tela--hoje' : ''}">
     ${alto({ caderno, agora })}
-    ${cara.falta === 'sono' ? html`${balao('Feito, mesmo cansado! Agora descansa.')}${CARAS.sono}` : kiloDoDia(cara, FEITO)}
+    ${cara.falta === 'sono' ? html`${balao('Feito, mesmo cansado! Agora descansa.')}${kiloDeHoje(caderno, agora)}` : kiloDoDia({ caderno, agora }, cara, 'Feito! Agora descansa.')}
     ${oQueFalta(cara, caderno)}
     ${cartaoDoFeito(caderno, rodada)}
     ${fileira({ caderno, agora })}
@@ -65,7 +61,7 @@ export function feito({ caderno, agora }, rodada) {
 /** O texto cita só o que a pessoa ligou. */
 export const completo = ({ caderno, agora }, rodada) => html`<section class="tela tela--hoje">
     ${alto({ caderno, agora })}
-    ${balao('Fechou tudo! Que orgulho!')}${ORGULHO}
+    ${balao('Fechou tudo! Que orgulho!')}${kiloDeHoje(caderno, agora)}
     <div class="cartao destaque entra"><h2>Dia completo</h2><p>${oQueCompletou(caderno, agora)}</p>${botaoGrande('calendario', 'Ver a semana')}</div>
     ${fileira({ caderno, agora })}
     ${cartaoDoFeito(caderno, rodada)}

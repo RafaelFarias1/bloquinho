@@ -1,9 +1,9 @@
-// O hábito da demonstração, criado há quatro semanas e feito em alguns dias desta. Vale todo dia, para aparecer na tela Hoje em qualquer dia que a pessoa abrir.
-import { semanaDe } from '../nucleo/calendario.js';
+// O hábito da demonstração, criado há quatro semanas e feito em alguns dias de cada uma. Vale todo dia, para aparecer na tela Hoje em qualquer dia que a pessoa abrir.
+import { diasDaSemana, domingoDe, somaSemanas } from '../nucleo/calendario.js';
 import { chaveDoDia } from '../nucleo/datas.js';
 import { DIAS_POR_EXTENSO, marca, montaHabito } from '../nucleo/habitos.js';
 
-const ID = 'ler-de-exemplo', QUATRO_SEMANAS = 28 * 864e5;
+const ID = 'ler-de-exemplo', SEMANAS = 4, QUATRO_SEMANAS = SEMANAS * 7 * 864e5;
 /** Segunda, quarta e sexta. */
 const FEITOS = [1, 3, 5];
 
@@ -12,6 +12,6 @@ export const ajustesDosHabitos = (agora) =>
 
 /** As marcas, como o aparelho guarda: veja habitos.js. Hoje fica por marcar. */
 export function marcasDeExemplo(agora) {
-  const hoje = chaveDoDia(agora), semana = semanaDe(agora).map(chaveDoDia);
-  return { marcas: Object.fromEntries(FEITOS.map((dia) => semana[dia]).filter((dia) => dia < hoje).map((dia) => [dia, { [ID]: marca(null, true, agora) }])), naConta: {} };
+  const hoje = chaveDoDia(agora), semanas = Array.from({ length: SEMANAS }, (_, atras) => diasDaSemana(somaSemanas(domingoDe(agora), -atras)));
+  return { marcas: Object.fromEntries(semanas.flatMap((semana) => FEITOS.map((dia) => semana[dia])).filter((dia) => dia < hoje).map((dia) => [dia, { [ID]: marca(null, true, agora) }])), naConta: {} };
 }

@@ -5,7 +5,7 @@ import { lista, maiuscula, minuscula } from '../../nucleo/palavras.js';
 import { balao } from '../../pecas/balao.js';
 import { botaoGrande } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
-import { CARAS } from '../../pecas/kilo/cara.js';
+import { kiloDeHoje } from '../../pecas/kilo-de-hoje.js';
 
 const FALAS = {
   sede: 'Que sede… me dá um copo?',
@@ -17,8 +17,8 @@ const FALAS = {
   'sede-e-fome-e-sono': 'Socorro! Cuida de mim?',
 };
 
-/** cara é a do dia: veja nucleo/cara.js. O que vier em bem aparece se nada falta: { fala, kilo }. */
-export const kiloDoDia = ({ falta }, bem) => (falta ? html`${balao(FALAS[falta])}${CARAS[falta]}` : html`${balao(bem.fala)}${bem.kilo}`);
+/** cara é a do dia: veja nucleo/cara.js. A fala que vier em bem aparece se nada falta. */
+export const kiloDoDia = ({ caderno, agora }, { falta }, bem) => html`${balao(falta ? FALAS[falta] : bem)}${kiloDeHoje(caderno, agora)}`;
 
 /** O recado de quem dormiu mal, para o treino por fazer. */
 export const recadoDoCansaco = ({ cansaco }) => (cansaco ? `${cansaco}. Se pesar, vai de leve.` : '');

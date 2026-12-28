@@ -4,8 +4,12 @@ import { maiuscula, plural } from './palavras.js';
 const DIA = 864e5;
 export const DIAS_DA_SEMANA = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 
-/** O dia no formato guardado: 2026-10-24. */
-export const chaveDoDia = (quando) => new Date(quando).toLocaleDateString('sv-SE');
+const doisNumeros = (n) => String(n).padStart(2, '0');
+/** O dia no formato guardado: 2026-10-24. O Calendário pergunta isto milhares de vezes, e o toLocaleDateString é lento demais para ele. */
+export function chaveDoDia(quando) {
+  const data = new Date(quando);
+  return `${data.getFullYear()}-${doisNumeros(data.getMonth() + 1)}-${doisNumeros(data.getDate())}`;
+}
 
 /** O meio-dia daquele dia, para o fuso não empurrar a data. */
 export const dataDaChave = (chave) => new Date(+chave.slice(0, 4), +chave.slice(5, 7) - 1, +chave.slice(8, 10), 12);
