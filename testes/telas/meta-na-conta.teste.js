@@ -63,7 +63,7 @@ test('antes de apagar um treino, avisa que a anilha sai, e a conta é refeita', 
   await pagina.toca('apaga-registro');
   await pagina.toca('abre-treino');
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo 0 de 4 4 D S');
+  mostra('Kilo 0 de 4 4 Hoje é dia de');
 });
 
 test('menos treinos por semana pode pôr a última anilha: a Meta batida aparece na hora, sem festa', async () => {
@@ -94,7 +94,7 @@ test('passo 6: encerrar pede um segundo toque, some da conta, e os treinos e o f
   await pagina.toca('encerra-meta');
   assert.equal(botao.textContent, 'Encerrar mesmo?');
   await pagina.toca('encerra-meta');
-  mostra('Kilo Escolher meta 5 D S');
+  mostra('Kilo Escolher meta 5 Hoje é dia de');
   await pagina.passa(2000);
   assert.equal(naConta().metaComPrazo, null);
   assert.equal(banco.tabelas.exercise_logs.length, treinos);

@@ -20,12 +20,12 @@ async function anotaTudo() {
 before(async () => { pagina = await abreApp({ busca: '?demo=meta-cheia', agora: AGORA }); });
 
 test('com a última anilha, Pôr na barra abre a tela Meta batida', async () => {
-  mostra('Kilo 11 de 12 11 D S');
+  mostra('Kilo 11 de 12 11 Hoje é dia de');
   await anotaTudo();
   await pagina.tocaComCalma('fecha-resultado');
   mostra('12 semanas seguidas Ela vai para a sua barra. Pôr na barra');
   await pagina.toca('poe-na-barra');
-  mostra('Treino Encerrar meta A barra encheu! Meta batida!', 'Treinos em 3 meses 36 Maior fogo 12 semanas Nova meta Continuar com essa');
+  mostra('Hoje Encerrar meta A barra encheu! Meta batida!', 'Treinos em 3 meses 36 Maior fogo 12 semanas Nova meta Continuar com essa');
   assert.ok(pagina.html.includes('Kilo com a barra da meta: 12 de 12 anilhas'));
   const { exercicio } = ajustes().metaComPrazo.batida;
   assert.ok(exercicio.para > exercicio.de);
@@ -34,7 +34,7 @@ test('com a última anilha, Pôr na barra abre a tela Meta batida', async () => 
 
 test('sair sem escolher deixa a barra cheia em Hoje, e tocar nela abre de novo', async () => {
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo 12 de 12 12 D S', 'Feito! Agora descansa.');
+  mostra('Kilo 12 de 12 12 Feito! Agora descansa.');
   await pagina.toca('abre-meta');
   mostra('Meta batida!');
 });

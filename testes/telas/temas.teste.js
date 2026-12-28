@@ -15,8 +15,16 @@ const guardado = () => [JSON.parse(pagina.aparelho.getItem(CADERNO)).settings.th
 const ligado = (id) => pagina.acha(id).getAttribute('aria-checked') === 'true';
 const marcados = () => Object.keys(FUNDO).filter((valor) => ligado(`tema-${valor}`));
 const cores = () => pagina.texto.match(/Cores (.+) Quando acaba/)[1];
+/** Da tela dos temas, o Voltar leva para a Conta. Das outras, o caminho é pela aba. */
+const vaiParaAConta = async () => {
+  if (pagina.tem('aba', { v: 'conta' })) await pagina.toca('aba', { v: 'conta' });
+  else {
+    await pagina.toca('aba', { v: 'cuidados' });
+    await pagina.toca('abre-conta');
+  }
+};
 const abre = async () => {
-  await pagina.toca('aba', { v: 'conta' });
+  await vaiParaAConta();
   await pagina.toca('abre-temas');
 };
 const usa = async (tema) => {
@@ -43,7 +51,7 @@ beforeEach(async () => {
 
 test('passo 2: quem tinha o Noite abre o app roxo, e o botão da Conta mostra "Noite"', async () => {
   assert.deepEqual(pintadas, ['noite', FUNDO.noite, FUNDO.noite]);
-  await pagina.toca('aba', { v: 'conta' });
+  await vaiParaAConta();
   assert.equal(cores(), 'Noite');
   assert.match(pagina.html, /data-a="abre-temas"[^>]*>Noite<svg/, 'com a setinha');
 });
@@ -65,7 +73,7 @@ test('passo 1: cada toque pinta a tela sem guardar, e ao sair sem usar a cor de 
     assert.deepEqual(guardado(), ['noite', 'noite']);
   }
   assert.match(pagina.html, /data-a="aba" data-volta data-v="conta"/, 'puxar da beirada também sai');
-  await pagina.toca('aba', { v: 'conta' });
+  await vaiParaAConta();
   assert.deepEqual([naPagina(), ...naBarra(), cores()], ['noite', FUNDO.noite, FUNDO.noite, 'Noite']);
   assert.deepEqual(guardado(), ['noite', 'noite']);
 });
@@ -100,7 +108,7 @@ test('ligar a chave mostra o tema do celular sem guardar, e tocar num tema desli
   await pagina.toca('prova-tema', { v: 'ceu' });
   assert.deepEqual([naPagina(), marcados(), ligado('junto')], ['ceu', ['ceu'], false]);
   await pagina.toca('junta-com-celular');
-  await pagina.toca('aba', { v: 'conta' });
+  await vaiParaAConta();
   assert.deepEqual([naPagina(), cores(), guardado()], ['noite', 'Noite', ['noite', 'noite']], 'nem a chave fica guardada');
 });
 
@@ -124,7 +132,7 @@ test('passos 5 e 6: com a chave em uso, a Conta mostra "Junto com o celular" e o
   pagina.mudaACorDoCelular(true);
   assert.deepEqual([marcados(), ligado('junto')], [['dark'], true]);
   assert.equal(naPagina(), undefined, 'sem tema na página, o estilo segue o celular');
-  await pagina.toca('aba', { v: 'conta' });
+  await vaiParaAConta();
   assert.equal(naPagina(), undefined);
 });
 

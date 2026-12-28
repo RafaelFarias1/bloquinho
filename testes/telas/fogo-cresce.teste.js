@@ -19,11 +19,11 @@ async function anotaTudo() {
 before(async () => { pagina = await abreApp({ busca: '?demo=fogo-cresce', agora: new Date(2026, 9, 28, 19, 30).getTime() }); });
 
 test('o número com o fogo fica no alto de Hoje, e tocar nele abre a tela do fogo', async () => {
-  mostra('Kilo Escolher meta 7 D S T Q Q S S Hoje é dia de pernas. Bora?');
+  mostra('Kilo Escolher meta 7 Hoje é dia de pernas. Bora?');
   naoMostra('na semana');
   assert.ok(pagina.html.includes('aria-label="Fogo aceso, 7 semanas seguidas"'));
   await pagina.toca('abre-fogo');
-  mostra('Treino Recorde: 7 7 semanas Mais 1 e o fogo cresce. Treinos desta semana 2 de 3 Treinos por semana 3 Bora treinar');
+  mostra('Hoje Recorde: 7 7 semanas Mais 1 e o fogo cresce. Treinos desta semana 2 de 3 Treinos por semana 3 Bora treinar');
   assert.ok(pagina.html.includes('Kilo na forja: Brasa'));
   naoMostra('Voltar ao treino normal');
 });

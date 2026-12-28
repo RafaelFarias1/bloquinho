@@ -16,8 +16,11 @@ python3 -m http.server 8080
 - `/?demo=meta-anilha` abre a um treino de ganhar uma anilha.
 - `/?demo=meta-cheia` abre a um treino de encher a barra.
 - `/?demo=meta-prazo` abre com o prazo acabado e a barra incompleta.
+- `/?demo=agua-manha` abre na manhã, sem nenhum copo.
+- `/?demo=agua-metade` abre com o treino por fazer e a água pela metade.
+- `/?demo=agua-quase` abre com o treino feito, a um copo do dia completo.
 
-As três do fogo, as quatro da meta e a da conta nova começam de novo cada vez que a página abre.
+As três do fogo, as quatro da meta, as três da água e a da conta nova começam de novo cada vez que a página abre.
 
 ## Mudar o código
 Leia o [AGENTS.md](../AGENTS.md) e o [arquitetura.md](arquitetura.md). As telas estão desenhadas em [desenho](desenho/LEIA.md).

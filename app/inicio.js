@@ -7,11 +7,14 @@ import { registraFolha, registraRespostas, registraTela } from './casca/registro
 import { quandoCelularMudarDeCor } from './casca/tema.js';
 import { ligaToques } from './casca/toques.js';
 import { quandoSalvar } from './dados/caderno.js';
-import { ligaConta, nuvem, troca } from './dados/conta.js';
+import { ligaConta, nuvem, troca, trocaDosCuidados } from './dados/conta.js';
+import { quandoCuidar } from './dados/cuidados.js';
 import { mostraAviso } from './pecas/aviso.js';
+import { agua, metaDaAgua } from './telas/agua/acoes.js';
 import { atividade } from './telas/atividade/acoes.js';
 import { calendario } from './telas/calendario/acoes.js';
 import { conta } from './telas/conta/acoes.js';
+import { cuidados } from './telas/cuidados/acoes.js';
 import { deload } from './telas/deload/acoes.js';
 import { editar } from './telas/editar/acoes.js';
 import { entrar } from './telas/entrar/acoes.js';
@@ -33,11 +36,12 @@ import { celularMudouDeCor, temas } from './telas/temas/acoes.js';
 import { treino } from './telas/treino/acoes.js';
 
 const TELAS = [
-  entrar, hoje, treino, editar, serie, fim, festa, fogo, deload, meta, metaPrazo, metaEscolher, metaPlano, metaBatida, historico, calendario, conta, temas, tecnicas,
+  entrar, hoje, agua, treino, editar, serie, fim, festa, fogo, deload, meta, metaPrazo, metaEscolher, metaPlano, metaBatida, historico, calendario, cuidados, conta,
+  temas, tecnicas,
 ];
-const FOLHAS = [motivo, series, atividade, registro];
+const FOLHAS = [motivo, series, atividade, registro, metaDaAgua];
 
-const NAO_GUARDOU = 'Não deu pra salvar no aparelho. Confere se o navegador não tá em aba anônima.';
+const naoGuardou = () => mostraAviso('Não deu pra salvar no aparelho. Confere se o navegador não tá em aba anônima.');
 
 function erroDaChegada() {
   if (!nuvem.pronta) return nuvem.explicaErro(null);
@@ -70,11 +74,15 @@ ligaConta(location.search);
 quandoSalvar(() => {
   troca.agenda();
   setTimeout(mostraNovidades, 0); // guardar juntou com o que outra aba tinha feito
-}, () => mostraAviso(NAO_GUARDOU));
+}, naoGuardou);
+quandoCuidar(() => trocaDosCuidados.agenda(), naoGuardou);
 quandoEntrar(ofereceInstalar);
 nuvem.escutaEntrada(ouveEntrada);
 document.addEventListener('visibilitychange', voltouAVista);
 document.addEventListener('visibilitychange', mudouDeVista);
-window.addEventListener('online', () => troca.agenda(0));
+window.addEventListener('online', () => {
+  troca.agenda(0);
+  trocaDosCuidados.agenda(0);
+});
 abrePrimeiraTela();
 guardaOApp();

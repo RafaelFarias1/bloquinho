@@ -117,6 +117,16 @@ export class Nuvem {
     return semErro(this.#supabase.from(tabela).delete().eq('tenant_id', caderno).in('id', ids));
   }
 
+  /** Os cuidados dos dias de desde em diante: [{ dia, agua }]. */
+  cuidadosDesde(conta, desde) {
+    return semErro(this.#supabase.from('cuidados').select('dia,agua').eq('user_id', conta).gte('dia', desde));
+  }
+
+  /** O banco junta estas linhas com as que já tem: veja supabase/migrations. */
+  gravaCuidados(conta, linhas) {
+    return semErro(this.#supabase.from('cuidados').upsert(linhas.map((linha) => ({ user_id: conta, ...linha })), { onConflict: 'user_id,dia' }));
+  }
+
   gravaAjustes(conta, settings) {
     return semErro(this.#supabase.from('profiles').update({ settings }).eq('id', conta));
   }

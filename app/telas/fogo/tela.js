@@ -37,7 +37,7 @@ function apagado({ treinos, meta, recorde }) {
 export function desenha({ caderno, agora }) {
   const fogo = fogoDe(caderno, agora), treino = treinoEmDestaque(caderno), estaAceso = fogo.semanas > 0;
   return html`<section class="tela tela--fogo${estaAceso ? '' : ' is-apagado'}">
-    ${topo({ volta: 'volta-para-hoje', texto: 'Treino', lado: fogo.recorde ? html`<span class="topo-meio">Recorde: ${fogo.recorde}</span>` : '' })}
+    ${topo({ volta: 'volta-para-hoje', texto: 'Hoje', lado: fogo.recorde ? html`<span class="topo-meio">Recorde: ${fogo.recorde}</span>` : '' })}
     ${estaAceso ? aceso(fogo) : apagado(fogo)}
     ${estaAceso ? html`<div class="cartao treinos-da-semana entra">${treinosDaSemana('Treinos desta semana', fogo)}</div>` : ''}
     ${escolheMeta(fogo.meta, metaEscolhida(caderno, agora))}

@@ -30,11 +30,13 @@ test('1: as telas da lista têm o visual novo', async () => {
   await pagina.toca('escolhe-atividade', { v: 'Jiu-jitsu' });
   confereVisual('Jiu-jitsu', 'ginga');
   await pagina.toca('fecha-folha');
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   confereVisual('Conta', 'cabeca');
   await pagina.toca('abre-instalar');
   confereVisual('Pôr na tela do celular', 'acena');
   await pagina.toca('fecha-instalar');
+  await pagina.toca('aba', { v: 'cuidados' });
   assert.doesNotMatch(casca, /spine|stack|Barlow|Nanum|data-kilo/);
 });
 

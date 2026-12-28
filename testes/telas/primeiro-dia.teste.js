@@ -47,8 +47,8 @@ test('textos, cartões e botão do primeiro dia ficam do mesmo tamanho', () => {
   assert.deepEqual(tamanhos, ['34px', '21px', '76px', '34px', 'min(108px,13dvh)']);
 });
 
-test('as peças vêm na ordem da conta, com o treino de exemplo logo abaixo do botão', () => {
+test('as peças vêm na ordem da conta, com a fileira de cuidados logo abaixo do botão e o treino de exemplo depois dela', () => {
   const meu = caderno({ workouts: [{ id: 'exemplo', name: 'Treino A', example: true, exercises: [exercicio()] }] });
   const pagina = String(desenha({ caderno: meu, chegada: 'pronta', agora: Date.now() }));
-  assert.match(pagina, /class="tela primeiro-dia">\s*<p class="balao">.*?<\/p><svg class="kilo[\s\S]*?<\/svg>\s*<h1[^>]*>[^<]*<\/h1>\s*<ol>.*?<\/ol>\s*<button class="botao botao--alto[^>]*>Montar meu treino<\/button>\s*<button[^>]*>Ver o treino de exemplo<\/button>\s*<\/section>/);
+  assert.match(pagina, /class="tela primeiro-dia">\s*<p class="balao">.*?<\/p><svg class="kilo[\s\S]*?<\/svg>\s*<h1[^>]*>[^<]*<\/h1>\s*<ol>.*?<\/ol>\s*<button class="botao botao--alto[^>]*>Montar meu treino<\/button>\s*<div class="fileira entra"[\s\S]*?<\/div>\s*<button[^>]*>Ver o treino de exemplo<\/button>\s*<\/section>/);
 });

@@ -97,7 +97,7 @@ const jiuJitsu = (id, quando, vez) => ({
   details: { tipo: 'bjj', kimono: vez % 3 !== 2, rolas: 4 + (vez * 3) % 5, golpes: GOLPES[vez % 4] },
 });
 
-/** O que o app guardaria depois destes dias. fraco é o lugar do dia fraco, se tem um. */
+/** O que o app guardaria depois destes dias. fraco é o lugar do dia fraco, se tem um. passo é o tempo de cada exercício. */
 export function montaExemplo(dias, fracoEm = null) {
   let ultimo = 0;
   const novoId = (letra) => `${letra}${++ultimo}`;
@@ -110,13 +110,13 @@ export function montaExemplo(dias, fracoEm = null) {
     }),
   }));
   let treinos = 0, lutas = 0;
-  dias.forEach(({ quando, jiu }, i) => {
+  dias.forEach(({ quando, jiu, passo = NOVE_MINUTOS }, i) => {
     if (jiu) return sessions.push(jiuJitsu(novoId('s'), quando, lutas++));
     const treino = workouts[treinos % 3], vez = Math.floor(treinos++ / 3), fraco = i === fracoEm;
-    const rodada = { id: novoId('s'), wid: treino.id, name: treino.name, startedAt: quando, closedAt: quando + (treino.exercises.length + 1) * NOVE_MINUTOS, below: fraco };
+    const rodada = { id: novoId('s'), wid: treino.id, name: treino.name, startedAt: quando, closedAt: quando + (treino.exercises.length + 1) * passo, below: fraco };
     if (fraco) Object.assign(rodada, { reasons: ['sono', 'cansaco'], reasonNote: 'plantão no trabalho' });
     treino.exercises.forEach((exercicio, k) => {
-      const ts = quando + (k + 1) * NOVE_MINUTOS;
+      const ts = quando + (k + 1) * passo;
       logs.push({ id: novoId('l'), ts, day: chaveDoDia(ts), wid: treino.id, sid: rodada.id, eid: exercicio.id, ...registroDe(exercicio, cargas.get(exercicio.id), vez, fraco) });
     });
     return sessions.push(rodada);

@@ -1,13 +1,14 @@
 // Entrar e sair da conta, e trazer o que está nela.
 import { NOMES, apaga } from '../dados/aparelho.js';
 import { abreCaderno, caderno, fechaCaderno, poeExemploSeVazio, recebeDaOutraAba, salva, trazDeAntesDaConta } from '../dados/caderno.js';
-import { nuvem, troca } from '../dados/conta.js';
+import { nuvem, troca, trocaDosCuidados } from '../dados/conta.js';
+import { abreCuidados, limpaCuidados } from '../dados/cuidados.js';
 import { apagaRascunho, guardaRascunho, leRascunho } from '../dados/rascunho.js';
 import { daRodadaAosAntigos } from '../nucleo/fechamento.js';
 import { soltaTelaAcesa } from '../celular/tela-acesa.js';
 import { mostraAviso } from '../pecas/aviso.js';
 import { linhaDaTroca } from '../pecas/troca.js';
-import { desenha, desenhaSemAtropelar, escrevendo, esperaParaReceber, mostraNovidades, quandoDesenhou } from './desenho.js';
+import { desenha, desenhaSemAtropelar, escrevendo, esperaParaReceber, mostraCuidados, mostraNovidades, quandoDesenhou } from './desenho.js';
 import { entradaEmBranco, estado } from './estado.js';
 import { vaiPara } from './navegacao.js';
 
@@ -35,7 +36,9 @@ export async function entraNoCaderno({ id, email }) {
     return;
   }
   abreCaderno({ id, email: email || '' });
+  abreCuidados();
   troca.comeca(id, caderno, mostraTroca);
+  trocaDosCuidados.comeca(id, mostraCuidados);
   estado.serie = leRascunho();
   serieEsperando = !estado.serie;
   estado.tela = estado.serie ? { nome: 'serie', wid: estado.serie.wid } : { nome: 'hoje' };
@@ -104,7 +107,7 @@ function guardaAteVoltar(pessoa) {
 export async function saiPorVontade() {
   const { pessoa } = caderno;
   querSair = pessoa;
-  if (troca.faltando()) await troca.sobe(ESPERA_SUBIR);
+  await Promise.all([troca.faltando() ? troca.sobe(ESPERA_SUBIR) : null, trocaDosCuidados.sobe(ESPERA_SUBIR)]);
   if (caderno.pessoa === pessoa) await saiDaConta();
 }
 
@@ -114,11 +117,13 @@ async function saiDaConta() {
   const porVontade = querSair === pessoa;
   if (porVontade) apagaRascunho();
   else guardaAteVoltar(pessoa);
+  limpaCuidados();
   caderno.pessoa = null; // o aviso de "saiu" do Supabase chega depois e não repete isto
   soltaTelaAcesa();
   estado.serie = null;
   estado.folha = null;
   troca.para();
+  trocaDosCuidados.para();
   if (porVontade) {
     await nuvem.sai();
     limpaOAparelho(pessoa);
@@ -150,9 +155,11 @@ export function mudouDeVista() {
   if (!caderno.pessoa) return;
   if (document.visibilityState === 'hidden') {
     troca.sobe(0);
+    trocaDosCuidados.sobe(0);
     return;
   }
+  trocaDosCuidados.agenda(0);
   if (troca.desdeAUltimaBusca() > UM_MINUTO) buscaDaConta(false);
-  if (Date.now() - quandoDesenhou() > UM_MINUTO && estado.tela.nome === 'hoje' && !estado.folha) desenhaSemAtropelar(); // o dia pode ter virado
+  if (Date.now() - quandoDesenhou() > UM_MINUTO && ['hoje', 'agua'].includes(estado.tela.nome) && !estado.folha) desenhaSemAtropelar(); // o dia pode ter virado
   mostraNovidades();
 }

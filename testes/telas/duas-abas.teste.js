@@ -43,10 +43,12 @@ test('ao voltar para a aba, aparece o que foi feito na outra', async () => {
 
 test('ao guardar algo, também', async () => {
   cria('costas', 'Costas');
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   await pagina.toca('abre-temas');
   await pagina.toca('prova-tema', { v: 'dark' });
   await pagina.toca('usa-tema');
+  await pagina.toca('aba', { v: 'cuidados' });
   await pagina.toca('aba', { v: 'hoje' });
   assert.match(pagina.texto, /Costas/);
   assert.deepEqual(guardados(), ['Pernas', 'Peito', 'Costas']);
@@ -128,7 +130,8 @@ function botaoDeSair() {
 }
 
 test('ao sair, avisa do treino que a outra aba criou sem internet', async () => {
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   banco.semInternet = true;
   cria('abdomen', 'Abdômen');
   const target = botaoDeSair();

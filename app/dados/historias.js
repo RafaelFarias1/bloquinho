@@ -1,6 +1,6 @@
-// Os cadernos das demonstrações do fogo e da meta com prazo. Todos terminam agora, em qualquer dia da semana em que a pessoa abrir.
+// Os cadernos das demonstrações do fogo, da meta com prazo e da água. Todos terminam agora, em qualquer dia da semana em que a pessoa abrir.
 import { domingoDe, somaSemanas } from '../nucleo/calendario.js';
-import { dataDaChave } from '../nucleo/datas.js';
+import { chaveDoDia, dataDaChave } from '../nucleo/datas.js';
 import { montaMeta } from '../nucleo/meta-com-prazo.js';
 import { montaExemplo } from './exemplo.js';
 
@@ -25,6 +25,12 @@ function doisNestaSemana(atual, agora) {
   return [1, 2].map((parte) => comeco + ((agora - comeco) * parte) / 4);
 }
 
+/** Um treino de cinco exercícios que acabou agora. Logo depois da meia-noite ele é mais curto, para caber inteiro no dia. */
+function feitoAgora(agora) {
+  const passo = Math.floor(Math.min(9 * 6e4, (agora - new Date(agora).setHours(0, 0, 0, 0)) / 6));
+  return { quando: agora - 6 * passo, jiu: false, passo };
+}
+
 const seguidas = (quantas) => Array.from({ length: quantas }, () => 3);
 
 /** Ficar forte em 3 meses, começada há tantas semanas. */
@@ -45,11 +51,24 @@ const HISTORIAS = {
   'meta-cheia': (atual, agora) => ({ dias: [...passadas(atual, seguidas(11)), ...doisNestaSemana(atual, agora)], ajustes: { deloadAdiado: atual, ...metaDe3Meses(atual, 11) } }),
   /** As doze semanas acabaram, com nove anilhas. */
   'meta-prazo': (atual) => ({ dias: passadas(atual, [3, 3, 1, 3, 3, 1, 3, 3, 1, 3, 3, 3]), ajustes: metaDe3Meses(atual, 12) }),
+  /** A manhã, a qualquer hora, sem nenhum copo. */
+  'agua-manha': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: { sempreDeManha: true } }),
+  /** O treino por fazer e metade da água. */
+  'agua-metade': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: {}, copos: 4 }),
+  /** O treino de hoje feito, e falta um copo para o dia completo. */
+  'agua-quase': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: {}, copos: 7, treinouHoje: true }),
 };
 
 export const ehHistoria = (qual) => Object.hasOwn(HISTORIAS, qual);
 
 export function cadernoDaHistoria(qual, agora) {
-  const { dias, ajustes } = HISTORIAS[qual](domingoDe(agora), agora), caderno = montaExemplo(dias.map((quando) => ({ quando, jiu: false })));
+  const { dias, ajustes, treinouHoje } = HISTORIAS[qual](domingoDe(agora), agora), antes = dias.map((quando) => ({ quando, jiu: false }));
+  const caderno = montaExemplo(treinouHoje ? [...antes, feitoAgora(agora)] : antes);
   return { ...caderno, settings: { ...caderno.settings, ...ajustes } };
+}
+
+/** Os copos de hoje, como o aparelho guarda: veja cuidados.js. */
+export function aguaDaHistoria(qual, agora) {
+  const { copos } = HISTORIAS[qual](domingoDe(agora), agora);
+  return { dias: copos ? { [chaveDoDia(agora)]: { agua: { exemplo: copos } } } : {}, naConta: {} };
 }

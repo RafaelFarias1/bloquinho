@@ -15,7 +15,7 @@ const linha = (nome, valor) => html`<p class="linha"><span>${nome}</span><b>${va
 export function desenha({ caderno }) {
   const { semanas, batida } = caderno.settings.metaComPrazo, { exercicio, treinos, maiorFogo, durou } = batida;
   return html`<section class="tela tela--batida com-papeis">
-    ${CAEM_PAPEIS}${topo({ volta: 'volta-para-hoje', texto: 'Treino', lado: botaoLiso('encerra-meta', 'Encerrar meta', { classe: ' liso--topo' }) })}
+    ${CAEM_PAPEIS}${topo({ volta: 'volta-para-hoje', texto: 'Hoje', lado: botaoLiso('encerra-meta', 'Encerrar meta', { classe: ' liso--topo' }) })}
     ${balao('A barra encheu!')}${barra({ anilhas: semanas, semanas })}
     <h1 class="entra">Meta batida!</h1>
     <div class="cartao entra">

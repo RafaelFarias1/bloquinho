@@ -26,7 +26,7 @@ test('a tela aparece sozinha, com as anilhas e os dois botões', () => {
 
 test('sair sem escolher vale como continuar, e a pergunta não volta', async () => {
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo 9 de 12 3 D S');
+  mostra('Kilo 9 de 12 3 Hoje é dia de');
   assert.equal(guardada().semData, true);
   await pagina.toca('aba', { v: 'calendario' });
   await pagina.toca('aba', { v: 'hoje' });

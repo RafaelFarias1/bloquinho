@@ -14,9 +14,9 @@ const prazos = () => [...pagina.html.matchAll(/data-a="escolhe-prazo" data-v="(\
 before(async () => { pagina = await abreApp({ busca: '?demo=meta-nova', agora: AGORA }); });
 
 test('Escolher meta fica entre o nome e o fogo, e abre a pergunta', async () => {
-  mostra('Kilo Escolher meta 2 D S T Q Q S S');
+  mostra('Kilo Escolher meta 2 Hoje é dia de');
   await pagina.toca('escolhe-meta');
-  mostra('Treino Qual é a sua meta? Ficar forte Ganhar corpo Secar Ter energia Em quanto tempo? 1 mês 2 meses 3 meses 6 meses Vai até janeiro. São 12 semanas. Montar meu plano');
+  mostra('Hoje Qual é a sua meta? Ficar forte Ganhar corpo Secar Ter energia Em quanto tempo? 1 mês 2 meses 3 meses 6 meses Vai até janeiro. São 12 semanas. Montar meu plano');
   assert.deepEqual(marcadas(), ['forte', '12']);
   assert.deepEqual(['treina', 'exibe', 'trota', 'espreguica'].filter((pose) => !pagina.html.includes(`kilo--${pose}`)), []);
 });
@@ -45,13 +45,13 @@ test('o plano começa com o número do fogo, e voltar não perde a escolha', asy
 
 test('Fechado! cria a meta e abre a tela dela', async () => {
   await pagina.toca('fecha-plano');
-  mostra('Treino Mudar 0 de 12 semanas Secar até janeiro Esta semana 0 de 3 Até agora 0 de 36 treinos Faltam 3 treinos. Bora!');
+  mostra('Hoje Mudar 0 de 12 semanas Secar até janeiro Esta semana 0 de 3 Até agora 0 de 36 treinos Faltam 3 treinos. Bora!');
   assert.ok(pagina.html.includes('Kilo com a barra da meta: 0 de 12 anilhas'));
   const { id, ...resto } = guardada();
   assert.ok(id);
   assert.deepEqual(resto, { tipo: 'secar', semanas: 12, criadaEm: '2026-10-25', desde: '2026-10-25', semData: false, batida: null });
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo 0 de 12 2 D S');
+  mostra('Kilo 0 de 12 2 Hoje é dia de');
   naoMostra('Escolher meta');
   assert.ok(pagina.html.includes('aria-label="Sua meta: 0 de 12 anilhas"'));
 });

@@ -32,5 +32,5 @@ test('a última anilha entra ao mudar o prazo: o Fechado! abre a Meta batida na 
 
 test('ela aparece uma vez só, e a barra cheia fica em Hoje', async () => {
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo 4 de 4 4 D S');
+  mostra('Kilo 4 de 4 4 Hoje é dia de');
 });

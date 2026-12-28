@@ -19,7 +19,7 @@ async function anotaTudo() {
 before(async () => { pagina = await abreApp({ busca: '?demo=meta-anilha', agora: AGORA }); });
 
 test('Hoje e a tela da meta mostram as mesmas anilhas', async () => {
-  mostra('Kilo 4 de 12 7 D S');
+  mostra('Kilo 4 de 12 7 Hoje é dia de');
   await pagina.toca('abre-meta');
   mostra('4 de 12 semanas Ficar forte até dezembro Esta semana 2 de 3 Até agora 14 de 36 treinos Falta 1 treino. Bora!');
   assert.ok(pagina.html.includes('style="width:39%"'));

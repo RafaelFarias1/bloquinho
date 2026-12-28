@@ -27,7 +27,7 @@ export function desenha({ caderno, tela, agora }) {
   const meta = tela.mudando ? metaDe(caderno, agora) : null, comeco = meta ? meta.comeco : comecoDaNova(caderno, agora);
   const cartao = ([tipo, nome]) => opcao('escolhe-tipo', html`${POSES[tipo]}${nome}`, tipo === tela.tipo, { dados: html` data-v="${tipo}"`, uma: true });
   return html`<section class="tela tela--escolher">
-    ${meta ? topo({ volta: 'abre-meta', texto: 'Sua meta' }) : topo({ volta: 'volta-para-hoje', texto: 'Treino' })}
+    ${meta ? topo({ volta: 'abre-meta', texto: 'Sua meta' }) : topo({ volta: 'volta-para-hoje', texto: 'Hoje' })}
     <h1 class="entra" id="qual-meta">Qual é a sua meta?</h1>
     <div class="tipos entra" role="radiogroup" aria-labelledby="qual-meta">${TIPOS.map(cartao)}</div>
     ${prazos(meta ? prazosQueCabem(meta, agora) : PRAZOS, tela)}

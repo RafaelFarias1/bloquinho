@@ -27,7 +27,8 @@ async function acabaSessao() {
 }
 
 async function sai() {
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   await pagina.toca('sai-da-conta');
   await pagina.toca('sai-da-conta');
 }
@@ -162,7 +163,8 @@ test('passadas as 3 horas, o exercício não abre mais e sai do celular', async 
 
 test('quem confirmou sair tem o celular limpo, mesmo se a sessão acabar enquanto sobe', async () => {
   const solta = seguraPedidos();
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   await pagina.toca('liga-aviso', { k: 'sound' });
   await sai();
   assert.ok(pagina.aparelho.getItem(CADERNO_DA_ANA), 'ainda está tentando subir');

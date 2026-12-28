@@ -4,6 +4,9 @@ const texto = (erro) => String((erro && (erro.message || erro.error_description)
 export const semInternet = (erro) => !navigator.onLine
   || /fetch|network|load failed|timeout|offline/i.test(String(erro && (erro.message || erro)));
 
+/** O banco ainda não tem a tabela: o dono aplica a mudança depois. */
+export const faltaATabela = (erro) => ['42P01', 'PGRST205'].includes(erro?.code);
+
 const CONHECIDOS = [
   { codigos: ['invalid_credentials'], acha: /invalid login credentials/i, frase: 'E-mail ou senha não conferem.' },
   { codigos: ['user_already_exists', 'email_exists'], acha: /already (been )?registered/i, frase: 'Esse e-mail já tem conta. Tenta entrar.' },

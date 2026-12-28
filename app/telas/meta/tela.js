@@ -27,7 +27,7 @@ function convite({ treinos, meta }) {
 export function desenha({ caderno, agora }) {
   const meta = metaDe(caderno, agora), fogo = fogoDe(caderno, agora);
   return html`<section class="tela tela--meta">
-    ${topo({ volta: 'volta-para-hoje', texto: 'Treino', lado: botaoLiso('muda-meta', html`${ICONE.edita}Mudar`, { classe: ' liso--topo' }) })}
+    ${topo({ volta: 'volta-para-hoje', texto: 'Hoje', lado: botaoLiso('muda-meta', html`${ICONE.edita}Mudar`, { classe: ' liso--topo' }) })}
     ${barra(meta)}
     <div class="semanas-da-meta entra"><h1><b>${meta.anilhas}</b> de ${meta.semanas} semanas</h1><p>${nomeDoTipo(meta.tipo)} ${ateQuando(meta)}</p></div>
     <div class="cartao treinos-da-semana entra">${treinosDaSemana('Esta semana', fogo)}${ateAgora(meta)}
