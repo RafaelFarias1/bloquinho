@@ -39,6 +39,21 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 | Fechou a semana, com meta | `K-MetaAnilha` |
 | Meta batida | `K-MetaBatida` |
 | Escolher o tema | `K-Temas` |
+| Início, com o dia inteiro | `K-Dia`, `K-DiaManha`, `K-DiaNoite`, `K-DiaCompleto` |
+| Início, quando falta sono ou comida | `K-DiaCansado`, `K-DiaFome` |
+| Água | `K-Agua`, `K-AguaMeta` (também em `N-` e `C-`) |
+| Sono | `K-Sono`, `K-Dormindo`, `K-Acordei` |
+| Respirar | `K-Respira` |
+| Comida, sem dieta | `K-Comida`, `K-ComidaFeita` |
+| A dieta da pessoa | `K-DietaInicio`, `K-DietaMontar`, `K-DietaPor`, `K-DietaDia` |
+| Comida, com dieta | `K-ComidaDieta`, `K-ComidaOutra` |
+| Outras atividades | `K-Mais`, `K-Correr` |
+| Hábitos | `K-Habito` |
+| No que o Kilo ajuda | `K-Cuidados` |
+| A meta, com o dia inteiro | `K-MetaPlanoDia`, `K-MetaDia` |
+| Calendário, semana e mês | `K-Semana` (também em `N-` e `C-`), `K-Mes` |
+| A cara do Kilo | `K-Cara` (serve para experimentar, não é uma tela do app) e `M-Cara` (as oito caras) |
+| Os movimentos novos | `M-Agua`, `M-Sono`, `M-Corpo`, `M-Reacao` (folhas, com o momento de cada um) |
 
 Tela ou estado que não está aqui (cardio, técnicas por bloco, esqueci a senha, sem internet, treino em andamento) usa as mesmas peças: fundo, cartões, botões e o Kilo.
 
