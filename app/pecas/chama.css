@@ -1,0 +1,10 @@
+/* As cores do fogo: laranja até 12 semanas, azul com 26 e roxo com 52. Apagado, fica cinza. */
+:is(.fogo-1,.fogo-2,.fogo-3,.fogo-4){--fora:var(--fogo);--meio:var(--fogo-meio);--dentro-da-chama:var(--fogo-claro);--brasa:var(--fogo-meio)}
+.fogo-5{--fora:var(--fogo-azul);--meio:var(--fogo-azul-meio);--dentro-da-chama:var(--kilo-luz);--brasa:var(--kilo-luz)}
+.fogo-6{--fora:var(--fogo-roxo);--meio:var(--fogo-roxo-meio);--dentro-da-chama:var(--kilo-luz);--brasa:var(--kilo-luz)}
+.fogo-0{--fora:var(--ferro-escuro);--meio:var(--ferro);--dentro-da-chama:var(--ferro-frio);--brasa:var(--ferro-frio)}
+.c-fora{fill:var(--fora)}
+.c-meio{fill:var(--meio)}
+.c-dentro{fill:var(--dentro-da-chama)}
+.c-brasa{fill:var(--brasa)}
+.chama{flex:none;width:23px;height:28px}

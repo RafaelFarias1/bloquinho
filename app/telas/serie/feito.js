@@ -1,6 +1,7 @@
 // Exercício feito: o peso da próxima vez e as reps de hoje, para conferir e anotar.
 import { numero, numeroNoCampo } from '../../nucleo/numeros.js';
 import { maiuscula } from '../../nucleo/palavras.js';
+import { planoDeHoje } from '../../nucleo/plano.js';
 import { avalia } from '../../nucleo/progressao.js';
 import { cargaDaSerie } from '../../nucleo/registro.js';
 import { unidadeDe } from '../../nucleo/tecnicas.js';
@@ -19,10 +20,11 @@ const temQuePerguntar = (cfg, { reps }) => cfg.mode === 'count' || (cfg.lastMax 
 
 const anotar = (ehUltimo) => html`<div class="empurra entra">${botaoGrande('anota-exercicio', ehUltimo ? 'Anotar e ver o resultado' : 'Anotar e ir pro próximo', { classe: ' botao--anotar' })}</div>`;
 
-/** Sobe: o peso de hoje, a seta e o novo. Nos outros casos, o peso da próxima vez e o porquê. */
-function pesoDaProxima({ exercicio }, load, { verdict, next }, texto) {
+/** Sobe: o peso de hoje, a seta e o novo. Nos outros casos, o peso da próxima vez e o porquê. Depois do treino leve, é o que já era sugerido. */
+function pesoDaProxima({ caderno, exercicio, cfg }, load, { verdict, next: calculado }, texto) {
+  const next = cfg.leve ? planoDeHoje(caderno, exercicio).carga : calculado;
   const nome = html`<h2>${exercicio.name || 'Exercício'}, na próxima</h2>`;
-  if (!load) return html`<div class="cartao na-proxima entra">${nome}<p>${texto}</p></div>`;
+  if (!load || next == null) return html`<div class="cartao na-proxima entra">${nome}<p>${texto}</p></div>`;
   if (verdict === 'up') return html`<div class="cartao na-proxima entra">${nome}<p class="sobe"><span>${numero(load)}</span>${ICONE.seta}<b class="conquista">${numero(next)}</b><small>kg</small></p></div>`;
   return html`<div class="cartao na-proxima entra">${nome}<p class="sobe"><b>${numero(next)}</b><small>kg</small></p><p>${texto}</p></div>`;
 }

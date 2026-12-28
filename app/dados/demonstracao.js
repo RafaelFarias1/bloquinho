@@ -1,8 +1,10 @@
-// As duas demonstrações, sem conta e sem nuvem. Cada uma guarda num caderno só dela.
+// As demonstrações, sem conta e sem nuvem. Cada uma guarda num caderno só dela.
 // ?demo abre com quatro semanas de treino, e ?demo=novo começa essa de novo.
 // ?demo=conta-nova começa sempre como uma conta que acabou de ser criada, só com o treino de exemplo.
+// ?demo=fogo-cresce, ?demo=deload e ?demo=fogo-apagou também começam sempre do mesmo ponto: veja exemplo-do-fogo.js.
 import { NOMES, apaga, guarda, le } from './aparelho.js';
 import { marcaConviteFechado } from './convite.js';
+import { cadernoDoFogo, ehHistoriaDoFogo } from './exemplo-do-fogo.js';
 import { cadernoDeExemplo } from './exemplo.js';
 
 const PESSOA = { id: 'demo', email: 'demo@kilo.app' }, CONTA_NOVA = { id: 'demo-conta-nova', email: 'nova@kilo.app' };
@@ -39,15 +41,20 @@ export const trocaDeMentira = {
   desdeAUltimaBusca: () => 0,
 };
 
+const pessoaDa = (qual) => {
+  if (qual === 'conta-nova') return CONTA_NOVA;
+  return ehHistoriaDoFogo(qual) ? { id: `demo-${qual}`, email: PESSOA.email } : PESSOA;
+};
+
 export function preparaExemplo(busca) {
-  const qual = new URLSearchParams(busca).get('demo'), ehContaNova = qual === 'conta-nova';
-  pessoa = ehContaNova ? CONTA_NOVA : PESSOA;
+  const qual = new URLSearchParams(busca).get('demo'), doFogo = ehHistoriaDoFogo(qual);
+  pessoa = pessoaDa(qual);
   const guardado = NOMES.caderno(pessoa.id);
   marcaConviteFechado();
-  if (ehContaNova || qual === 'novo') {
+  if (pessoa !== PESSOA || qual === 'novo') {
     apaga(guardado);
     apaga(NOMES.serie(pessoa.id));
   }
   // na conta nova, quem põe o treino de exemplo é o próprio app
-  if (!ehContaNova && !le(guardado)) guarda(guardado, cadernoDeExemplo(Date.now()));
+  if (pessoa !== CONTA_NOVA && !le(guardado)) guarda(guardado, doFogo ? cadernoDoFogo(qual, Date.now()) : cadernoDeExemplo(Date.now()));
 }

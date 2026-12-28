@@ -2,7 +2,7 @@
 import { comparaRodada, resultadoDe } from '../../nucleo/comparacao.js';
 import { diaEMes } from '../../nucleo/datas.js';
 import { porcento } from '../../nucleo/numeros.js';
-import { estaCompleta, exerciciosFeitos, rodadaDe } from '../../nucleo/rodadas.js';
+import { ehRodadaLeve, estaCompleta, exerciciosFeitos, rodadaDe } from '../../nucleo/rodadas.js';
 import { treinoDe } from '../../nucleo/treinos.js';
 import { balao } from '../../pecas/balao.js';
 import { botaoGrande, botaoLiso } from '../../pecas/botoes.js';
@@ -19,10 +19,20 @@ const placar = (numero, frase) => html`<div class="placar entra"><b${numero.leng
 const forte = ({ parte }) => html`${CONFETE}${PULA}
     <div class="placar entra"><b class="subiu" id="subiu" data-parte="${parte}">${porcento(parte)}</b><p>Você ficou mais forte!</p></div>`;
 
+const leve = html`${balao('Mandou bem! Semana leve também conta.')}${JOIA}${placar('Treino feito!', 'Leve, como combinado')}`;
+
 function calmo({ parte, quandoAntes }) {
   const primeiro = parte == null;
   return html`${balao(primeiro ? 'Mandou bem! Na próxima vez eu comparo com este.' : 'Mandou bem! Na próxima, tenta 1 rep a mais.')}${JOIA}
     ${placar('Treino feito!', primeiro ? 'Seu primeiro registro dele' : `Igual ao treino de ${diaEMes(quandoAntes)}`)}`;
+}
+
+/** O alto da tela. O treino leve é sempre calmo: sem porcentagem e sem motivo. */
+function comoFoi(caderno, treino, rodada, comparacao) {
+  if (ehRodadaLeve(caderno, rodada.id)) return leve;
+  const resultado = resultadoDe(caderno, rodada);
+  if (resultado === 'down') return fraco(caderno, treino, rodada, comparacao);
+  return resultado === 'up' ? forte(comparacao) : calmo(comparacao);
 }
 
 /** O que rolou, se a pessoa já contou. */
@@ -40,10 +50,9 @@ function fraco(caderno, treino, rodada, { parte, quandoAntes }) {
 
 export function desenha({ caderno, tela }) {
   const treino = treinoDe(caderno, tela.wid), rodada = rodadaDe(caderno, tela.sid), comparacao = comparaRodada(caderno, treino, rodada);
-  const resultado = resultadoDe(caderno, rodada), ehFraco = resultado === 'down';
-  const alto = ehFraco ? fraco(caderno, treino, rodada, comparacao) : resultado === 'up' ? forte(comparacao) : calmo(comparacao);
+  const ehFraco = resultadoDe(caderno, rodada) === 'down';
   return html`<section class="tela tela--fim">
-    ${alto}
+    ${comoFoi(caderno, treino, rodada, comparacao)}
     ${cartaoDasCargas(comparacao.linhas.map(({ agora }) => agora), ehFraco)}
     <div class="empurra pilha">
       ${ehFraco ? motivo(rodada) : ''}

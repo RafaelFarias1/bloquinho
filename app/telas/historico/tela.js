@@ -4,8 +4,8 @@ import { pontosDoGrafico, quantoSubiu, separaPorTreino } from '../../nucleo/hist
 import { numero } from '../../nucleo/numeros.js';
 import { plural } from '../../nucleo/palavras.js';
 import { diferenca, pesoMaisAlto } from '../../nucleo/progresso.js';
-import { tecnicaDe } from '../../nucleo/tecnicas.js';
-import { exercicioDe, nomeEmPartes, registrosDoExercicio, treinoDe } from '../../nucleo/treinos.js';
+import { ehLeve, tecnicaDe } from '../../nucleo/tecnicas.js';
+import { exercicioDe, nomeEmPartes, registroAnterior, registrosDoExercicio, treinoDe } from '../../nucleo/treinos.js';
 import { balao } from '../../pecas/balao.js';
 import { botaoGrande, botaoLiso } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
@@ -25,13 +25,13 @@ function feito(registro) {
 
 function linha(registro, anterior) {
   const [destaque, resto] = feito(registro);
-  return html`<li><button data-a="abre-registro" data-l="${registro.id}"><span><span class="quando">${diaEMes(registro.ts)}</span><b>${destaque}</b></span><span>${resto}${quanto(anterior ? diferenca(registro, anterior).parte : null)}</span></button></li>`;
+  return html`<li><button data-a="abre-registro" data-l="${registro.id}"><span><span class="quando">${diaEMes(registro.ts)}</span><b>${destaque}</b></span><span>${resto}${quanto(anterior ? diferenca(registro, anterior).parte : null, ehLeve(registro))}</span></button></li>`;
 }
 
 /** Do mais novo para o mais velho. Sem tocar em Ver todos, só os três últimos treinos. */
 function lista(registros, todos) {
   const treinos = separaPorTreino(registros), aVista = new Set((todos ? treinos : treinos.slice(-ULTIMOS)).flat());
-  const linhas = registros.map((registro, i) => (aVista.has(registro) ? linha(registro, registros[i - 1]) : '')).reverse();
+  const linhas = registros.map((registro) => (aVista.has(registro) ? linha(registro, registroAnterior(registros, registro)) : '')).reverse();
   return html`<ul class="cartao ultimos entra">${linhas}</ul>
     ${aVista.size < registros.length ? botaoLiso('ver-todos', 'Ver todos', { classe: ' entra' }) : ''}`;
 }

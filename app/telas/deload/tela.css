@@ -1,0 +1,12 @@
+/* O aviso da semana de deload. */
+/* encosta mais no pé e no balão do que as outras, para os dois botões caberem sem rolar */
+.tela--deload{margin-bottom:-10px;padding-top:30px}
+.tela--deload .kilo{--alto:267;margin-top:-14px}
+.tela--deload h1{font-size:36px;line-height:1.05;text-align:center}
+.tela--deload ul{list-style:none;padding:8px 18px}
+.tela--deload li{display:flex;align-items:center;gap:14px;min-height:60px;font-size:20px;font-weight:600}
+.tela--deload li>span{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--fundo);color:var(--kilo-tinta)}
+.tela--deload .das-series{background:var(--feito)}
+.tela--deload .da-semana{background:var(--outra)}
+.tela--deload .botao{min-height:min(88px,10.4dvh);border-radius:42px;font-size:36px}
+.tela--deload .pilha{gap:13px}

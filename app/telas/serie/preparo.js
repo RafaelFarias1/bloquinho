@@ -7,7 +7,7 @@ import { APONTA } from '../../pecas/kilo/aponta.js';
 import { escolheCarga } from './carga.js';
 
 export function preparo({ caderno, serie, exercicio, cfg }) {
-  const { antes, hoje } = planoDeHoje(caderno, exercicio);
+  const { antes, hoje } = planoDeHoje(caderno, exercicio, serie.leve);
   const escolha = cfg.mode === 'time' ? html`<div class="cartao numero entra"><b>${cfg.goal}</b><span>min</span></div>`
     : html`<div class="cartao entra">${escolheCarga({ carga: serie.load, nome: 'Carga de hoje' })}</div>`;
   return html`<h1 class="exercicio-da-vez entra">${exercicio.name || 'Exercício'}</h1>

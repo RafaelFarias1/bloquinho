@@ -49,18 +49,23 @@ async function buscaDaConta(primeira) {
   const { pessoa } = caderno;
   if (!pessoa || buscando === pessoa) return;
   buscando = pessoa;
+  estado.conferindo = true;
   try {
     const { ok, mudou, contaVazia } = await troca.busca(primeira ? undefined : esperaParaReceber);
     if (caderno.pessoa !== pessoa) return;
-    const vazio = !caderno.workouts.length && !caderno.logs.length, esperava = vazio && estado.chegada !== 'pronta';
+    estado.conferindo = false;
+    const vazio = !caderno.workouts.length && !caderno.logs.length, esperava = estado.tela.nome === 'hoje' || (vazio && estado.chegada !== 'pronta');
     if (ok || primeira) estado.chegada = ok ? 'pronta' : 'sem-internet';
     if (ok) juntaComOAparelho(mudou || esperava, primeira, contaVazia);
-    else if (primeira && vazio) {
-      desenhaSemAtropelar();
-      mostraAviso('Sem internet: seus treinos aparecem quando conectar.');
+    else {
+      if (esperava) desenhaSemAtropelar();
+      if (primeira && vazio) mostraAviso('Sem internet: seus treinos aparecem quando conectar.');
     }
   } finally {
-    if (buscando === pessoa) buscando = null;
+    if (buscando === pessoa) {
+      buscando = null;
+      estado.conferindo = false;
+    }
   }
 }
 
@@ -140,14 +145,14 @@ export function ouveEntrada(evento, sessao) {
   }
 }
 
-/** Ao esconder o app, sobe o que falta. Ao voltar, mostra o que mudou em outra aba e busca o que mudou em outro aparelho. */
+/** Ao esconder o app, sobe o que falta. Ao voltar, começa a buscar o que mudou em outro aparelho e já mostra o que mudou em outra aba. */
 export function mudouDeVista() {
   if (!caderno.pessoa) return;
   if (document.visibilityState === 'hidden') {
     troca.sobe(0);
     return;
   }
+  if (troca.desdeAUltimaBusca() > UM_MINUTO) buscaDaConta(false);
   if (Date.now() - quandoDesenhou() > UM_MINUTO && estado.tela.nome === 'hoje' && !estado.folha) desenhaSemAtropelar(); // o dia pode ter virado
   mostraNovidades();
-  if (troca.desdeAUltimaBusca() > UM_MINUTO) buscaDaConta(false);
 }

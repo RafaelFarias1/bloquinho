@@ -1,5 +1,6 @@
 // A lista do treino: os exercícios, o que já foi feito e o botão de começar.
 import { diaEMes } from '../../nucleo/datas.js';
+import { emDeload } from '../../nucleo/deload.js';
 import { resumoDoRegistro } from '../../nucleo/progresso.js';
 import { proximoExercicio, registrosDaRodada, rodadaAberta, rodadasDoTreino } from '../../nucleo/rodadas.js';
 import { nomeEmPartes, treinoDe } from '../../nucleo/treinos.js';
@@ -16,28 +17,28 @@ function subtitulo(treino, { aberta, feitos, ultima }) {
   return ultima ? `${comeco}O último foi em ${diaEMes(ultima.startedAt)}.` : `${comeco}Ainda não feito.`;
 }
 
-const detalhe = (caderno, exercicio, registro) => (registro ? html`Feito: <b>${resumoDoRegistro(registro)}</b>` : planoCurto(caderno, exercicio));
+const detalhe = (caderno, exercicio, registro, leve) => (registro ? html`Feito: <b>${resumoDoRegistro(registro)}</b>` : planoCurto(caderno, exercicio, leve));
 
-function exercicioDaLista(caderno, exercicio, { feitos, proximo }) {
+function exercicioDaLista(caderno, exercicio, { feitos, proximo, leve }) {
   const registro = feitos.get(exercicio.id), daVez = feitos.size > 0 && proximo === exercicio;
   return html`<li class="cartao exercicio entra${registro ? ' is-feito' : ''}${daVez ? ' is-da-vez' : ''}">
-      <button class="exercicio-nome" data-a="faz-exercicio" data-e="${exercicio.id}"><b>${exercicio.name || 'Exercício sem nome'}</b><span>${detalhe(caderno, exercicio, registro)}</span></button>
+      <button class="exercicio-nome" data-a="faz-exercicio" data-e="${exercicio.id}"><b>${exercicio.name || 'Exercício sem nome'}</b><span>${detalhe(caderno, exercicio, registro, leve)}</span></button>
       ${registro ? html`<span class="visto" role="img" aria-label="feito">${ICONE.feito}</span>` : ''}
       <button class="redondo redondo--fundo" data-a="historico" data-e="${exercicio.id}" aria-label="Histórico de ${exercicio.name || 'exercício'}">${ICONE.grafico}</button>
     </li>`;
 }
 
-/** Tudo o que a tela precisa saber: a rodada aberta com o que já foi feito nela e a última encerrada. */
-function situacao(caderno, treino) {
+/** Tudo o que a tela precisa saber: se a semana é leve, a rodada aberta com o que já foi feito nela e a última encerrada. */
+function situacao(caderno, treino, agora) {
   const aberta = rodadaAberta(caderno, treino.id), registros = aberta ? registrosDaRodada(caderno, aberta.id) : [];
   return {
-    aberta, feitos: new Map(registros.map((registro) => [registro.eid, registro])),
+    leve: emDeload(caderno, agora), aberta, feitos: new Map(registros.map((registro) => [registro.eid, registro])),
     proximo: proximoExercicio(caderno, treino, aberta), ultima: rodadasDoTreino(caderno, treino.id).filter(({ closedAt }) => closedAt).at(-1),
   };
 }
 
-export function desenha({ caderno, tela }) {
-  const treino = treinoDe(caderno, tela.wid), vez = situacao(caderno, treino), { aberta, feitos, ultima } = vez, dados = html` data-w="${treino.id}"`;
+export function desenha({ caderno, tela, agora }) {
+  const treino = treinoDe(caderno, tela.wid), vez = situacao(caderno, treino, agora), { aberta, feitos, ultima } = vez, dados = html` data-w="${treino.id}"`;
   return html`<section class="tela">
     ${topo({ volta: 'volta-para-hoje', texto: 'Hoje', lado: botaoLiso('edita-treino', html`${ICONE.edita}Editar`, { dados, classe: ' liso--topo' }) })}
     <div class="titulo entra"><h1>${nomeEmPartes(treino).titulo}${treino.example ? html`<span class="etiqueta">exemplo</span>` : ''}</h1><p>${subtitulo(treino, vez)}</p></div>

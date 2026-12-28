@@ -1,6 +1,7 @@
 // O que o histórico de um exercício mostra: um ponto por treino e quanto o peso subiu.
 import { diasEntre } from './datas.js';
 import { pesoMaisAlto } from './progresso.js';
+import { ehLeve } from './tecnicas.js';
 
 const NO_GRAFICO = 10;
 
@@ -21,10 +22,10 @@ function pontos(treinos, valorDe) {
 
 /**
  * Os últimos dez treinos: { medida, pontos }. medida é peso, reps ou minutos.
- * No peso, o treino em que a pessoa não anotou carga fica de fora. Musculação e cardio não se misturam.
+ * No peso, o treino em que a pessoa não anotou carga fica de fora. Musculação e cardio não se misturam, e o treino leve não entra.
  */
 export function pontosDoGrafico(registros, cardio) {
-  const treinos = separaPorTreino(registros.filter(({ tech }) => (tech === 'time') === cardio));
+  const treinos = separaPorTreino(registros.filter((registro) => (registro.tech === 'time') === cardio && !ehLeve(registro)));
   const totais = () => pontos(treinos, (feitos) => feitos.at(-1).total || 0).slice(-NO_GRAFICO);
   if (cardio) return { medida: 'minutos', pontos: totais() };
   const pesos = pontos(treinos, (feitos) => Math.max(...feitos.map((registro) => pesoMaisAlto(registro) || 0))).filter(({ valor }) => valor);

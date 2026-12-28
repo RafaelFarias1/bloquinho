@@ -1,5 +1,5 @@
 // Os dias da semana e do mês, para desenhar o calendário.
-import { chaveDoDia, dataDaChave } from './datas.js';
+import { chaveDoDia, dataDaChave, diasEntre } from './datas.js';
 
 /** Os sete dias da semana de agora, de domingo a sábado, sempre ao meio-dia. */
 export function semanaDe(agora) {
@@ -12,6 +12,17 @@ export function semanaDe(agora) {
     return dia;
   });
 }
+
+/** O domingo que começa a semana, no formato guardado. */
+export const domingoDe = (quando) => chaveDoDia(semanaDe(quando)[0]);
+
+export function somaSemanas(domingo, quantas) {
+  const dia = dataDaChave(domingo);
+  dia.setDate(dia.getDate() + 7 * quantas);
+  return chaveDoDia(dia);
+}
+
+export const semanasEntre = (de, ate) => diasEntre(dataDaChave(de), dataDaChave(ate)) / 7;
 
 export const mesDe = (chave) => chave.slice(0, 7);
 

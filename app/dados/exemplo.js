@@ -97,8 +97,8 @@ const jiuJitsu = (id, quando, vez) => ({
   details: { tipo: 'bjj', kimono: vez % 3 !== 2, rolas: 4 + (vez * 3) % 5, golpes: GOLPES[vez % 4] },
 });
 
-/** O que o app guardaria depois dessas quatro semanas. */
-export function cadernoDeExemplo(agora) {
+/** O que o app guardaria depois destes dias. fraco é o lugar do dia fraco, se tem um. */
+export function montaExemplo(dias, fracoEm = null) {
   let ultimo = 0;
   const novoId = (letra) => `${letra}${++ultimo}`;
   const cargas = new Map(), logs = [], sessions = [];
@@ -109,11 +109,10 @@ export function cadernoDeExemplo(agora) {
       return exercicio;
     }),
   }));
-  const dias = agendaAte(agora);
   let treinos = 0, lutas = 0;
   dias.forEach(({ quando, jiu }, i) => {
     if (jiu) return sessions.push(jiuJitsu(novoId('s'), quando, lutas++));
-    const treino = workouts[treinos % 3], vez = Math.floor(treinos++ / 3), fraco = i === dias.length - 5;
+    const treino = workouts[treinos % 3], vez = Math.floor(treinos++ / 3), fraco = i === fracoEm;
     const rodada = { id: novoId('s'), wid: treino.id, name: treino.name, startedAt: quando, closedAt: quando + (treino.exercises.length + 1) * NOVE_MINUTOS, below: fraco };
     if (fraco) Object.assign(rodada, { reasons: ['sono', 'cansaco'], reasonNote: 'plantão no trabalho' });
     treino.exercises.forEach((exercicio, k) => {
@@ -123,4 +122,10 @@ export function cadernoDeExemplo(agora) {
     return sessions.push(rodada);
   });
   return { workouts, logs, sessions, settings: { sound: false, voice: false, hideHow: false, seeded: true } };
+}
+
+/** Quatro semanas de treino, com um dia fraco na última. */
+export function cadernoDeExemplo(agora) {
+  const dias = agendaAte(agora);
+  return montaExemplo(dias, dias.length - 5);
 }

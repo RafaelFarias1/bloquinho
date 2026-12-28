@@ -20,7 +20,7 @@ function ehOUltimo(caderno, treino, serie) {
 
 function juntaDados({ caderno, serie, agora }) {
   const exercicio = exercicioDe(caderno, serie.wid, serie.eid), treino = treinoDe(caderno, serie.wid);
-  return { caderno, serie, agora, exercicio, treino, cfg: configuracao(exercicio), ehUltimo: ehOUltimo(caderno, treino, serie) };
+  return { caderno, serie, agora, exercicio, treino, cfg: configuracao(exercicio, serie.leve), ehUltimo: ehOUltimo(caderno, treino, serie) };
 }
 
 function fase(dados) {

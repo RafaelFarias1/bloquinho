@@ -15,7 +15,7 @@ const texto = (pagina) => String(pagina).replace(/<[^>]+>/g, ' ').replace(/\s+/g
 
 test('quem apagou todos os treinos continua na tela Hoje, com o convite para montar outro', () => {
   const pagina = texto(desenhaHoje({ caderno: caderno({ workouts: [], logs: [registro()] }), chegada: 'pronta', agora }));
-  assert.match(pagina, /0 treinos na semana .*Bora montar um treino\? Montar meu treino/);
+  assert.match(pagina, /Kilo 0 D S .*Bora montar um treino\? Montar meu treino/);
 });
 
 test('enquanto os treinos da conta não chegam, o Kilo avisa em vez de dar oi', () => {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { folhaDoMes, mudaMes, semanaDe } from '../../app/nucleo/calendario.js';
+import { domingoDe, folhaDoMes, mudaMes, semanaDe, semanasEntre, somaSemanas } from '../../app/nucleo/calendario.js';
 import { chaveDoDia } from '../../app/nucleo/datas.js';
 
 test('a semana vai de domingo a sábado, também na virada do mês', () => {
@@ -17,4 +17,10 @@ test('a folha do mês tem os dias certos e os quadradinhos vazios do começo', (
 
 test('mudar de mês atravessa o ano', () => {
   assert.deepEqual([mudaMes('2026-12', 1), mudaMes('2026-01', -1)], ['2027-01', '2025-12']);
+});
+
+test('as semanas se contam de domingo a domingo, também na virada do ano', () => {
+  assert.equal(domingoDe(new Date(2027, 0, 2, 23, 59).getTime()), '2026-12-27');
+  assert.deepEqual([somaSemanas('2026-12-27', 1), somaSemanas('2027-01-03', -2)], ['2027-01-03', '2026-12-20']);
+  assert.equal(semanasEntre('2026-12-20', '2027-01-10'), 3);
 });

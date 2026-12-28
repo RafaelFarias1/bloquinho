@@ -13,7 +13,7 @@ export function repsProvaveis(anterior, reps, i) {
 }
 
 export function montaRegistro({ id, agora, sid, exercicio, serie }) {
-  const cfg = configuracao(exercicio), cardio = cfg.mode === 'time';
+  const cfg = configuracao(exercicio, serie.leve), cardio = cfg.mode === 'time';
   const load = cardio ? null : cargaDaSerie(cfg, serie);
   const { total, verdict, failBlock, next } = avalia(cfg, serie.reps, load, serie.minutes);
   const registro = {

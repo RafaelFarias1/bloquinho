@@ -155,19 +155,26 @@ export class Troca {
   }
 
   async #sobeTudo(quem) {
-    const { conta } = quem;
     if (!this.#agora(quem).copia.tenant) {
-      const { tenant_id: tenant } = await this.#nuvem.perfil(conta);
+      const { tenant_id: tenant } = await this.#nuvem.perfil(quem.conta);
       if (this.#quem !== quem) return;
       this.#confirma(quem, (copia) => { copia.tenant = tenant; });
     }
     const { tudo, linhas } = this.#agora(quem);
     for (const tabela of TABELAS) if (!await this.#gravaMudadas(quem, linhas, tabela)) return;
     for (const tabela of [...TABELAS].reverse()) if (!await this.#apagaTiradas(quem, tabela)) return;
-    const ajustes = emTexto(tudo.settings);
-    if (this.#agora(quem).copia.settings === ajustes) return;
-    await this.#nuvem.gravaAjustes(conta, tudo.settings);
-    if (this.#quem === quem) this.#confirma(quem, (copia) => { copia.settings = ajustes; });
+    if (this.#agora(quem).copia.settings !== emTexto(tudo.settings)) await this.#gravaAjustes(quem);
+  }
+
+  /** Os ajustes sobem todos juntos. Por isso olha os da conta antes: outro aparelho pode ter mudado a meta ou o deload depois da última busca. */
+  async #gravaAjustes(quem) {
+    const { settings } = await this.#nuvem.perfil(quem.conta);
+    if (this.#quem !== quem) return;
+    const { tudo, copia } = this.#agora(quem), juntos = juntaAjustes(tudo.settings, settings || {}, copia.settings), ajustes = emTexto(juntos);
+    quem.caderno.settings = juntos;
+    guardaCaderno(quem.conta, quem.caderno);
+    if (ajustes !== emTexto(settings || {})) await this.#nuvem.gravaAjustes(quem.conta, juntos);
+    if (this.#quem === quem) this.#confirma(quem, (nova) => { nova.settings = ajustes; });
   }
 
   /** Diz se dá para continuar: false quando a pessoa saiu da conta no meio. */

@@ -19,7 +19,7 @@ export const treino = {
     'encerra-treino'(botao) {
       if (!confirmaToque(botao, 'Toca de novo pra encerrar')) return;
       const { wid } = estado.tela, rodada = encerraTreino(wid);
-      if (rodada) vaiPara({ nome: 'fim', wid, sid: rodada.id });
+      if (rodada) vaiPara({ nome: 'fim', wid, sid: rodada.id, acabou: true });
     },
   },
 };

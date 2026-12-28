@@ -67,6 +67,12 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - O campo `apagados` do caderno guardado tem os ids do que a pessoa apagou. Só sai da conta o que está nele. O que falta no caderno sem estar nele volta da conta.
 - Guardar não muda o que a aba mostra. As novidades da outra entram no desenho seguinte, menos com a pessoa escrevendo, no meio de uma série ou com o treino apagado ainda aberto na tela.
 
+## O fogo e o deload
+- O número do fogo e o recorde não ficam guardados: `app/nucleo/fogo.js` conta os dois nos treinos anotados. A semana é a chave do domingo dela, como `2026-10-18`.
+- Nos ajustes (`settings`) ficam as escolhas: `metas` (desde qual semana cada meta vale), `deloads` (`aceitou` ou `desistiu` em cada semana) e `deloadAdiado`. E o que a pessoa já viu: `festaDoFogo` e `fogoApagado`.
+- Os ajustes se juntam um por um, e as metas e os deloads semana por semana. Nada sai dessas duas listas: quem muda de ideia escreve por cima.
+- O exercício feito no deload guarda `leve` no `cfg` do registro. Quem compara, desenha gráfico ou sugere peso pula o que é leve.
+
 ## Sem internet e versão nova
 `sw.js` guarda a lista inteira de arquivos de `app/` de uma vez. Assim ninguém fica com metade do app velho e metade do novo. Não use `?v=` nos endereços.
 - A lista tem um endereço por linha, em aspas simples: `'/app/inicio.js',`.

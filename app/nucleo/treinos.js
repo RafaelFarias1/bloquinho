@@ -1,11 +1,15 @@
 // Os treinos montados: achar, criar e mudar um exercício.
 import { limita } from './numeros.js';
-import { LIMITES, TECNICAS, tecnicaDe } from './tecnicas.js';
+import { LIMITES, TECNICAS, ehLeve, tecnicaDe } from './tecnicas.js';
 
 export const treinoDe = (caderno, wid) => caderno.workouts.find((treino) => treino.id === wid);
 export const exercicioDe = (caderno, wid, eid) => treinoDe(caderno, wid)?.exercises.find((exercicio) => exercicio.id === eid);
 export const registrosDoExercicio = (caderno, eid) => caderno.logs.filter((registro) => registro.eid === eid);
-export const ultimoRegistro = (caderno, eid) => registrosDoExercicio(caderno, eid).at(-1);
+/** O último que vale para comparar: os treinos leves ficam de fora. */
+export const ultimoRegistro = (caderno, eid) => registrosDoExercicio(caderno, eid).filter((registro) => !ehLeve(registro)).at(-1);
+/** O que veio antes deste registro e serve para comparar com ele. O leve não se compara. */
+export const registroAnterior = (registros, registro) => (ehLeve(registro) ? undefined
+  : registros.slice(0, registros.indexOf(registro)).filter((outro) => !ehLeve(outro)).at(-1));
 
 /** "Treino C · Pernas" vira { titulo: 'Pernas', rotulo: 'Treino C' }. Os outros nomes ficam inteiros no título. */
 export function nomeEmPartes({ name }) {
