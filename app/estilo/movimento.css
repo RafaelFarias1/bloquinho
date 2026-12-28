@@ -48,6 +48,12 @@
 @keyframes n-balanca{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(26deg)}}
 @keyframes n-vento{0%{opacity:0;transform:translateX(30px)}35%{opacity:.8}100%{opacity:0;transform:translateX(-34px)}}
 @keyframes n-forte{0%,100%{transform:none}50%{transform:scale(1.03,1.02) translateY(-3px)}}
+@keyframes n-sobe{0%{opacity:0;transform:translateY(16px) scale(.5)}25%,65%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.05)}}
+@keyframes n-abre{0%,100%{transform:scaleX(.72) rotate(0)}45%,70%{transform:scaleX(1.08)}}
+@keyframes n-vem{0%,100%{transform:none}45%,70%{transform:scale(1.07)}}
+@keyframes n-bate{0%,30%,100%{transform:scale(1)}12%{transform:scale(1.2)}42%{transform:scale(1.13)}}
+@keyframes n-oculos{0%,14%{opacity:0;transform:translateY(-120px) rotate(-14deg)}22%{opacity:1}30%{transform:translateY(5px)}36%{transform:translateY(-4px)}42%,100%{opacity:1;transform:none}}
+@keyframes n-some{0%,24%{opacity:1}30%,100%{opacity:0}}
 
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{animation:none!important;transition:none!important}

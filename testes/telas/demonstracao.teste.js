@@ -149,11 +149,14 @@ test('a edição muda nome, técnica e números, e cria treino', async () => {
 
 test('a Conta troca o tema e os avisos', async () => {
   await pagina.toca('aba', { v: 'conta' });
-  mostra('Sua conta demo@kilo.app Tudo salvo na sua conta. Cores Automático Claro Escuro Quando acaba o descanso Bipe Voz do Kilo', 'Pôr na tela do celular Entender as técnicas Sair da conta');
+  mostra('Sua conta demo@kilo.app Tudo salvo na sua conta. Cores Junto com o celular Quando acaba o descanso Bipe Voz do Kilo', 'Pôr na tela do celular Entender as técnicas Sair da conta');
   await pagina.toca('abre-tecnicas');
   mostra('Conta Técnicas Eu te explico cada uma.');
   await pagina.toca('aba', { v: 'conta' });
-  await pagina.toca('tema', { v: 'dark' });
+  await pagina.toca('abre-temas');
+  await pagina.toca('prova-tema', { v: 'dark' });
+  await pagina.toca('usa-tema');
+  mostra('Cores Floresta Quando acaba o descanso');
   await pagina.toca('liga-aviso', { k: 'sound' });
   assert.deepEqual([guardado().settings.theme, guardado().settings.sound, pagina.aparelho.getItem('bloquinho:theme')], ['dark', true, 'dark']);
 });

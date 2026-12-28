@@ -1,4 +1,4 @@
-// Dá oi com o braço: Hoje, Primeiro dia, Entrar e a folha de pôr na tela do celular.
+// Dá oi com o braço: Hoje, Primeiro dia, Entrar, a folha de pôr na tela do celular e o tema Floresta.
 import { html } from '../html.js';
 import { BRACO_PARADO, OLHOS_QUE_ANDAM, PERNAS, SORRISO, TRONCO, membro, moldura } from './corpo.js';
 
@@ -6,3 +6,4 @@ const acena = (entra) => moldura('acena', html`${PERNAS}<g class="k-corpo">${TRO
 
 export const ACENA = acena('cai');
 export const ACENA_ESPIANDO = acena('espia');
+export const ACENA_NO_LUGAR = acena('fica');

@@ -1,7 +1,7 @@
 // Deixa o app abrir sem internet e na hora, com a versão que já está no aparelho.
 // A versão nova é buscada inteira por trás e só entra na próxima vez que a pessoa abrir:
 // ninguém fica com metade do app velho e metade do novo, e o app nunca recarrega no meio do treino.
-const VERSAO = 'kilo-0aa97129';
+const VERSAO = 'kilo-3bd28a37';
 const LETRAS = 'kilo-letras';
 
 const ARQUIVOS = [
@@ -86,6 +86,8 @@ const ARQUIVOS = [
   '/app/pecas/campo.css',
   '/app/pecas/chama.css',
   '/app/pecas/chama.js',
+  '/app/pecas/chave.css',
+  '/app/pecas/chave.js',
   '/app/pecas/contador.css',
   '/app/pecas/contador.js',
   '/app/pecas/exercicios.css',
@@ -94,6 +96,7 @@ const ARQUIVOS = [
   '/app/pecas/folha-do-kilo.js',
   '/app/pecas/html.js',
   '/app/pecas/icones.js',
+  '/app/pecas/kilo/abraca.js',
   '/app/pecas/kilo/acena.js',
   '/app/pecas/kilo/aponta.js',
   '/app/pecas/kilo/barra.js',
@@ -110,8 +113,10 @@ const ARQUIVOS = [
   '/app/pecas/kilo/joia.js',
   '/app/pecas/kilo/kilo.css',
   '/app/pecas/kilo/metas.css',
+  '/app/pecas/kilo/oculos.js',
   '/app/pecas/kilo/pula.js',
   '/app/pecas/kilo/rede.js',
+  '/app/pecas/kilo/temas.css',
   '/app/pecas/kilo/treina.js',
   '/app/pecas/kilo/trota.js',
   '/app/pecas/legenda.css',
@@ -125,6 +130,7 @@ const ARQUIVOS = [
   '/app/pecas/plano-curto.js',
   '/app/pecas/quanto.js',
   '/app/pecas/tela.css',
+  '/app/pecas/temas.js',
   '/app/pecas/topo.js',
   '/app/pecas/treinar-agora.js',
   '/app/pecas/treinos-da-semana.css',
@@ -211,6 +217,9 @@ const ARQUIVOS = [
   '/app/telas/tecnicas/acoes.js',
   '/app/telas/tecnicas/tela.css',
   '/app/telas/tecnicas/tela.js',
+  '/app/telas/temas/acoes.js',
+  '/app/telas/temas/tela.css',
+  '/app/telas/temas/tela.js',
   '/app/telas/treino/acoes.js',
   '/app/telas/treino/tela.css',
   '/app/telas/treino/tela.js',

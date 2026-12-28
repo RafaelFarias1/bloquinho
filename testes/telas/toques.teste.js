@@ -15,7 +15,7 @@ let pagina;
 before(async () => { pagina = await abreApp({ busca: '?demo' }); });
 
 test('todo nome escrito na página tem resposta', () => {
-  const toques = nomes(/data-a="([\w-]+)"/g, /\bacao: '([\w-]+)'/g, /(?:botaoGrande|botaoLiso|opcao|seta|caminho)\('([\w-]+)'/g, /(?:fecha|volta): '([\w-]+)'/g);
+  const toques = nomes(/data-a="([\w-]+)"/g, /\bacao: '([\w-]+)'/g, /(?:botaoGrande|botaoLiso|opcao|seta|caminho|chave)\('([\w-]+)'/g, /(?:fecha|volta): '([\w-]+)'/g);
   assert.ok(toques.length > 45, `achou só ${toques.length}`);
   assert.deepEqual(toques.filter((nome) => !respostaDe('toque', nome)), []);
   assert.deepEqual(nomes(/data-in="([\w-]+)"/g).filter((nome) => !respostaDe('escrita', nome) && !respostaDe('mudanca', nome)), []);

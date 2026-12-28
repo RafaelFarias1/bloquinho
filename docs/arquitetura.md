@@ -49,7 +49,9 @@ app/telas/descanso/
 Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser uma peça.
 
 ## Cores, letras e movimentos
-- Cor escrita em número só em `app/estilo/cores.css`. No resto, use o nome: `var(--botao)`. É assim que claro e escuro funcionam sem repetir nada.
+- Cor escrita em número só em `app/estilo/cores.css`. No resto, use o nome: `var(--botao)`. É assim que os quatro temas funcionam sem repetir nada.
+- O valor guardado de cada tema é `dark` (Floresta), `light` (Menta), `noite` e `ceu`. `auto` segue o celular, com Floresta e Menta. Os nomes que a pessoa lê estão em `app/pecas/temas.js`.
+- Tema novo pede um bloco em `cores.css`, uma linha em `temas.js`, a cor do fundo em `app/casca/tema.js` e no `index.html`, e a pose dele na tela `temas`.
 - Os movimentos ficam em `app/estilo/movimento.css`, vindos de `docs/desenho/movimento.css`. Lá as cores estão em número: aqui viram nome.
 
 ## As peças
@@ -85,4 +87,4 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - A versão se escreve `const VERSAO = 'kilo-xxxxxxxx';` e sai do conteúdo dos arquivos. O teste acusa a que está velha e diz a certa.
 
 ## O tema antes da primeira pintura
-Claro ou escuro se decide num script curto dentro do `index.html`, para a tela não piscar. É o único lugar fora de `app/dados/aparelho.js` que lê o que está guardado.
+O tema se decide num script curto dentro do `index.html`, para a tela e a barra do celular não piscarem. É o único lugar fora de `app/dados/aparelho.js` que lê o que está guardado.

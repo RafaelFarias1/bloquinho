@@ -51,6 +51,10 @@ class Pagina {
     this.escutas = {};
     /** Onde fica na tela o que o app mede: o teste põe aqui, por seletor, quem responde o topo. */
     this.topos = {};
+    /** O celular está no escuro. Quem muda no meio do teste é mudaACorDoCelular. */
+    this.escuro = false;
+    /** As etiquetas da página que pintam a barra do celular. */
+    this.barras = ['light', 'dark'].map((cor) => ({ media: `(prefers-color-scheme: ${cor})`, content: '' }));
   }
 
   /** Como no navegador, os elementos de uma camada são os mesmos até ela ser desenhada de novo. Os antigos saem da página. */
@@ -111,6 +115,11 @@ class Pagina {
     for (const escuta of this.escutas[evento] || []) escuta({ preventDefault() {}, ...dados });
   }
 
+  mudaACorDoCelular(escuro) {
+    this.escuro = escuro;
+    this.avisa('mudou-a-cor');
+  }
+
   tem(acao, dados = {}) {
     return etiquetas(this.html).some((etiqueta) => etiqueta['data-a'] === acao && Object.entries(dados).every(([chave, valor]) => etiqueta[`data-${chave}`] === String(valor)));
   }
@@ -156,12 +165,15 @@ export async function abreApp({ busca = '', guardado = {}, supabase = null, agor
   define('localStorage', pagina.aparelho);
   define('location', { search: busca, hash: '', pathname: '/', origin: 'https://app.teste', host: 'app.teste', protocol: 'http:' });
   define('navigator', { onLine: true, userAgent: 'teste' });
-  define('matchMedia', (pergunta) => ({ matches: pergunta.includes('reduced-motion') }));
+  define('matchMedia', (pergunta) => ({
+    matches: pergunta.includes('reduced-motion') || (pergunta.includes('dark') && pagina.escuro),
+    addEventListener: (_, funcao) => escuta('mudou-a-cor', funcao),
+  }));
   define('supabase', supabase);
   define('window', { addEventListener: escuta, scrollTo() {}, scrollY: 0 });
   define('document', {
     documentElement: raiz, body: corpo, activeElement: null, visibilityState: 'visible', addEventListener: escuta,
-    getElementById: (id) => pagina.acha(id), querySelector: (seletor) => pagina.achaMedido(seletor), querySelectorAll: () => [],
+    getElementById: (id) => pagina.acha(id), querySelector: (seletor) => pagina.achaMedido(seletor), querySelectorAll: (seletor) => (seletor.includes('theme-color') ? pagina.barras : []),
   });
   await import('../../app/inicio.js');
   await pagina.passa(1);
