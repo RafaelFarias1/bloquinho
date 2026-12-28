@@ -40,4 +40,11 @@
 .bt:active{transform:translateY(6px)!important;box-shadow:0 1px 0 #c99a1e!important}
 .t{transition:transform .12s,background-color .16s}
 .t:active{transform:scale(.93)}
+@keyframes n-chama{0%,100%{transform:none}22%{transform:skewX(3deg) scale(.97,1.05)}48%{transform:skewX(-3deg) scale(1.03,.96)}74%{transform:skewX(2deg) scale(.98,1.03)}}
+@keyframes n-fagulha{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translate(12px,-74px) scale(.4)}}
+@keyframes n-fumaca{0%{opacity:0;transform:scale(.6)}30%{opacity:.6}100%{opacity:0;transform:translate(10px,-70px) scale(1.7)}}
+@keyframes n-rede{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes n-martelo{0%,100%{transform:rotate(-66deg)}30%{transform:rotate(-74deg)}42%{transform:rotate(0)}50%{transform:rotate(-9deg)}56%{transform:rotate(0)}}
+@keyframes n-faisca{0%,40%{opacity:0;transform:none}44%{opacity:1}66%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@keyframes n-quente{0%,40%,100%{opacity:.75}46%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

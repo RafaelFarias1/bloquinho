@@ -25,6 +25,13 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 | Conta e técnicas | `K-Conta`, `K-Tecnicas` |
 | Pôr na tela do celular | `K-Instalar` |
 | Ícone do app | `K-Icone`, com os arquivos prontos em `icones/` |
+| Início, com o fogo no alto | `K-HojeFogo` |
+| O fogo da semana | `K-Fogo` (claro: `L-Fogo`) |
+| Fechou a semana | `K-FogoSubiu` |
+| O Kilo avisa a semana de deload | `K-Deload` |
+| Início, na semana de deload | `K-HojeDeload` |
+| O fogo apagou | `K-FogoApagou` |
+| Os seis tamanhos do fogo | `M-Fogo` (é uma folha com todos, não é uma tela) |
 
 Tela ou estado que não está aqui (cardio, técnicas por bloco, esqueci a senha, sem internet, treino em andamento) usa as mesmas peças: fundo, cartões, botões e o Kilo.
 
@@ -52,6 +59,9 @@ Estão todos em `movimento.css`. O Kilo é feito de partes: alça, corpo, olhos,
 | Depois do treino | Dorme, e o Z sobe |
 | Jiu-jitsu | Ginga e troca a guarda |
 | Histórico | A linha se desenha e os pontos carimbam |
+| Fogo da semana | O Kilo bate o martelo, saem faíscas, a anilha brilha e a chama dança. Quanto mais semanas, maior a chama |
+| Fogo apagado | O martelo fica no chão e só sobe fumaça |
+| Semana de deload | O Kilo balança na rede |
 | Folha de baixo | Sobe com uma mola curta, e o Kilo espia por trás |
 | Tocar num botão | Afunda na hora e volta |
 
