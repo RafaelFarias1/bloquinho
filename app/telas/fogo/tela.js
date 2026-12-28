@@ -7,20 +7,14 @@ import { balao } from '../../pecas/balao.js';
 import { botaoLiso } from '../../pecas/botoes.js';
 import { contador } from '../../pecas/contador.js';
 import { html } from '../../pecas/html.js';
-import { ICONE } from '../../pecas/icones.js';
 import { FORJA_APAGADA, forja } from '../../pecas/kilo/forja.js';
 import { topo } from '../../pecas/topo.js';
 import { treinarAgora } from '../../pecas/treinar-agora.js';
+import { treinosDaSemana } from '../../pecas/treinos-da-semana.js';
 
 function quandoCresce(semanas) {
   const falta = faltaParaCrescer(semanas);
   return falta ? `Mais ${falta} e o fogo cresce.` : 'Esse é o maior fogo que existe.';
-}
-
-function treinosDaSemana({ treinos, meta }) {
-  const bloco = (_, i) => html`<span class="${i < treinos ? 'is-feito' : ''}">${i < treinos ? ICONE.feito : ''}</span>`;
-  return html`<div class="cartao treinos-da-semana entra"><p class="linha"><span>Treinos desta semana</span><span>${treinos} de ${meta}</span></p>
-      <div aria-hidden="true">${Array.from({ length: meta }, bloco)}</div></div>`;
 }
 
 /** Subir a meta de uma semana já batida só vale no domingo, e a tela diz isso. */
@@ -45,7 +39,7 @@ export function desenha({ caderno, agora }) {
   return html`<section class="tela tela--fogo${estaAceso ? '' : ' is-apagado'}">
     ${topo({ volta: 'volta-para-hoje', texto: 'Treino', lado: fogo.recorde ? html`<span class="topo-meio">Recorde: ${fogo.recorde}</span>` : '' })}
     ${estaAceso ? aceso(fogo) : apagado(fogo)}
-    ${estaAceso ? treinosDaSemana(fogo) : ''}
+    ${estaAceso ? html`<div class="cartao treinos-da-semana entra">${treinosDaSemana('Treinos desta semana', fogo)}</div>` : ''}
     ${escolheMeta(fogo.meta, metaEscolhida(caderno, agora))}
     ${emDeload(caderno, agora) ? botaoLiso('volta-ao-normal', 'Voltar ao treino normal', { classe: ' entra' }) : ''}
     <div class="empurra entra">${treinarAgora(treino, estaAceso ? 'Bora treinar' : 'Acender')}</div>

@@ -18,6 +18,7 @@ export const ICONE = {
   seta: SETA,
   treino: traco('M8 12h8M6 6v12M18 6v12M2.5 9.5v5M21.5 9.5v5', 2.6),
   calendario: traco('M4 7h16v13H4zM4 11h16M8 4v4M16 4v4', 2.6),
+  anilha: traco('M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5', 3.4),
   pessoa: traco('M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21q1-7 8-7t8 7', 2.6),
 };
 

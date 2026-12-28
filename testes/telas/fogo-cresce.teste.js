@@ -19,7 +19,7 @@ async function anotaTudo() {
 before(async () => { pagina = await abreApp({ busca: '?demo=fogo-cresce', agora: new Date(2026, 9, 28, 19, 30).getTime() }); });
 
 test('o número com o fogo fica no alto de Hoje, e tocar nele abre a tela do fogo', async () => {
-  mostra('Kilo 7 D S T Q Q S S Hoje é dia de pernas. Bora?');
+  mostra('Kilo Escolher meta 7 D S T Q Q S S Hoje é dia de pernas. Bora?');
   naoMostra('na semana');
   assert.ok(pagina.html.includes('aria-label="Fogo aceso, 7 semanas seguidas"'));
   await pagina.toca('abre-fogo');
@@ -44,7 +44,7 @@ test('depois da tela de fim do treino vem a festa, com o texto de quem cresceu',
   mostra('Mais uma anilha pronta! 8 semanas seguidas Seu fogo cresceu! Continuar');
   assert.ok(pagina.html.includes('Kilo na forja: Fogo alto'));
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo 8', 'Feito! Agora descansa.');
+  mostra('Kilo Escolher meta 8', 'Feito! Agora descansa.');
 });
 
 test('a festa é uma só por semana: nem ver o resultado nem treinar de novo repetem', async () => {
@@ -54,7 +54,7 @@ test('a festa é uma só por semana: nem ver o resultado nem treinar de novo rep
   await pagina.toca('abre-treino');
   await anotaTudo();
   await pagina.tocaComCalma('fecha-resultado');
-  mostra('Kilo 8', 'Feito! Agora descansa.');
+  mostra('Kilo Escolher meta 8', 'Feito! Agora descansa.');
 });
 
 test('subir a meta depois de bater só vale no domingo', async () => {

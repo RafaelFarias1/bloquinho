@@ -1,0 +1,28 @@
+/* O Kilo da barra e os das quatro metas. */
+.kilo--barra{--alto:206;--ritmo:2.6s}
+.kilo--barra .k-corpo{animation-name:esforco}
+.k-falta{fill:var(--trilho);opacity:.55}
+.k-lingua{fill:var(--papel-rosa)}
+
+.kilo--exibe{--ritmo:2.8s}
+.kilo--exibe .k-corpo{animation:n-forte 1.8s ease-in-out infinite both}
+.kilo--exibe .k-brilha{animation-duration:2.4s;transform-origin:214px 74px}
+.kilo--exibe .k-brilha + .k-brilha{animation-delay:-.8s;transform-origin:20px 80px}
+.kilo--exibe .k-brilha + .k-brilha + .k-brilha{animation-delay:-1.6s;transform-origin:246px 150px}
+.kilo--exibe .k-brilha + .k-brilha + .k-brilha + .k-brilha{animation-delay:-1.2s;transform-origin:-10px 140px}
+
+.kilo--trota{--ritmo:2.4s}
+.kilo--trota .k-corpo{animation:n-trote .62s ease-in-out infinite both}
+.k-passo{animation:n-passo .62s ease-in-out infinite both;transform-origin:100px 216px}
+.k-passo + .k-passo{animation-delay:-.31s;transform-origin:140px 216px}
+.k-vaivem{animation:n-balanca .62s ease-in-out infinite both;transform-origin:54px 170px}
+.k-vaivem + .k-vaivem{animation-delay:-.31s;transform-origin:186px 170px}
+.k-vento{fill:none;stroke:var(--texto);stroke-width:7;stroke-linecap:round;animation:n-vento .8s linear infinite both;transform-origin:14px 110px}
+.k-vento + .k-vento{animation-delay:-.3s;transform-origin:4px 152px}
+.k-vento + .k-vento + .k-vento{animation-delay:-.55s;transform-origin:16px 196px}
+
+.kilo--espreguica .k-corpo{animation:n-espreguica 3s ease-in-out infinite both}
+.k-sol{opacity:.45}
+.k-raios{fill:none;stroke:var(--botao);stroke-width:13;stroke-linecap:round;opacity:.75;animation:n-gira 18s linear infinite both;transform-origin:120px 150px}
+.k-bracada{animation:n-bracada 3s ease-in-out infinite both;transform-origin:56px 160px}
+.k-bracadb{animation:n-bracadb 3s ease-in-out infinite both;transform-origin:184px 160px}

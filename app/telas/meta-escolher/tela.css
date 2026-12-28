@@ -1,0 +1,10 @@
+/* Escolher a meta e o prazo. */
+.tela--escolher h1{margin-top:4px;font-size:35px;line-height:1.05}
+.tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tipos .marca-opcao{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-height:158px;padding:0 6px 14px;border-radius:30px;font-size:21px}
+.tipos .kilo{--alto:93}
+.tela--escolher h2{margin-bottom:9px;font-size:20px;font-weight:600}
+.prazos{display:flex;gap:6px}
+.prazos .marca-opcao{flex:1;padding:0;font-size:18px;text-align:center}
+.ate-onde{margin-top:6px;font-size:20px;text-align:center}
+.tela--escolher .botao{min-height:min(104px,12.4dvh);border-radius:42px;font-size:32px}

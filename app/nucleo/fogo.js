@@ -25,13 +25,34 @@ export function metaDaSemana({ settings }, semana) {
 /** A última meta que a pessoa escolheu, mesmo que só comece no domingo. */
 export const metaEscolhida = (caderno, agora) => metaDaSemana(caderno, somaSemanas(domingoDe(agora), 1));
 
-/** Os treinos encerrados com musculação, separados por semana. O dia de um treino é o dia em que ele começou. */
-function treinosPorSemana({ logs, sessions }) {
-  const comMusculacao = new Set(logs.filter(({ tech }) => tech !== 'time').map(({ sid }) => sid)), semanas = new Map();
-  for (const rodada of sessions) {
-    if (ehAvulsa(rodada) || !rodada.closedAt || !comMusculacao.has(rodada.id)) continue;
+/** Os treinos que contam para o fogo: os encerrados com musculação. */
+export function treinosQueValem({ logs, sessions }) {
+  const comMusculacao = new Set(logs.filter(({ tech }) => tech !== 'time').map(({ sid }) => sid));
+  return sessions.filter((rodada) => !ehAvulsa(rodada) && rodada.closedAt && comMusculacao.has(rodada.id));
+}
+
+/** Quantos treinos em cada semana. O dia de um treino é o dia em que ele começou. */
+function treinosPorSemana(caderno) {
+  const semanas = new Map();
+  for (const rodada of treinosQueValem(caderno)) {
     const semana = domingoDe(rodada.startedAt);
     semanas.set(semana, (semanas.get(semana) || 0) + 1);
+  }
+  return semanas;
+}
+
+/**
+ * Cada semana, da primeira com treino até a atual: { semana, treinos, meta, bateu, seguidas }.
+ * seguidas é o tamanho do fogo nela. A semana atual ainda não acabou, então nunca o apaga.
+ */
+export function semanasDoFogo(caderno, agora) {
+  const atual = domingoDe(agora), porSemana = treinosPorSemana(caderno), semanas = [];
+  let seguidas = 0;
+  for (let semana = [...porSemana.keys(), atual].sort()[0]; semana <= atual; semana = somaSemanas(semana, 1)) {
+    const treinos = porSemana.get(semana) || 0, meta = metaDaSemana(caderno, semana), bateu = treinos >= meta;
+    if (bateu) seguidas += 1;
+    else if (semana < atual) seguidas = 0;
+    semanas.push({ semana, treinos, meta, bateu, seguidas });
   }
   return semanas;
 }
@@ -41,16 +62,12 @@ function treinosPorSemana({ logs, sessions }) {
  * apagouEm é a semana que apagou o último fogo. null se ele está aceso ou se nunca teve um.
  */
 export function fogoDe(caderno, agora) {
-  const atual = domingoDe(agora), porSemana = treinosPorSemana(caderno), treinos = porSemana.get(atual) || 0, meta = metaDaSemana(caderno, atual);
-  let passadas = 0, recorde = 0, apagouEm = null;
-  for (let semana = [...porSemana.keys(), atual].sort()[0]; semana < atual; semana = somaSemanas(semana, 1)) {
-    const bateu = (porSemana.get(semana) || 0) >= metaDaSemana(caderno, semana);
-    if (!bateu && passadas) apagouEm = semana;
-    passadas = bateu ? passadas + 1 : 0;
-    recorde = Math.max(recorde, passadas);
-  }
-  const semanas = passadas + (treinos >= meta ? 1 : 0);
-  return { semanas, passadas, recorde: Math.max(recorde, semanas), treinos, meta, apagouEm: semanas ? null : apagouEm };
+  const todas = semanasDoFogo(caderno, agora), { treinos, meta, seguidas: semanas } = todas.at(-1), antes = todas.slice(0, -1);
+  const apagou = antes.findLast(({ bateu }, i) => !bateu && antes[i - 1]?.seguidas);
+  return {
+    semanas, passadas: antes.at(-1)?.seguidas ?? 0, recorde: Math.max(...todas.map(({ seguidas }) => seguidas)), treinos, meta,
+    apagouEm: semanas ? null : apagou?.semana ?? null,
+  };
 }
 
 /**
@@ -71,16 +88,21 @@ export function semanaParaFestejar(caderno, rodada) {
   return antes < meta && porSemana.get(semana) >= meta && caderno.settings.festaDoFogo !== semana ? semana : null;
 }
 
-/** Se a tela do fogo apagado ainda precisa aparecer sozinha. Um treino que passou da meia-noite de sábado ainda pode salvar a semana. */
+/** Um treino que passou da meia-noite de sábado e ainda pode salvar a semana que acabou. */
+export const temTreinoDaSemanaPassada = ({ sessions }, agora) =>
+  sessions.some((rodada) => !rodada.closedAt && !ehAvulsa(rodada) && domingoDe(rodada.startedAt) < domingoDe(agora));
+
+/** Se a tela do fogo apagado ainda precisa aparecer sozinha. */
 export function temFogoApagadoParaVer(caderno, agora) {
-  const { apagouEm } = fogoDe(caderno, agora), atual = domingoDe(agora);
-  if (!apagouEm || caderno.settings.fogoApagado === apagouEm) return false;
-  return !caderno.sessions.some((rodada) => !rodada.closedAt && !ehAvulsa(rodada) && domingoDe(rodada.startedAt) < atual);
+  const { apagouEm } = fogoDe(caderno, agora);
+  return Boolean(apagouEm) && caderno.settings.fogoApagado !== apagouEm && !temTreinoDaSemanaPassada(caderno, agora);
 }
+
+export const semORegistro = (caderno, id) => ({ ...caderno, logs: caderno.logs.filter((registro) => registro.id !== id) });
 
 /** O que muda no fogo se este registro for apagado: { oque, de, para }. null se nada muda. */
 export function mudancaAoApagar(caderno, id, agora) {
-  const antes = fogoDe(caderno, agora), depois = fogoDe({ ...caderno, logs: caderno.logs.filter((registro) => registro.id !== id) }, agora);
+  const antes = fogoDe(caderno, agora), depois = fogoDe(semORegistro(caderno, id), agora);
   const oque = ['semanas', 'recorde'].find((campo) => antes[campo] !== depois[campo]);
   return oque ? { oque, de: antes[oque], para: depois[oque] } : null;
 }
