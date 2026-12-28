@@ -24,7 +24,7 @@ function avaliaBlocos(cfg, reps) {
   return { failBlock: falha + 1, verdict: falha + 1 < blocoDoMeio(cfg) ? 'down' : 'keep' };
 }
 
-/** O veredito: verdict (up, keep, down), a carga da próxima vez (next) e onde falhou (failBlock). */
+/** O veredito: verdict (up, keep, down), a carga da próxima vez (next) e onde falhou (failBlock). O treino leve não muda a carga. */
 export function avalia(cfg, reps, carga, minutos) {
   if (cfg.mode === 'time') {
     const total = +minutos || 0;
@@ -34,6 +34,7 @@ export function avalia(cfg, reps, carga, minutos) {
   const veredito = { total, verdict: 'keep', failBlock: null, next: carga ?? null, big: false };
   if (cfg.mode === 'count') veredito.verdict = total >= cfg.goal ? 'up' : 'keep';
   else Object.assign(veredito, cfg.mode === 'sets' ? avaliaSeries(cfg, reps, total) : avaliaBlocos(cfg, reps));
+  if (cfg.leve) return { ...veredito, verdict: 'keep', big: false };
   if (carga && veredito.verdict === 'up') veredito.next = proximaCarga(carga, veredito.big ? 0.1 : 0.05, 1);
   if (carga && veredito.verdict === 'down') veredito.next = proximaCarga(carga, 0.1, -1);
   return veredito;

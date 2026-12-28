@@ -1,6 +1,7 @@
 import { abreFolha } from '../../casca/desenho.js';
 import { estado } from '../../casca/estado.js';
 import { abreAba, vaiPara } from '../../casca/navegacao.js';
+import { semanaParaFestejar } from '../../nucleo/fogo.js';
 import { porcento } from '../../nucleo/numeros.js';
 import { registrosDaRodada, rodadaDe } from '../../nucleo/rodadas.js';
 import { treinoDe } from '../../nucleo/treinos.js';
@@ -38,13 +39,14 @@ export const fim = {
     contaPorcentagem();
   },
   aoTocar: {
-    /** Quem veio da lista volta para ela. */
     'ver-resultado'({ dataset }) {
       vaiPara({ nome: 'fim', wid: rodadaDe(estado.caderno, dataset.s).wid, sid: dataset.s, voltaPara: dataset.v });
     },
+    /** Quem veio da lista volta para ela. Quem acabou de treinar e bateu a meta da semana vai para a festa do fogo. */
     'fecha-resultado'() {
-      const { wid, voltaPara } = estado.tela;
-      if (voltaPara) vaiPara({ nome: voltaPara, wid });
+      const { wid, sid, voltaPara, acabou } = estado.tela, semana = acabou && semanaParaFestejar(estado.caderno, rodadaDe(estado.caderno, sid));
+      if (semana) vaiPara({ nome: 'festa', semana });
+      else if (voltaPara) vaiPara({ nome: voltaPara, wid });
       else abreAba('hoje');
     },
   },

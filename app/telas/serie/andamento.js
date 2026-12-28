@@ -7,6 +7,7 @@ import { vaiPara } from '../../casca/navegacao.js';
 import { apagaRascunho, guardaRascunho } from '../../dados/rascunho.js';
 import { comecaRodada, desfazRodadaVazia } from '../../dados/rodadas.js';
 import { relogio } from '../../nucleo/datas.js';
+import { emDeload } from '../../nucleo/deload.js';
 import { planoDeHoje, precisaPreparar } from '../../nucleo/plano.js';
 import { configuracao, unidadeDe } from '../../nucleo/tecnicas.js';
 import { exercicioDe } from '../../nucleo/treinos.js';
@@ -17,7 +18,7 @@ const UM_MINUTO = 60000;
 let batida = null;
 
 export const exercicioDaVez = () => estado.serie && exercicioDe(estado.caderno, estado.serie.wid, estado.serie.eid);
-export const configuracaoDaVez = () => configuracao(exercicioDaVez());
+export const configuracaoDaVez = () => configuracao(exercicioDaVez(), estado.serie.leve);
 const avisaDaSerie = (momento, dados) => avisa(momento, estado.caderno.settings, dados);
 
 export function noCronometro() {
@@ -133,12 +134,13 @@ export function comecaSerie() {
   guardaRascunho(estado.serie);
 }
 
-/** Vai direto para a série, com a carga sugerida, ou para o preparo. Começa a rodada, se não tiver uma aberta. */
+/** Vai direto para a série, com a carga sugerida, ou para o preparo. Começa a rodada, se não tiver uma aberta. O exercício que começa leve acaba leve. */
 export function abreSerie(wid, eid) {
   const exercicio = exercicioDe(estado.caderno, wid, eid);
   if (!exercicio) return;
   const { rodada, nova } = comecaRodada(wid), { carga } = planoDeHoje(estado.caderno, exercicio);
-  estado.serie = { wid, eid, sid: rodada.id, newSession: nova, phase: 'ready', phaseAt: Date.now(), load: carga, reps: [] };
+  const leve = emDeload(estado.caderno, Date.now());
+  estado.serie = { wid, eid, sid: rodada.id, newSession: nova, phase: 'ready', phaseAt: Date.now(), load: carga, reps: [], leve };
   if (!precisaPreparar(estado.caderno, exercicio)) comecaSerie();
   vaiPara({ nome: 'serie', wid });
 }

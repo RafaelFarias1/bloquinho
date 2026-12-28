@@ -32,9 +32,20 @@ export function juntaLinhas(daqui, daNuvem, copia) {
   return { juntas, copiaNova, contaVazia };
 }
 
-/** Os ajustes da conta valem, a não ser que a pessoa tenha mudado aqui depois da última troca. */
-export function juntaAjustes(daqui, daNuvem, copia) {
-  const temNaNuvem = Object.keys(daNuvem).length > 0;
-  const mudouAqui = copia == null ? !temNaNuvem : emTexto(daqui) !== copia;
-  return mudouAqui ? daqui : { ...daqui, ...daNuvem };
+const ehGrupo = (valor) => Boolean(valor) && typeof valor === 'object' && !Array.isArray(valor);
+
+/**
+ * Junta um por um: o que mudou aqui desde antes ganha, e no resto valem os outros. As metas e os deloads se juntam semana por semana,
+ * para quem escolhe em dois aparelhos ou em duas abas não perder nenhuma escolha.
+ */
+export function juntaEscolhas(daqui, antes, outros) {
+  const juntas = { ...daqui, ...outros };
+  for (const [nome, valor] of Object.entries(daqui)) {
+    if (ehGrupo(valor) && ehGrupo(outros[nome])) juntas[nome] = juntaEscolhas(valor, antes?.[nome], outros[nome]);
+    else if (emTexto(valor) !== emTexto(antes?.[nome])) juntas[nome] = valor;
+  }
+  return juntas;
 }
+
+/** Sem a cópia não dá para saber o que mudou aqui: valem os ajustes da conta, se ela tem algum. */
+export const juntaAjustes = (daqui, daNuvem, copia) => juntaEscolhas(daqui, copia == null ? daqui : JSON.parse(copia), daNuvem);

@@ -3,7 +3,7 @@ import { resultadoDe, comparaRodada } from '../../nucleo/comparacao.js';
 import { chaveDoDia } from '../../nucleo/datas.js';
 import { treinoEmDestaque } from '../../nucleo/destaque.js';
 import { porcento } from '../../nucleo/numeros.js';
-import { estaCompleta, exerciciosFeitos } from '../../nucleo/rodadas.js';
+import { ehRodadaLeve, estaCompleta, exerciciosFeitos } from '../../nucleo/rodadas.js';
 import { nomeEmPartes, treinoDe } from '../../nucleo/treinos.js';
 import { balao } from '../../pecas/balao.js';
 import { botaoLiso } from '../../pecas/botoes.js';
@@ -14,6 +14,7 @@ import { FIM_DA_TELA, nomeComEtiqueta, outrosTreinos } from './outros-treinos.js
 import { semana } from './semana.js';
 
 function comoFoi(caderno, treino, rodada) {
+  if (ehRodadaLeve(caderno, rodada.id)) return 'leve';
   if (!estaCompleta(caderno, treino, rodada)) return `${exerciciosFeitos(caderno, rodada.id)} de ${treino.exercises.length}`;
   const { parte } = comparaRodada(caderno, treino, rodada), resultado = resultadoDe(caderno, rodada);
   if (parte == null) return '1ª vez';

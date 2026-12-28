@@ -3,6 +3,7 @@ import { comparaRodada } from '../../nucleo/comparacao.js';
 import { diaEMes } from '../../nucleo/datas.js';
 import { resumoDoRegistro } from '../../nucleo/progresso.js';
 import { rodadaDe } from '../../nucleo/rodadas.js';
+import { ehLeve } from '../../nucleo/tecnicas.js';
 import { treinoDe } from '../../nucleo/treinos.js';
 import { botaoGrande } from '../../pecas/botoes.js';
 import { seriesFeitas } from '../../pecas/feitas.js';
@@ -11,7 +12,7 @@ import { html } from '../../pecas/html.js';
 import { APONTA_ESPIANDO } from '../../pecas/kilo/aponta.js';
 import { quanto } from '../../pecas/quanto.js';
 
-const exercicio = ({ agora, antes, mudou }) => html`<div class="poco"><h3 class="linha"><span>${agora.name || 'Exercício'}</span>${quanto(mudou?.parte)}</h3>
+const exercicio = ({ agora, antes, mudou }) => html`<div class="poco"><h3 class="linha"><span>${agora.name || 'Exercício'}</span>${quanto(mudou?.parte, ehLeve(agora))}</h3>
     ${seriesFeitas(agora)}
     ${antes ? html`<p class="antes">Em ${diaEMes(antes.ts)}: ${resumoDoRegistro(antes, true)}</p>` : ''}</div>`;
 

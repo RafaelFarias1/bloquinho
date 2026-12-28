@@ -20,8 +20,14 @@ function repete(cfg, ultimo, quando, comCarga) {
   };
 }
 
-/** carga sugerida, o que rolou antes e o que fazer hoje (null na primeira vez). */
-export function planoDeHoje(caderno, exercicio) {
+/** carga sugerida, o que rolou antes e o que fazer hoje (null na primeira vez). O treino leve só muda o que fazer hoje. */
+export function planoDeHoje(caderno, exercicio, leve = false) {
+  const plano = planoNormal(caderno, exercicio), { mode } = configuracao(exercicio);
+  if (!leve || !plano.hoje || mode === 'time') return plano;
+  return { ...plano, hoje: `Hoje é leve: metade ${mode === 'sets' ? 'das séries' : 'dos blocos'}${plano.carga ? ` com ${numero(plano.carga)} kg` : ''}.` };
+}
+
+function planoNormal(caderno, exercicio) {
   const ultimo = ultimoRegistro(caderno, exercicio.id), cfg = configuracao(exercicio), cardio = cfg.mode === 'time';
   const primeira = tecnicaDe(exercicio).primeiraVez(cfg);
   if (!ultimo) return { carga: null, antes: `Primeira vez: ${primeira}.`, hoje: null };

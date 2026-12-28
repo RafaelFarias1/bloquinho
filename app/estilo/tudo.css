@@ -12,11 +12,16 @@
 @import "../pecas/exercicios.css";
 @import "../pecas/balao.css";
 @import "../pecas/folha-do-kilo.css";
+@import "../pecas/chama.css";
 @import "../pecas/kilo/kilo.css";
+@import "../pecas/kilo/forja.css";
 @import "../pecas/abas.css";
 @import "../pecas/aviso.css";
 
 @import "../telas/hoje/tela.css";
+@import "../telas/fogo/tela.css";
+@import "../telas/festa/tela.css";
+@import "../telas/deload/tela.css";
 @import "../telas/treino/tela.css";
 @import "../telas/editar/tela.css";
 @import "../telas/serie/tela.css";

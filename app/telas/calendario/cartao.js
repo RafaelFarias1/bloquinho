@@ -4,7 +4,7 @@ import { hora } from '../../nucleo/datas.js';
 import { numero } from '../../nucleo/numeros.js';
 import { lista, minuscula, plural } from '../../nucleo/palavras.js';
 import { resumoDoRegistro } from '../../nucleo/progresso.js';
-import { ehAvulsa, exerciciosFeitos, registrosDaRodada, ultimosPorExercicio } from '../../nucleo/rodadas.js';
+import { ehAvulsa, ehRodadaLeve, exerciciosFeitos, registrosDaRodada, ultimosPorExercicio } from '../../nucleo/rodadas.js';
 import { nomeEmPartes, treinoDe } from '../../nucleo/treinos.js';
 import { botaoLiso } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
@@ -37,10 +37,10 @@ function doTreino(caderno, rodada, comKilo) {
   const treino = treinoDe(caderno, rodada.wid), comparacao = treino ? comparaRodada(caderno, treino, rodada) : null;
   const feitos = exerciciosFeitos(caderno, rodada.id), registros = ultimosPorExercicio(registrosDaRodada(caderno, rodada.id)), rolou = oQueRolou(rodada);
   const quantos = treino ? `${feitos} de ${treino.exercises.length} exercícios` : plural(feitos, 'exercício', 'exercícios');
-  const { titulo } = nomeEmPartes({ name: treino?.name || rodada.name || 'Treino' });
+  const leve = ehRodadaLeve(caderno, rodada.id), { titulo } = nomeEmPartes({ name: treino?.name || rodada.name || 'Treino' });
   const botoes = html`${rodada.below ? botaoDoMotivo(rodada) : ''}${treino ? botaoLiso('abre-treino', html`Abrir o treino${ICONE.segue}`, { dados: html` data-w="${treino.id}"` }) : ''}`;
   return html`<article class="cartao anotacao entra">
-      <h3 class="linha"><span>${titulo}</span>${comparacao?.parte != null ? quanto(comparacao.parte) : ''}</h3>
+      <h3 class="linha"><span>${titulo}</span>${leve || comparacao?.parte != null ? quanto(comparacao?.parte, leve) : ''}</h3>
       <p>Às ${hora(rodada.startedAt)}, ${quantos}${rodada.closedAt ? '' : ', em andamento'}.</p>
       <ul>${registros.map((registro) => html`<li><b>${registro.name || 'Exercício'}</b><span>${resumoDoRegistro(registro, true)}</span></li>`)}</ul>
       ${rolou ? html`<p>${rolou}</p>` : ''}

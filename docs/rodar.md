@@ -9,6 +9,11 @@ python3 -m http.server 8080
 - `http://localhost:8080` usa a conta de verdade, na nuvem.
 - `/?demo` abre com quatro semanas de treino de exemplo, sem conta. `/?demo=novo` começa o exemplo de novo.
 - `/?demo=conta-nova` abre como uma conta que acabou de ser criada.
+- `/?demo=fogo-cresce` abre com o fogo a um treino de crescer.
+- `/?demo=deload` abre com o aviso da semana de deload.
+- `/?demo=fogo-apagou` abre com o fogo que acabou de apagar.
+
+As três do fogo e a da conta nova começam de novo cada vez que a página abre.
 
 ## Mudar o código
 Leia o [AGENTS.md](../AGENTS.md) e o [arquitetura.md](arquitetura.md). As telas estão desenhadas em [desenho](desenho/LEIA.md).
