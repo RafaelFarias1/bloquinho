@@ -15,7 +15,7 @@ test('a tela aparece sozinha uma vez', async () => {
   mostra('Treino Recorde: 8 Esfriou. Bora bater ferro? O fogo volta do zero Treine 3 vezes nesta semana e ele acende de novo.', 'Acender');
   assert.ok(pagina.html.includes('Kilo na forja: Apagado'));
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo 0 D S', 'Bora!');
+  mostra('Kilo Escolher meta 0 D S', 'Bora!');
   await pagina.toca('aba', { v: 'calendario' });
   await pagina.toca('aba', { v: 'hoje' });
   mostra('Bora!');

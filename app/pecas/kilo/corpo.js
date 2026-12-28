@@ -17,10 +17,12 @@ export const OLHOS_QUE_ANDAM = piscando(html`<g class="k-olha">${olho(98)}${olho
 export const traco = (d, largura = 6) => html`<path class="k-traco" d="${d}" stroke-width="${largura}"/>`;
 export const OLHOS_FECHADOS = html`${traco('M88 150q10 9 20 0', 5)}${traco('M132 150q10 9 20 0', 5)}`;
 export const SORRISO = traco('M102 172q18 20 36 0');
+/** Olhos de riso e a boca aberta. */
+export const FELIZ = html`${traco('M87 154q11 -16 22 0')}${traco('M131 154q11 -16 22 0')}<path class="k-tinta" d="M98 168h44q-2 26 -22 26t-22 -26z"/><path class="k-lingua" d="M108 187q12 -9 24 0q-5 7 -12 7t-12 -7z"/>`;
 
 export const membro = (d) => html`<path class="k-membro" d="${d}"/>`;
 export const BRACO_PARADO = membro('M52 172q-24 8 -28 30');
 export const BRACOS_NA_CINTURA = html`${membro('M54 176q-14 26 16 34')}${membro('M186 176q14 26 -16 34')}`;
 
-/** entra: cai de cima ou espia por trás da folha de baixo. */
+/** entra: cai de cima, espia por trás da folha de baixo ou fica, já no lugar. */
 export const moldura = (pose, dentro, { entra = 'cai', fora = '' } = {}) => html`<svg class="kilo kilo--${pose}" viewBox="-30 10 300 250" role="img" aria-label="Kilo">${fora}<g class="k-${entra}">${dentro}</g></svg>`;

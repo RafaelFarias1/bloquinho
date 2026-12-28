@@ -12,8 +12,12 @@ python3 -m http.server 8080
 - `/?demo=fogo-cresce` abre com o fogo a um treino de crescer.
 - `/?demo=deload` abre com o aviso da semana de deload.
 - `/?demo=fogo-apagou` abre com o fogo que acabou de apagar.
+- `/?demo=meta-nova` abre sem meta, para escolher uma.
+- `/?demo=meta-anilha` abre a um treino de ganhar uma anilha.
+- `/?demo=meta-cheia` abre a um treino de encher a barra.
+- `/?demo=meta-prazo` abre com o prazo acabado e a barra incompleta.
 
-As três do fogo e a da conta nova começam de novo cada vez que a página abre.
+As três do fogo, as quatro da meta e a da conta nova começam de novo cada vez que a página abre.
 
 ## Mudar o código
 Leia o [AGENTS.md](../AGENTS.md) e o [arquitetura.md](arquitetura.md). As telas estão desenhadas em [desenho](desenho/LEIA.md).

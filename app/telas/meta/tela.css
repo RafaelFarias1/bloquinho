@@ -1,0 +1,12 @@
+/* A meta andando e o fim do prazo. */
+.tela--meta .kilo{margin-block:8px 10px}
+.semanas-da-meta{margin-bottom:13px;font-size:20px;text-align:center}
+.semanas-da-meta h1{font-size:28px;font-weight:600;line-height:1}
+.semanas-da-meta b{font-size:82px;font-weight:700}
+.ate-agora{margin:18px 0 9px}
+.quanto-andou{height:16px;margin-bottom:2px;overflow:hidden;border-radius:8px;background:var(--fundo)}
+.quanto-andou i{display:block;height:16px;border-radius:8px;background:var(--feito)}
+.comeca-depois{margin-top:12px;font-size:18px}
+.tela--meta .botao{min-height:min(104px,12.4dvh);border-radius:42px;font-size:29px}
+.fim-do-prazo{font-size:20px;text-align:center}
+.fim-do-prazo h1{margin-bottom:12px;font-size:36px;line-height:1.05}

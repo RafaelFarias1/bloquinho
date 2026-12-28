@@ -14,7 +14,7 @@ test('passo 2: o aviso aparece sozinho, e Fechado! deixa a semana leve', async (
   mostra('Essa semana é de deload! Pega leve e segue Metade das séries O fogo continua aceso Semana que vem, normal Fechado! Deixa para outra semana');
   assert.ok(pagina.html.includes('kilo--rede'));
   await pagina.toca('aceita-deload');
-  mostra('Kilo 6', 'Hoje é leve. Vem comigo! Peito e ombro Treino A, metade das séries');
+  mostra('Kilo Escolher meta 6', 'Hoje é leve. Vem comigo! Peito e ombro Treino A, metade das séries');
   assert.ok(pagina.html.includes('kilo--rede'));
 });
 
@@ -69,7 +69,7 @@ test('passo 3: Voltar ao treino normal devolve todas as séries, e o que foi fei
   await pagina.toca('abre-fogo');
   mostra('6 semanas', 'Voltar ao treino normal');
   await pagina.toca('volta-ao-normal');
-  mostra('Kilo 6', 'Peito e ombro leve', 'O próximo é Costas');
+  mostra('Kilo Escolher meta 6', 'Peito e ombro leve', 'O próximo é Costas');
   await pagina.toca('abre-treino', { w: 'wB' });
   mostra('Puxada frontal 3 × 10', 'Remada curvada 5 × 3');
   await pagina.toca('comeca-treino');

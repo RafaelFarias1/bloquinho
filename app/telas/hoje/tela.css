@@ -1,6 +1,10 @@
 /* Hoje, Primeiro dia e Treino feito. */
-.marca{display:flex;align-items:center;gap:9px;font-size:26px}
-.liso--fogo{gap:7px;padding:0 17px 0 13px;font-size:20px;font-weight:700}
+.marca{flex:none;display:flex;align-items:center;gap:9px;font-size:26px}
+.do-alto{display:flex;gap:8px;min-width:0}
+.liso--fogo{flex:none;gap:7px;padding:0 15px 0 11px;font-weight:700}
+.liso--meta{gap:7px;padding:0 15px 0 11px;font-weight:700;white-space:nowrap}
+.liso--meta .ic{width:24px;height:24px;color:var(--botao)}
+.liso--convite{padding:0 14px}
 .semana{display:flex;justify-content:space-between}
 .dia{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;font-size:17px;font-weight:600}
 .dia>span{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:36px;height:36px;border-radius:50%;background:var(--cartao);font-size:18px}

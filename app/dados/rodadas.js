@@ -5,6 +5,7 @@ import { montaRegistro } from '../nucleo/registro.js';
 import { estaCompleta, registrosDaRodada, rodadaAberta, rodadaDe } from '../nucleo/rodadas.js';
 import { exercicioDe, treinoDe } from '../nucleo/treinos.js';
 import { caderno, guardaRegistro, salva, salvaMudanca } from './caderno.js';
+import { confereBarra } from './meta-com-prazo.js';
 import { novoId } from './novo-id.js';
 
 /** Continua a rodada aberta do treino ou começa uma. nova diz se acabou de começar. */
@@ -35,6 +36,7 @@ export function anotaExercicio(serie) {
   const fechou = estaCompleta(caderno, treino, rodada);
   if (fechou) fechaRodada(caderno, rodada, treino, Date.now());
   salvaMudanca();
+  if (fechou) confereBarra();
   return { registro, rodada, treino, fechou };
 }
 
@@ -44,6 +46,7 @@ export function encerraTreino(wid) {
   if (!rodada) return null;
   fechaRodada(caderno, rodada, treinoDe(caderno, wid), Date.now());
   salvaMudanca();
+  confereBarra();
   return rodada;
 }
 

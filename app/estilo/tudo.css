@@ -15,6 +15,9 @@
 @import "../pecas/chama.css";
 @import "../pecas/kilo/kilo.css";
 @import "../pecas/kilo/forja.css";
+@import "../pecas/kilo/metas.css";
+@import "../pecas/papeis.css";
+@import "../pecas/treinos-da-semana.css";
 @import "../pecas/abas.css";
 @import "../pecas/aviso.css";
 
@@ -22,6 +25,10 @@
 @import "../telas/fogo/tela.css";
 @import "../telas/festa/tela.css";
 @import "../telas/deload/tela.css";
+@import "../telas/meta/tela.css";
+@import "../telas/meta-escolher/tela.css";
+@import "../telas/meta-plano/tela.css";
+@import "../telas/meta-batida/tela.css";
 @import "../telas/treino/tela.css";
 @import "../telas/editar/tela.css";
 @import "../telas/serie/tela.css";

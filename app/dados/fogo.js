@@ -2,11 +2,13 @@
 import { domingoDe } from '../nucleo/calendario.js';
 import { metaEscolhida, metasComNova } from '../nucleo/fogo.js';
 import { caderno, mudaAjustes } from './caderno.js';
+import { confereBarra } from './meta-com-prazo.js';
 
-/** Um toque no menos (-1) ou no mais (1). */
+/** Um toque no menos (-1) ou no mais (1). Com menos treinos por semana, a última anilha pode entrar na hora. */
 export function andaMeta(sentido) {
   const agora = Date.now();
   mudaAjustes({ metas: metasComNova(caderno, metaEscolhida(caderno, agora) + sentido, agora) });
+  confereBarra();
 }
 
 const decideDeload = (decisao) => mudaAjustes({ deloads: { ...caderno.settings.deloads, [domingoDe(Date.now())]: decisao } });

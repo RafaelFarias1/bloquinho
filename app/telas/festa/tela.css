@@ -1,9 +1,7 @@
 /* A festa da semana batida. */
-.tela--festa{position:relative;isolation:isolate;padding-top:38px;text-align:center}
+.tela--festa{padding-top:38px;text-align:center}
 .tela--festa .kilo{--alto:283}
 .tela--festa .balao svg{left:70px;margin-left:0}
-.papeis{position:absolute;left:50%;top:-22px;z-index:-1;width:390px;margin-left:-195px;pointer-events:none}
-.papeis i{position:absolute;border-radius:4px;animation:confete 3s linear infinite both}
 .tela--festa h1{margin-top:30px;font-size:30px;font-weight:600}
 .tela--festa h1 b{display:block;font-size:112px;font-weight:700;line-height:1;animation:conquista .5s .5s cubic-bezier(.3,.9,.4,1) both}
 .tela--festa p:not(.balao){font-size:21px}

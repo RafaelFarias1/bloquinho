@@ -1,0 +1,5 @@
+/* Os treinos da semana, um bloco para cada. */
+.treinos-da-semana{padding:16px 16px 18px;font-size:20px;font-weight:600}
+.blocos-da-semana{display:flex;gap:7px;margin-top:10px}
+.blocos-da-semana>span{flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:18px;background:var(--fundo)}
+.blocos-da-semana .is-feito{background:var(--feito);color:var(--kilo-tinta)}

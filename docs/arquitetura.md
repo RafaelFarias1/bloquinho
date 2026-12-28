@@ -73,6 +73,12 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - Os ajustes se juntam um por um, e as metas e os deloads semana por semana. Nada sai dessas duas listas: quem muda de ideia escreve por cima.
 - O exercício feito no deload guarda `leve` no `cfg` do registro. Quem compara, desenha gráfico ou sugere peso pula o que é leve.
 
+## A meta com prazo
+- Nos ajustes, `metas` são os treinos por semana, e `metaComPrazo` é a meta escolhida: o tipo, as semanas do prazo e o domingo em que começou. Encerrada, ela fica `null`.
+- As anilhas não ficam guardadas: `app/nucleo/meta-com-prazo.js` conta as semanas batidas do fogo desde o começo da meta. Só os números da meta batida ficam, em `batida`, e não mudam mais.
+- `semanaDaMetaBatida` é a semana que encheu a última barra. Ela não conta na barra seguinte, nem depois de encerrar.
+- A meta tem `id`. A mesma meta se junta campo por campo, e a que foi encerrada ou trocada num aparelho não volta por outro.
+
 ## Sem internet e versão nova
 `sw.js` guarda a lista inteira de arquivos de `app/` de uma vez. Assim ninguém fica com metade do app velho e metade do novo. Não use `?v=` nos endereços.
 - A lista tem um endereço por linha, em aspas simples: `'/app/inicio.js',`.

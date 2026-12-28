@@ -2,10 +2,6 @@
 .semanas-seguidas{text-align:center;font-size:20px}
 .semanas-seguidas h1{font-size:30px;font-weight:600;line-height:1}
 .semanas-seguidas b{font-size:92px;font-weight:700}
-.treinos-da-semana{padding:16px 16px 18px;font-size:20px;font-weight:600}
-.treinos-da-semana>div{display:flex;gap:7px;margin-top:10px}
-.treinos-da-semana>div>span{flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:18px;background:var(--fundo)}
-.treinos-da-semana .is-feito{background:var(--feito);color:var(--kilo-tinta)}
 .escolhe-meta{padding:10px 12px 10px 16px}
 /* sem vão, para o nome caber numa linha */
 .escolhe-meta .contador,.escolhe-meta .contador>span:last-child{gap:0}
