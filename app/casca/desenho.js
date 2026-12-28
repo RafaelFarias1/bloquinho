@@ -121,10 +121,10 @@ export function desenhaSemAtropelar() {
   if (!faltaDesenhar) desenha();
 }
 
-/** Onde os copos e o sono aparecem, e onde o dia pode ter virado. */
-export const naTelaDosCuidados = () => ['hoje', 'agua', 'sono', 'dormindo', 'que-horas-acordou', 'acordei'].includes(estado.tela.nome);
+/** Onde os copos, o sono e as refeições aparecem, e onde o dia pode ter virado. */
+export const naTelaDosCuidados = () => ['hoje', 'agua', 'comida', 'sono', 'dormindo', 'que-horas-acordou', 'acordei'].includes(estado.tela.nome);
 
-/** Chegaram copos ou um sono de outra aba ou de outro aparelho. Nas outras telas eles não aparecem, e nada precisa mudar. */
+/** Chegaram copos, um sono ou uma refeição de outra aba ou de outro aparelho. Nas outras telas eles não aparecem, e nada precisa mudar. */
 export function mostraCuidados() {
   if (naTelaDosCuidados()) desenhaSemAtropelar();
 }

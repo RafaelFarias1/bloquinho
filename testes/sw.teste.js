@@ -81,7 +81,7 @@ test('sem internet o app abre inteiro, também na demonstração', async () => {
   const { internet, app } = await comApp();
   internet.ligada = false;
   for (const endereco of ['/', '/?demo', '/index.html']) assert.equal(await app.pede(endereco, 'navigate'), `v1 ${SITE}/`);
-  const arquivos = [...CODIGO.match(/ARQUIVOS = \[([\s\S]*?)\]/)[1].matchAll(/'(.+)'/g)].map(([, arquivo]) => arquivo);
+  const arquivos = [...CODIGO.match(/ARQUIVOS = \[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map(([, arquivo]) => arquivo);
   assert.ok(arquivos.includes('/app/inicio.js'));
   for (const arquivo of arquivos) assert.equal(await app.pede(arquivo), `v1 ${SITE}${arquivo}`);
 });

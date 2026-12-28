@@ -1,7 +1,9 @@
 import { estado } from '../../casca/estado.js';
+import { ligaComida } from '../../dados/comida.js';
 import { ligaAgua } from '../../dados/cuidados.js';
 import { ligaSono } from '../../dados/sono.js';
 import { aguaLigada } from '../../nucleo/agua.js';
+import { comidaLigada } from '../../nucleo/comida.js';
 import { sonoLigado } from '../../nucleo/hora-de-dormir.js';
 import { desenha } from './tela.js';
 
@@ -18,6 +20,7 @@ export const cuidados = {
   desenha,
   aoTocar: {
     'liga-agua': liga(aguaLigada, ligaAgua),
+    'liga-comida': liga(comidaLigada, ligaComida),
     'liga-sono': liga(sonoLigado, ligaSono),
   },
 };

@@ -28,6 +28,5 @@ test('cada parte se mexe com o movimento do desenho, e toda cor tem nome', () =>
   assert.deepEqual(usados.filter((nome) => !new RegExp(`animation(-name)?:${nome}[ };]`).test(CSS)), []);
   assert.deepEqual(usados.filter((nome) => !le('app/estilo/movimento.css').includes(`@keyframes ${nome}{`)), []);
   const cores = new Set(['K-DiaManha', 'K-DiaCompleto', 'K-Agua', 'N-Agua', 'C-Agua'].flatMap((tela) => [...desenho(tela).matchAll(/(?:fill|stroke|background)[=:] ?"?(#[0-9a-f]{6})/g)].map(([, cor]) => cor)));
-  // o laranja da comida e o lilás do sono são das telas que ainda não existem
-  assert.deepEqual([...cores].filter((cor) => !CORES.includes(cor)), ['#ff9d5e'].filter((cor) => cores.has(cor)));
+  assert.deepEqual([...cores].filter((cor) => !CORES.includes(cor)), []);
 });

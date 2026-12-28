@@ -10,5 +10,6 @@
 .cor-do-cuidado .ic{width:25px;height:25px}
 .cor-do-cuidado--treino{background:var(--feito)}
 .cor-do-cuidado--agua{background:var(--agua)}
+.cor-do-cuidado--comida{background:var(--comida)}
 .cor-do-cuidado--sono{background:var(--sono)}
 .tela--cuidados .botao{min-height:82px;border-radius:41px;font-size:28px}

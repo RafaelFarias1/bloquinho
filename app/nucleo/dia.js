@@ -1,8 +1,10 @@
 // O que a tela Hoje mostra em cada momento do dia.
 import { aguaDoDia, aguaLigada } from './agua.js';
+import { comidaDoDia, comidaLigada } from './comida.js';
 import { chaveDoDia } from './datas.js';
 import { ehPrimeiroDia, rodadaFeitaHoje } from './destaque.js';
 import { ehHoraDeDeitar, sonoLigado } from './hora-de-dormir.js';
+import { lista, maiuscula } from './palavras.js';
 import { ehAvulsa } from './rodadas.js';
 import { sonoDoDia } from './sono.js';
 
@@ -17,11 +19,24 @@ const temTreinoAberto = ({ sessions }) => sessions.some((rodada) => !rodada.clos
 const faltaOPrimeiroCopo = (caderno, agora) => ehDeManha(caderno, agora) && aguaLigada(caderno) && caderno.workouts.length > 0 && !ehPrimeiroDia(caderno)
   && !aguaDoDia(caderno, chaveDoDia(agora)).copos && !temTreinoAberto(caderno);
 
-/** Um treino da lista, a meta de água e, com o Sono ligado, um sono anotado, de qualquer tamanho. */
-export function diaCompleto(caderno, agora) {
+/** Os cuidados que a pessoa ligou, e se cada um já está em dia: a meta de água, as 4 refeições com qualquer resposta e um sono de qualquer tamanho. */
+function cuidadosLigados(caderno, agora) {
   const hoje = chaveDoDia(agora);
-  return Boolean(rodadaFeitaHoje(caderno, agora)) && aguaLigada(caderno) && aguaDoDia(caderno, hoje).parte === 1 && (!sonoLigado(caderno) || sonoDoDia(caderno, hoje).anotou);
+  return [
+    { nome: 'água', ligado: aguaLigada(caderno), emDia: aguaDoDia(caderno, hoje).parte === 1 },
+    { nome: 'comida', ligado: comidaLigada(caderno), emDia: comidaDoDia(caderno, hoje).parte === 1 },
+    { nome: 'sono', ligado: sonoLigado(caderno), emDia: sonoDoDia(caderno, hoje).anotou },
+  ].filter(({ ligado }) => ligado);
 }
+
+/** Um treino da lista e tudo o que está ligado em dia. Sem nada ligado, fica a tela de treino feito. */
+export function diaCompleto(caderno, agora) {
+  const cuidados = cuidadosLigados(caderno, agora);
+  return Boolean(rodadaFeitaHoje(caderno, agora)) && cuidados.length > 0 && cuidados.every(({ emDia }) => emDia);
+}
+
+/** "Treino, água, comida e sono.", só com o que está ligado. */
+export const oQueCompletou = (caderno, agora) => `${maiuscula(lista(['treino', ...cuidadosLigados(caderno, agora).map(({ nome }) => nome)]))}.`;
 
 /** noite, manha, treino, feito ou completo. */
 export function momentoDoDia(caderno, agora) {

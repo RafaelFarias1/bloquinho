@@ -1,4 +1,4 @@
-// O que a água e o sono contam para o resto do app: a pessoa anotou algo, o aparelho não guardou ou chegou algo de outra aba.
+// O que a água, o sono e a comida contam para o resto do app: a pessoa anotou algo, o aparelho não guardou ou chegou algo de outra aba.
 import { pedeParaNaoLimpar } from './aparelho.js';
 
 let aoAnotar = () => {}, aoFalhar = () => {}, novidade = false;

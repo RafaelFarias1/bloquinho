@@ -1,0 +1,6 @@
+/* Botões lado a lado, cada um com um Kilo. */
+.respostas{display:flex;gap:8px}
+.respostas button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;height:122px;border-radius:26px;background:var(--dentro);font-size:18px;font-weight:600;transition:transform .12s,background-color .16s}
+.respostas button:active{transform:scale(.93)}
+.respostas button[aria-pressed="true"]{background:var(--feito);color:var(--kilo-tinta)}
+.respostas .kilo{--alto:77;max-width:100%}
