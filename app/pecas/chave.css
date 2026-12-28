@@ -1,0 +1,6 @@
+/* A chave que liga e desliga. */
+.chave{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;font-size:21px;font-weight:600}
+.chave>span{width:68px;height:38px;padding:4px;border-radius:19px;background:var(--fundo);transition:background-color .18s}
+.chave i{display:block;width:30px;height:30px;border-radius:50%;background:var(--texto);transition:transform .22s cubic-bezier(.3,1.4,.5,1),background-color .18s}
+.chave[aria-checked="true"]>span{background:var(--feito)}
+.chave[aria-checked="true"] i{background:var(--kilo-tinta);transform:translateX(30px)}

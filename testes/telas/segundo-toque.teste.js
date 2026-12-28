@@ -63,7 +63,9 @@ test('no calendário, salvar uma correção faz a pergunta voltar', async () => 
 test('na conta, trocar o tema faz a pergunta de sair voltar', async () => {
   await pagina.toca('aba', { v: 'conta' });
   await pagina.toca('sai-da-conta');
-  await pagina.toca('tema', { v: 'dark' });
+  await pagina.toca('abre-temas');
+  await pagina.toca('prova-tema', { v: 'dark' });
+  await pagina.toca('usa-tema');
   await pagina.toca('sai-da-conta');
   assert.ok(pagina.tem('sai-da-conta'), 'continua na conta');
 });

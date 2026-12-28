@@ -43,7 +43,7 @@ test('no claro, o kimono tem contorno em volta do corpo e das mangas em cima do 
   assert.ok(largura('.k-contorno--manga') > largura('.k-manga'));
   assert.equal(estilo('pecas/kilo/kilo.css', '.k-contorno', 'stroke'), null, 'fora do cartão não aparece');
   assert.equal(estilo('pecas/kilo/kilo.css', '.cartao .k-contorno', 'stroke'), 'var(--kimono-contorno)');
-  const cores = ['/* O Kilo: as cores que não mudam', '[data-theme="light"]{', ':root:not([data-theme="light"])', '[data-theme="dark"]{']
+  const cores = ['/* O Kilo: as cores que não mudam', '[data-theme="light"]{', ':root:not([data-theme])', '[data-theme="dark"]{']
     .map((comeco) => CORES.slice(CORES.indexOf(comeco)).match(/--kimono-contorno:([^;]+);/)[1]);
   assert.deepEqual(cores, ['#7c8d88', '#7c8d88', 'transparent', 'transparent']);
 });
@@ -79,7 +79,7 @@ test('as cores do escuro são as dos desenhos K, e as do claro as dos L', () => 
     for (const [nome, cor] of Object.entries(cores)) assert.ok(daLetra(letra).includes(cor), `${nome} ${cor} não está nos desenhos ${letra}`);
     assert.ok(daLetra(letra).includes(`overflow: hidden; background: ${cores.fundo}; color: ${cores.texto}`));
   }
-  assert.deepEqual(so(coresDe(':root:not([data-theme="light"])')), escuro, 'o automático no celular escuro');
+  assert.deepEqual(so(coresDe(':root:not([data-theme])')), escuro, 'o automático no celular escuro');
   assert.deepEqual(so(coresDe('/* O Kilo: as cores que não mudam')), claro, 'o automático no celular claro');
 });
 
@@ -94,7 +94,7 @@ test('nenhum botão das telas é menor que 44 px, nem o dia do calendário', () 
   const alturas = [
     ['pecas/botoes.css', '.liso', 'min-height'], ['pecas/botoes.css', '.liso--topo', 'min-height'], ['pecas/botoes.css', '.redondo--fundo', 'height'], ['pecas/botoes.css', '.marca-opcao', 'min-height'],
     ['pecas/exercicios.css', '.exercicio-nome', 'min-height'], ['telas/calendario/tela.css', '.dia-do-mes', 'width'], ['telas/calendario/tela.css', '.dia-do-mes', 'height'], ['telas/calendario/tela.css', '.pe-da-anotacao .liso', 'min-height'],
-    ['telas/historico/tela.css', '.ultimos button', 'min-height'], ['telas/conta/tela.css', '.chave', 'min-height'], ['telas/entrar/tela.css', '.senha button', 'height'], ['telas/editar/tela.css', '.aberto .liso', 'min-height'],
+    ['telas/historico/tela.css', '.ultimos button', 'min-height'], ['pecas/chave.css', '.chave', 'min-height'], ['telas/temas/tela.css', '.tela--temas .chave', 'min-height'], ['telas/entrar/tela.css', '.senha button', 'height'], ['telas/editar/tela.css', '.aberto .liso', 'min-height'],
   ];
   assert.deepEqual(alturas.filter(([arquivo, seletor, medida]) => !(parseFloat(estilo(arquivo, seletor, medida)) >= 44)), []);
 });

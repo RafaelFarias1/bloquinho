@@ -1,0 +1,14 @@
+/* O Kilo de óculos escuros e o que abraça, na tela de escolher o tema. */
+.kilo--oculos .k-corpo{animation:embala 2.8s ease-in-out infinite both}
+.k-some{animation:n-some 4.6s linear infinite both;transform-origin:120px 146px}
+.k-oculos{animation:n-oculos 4.6s ease-out infinite both;transform-origin:120px 146px}
+.k-reflexo{fill:none;stroke:var(--kilo-luz);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.kilo--oculos .k-brilha{animation-duration:4.6s;animation-delay:-1.2s;transform-origin:176px 122px}
+
+.kilo--abraca .k-corpo{animation:n-vem 2.6s ease-in-out infinite both}
+.k-abre{animation:n-abre 2.6s ease-in-out infinite both}
+.k-abre--e{transform-origin:56px 172px}
+.k-abre--d{transform-origin:184px 172px}
+.k-coracao{fill:var(--papel-rosa)}
+.k-bate{animation:n-bate 1.3s ease-in-out infinite both;transform-origin:212px 86px}
+.k-flutua{animation:n-sobe 2.6s ease-in-out infinite both;transform-origin:30px 96px}

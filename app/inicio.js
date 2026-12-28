@@ -4,6 +4,7 @@ import { abreSenhaNova, entraNoCaderno, mudouDeVista, ouveEntrada, quandoEntrar 
 import { desenha, mostraNovidades } from './casca/desenho.js';
 import { estado } from './casca/estado.js';
 import { registraFolha, registraRespostas, registraTela } from './casca/registro.js';
+import { quandoCelularMudarDeCor } from './casca/tema.js';
 import { ligaToques } from './casca/toques.js';
 import { quandoSalvar } from './dados/caderno.js';
 import { ligaConta, nuvem, troca } from './dados/conta.js';
@@ -28,10 +29,11 @@ import { motivo } from './telas/motivo/acoes.js';
 import { serie } from './telas/serie/acoes.js';
 import { voltouAVista } from './telas/serie/andamento.js';
 import { tecnicas } from './telas/tecnicas/acoes.js';
+import { celularMudouDeCor, temas } from './telas/temas/acoes.js';
 import { treino } from './telas/treino/acoes.js';
 
 const TELAS = [
-  entrar, hoje, treino, editar, serie, fim, festa, fogo, deload, meta, metaPrazo, metaEscolher, metaPlano, metaBatida, historico, calendario, conta, tecnicas,
+  entrar, hoje, treino, editar, serie, fim, festa, fogo, deload, meta, metaPrazo, metaEscolher, metaPlano, metaBatida, historico, calendario, conta, temas, tecnicas,
 ];
 const FOLHAS = [motivo, series, atividade, registro];
 
@@ -63,6 +65,7 @@ registraRespostas(instalar);
 ligaToques();
 ligaVoz();
 ligaInstalar();
+quandoCelularMudarDeCor(celularMudouDeCor);
 ligaConta(location.search);
 quandoSalvar(() => {
   troca.agenda();

@@ -22,6 +22,8 @@ export const FELIZ = html`${traco('M87 154q11 -16 22 0')}${traco('M131 154q11 -1
 
 export const membro = (d) => html`<path class="k-membro" d="${d}"/>`;
 export const BRACO_PARADO = membro('M52 172q-24 8 -28 30');
+/** O braço com o polegar para cima. */
+export const BRACO_COM_POLEGAR = html`${membro('M188 170q18 2 26 -14')}<circle class="k-punho" cx="217" cy="146" r="15"/><path class="k-membro k-dedo" d="M213 140V116"/>`;
 export const BRACOS_NA_CINTURA = html`${membro('M54 176q-14 26 16 34')}${membro('M186 176q14 26 -16 34')}`;
 
 /** entra: cai de cima, espia por trás da folha de baixo ou fica, já no lugar. */

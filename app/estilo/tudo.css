@@ -7,6 +7,7 @@
 @import "../pecas/tela.css";
 @import "../pecas/botoes.css";
 @import "../pecas/campo.css";
+@import "../pecas/chave.css";
 @import "../pecas/contador.css";
 @import "../pecas/legenda.css";
 @import "../pecas/exercicios.css";
@@ -16,6 +17,7 @@
 @import "../pecas/kilo/kilo.css";
 @import "../pecas/kilo/forja.css";
 @import "../pecas/kilo/metas.css";
+@import "../pecas/kilo/temas.css";
 @import "../pecas/papeis.css";
 @import "../pecas/treinos-da-semana.css";
 @import "../pecas/abas.css";
@@ -38,6 +40,7 @@
 @import "../telas/entrar/tela.css";
 @import "../telas/calendario/tela.css";
 @import "../telas/conta/tela.css";
+@import "../telas/temas/tela.css";
 @import "../telas/atividade/tela.css";
 @import "../telas/tecnicas/tela.css";
 
