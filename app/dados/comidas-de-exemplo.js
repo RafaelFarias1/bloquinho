@@ -20,8 +20,9 @@ export const ALGUMAS = {
   cafe: { quando: 1, lista: comendo('cafe', true), outra: '', noLugar: false },
   almoco: { quando: 1, lista: comendo('almoco', false), outra: 'Pizza, 2 fatias', noLugar: true },
 };
+export const SO_O_CAFE = { cafe: { quando: 1, como: 'normal', prato: ['fruta'] } };
+export const CAFE_E_ALMOCO = { ...SO_O_CAFE, almoco: { quando: 1, como: 'caprichei', prato: ['proteina', 'salada'] } };
 export const FALTA_A_JANTA = {
-  cafe: { quando: 1, como: 'normal', prato: ['fruta'] },
-  almoco: { quando: 1, como: 'caprichei', prato: ['proteina', 'salada'] },
+  ...CAFE_E_ALMOCO,
   lanche: { quando: 1, como: 'nada', prato: [] },
 };

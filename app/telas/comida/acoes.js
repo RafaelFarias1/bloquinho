@@ -61,6 +61,11 @@ export const comida = {
   },
   aoTocar: {
     'abre-comida'() { vaiPara({ nome: 'comida' }); },
+    /** Da tela Hoje, com fome, abre já na refeição desta hora. */
+    comi({ dataset }) {
+      vaiPara({ ...abertura(estado.caderno, chaveDoDia(Date.now())), refeicao: dataset.v });
+      seguraToques();
+    },
     'comida-de-ontem'() { vaiPara(abertura(estado.caderno, ontemDe(Date.now()), true)); },
     'abre-refeicao'({ dataset }) { vaiPara({ ...estado.tela, refeicao: dataset.v, anotou: null }); },
     'escolhe-refeicao'({ dataset }) { muda({ refeicao: dataset.v }); },

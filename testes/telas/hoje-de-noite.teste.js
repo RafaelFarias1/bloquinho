@@ -31,7 +31,7 @@ test('com o treino em andamento, a tela continua a do treino', () => {
 
 test('o "Dia completo" cita só o que está ligado', () => {
   const comidas = { '2026-10-24': Object.fromEntries(['cafe', 'almoco', 'lanche', 'janta'].map((id) => [id, { quando: 1, como: 'nada', prato: [] }])) };
-  const desligado = { valor: false, quando: 1 }, cheio = { ...treinou(), comidas, cuidados: { '2026-10-24': { agua: { a: 8 } } }, sonos: { s: { dia: '2026-10-24', deitou: as(1), acordou: as(2), meta: 420, quando: 1, como: null, respondeu: 0 } } };
+  const desligado = { valor: false, quando: 1 }, cheio = { ...treinou(), comidas, cuidados: { '2026-10-24': { agua: { a: 8 } } }, sonos: { s: { dia: '2026-10-24', deitou: as(0), acordou: as(7), meta: 420, quando: 1, como: null, respondeu: 0 } } };
   assert.match(hoje(cheio, as(20)), /Dia completo Treino, água, comida e sono\./);
   assert.match(hoje({ ...cheio, comidas: {} }, as(20)), /Feito! Agora descansa\./);
   assert.match(hoje({ ...cheio, comidas: {}, settings: { comidaLigada: desligado } }, as(20)), /Dia completo Treino, água e sono\./);

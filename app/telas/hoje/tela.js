@@ -1,18 +1,20 @@
-// A primeira aba. Mostra o primeiro copo da manhã, a hora de deitar, o treino em destaque, o que já foi feito no dia ou a tela do primeiro dia.
+// A primeira aba. Mostra o primeiro copo da manhã, a hora de deitar, o treino em destaque, a água ou a comida que falta, o que já foi feito no dia ou a tela do primeiro dia.
+import { caraDoDia } from '../../nucleo/cara.js';
 import { emDeload } from '../../nucleo/deload.js';
 import { ehPrimeiroDia, rodadaFeitaHoje, treinoEmDestaque } from '../../nucleo/destaque.js';
 import { momentoDoDia } from '../../nucleo/dia.js';
 import { maiuscula, minuscula, plural } from '../../nucleo/palavras.js';
 import { rodadaAberta } from '../../nucleo/rodadas.js';
 import { nomeEmPartes } from '../../nucleo/treinos.js';
-import { balao } from '../../pecas/balao.js';
 import { botaoGrande } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
 import { ICONE } from '../../pecas/icones.js';
 import { ACENA } from '../../pecas/kilo/acena.js';
 import { BEBE } from '../../pecas/kilo/bebe.js';
+import { EXIBE_CAINDO } from '../../pecas/kilo/exibe.js';
 import { REDE } from '../../pecas/kilo/rede.js';
 import { treinarAgora } from '../../pecas/treinar-agora.js';
+import { cartaoDoCuidado, kiloDoDia, oQueFalta, recadoDoCansaco } from './cara.js';
 import { completo, feito } from './feito.js';
 import { fileira } from './fileira.js';
 import { noite } from './noite.js';
@@ -29,31 +31,43 @@ function convite(treino, aberto, leve) {
   return `Hoje é dia de ${/^treino/i.test(titulo) ? titulo : minuscula(titulo)}. Bora?`;
 }
 
-/** Tocar no cartão abre a lista. O botão grande vai direto para a série. */
-function destaque(treino, aberto, leve) {
-  const { rotulo } = nomeEmPartes(treino), quantos = leve && treino.exercises.length ? 'metade das séries' : plural(treino.exercises.length, 'exercício', 'exercícios'), dados = html` data-w="${treino.id}"`;
+/** Tocar no cartão abre a lista. O botão grande vai direto para a série. O recado de quem dormiu mal fica no lugar do resumo, como no desenho. */
+function destaque(treino, aberto, leve, recado) {
+  const { rotulo } = nomeEmPartes(treino), quantos = leve && treino.exercises.length ? 'metade das séries' : plural(treino.exercises.length, 'exercício', 'exercícios'), resumo = rotulo ? `${rotulo}, ${quantos}` : maiuscula(quantos), dados = html` data-w="${treino.id}"`;
   return html`<div class="cartao destaque entra" data-a="abre-treino"${dados}>
       <h2>${nomeComEtiqueta(treino)}</h2>
-      <button class="segue" data-a="abre-treino"${dados}>${rotulo ? `${rotulo}, ${quantos}` : maiuscula(quantos)}${ICONE.segue}</button>
+      <button class="segue" data-a="abre-treino"${dados}>${recado || resumo}${ICONE.segue}</button>
       ${treinarAgora(treino, aberto ? 'Continuar' : 'Bora!')}
     </div>`;
 }
 
-/** O treino fica logo abaixo da fileira, para quem quiser treinar antes de beber. */
-const manha = ({ caderno, agora }) => html`<section class="tela tela--hoje">
+/** A água ou a comida com o botão grande. O treino fica logo abaixo da fileira, para quem quiser treinar antes. */
+const cuidadoPrimeiro = ({ caderno, agora }, { cara, bem, cartao }) => html`<section class="tela tela--hoje">
     ${alto({ caderno, agora })}
-    ${balao('Bom dia! Primeiro, a água.')}${BEBE}
-    <div class="cartao destaque entra"><h2>Primeiro copo</h2><p>Acordar dá sede.</p>${botaoGrande('primeiro-copo', 'Bebi!')}</div>
+    ${kiloDoDia(cara, bem)}
+    ${cartao}
     ${fileira({ caderno, agora })}
-    ${treinoPorFazer({ caderno, agora })}
+    ${treinoPorFazer({ caderno, agora }, recadoDoCansaco(cara))}
   </section>`;
 
+/** A manhã não muda com a cara do dia. */
+const manha = (mostrando) => cuidadoPrimeiro(mostrando, {
+  cara: { falta: '', cansaco: null }, bem: { fala: 'Bom dia! Primeiro, a água.', kilo: BEBE }, cartao: cartaoDoCuidado('Primeiro copo', 'Acordar dá sede.', botaoGrande('bebi', 'Bebi!')),
+});
+
+function poseDoTreino(leve, forte) {
+  if (leve) return REDE;
+  return forte ? EXIBE_CAINDO : ACENA;
+}
+
 function treinoDoDia({ caderno, agora }) {
-  const treino = treinoEmDestaque(caderno), aberto = Boolean(treino && rodadaAberta(caderno, treino.id)), leve = emDeload(caderno, agora);
+  const treino = treinoEmDestaque(caderno), aberto = Boolean(treino && rodadaAberta(caderno, treino.id)), leve = emDeload(caderno, agora), cara = caraDoDia(caderno, agora);
+  const bem = { fala: convite(treino, aberto, leve), kilo: poseDoTreino(leve, cara.forte) };
+  if (cara.botao) return cuidadoPrimeiro({ caderno, agora }, { cara, bem, cartao: oQueFalta(cara, caderno) });
   return html`<section class="tela tela--hoje">
     ${alto({ caderno, agora })}
-    ${balao(convite(treino, aberto, leve))}${leve ? REDE : ACENA}
-    ${treino ? destaque(treino, aberto, leve) : treinarAgora(null, '', ' botao--alto entra')}
+    ${kiloDoDia(cara, bem)}
+    ${treino ? destaque(treino, aberto, leve, recadoDoCansaco(cara)) : treinarAgora(null, '', ' botao--alto entra')}
     ${fileira({ caderno, agora })}
     ${semana({ caderno, agora })}
     ${outrosTreinos(caderno, treino)}

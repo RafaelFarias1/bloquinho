@@ -4,7 +4,7 @@
 // dia é a linha da conta em que o sono mora, e não muda nunca. O dia em que ele conta é outro: veja diaDoSono.
 // quando é a última vez que as horas mudaram, e respondeu a última vez que a pessoa disse como acordou. O apagado fica só com { dia, apagado }.
 import { chaveDoDia, dataDaChave } from './datas.js';
-import { MINUTO, metaDoSono, noMinuto } from './hora-de-dormir.js';
+import { MINUTO, foiCochilo, metaDoSono, noMinuto, planoDoSono } from './hora-de-dormir.js';
 
 export const COMO_ACORDOU = [['novo', 'Novo'], ['normal', 'Normal'], ['moido', 'Moído']];
 export const DIAS_DA_LISTA = 7;
@@ -76,6 +76,10 @@ export function sonoDoDia(caderno, dia) {
   const sonos = comHoras(caderno, dia), minutos = minutosDe(sonos), [maior] = sonos.sort((a, b) => minutosDe([b]) - minutosDe([a]));
   return { minutos, anotou: sonos.length > 0, parte: Math.min(minutos / (maior?.meta ?? metaDoSono(caderno, dia)), 1) };
 }
+
+/** Os sonos do dia que não foram cochilo, o último primeiro. */
+export const noitesDoDia = (caderno, dia) => todos(caderno)
+  .filter((sono) => (sono.acordou || sono.semHora) && diaDoSono(sono) === dia && !foiCochilo(planoDoSono(caderno, sono.deitou), sono)).sort(oUltimoAntes);
 
 /** Os últimos dias que têm sono: [{ dia, minutos, sonos }]. minutos é null se nenhum sono do dia tem a hora de acordar. */
 export function listaDoSono(caderno, agora) {

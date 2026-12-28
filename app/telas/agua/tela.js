@@ -24,10 +24,10 @@ const oAlto = (ehOntem) => (ehOntem
 
 /** tela.dia é o dia de ontem. Sem ele, é a água de hoje. A meta só muda de hoje em diante, então a de ontem não é um botão. */
 export function desenha({ caderno, tela, agora }) {
-  const ehOntem = tela.dia === ontemDe(agora), agua = aguaDoDia(caderno, ehOntem ? tela.dia : chaveDoDia(agora)), { copos, meta, parte } = agua;
-  const fala = ehOntem ? 'Esqueceu algum copo?' : falaDaAgua(agua, agora), semLugar = html`${copos >= MAIS_COPOS ? ' disabled' : ''}`;
+  const ehOntem = tela.dia === ontemDe(agora), { copos, meta, parte } = aguaDoDia(caderno, ehOntem ? tela.dia : chaveDoDia(agora));
+  const fala = ehOntem ? 'Esqueceu algum copo?' : falaDaAgua(caderno, agora), semLugar = html`${copos >= MAIS_COPOS ? ' disabled' : ''}`;
   return html`<section class="tela tela--agua">
-    ${mar(parte, fala, !ehOntem && temSede(agua, agora) ? SEDE : BOIA)}
+    ${mar(parte, fala, !ehOntem && temSede(caderno, agora) ? SEDE : BOIA)}
     ${oAlto(ehOntem)}
     <p class="quantos-copos entra"><output>${copos}</output>${ehOntem ? html`<span>de ${meta} copos</span>` : html`<button data-a="abre-meta-da-agua">de ${meta} copos</button>`}</p>
     <div class="empurra entra">${botaoGrande('bebeu', 'Bebi um copo', { dados: html` data-n="1"${semLugar}` })}</div>

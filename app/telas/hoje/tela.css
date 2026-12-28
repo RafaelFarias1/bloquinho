@@ -29,9 +29,11 @@
 .destaque{padding:20px 20px 21px}
 .destaque[data-a]{cursor:pointer}
 .destaque h2{font-size:40px;line-height:1.05}
-.destaque .segue{margin-bottom:12px}
+/* o recado de quem dormiu mal ocupa duas linhas, que cabem na altura do botão */
+.destaque .segue{margin-bottom:12px;line-height:1.1}
 .destaque p{margin:6px 0 18px;font-size:20px}
 .destaque .botao{min-height:82px;border-radius:41px}
+.destaque h2 + .botao{margin-top:18px}
 .fileira{display:flex;gap:8px}
 .cuidado-do-dia{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;height:132px;padding-top:10px;border-radius:26px;background:var(--cartao);font-size:17px;line-height:1.15;transition:transform .12s}
 .cuidado-do-dia:active{transform:scale(.93)}
@@ -64,4 +66,5 @@
 .feito-nome{font-size:30px;line-height:1.1}
 .feito-quanto{font-size:38px}
 .feito-quanto--up{color:var(--sobe)}
-.proximo h2{margin-bottom:8px;font-size:20px;font-weight:600}
+.proximo :is(h2,p){margin-bottom:8px}
+.proximo h2{font-size:20px;font-weight:600}

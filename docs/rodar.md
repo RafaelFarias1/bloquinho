@@ -25,8 +25,14 @@ python3 -m http.server 8080
 - `/?demo=comida-livre` abre sem dieta e com nada anotado. Toque em Comida.
 - `/?demo=comida-dieta` abre com dieta e 2 de 4 refeições anotadas.
 - `/?demo=comida-quase` abre com o treino feito, a uma refeição do dia completo.
+- `/?demo=cara-forte` abre com a água, a comida e o sono em ordem, e o Kilo forte.
+- `/?demo=cara-sede` abre com o Kilo com sede.
+- `/?demo=cara-fome` abre com fome, e com a dieta no cartão.
+- `/?demo=cara-sono` abre com o Kilo cansado.
+- `/?demo=cara-sede-fome`, `cara-sede-sono` e `cara-fome-sono` abrem com duas coisas faltando.
+- `/?demo=cara-tudo` abre com sede, fome e sono.
 
-As três do fogo, as quatro da meta, as três da água, as três do sono, as três da comida e a da conta nova começam de novo cada vez que a página abre.
+As três do fogo, as quatro da meta, as três da água, as três do sono, as três da comida, as oito da cara e a da conta nova começam de novo cada vez que a página abre.
 
 ## Mudar o código
 Leia o [AGENTS.md](../AGENTS.md) e o [arquitetura.md](arquitetura.md). As telas estão desenhadas em [desenho](desenho/LEIA.md).

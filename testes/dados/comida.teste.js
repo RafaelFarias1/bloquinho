@@ -4,6 +4,7 @@ import { beforeEach, mock, test } from 'node:test';
 import { NOMES, leObjeto } from '../../app/dados/aparelho.js';
 import { REFEICOES, anotada, comidaLigada, resumoDaRefeicao } from '../../app/nucleo/comida.js';
 import { listasDaDieta, segueDieta } from '../../app/nucleo/dieta.js';
+import { refeicaoDaFome } from '../../app/nucleo/fome.js';
 import { abreAba } from '../apoio/abas.js';
 import { criaAparelho, define } from '../apoio/pagina.js';
 import { criaBanco, criaSupabaseFalso } from '../apoio/supabase-falso.js';
@@ -152,6 +153,16 @@ test('dias velhos saem do aparelho só depois de subir, e ontem continua', async
   nova.fecha();
   assert.equal(naConta(SEMANA_PASSADA)[0], 'Normal');
   assert.deepEqual(Object.keys((await abre(celular)).caderno.comidas), [ONTEM]);
+});
+
+test('os últimos 7 dias ficam no aparelho e vêm da conta, para o Kilo saber se a pessoa ainda anota a comida', async () => {
+  const HA_6_DIAS = '2026-10-18', uma = await abre(celular);
+  uma.anotaRefeicao(HA_6_DIAS, 'janta', foi('normal'));
+  await troca(celular, uma);
+  uma.fecha();
+  assert.equal(doDia(await abre(celular), HA_6_DIAS)[3], 'Normal');
+  const outra = await abre(tablet);
+  assert.deepEqual([doDia(outra, HA_6_DIAS)[3], refeicaoDaFome(outra.caderno, new Date(2026, 9, 24, 12).getTime()).id], ['Normal', 'almoco']);
 });
 
 test('sem a tabela no banco e sem lugar no aparelho, avisa e não derruba nada', async () => {

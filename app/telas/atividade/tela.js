@@ -10,11 +10,17 @@ import { kiloDaTela } from '../../pecas/pose-da-atividade.js';
 import { topo } from '../../pecas/topo.js';
 import { anotar, tempo } from './tempo.js';
 
-/** O número muda nos botões. Tocar nele deixa escrever. */
-const distancia = ({ metros }, unidade) => contador({
-  nome: html`<label for="distancia">Distância</label>`, acao: 'anda-distancia', menos: 'Menos distância', mais: 'Mais distância',
-  valor: html`<span class="com-unidade"><input id="distancia" data-in="distancia-da-atividade" inputmode="decimal" autocomplete="off" maxlength="6" value="${distanciaNoCampo(metros, unidade)}" placeholder="—">${unidade}</span>`,
-});
+/** O campo tem o tamanho do que está escrito, para o número e a unidade ficarem juntos no meio. Vazio, cabe o traço. */
+export const larguraDoCampo = (escrito) => `calc(${escrito.length || 2}ch + 4px)`;
+
+/** O número muda nos botões. Tocar nele ou na unidade deixa escrever. */
+function distancia({ metros }, unidade) {
+  const escrito = distanciaNoCampo(metros, unidade);
+  return contador({
+    nome: html`<label for="distancia">Distância</label>`, acao: 'anda-distancia', menos: 'Menos distância', mais: 'Mais distância',
+    valor: html`<label class="com-unidade"><input id="distancia" style="width:${larguraDoCampo(escrito)}" data-in="distancia-da-atividade" inputmode="decimal" autocomplete="off" maxlength="6" value="${escrito}" placeholder="—">${unidade}</label>`,
+  });
+}
 
 const comoFoi = ({ esforco }) => html`<div class="entra"><p class="rotulo" id="esforco">Como foi?</p>
       <div class="lado-a-lado" role="group" aria-labelledby="esforco">${ESFORCOS.map(([valor, nome]) => opcao('esforco', nome, esforco === valor, { dados: html` data-v="${valor}"` }))}</div></div>`;

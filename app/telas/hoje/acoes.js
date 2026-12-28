@@ -1,4 +1,5 @@
 import { desenha as desenhaTela } from '../../casca/desenho.js';
+import { estado } from '../../casca/estado.js';
 import { vaiPara } from '../../casca/navegacao.js';
 import { telaDoSonoAberto } from '../../casca/sono-aberto.js';
 import { seguraToques } from '../../casca/toque-seguido.js';
@@ -6,6 +7,8 @@ import { bebeCopos } from '../../dados/cuidados.js';
 import { marcaHabito } from '../../dados/habitos.js';
 import { confereBarra } from '../../dados/meta-com-prazo.js';
 import { fechaRodadasParadas } from '../../dados/rodadas.js';
+import { temSede } from '../../nucleo/agua.js';
+import { caraDoDia } from '../../nucleo/cara.js';
 import { chaveDoDia } from '../../nucleo/datas.js';
 import { emDeload, horaDoDeload } from '../../nucleo/deload.js';
 import { ehPrimeiroDia, treinoEmDestaque } from '../../nucleo/destaque.js';
@@ -25,21 +28,28 @@ function telaQueApareceSozinha({ caderno, chegada, conferindo, folha }) {
   return prazoAcabou(caderno, agora) ? { nome: 'meta-prazo' } : null;
 }
 
+/** O que muda de assunto na cara do Kilo e no botão grande. Um copo a menos ainda é o mesmo assunto. */
+function momentoDaCara(caderno, agora) {
+  const { falta, botao, forte, refeicao } = caraDoDia(caderno, agora);
+  return [falta, botao, forte, refeicao?.id].join();
+}
+
 export const hoje = {
   nome: 'hoje',
   desenha,
-  /** A espera, o primeiro dia, cada momento do dia, a semana leve e cada treino em destaque entram com os seus movimentos. */
-  momento: ({ caderno }) => [caderno.workouts.length > 0, ehPrimeiroDia(caderno), momentoDoDia(caderno, Date.now()), emDeload(caderno, Date.now()), treinoEmDestaque(caderno)?.id].join(),
+  /** A espera, o primeiro dia, cada momento do dia, cada cara do Kilo, a semana leve e cada treino em destaque entram com os seus movimentos. */
+  momento: ({ caderno }) => [caderno.workouts.length > 0, ehPrimeiroDia(caderno), momentoDoDia(caderno, Date.now()), momentoDaCara(caderno, Date.now()), emDeload(caderno, Date.now()), treinoEmDestaque(caderno)?.id].join(),
   antes(estado) {
     fechaRodadasParadas();
     return (!estado.folha && telaDoSonoAberto(estado.caderno)) || telaQueApareceSozinha(estado);
   },
   aoTocar: {
-    /** O botão do treino aparece no mesmo lugar: um segundo toque sem querer não começa nada. */
-    'primeiro-copo'() {
+    /** Enquanto falta água, cada toque é um copo. Sem sede, outro botão aparece no mesmo lugar: um segundo toque sem querer não começa nada. */
+    bebi() {
       bebeCopos(chaveDoDia(Date.now()), 1);
+      if (temSede(estado.caderno, Date.now())) return desenhaTela();
       vaiPara({ nome: 'hoje' });
-      seguraToques();
+      return seguraToques();
     },
     'marca-habito'({ dataset }) {
       marcaHabito(dataset.d, dataset.h, dataset.v === '1');

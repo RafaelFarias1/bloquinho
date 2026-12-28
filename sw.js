@@ -1,7 +1,7 @@
 // Deixa o app abrir sem internet e na hora, com a versão que já está no aparelho.
 // A versão nova é buscada inteira por trás e só entra na próxima vez que a pessoa abrir:
 // ninguém fica com metade do app velho e metade do novo, e o app nunca recarrega no meio do treino.
-const VERSAO = 'kilo-7bff73ec';
+const VERSAO = 'kilo-6f00ee0f';
 const LETRAS = 'kilo-letras';
 
 const ARQUIVOS = [
@@ -75,6 +75,8 @@ const ARQUIVOS = [
   '/app/nucleo/ajustes-que-esperam.js',
   '/app/nucleo/atividades.js',
   '/app/nucleo/calendario.js',
+  '/app/nucleo/cansaco.js',
+  '/app/nucleo/cara.js',
   '/app/nucleo/comida.js',
   '/app/nucleo/comparacao.js',
   '/app/nucleo/datas.js',
@@ -87,8 +89,11 @@ const ARQUIVOS = [
   '/app/nucleo/ficha-da-comida.js',
   '/app/nucleo/ficha-do-sono.js',
   '/app/nucleo/fogo.js',
+  '/app/nucleo/fome.js',
   '/app/nucleo/habitos.js',
   '/app/nucleo/historico.js',
+  '/app/nucleo/hora-do-dia.js',
+  '/app/nucleo/hora-do-treino.js',
   '/app/nucleo/hora-de-dormir.js',
   '/app/nucleo/meta-com-prazo.js',
   '/app/nucleo/numeros.js',
@@ -139,6 +144,8 @@ const ARQUIVOS = [
   '/app/pecas/kilo/boceja.js',
   '/app/pecas/kilo/boia.js',
   '/app/pecas/kilo/cabeca.js',
+  '/app/pecas/kilo/cara.css',
+  '/app/pecas/kilo/cara.js',
   '/app/pecas/kilo/chuta.js',
   '/app/pecas/kilo/come.js',
   '/app/pecas/kilo/comida.css',
@@ -217,7 +224,7 @@ const ARQUIVOS = [
   '/app/telas/habito/acoes.js', '/app/telas/habito/tela.css', '/app/telas/habito/tela.js',
   '/app/telas/habitos/acoes.js', '/app/telas/habitos/tela.css', '/app/telas/habitos/tela.js',
   '/app/telas/historico/acoes.js', '/app/telas/historico/grafico.js', '/app/telas/historico/registro.js', '/app/telas/historico/tela.css', '/app/telas/historico/tela.js',
-  '/app/telas/hoje/acoes.js', '/app/telas/hoje/feito.js', '/app/telas/hoje/fileira.js', '/app/telas/hoje/habitos.js', '/app/telas/hoje/noite.js', '/app/telas/hoje/outros-treinos.js', '/app/telas/hoje/primeiro-dia.js', '/app/telas/hoje/semana.js', '/app/telas/hoje/tela.css', '/app/telas/hoje/tela.js',
+  '/app/telas/hoje/acoes.js', '/app/telas/hoje/cara.js', '/app/telas/hoje/feito.js', '/app/telas/hoje/fileira.js', '/app/telas/hoje/habitos.js', '/app/telas/hoje/noite.js', '/app/telas/hoje/outros-treinos.js', '/app/telas/hoje/primeiro-dia.js', '/app/telas/hoje/semana.js', '/app/telas/hoje/tela.css', '/app/telas/hoje/tela.js',
   '/app/telas/instalar/acoes.js', '/app/telas/instalar/tela.css', '/app/telas/instalar/tela.js',
   '/app/telas/mais/acoes.js', '/app/telas/mais/tela.css', '/app/telas/mais/tela.js',
   '/app/telas/meta-batida/acoes.js', '/app/telas/meta-batida/tela.css', '/app/telas/meta-batida/tela.js',

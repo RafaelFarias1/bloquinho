@@ -1,12 +1,13 @@
 // As refeições que a pessoa anota: veja por-dia.js. A dieta mora nos ajustes: veja dieta.js.
 // A mesma refeição mudada em dois lugares se junta pela última: veja juntaRefeicao, em nucleo/comida.js.
-import { ontemDe } from '../nucleo/agua.js';
 import { anotaPorCima, juntaComidas, semResposta } from '../nucleo/comida.js';
+import { ultimosDias } from '../nucleo/sono.js';
 import { NOMES } from './aparelho.js';
 import { mudaAjustes } from './caderno.js';
 import { AnotadoPorDia } from './por-dia.js';
 
-const refeicoes = new AnotadoPorDia({ nome: NOMES.comida, campo: 'comidas', coluna: 'comida', junta: juntaComidas, primeiroDia: ontemDe });
+/** As telas mostram hoje e ontem, e a fome do Kilo olha se a pessoa anotou algo nos últimos 7 dias. */
+const refeicoes = new AnotadoPorDia({ nome: NOMES.comida, campo: 'comidas', coluna: 'comida', junta: juntaComidas, primeiroDia: (agora) => ultimosDias(agora).at(-1) });
 
 export const abreComida = () => refeicoes.abre();
 export const juntaComidaGuardada = () => refeicoes.recebe();

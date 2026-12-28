@@ -10,7 +10,7 @@ import { limita } from '../../nucleo/numeros.js';
 import { rodadaDe } from '../../nucleo/rodadas.js';
 import { mostraAviso } from '../../pecas/aviso.js';
 import { desenhaJiu } from './jiu.js';
-import { desenha as desenhaAtividade } from './tela.js';
+import { desenha as desenhaAtividade, larguraDoCampo } from './tela.js';
 
 const CINCO_MINUTOS = 5;
 
@@ -95,7 +95,11 @@ export const atividade = {
   /** Sem redesenhar: quem está escrevendo não perde o campo. */
   aoEscrever: {
     'nota-da-atividade': guardaTexto('nota'),
-    'distancia-da-atividade'({ value }) { const ficha = fichaAberta(); if (ficha) ficha.metros = leDistancia(value, unidadeDaDistancia(ficha.atividade)); },
+    'distancia-da-atividade'({ value, style }) {
+      const ficha = fichaAberta();
+      if (ficha) ficha.metros = leDistancia(value, unidadeDaDistancia(ficha.atividade));
+      style.width = larguraDoCampo(value);
+    },
   },
 };
 

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, mock, test } from 'node:test';
 import { NOMES, leObjeto } from '../../app/dados/aparelho.js';
-import { aguaDoDia, aguaLigada, metaDaAgua } from '../../app/nucleo/agua.js';
+import { aguaDoDia, aguaLigada, metaDaAgua, temSede } from '../../app/nucleo/agua.js';
 import { abreAba } from '../apoio/abas.js';
 import { criaAparelho, define } from '../apoio/pagina.js';
 import { criaBanco, criaSupabaseFalso } from '../apoio/supabase-falso.js';
@@ -245,6 +245,15 @@ test('dias velhos saem do aparelho só depois de subir, e ontem continua', async
   assert.deepEqual([naConta(SEMANA_PASSADA), naConta(ONTEM)], [5, 4]);
   assert.deepEqual(Object.keys(nova.caderno.cuidados), [ONTEM]);
   assert.deepEqual(Object.keys(leObjeto(NOMES.cuidados(ANA.id)).dias), [ONTEM]);
+});
+
+test('os últimos 7 dias ficam no aparelho e vêm da conta, para o Kilo saber se a pessoa ainda anota a água', async () => {
+  const HA_6_DIAS = '2026-10-18', uma = await abre(celular);
+  uma.bebeCopos(HA_6_DIAS, 3);
+  await troca(celular, uma);
+  uma.fecha();
+  assert.equal(copos(await abre(celular), HA_6_DIAS), 3);
+  assert.deepEqual([copos(await abre(tablet), HA_6_DIAS), temSede(abertas.at(-1).caderno, new Date(2026, 9, 24, 12).getTime())], [3, true]);
 });
 
 test('a chave e a meta sobem para a conta, e entre dois aparelhos vale a última mudança, mesmo que suba antes', async () => {
