@@ -48,6 +48,13 @@ test('o link da senha diz se é para trocar ou se expirou, e o erro sai do ender
   assert.deepEqual(trocas, ['/?demo']);
 });
 
+test('mais de mil dias de cuidados vêm inteiros, uma página de cada vez', async () => {
+  const dias = Array.from({ length: 1001 }, (_, i) => `dia-${String(i).padStart(4, '0')}`);
+  banco.tabelas.cuidados.push(...dias.map((dia) => ({ user_id: 'pessoa-1', dia, habitos: {}, updated_at: 'x' })));
+  assert.deepEqual((await new Nuvem().colunaDesde('habitos', 'pessoa-1', 'dia')).map(({ dia }) => dia), dias);
+  assert.equal(banco.pedidos.length, 2);
+});
+
 test('sem o Supabase o app abre e avisa', async () => {
   globalThis.supabase = undefined;
   const nuvem = new Nuvem();

@@ -5,6 +5,7 @@
 // quando é a última vez que ela mudou. A que ficou sem anotar é só { quando, apagada: true }.
 import { ontemDe } from './agua.js';
 import { chaveDoDia } from './datas.js';
+import { juntaPorDia, maisNovaQue } from './por-dia.js';
 
 export const REFEICOES = [
   { id: 'cafe', nome: 'Café', artigo: 'o' }, { id: 'almoco', nome: 'Almoço', artigo: 'o' },
@@ -38,8 +39,6 @@ export function comidaDoDia(caderno, dia) {
   return { anotadas, total, parte: anotadas / total };
 }
 
-/** A mudança é sempre mais nova que a de antes, mesmo que o relógio volte. */
-const maisNovaQue = (antes, agora) => Math.max(agora, (antes?.quando ?? 0) + 1);
 /** resposta é o que a ficha montou: veja respostaDaFicha. */
 export const anotaPorCima = (antes, resposta, agora) => ({ ...resposta, quando: maisNovaQue(antes, agora) });
 export const semResposta = (antes, agora) => ({ apagada: true, quando: maisNovaQue(antes, agora) });
@@ -53,14 +52,7 @@ export function juntaRefeicao(uma, outra) {
   return emTexto(uma) >= emTexto(outra) ? uma : outra;
 }
 
-export function juntaComidas(umas = {}, outras = {}) {
-  const juntas = { ...umas };
-  for (const [dia, refeicoes] of Object.entries(outras)) {
-    juntas[dia] = { ...umas[dia] };
-    for (const [id, refeicao] of Object.entries(refeicoes || {})) juntas[dia][id] = juntaRefeicao(juntas[dia][id], refeicao);
-  }
-  return juntas;
-}
+export const juntaComidas = (umas, outras) => juntaPorDia(umas, outras, juntaRefeicao);
 
 const NOMES = Object.fromEntries(COMO_FOI);
 /** "Comi tudo", "Comi 3 de 4" ou "Não comi". */

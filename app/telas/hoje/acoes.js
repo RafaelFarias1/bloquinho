@@ -1,7 +1,9 @@
+import { desenha as desenhaTela } from '../../casca/desenho.js';
 import { vaiPara } from '../../casca/navegacao.js';
 import { telaDoSonoAberto } from '../../casca/sono-aberto.js';
 import { seguraToques } from '../../casca/toque-seguido.js';
 import { bebeCopos } from '../../dados/cuidados.js';
+import { marcaHabito } from '../../dados/habitos.js';
 import { confereBarra } from '../../dados/meta-com-prazo.js';
 import { fechaRodadasParadas } from '../../dados/rodadas.js';
 import { chaveDoDia } from '../../nucleo/datas.js';
@@ -38,6 +40,10 @@ export const hoje = {
       bebeCopos(chaveDoDia(Date.now()), 1);
       vaiPara({ nome: 'hoje' });
       seguraToques();
+    },
+    'marca-habito'({ dataset }) {
+      marcaHabito(dataset.d, dataset.h, dataset.v === '1');
+      desenhaTela();
     },
   },
 };

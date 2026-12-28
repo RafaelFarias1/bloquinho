@@ -13,7 +13,7 @@ import { ligaConta, nuvem, troca, trocaDosCuidados } from './dados/conta.js';
 import { mostraAviso } from './pecas/aviso.js';
 import { acordei } from './telas/acordei/acoes.js';
 import { agua, metaDaAgua } from './telas/agua/acoes.js';
-import { atividade } from './telas/atividade/acoes.js';
+import { atividade, jiuJitsu } from './telas/atividade/acoes.js';
 import { calendario } from './telas/calendario/acoes.js';
 import { comida } from './telas/comida/acoes.js';
 import { conta } from './telas/conta/acoes.js';
@@ -27,9 +27,12 @@ import { entrar } from './telas/entrar/acoes.js';
 import { festa } from './telas/festa/acoes.js';
 import { fim, series } from './telas/fim/acoes.js';
 import { fogo } from './telas/fogo/acoes.js';
+import { apagaOHabito, habito } from './telas/habito/acoes.js';
+import { habitos } from './telas/habitos/acoes.js';
 import { historico, registro } from './telas/historico/acoes.js';
 import { hoje } from './telas/hoje/acoes.js';
 import { instalar, ligaInstalar, ofereceInstalar } from './telas/instalar/acoes.js';
+import { mais } from './telas/mais/acoes.js';
 import { meta, metaPrazo } from './telas/meta/acoes.js';
 import { metaBatida } from './telas/meta-batida/acoes.js';
 import { metaEscolher } from './telas/meta-escolher/acoes.js';
@@ -44,10 +47,10 @@ import { celularMudouDeCor, temas } from './telas/temas/acoes.js';
 import { treino } from './telas/treino/acoes.js';
 
 const TELAS = [
-  entrar, hoje, agua, comida, dietaInicio, dieta, dietaPor, sono, dormindo, queHorasAcordou, acordei, respirar, treino, editar, serie, fim, festa, fogo, deload, meta, metaPrazo, metaEscolher, metaPlano, metaBatida, historico, calendario, cuidados, conta,
+  entrar, hoje, agua, comida, dietaInicio, dieta, dietaPor, sono, dormindo, queHorasAcordou, acordei, respirar, treino, editar, serie, fim, festa, fogo, deload, meta, metaPrazo, metaEscolher, metaPlano, metaBatida, historico, calendario, mais, atividade, habito, habitos, cuidados, conta,
   temas, tecnicas,
 ];
-const FOLHAS = [motivo, series, atividade, registro, metaDaAgua, metaDoSono, fichaDeSono];
+const FOLHAS = [motivo, series, jiuJitsu, registro, metaDaAgua, metaDoSono, fichaDeSono, apagaOHabito];
 
 const naoGuardou = () => mostraAviso('Não deu pra salvar no aparelho. Confere se o navegador não tá em aba anônima.');
 

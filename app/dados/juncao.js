@@ -40,6 +40,9 @@ const saiuLa = (meu, antes, outro) => Boolean(meu?.id) && meu.id === antes?.id &
 /** A escolha que guarda a hora, como a meta da água: vale a última que a pessoa fez, em qualquer aparelho. */
 const temHora = (um, outro) => Boolean(um?.quando && outro?.quando);
 
+/** O hábito que a pessoa apagou, em qualquer aparelho, fica apagado: mudar ele em outro não o traz de volta. */
+const oApagado = (um, outro) => [um, outro].find((valor) => valor?.apagado === true);
+
 /**
  * Junta um por um: o que mudou aqui desde antes ganha, e no resto valem os outros. As metas e os deloads se juntam semana por semana,
  * e a mesma meta com prazo campo por campo, para quem escolhe em dois aparelhos ou em duas abas não perder nenhuma escolha.
@@ -48,7 +51,9 @@ export function juntaEscolhas(daqui, antes, outros) {
   const juntas = { ...daqui, ...outros };
   for (const [nome, valor] of Object.entries(daqui)) {
     if (saiuLa(valor, antes?.[nome], outros[nome])) continue;
-    if (temHora(valor, outros[nome])) juntas[nome] = valor.quando > outros[nome].quando ? valor : outros[nome];
+    const apagado = oApagado(valor, outros[nome]);
+    if (apagado) juntas[nome] = apagado;
+    else if (temHora(valor, outros[nome])) juntas[nome] = valor.quando > outros[nome].quando ? valor : outros[nome];
     else if (ehGrupo(valor) && ehGrupo(outros[nome]) && valor.id === outros[nome].id) juntas[nome] = juntaEscolhas(valor, antes?.[nome], outros[nome]);
     else if (emTexto(valor) !== emTexto(antes?.[nome])) juntas[nome] = valor;
   }

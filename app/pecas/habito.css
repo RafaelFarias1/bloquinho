@@ -1,0 +1,9 @@
+/* Um hábito numa linha: o Kilo dele, o nome e quanto já fez ou os dias. Na tela Hoje e na lista. */
+.habito{display:flex;align-items:center;gap:12px;width:100%;min-height:80px;padding:8px 18px 8px 10px;border-radius:26px;background:var(--cartao);font-size:21px;text-align:left;transition:transform .12s,background-color .16s}
+.habito:active{transform:scale(.97)}
+.habito[aria-pressed="true"]{background:var(--feito);color:var(--kilo-tinta)}
+.habito b{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.habito small{display:block;font-size:17px;font-weight:500}
+.habito>span{flex:none;font-size:19px;font-weight:700}
+/* o Kilo da linha é sempre pequeno, também nas telas que dizem o tamanho do Kilo grande */
+.tela .habito .kilo:not(.kilo--cabeca){width:76px;height:63px}

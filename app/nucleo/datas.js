@@ -1,5 +1,5 @@
 // Dias e horas. Quem chama diz que horas são: aqui dentro ninguém olha o relógio.
-import { plural } from './palavras.js';
+import { maiuscula, plural } from './palavras.js';
 
 const DIA = 864e5;
 export const DIAS_DA_SEMANA = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
@@ -30,6 +30,9 @@ export const porExtenso = (data) => data.toLocaleDateString('pt-BR', { weekday: 
 
 /** "sábado, 24", para onde o mês já se sabe. */
 export const diaDaSemana = (data) => `${data.toLocaleDateString('pt-BR', { weekday: 'long' })}, ${data.getDate()}`;
+
+/** "Hoje" ou "Sábado, 24". Os dois dias vêm no formato guardado. */
+export const hojeOuODia = (dia, hoje) => (dia === hoje ? 'Hoje' : maiuscula(diaDaSemana(dataDaChave(dia))));
 
 export const hora = (quando) => new Date(quando).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 

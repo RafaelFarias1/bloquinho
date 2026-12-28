@@ -1,0 +1,50 @@
+/* O Kilo que pedala, o que nada, o do futebol, o da corda, o que alonga e o que dança. */
+.kilo--pedala{--ritmo:2.4s}
+.kilo--pedala .k-corpo{animation:n-trepida .4s ease-in-out infinite both}
+.kilo--pedala .k-membro{stroke-width:13}
+.k-pedal{animation:n-pe .8s ease-in-out infinite both;transform-origin:108px 194px}
+.k-pedal--outro{animation-delay:-.4s}
+.k-roda,.k-raio,.k-quadro{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.k-roda{stroke:var(--texto);stroke-width:8}
+.k-raio{stroke:var(--texto);stroke-width:3}
+.k-quadro{stroke:var(--botao);stroke-width:8}
+.k-gira{animation:n-gira 1.1s linear infinite both}
+.k-gira--tras{transform-origin:46px 222px}
+.k-gira--frente{transform-origin:196px 222px}
+.kilo--pedala .k-vento{stroke-width:6;animation-duration:.9s;transform-origin:22px 92px}
+.kilo--pedala .k-vento + .k-vento{animation-delay:-.45s;transform-origin:12px 132px}
+
+.kilo--nada{--ritmo:2.4s}
+.kilo--nada .k-corpo{animation:embala 2s ease-in-out infinite both}
+.k-braco-do-nado{animation:n-gira 2s linear infinite both;transform-origin:196px 176px}
+.k-braco-do-nado + .k-braco-do-nado{animation-delay:-1s;transform-origin:44px 176px}
+.k-lentes-de-nadar{fill:var(--agua);stroke:var(--kilo-tinta);stroke-width:5}
+.k-onda{fill:var(--agua);animation:n-onda 2.3s linear infinite both}
+.k-onda--de-tras{fill:var(--agua-clara);animation-duration:3.4s}
+.k-pingo{animation:n-sobe 1.2s ease-out infinite both;transform-origin:26px 172px}
+.k-pingo + .k-pingo{animation-delay:-.6s;transform-origin:214px 172px}
+.k-pingo + .k-pingo + .k-pingo{animation-delay:-.3s;transform-origin:236px 180px}
+
+.kilo--chuta{--ritmo:1.2s}
+.kilo--chuta .k-alca{animation-duration:2.4s}
+.k-chute{animation:n-chute 1.2s ease-in-out infinite both;transform-origin:144px 220px}
+.k-segue-a-bola{animation:n-segue 1.2s ease-in-out infinite both;transform-origin:120px 150px}
+.k-quica{animation:n-quica 1.2s linear infinite both;transform-origin:214px 228px}
+/* no claro a bola é da cor do cartão: ganha o mesmo contorno do kimono */
+.k-bola{fill:var(--kilo-luz);stroke:var(--kimono-contorno);stroke-width:3}
+
+.kilo--pula-corda{--ritmo:2.4s}
+.kilo--pula-corda .k-corpo{animation:n-pulinho 1s ease-in-out infinite both}
+.k-corda{fill:none;stroke:var(--botao);stroke-width:7;stroke-linecap:round;animation:n-corda 1s linear infinite both;transform-origin:120px 184px}
+
+.kilo--alonga .k-corpo{animation:n-lado 5.6s ease-in-out infinite both}
+.kilo--alonga .k-alca{animation-duration:4.8s}
+
+.kilo--danca{--ritmo:2.4s}
+.kilo--danca .k-corpo{animation:n-danca 1.1s ease-in-out infinite both}
+.k-fone{fill:var(--feito)}
+.k-balanco{animation:n-bracob 1.1s ease-in-out infinite both;transform-origin:56px 182px}
+.k-balanco--d{animation-name:n-bracoa;transform-origin:184px 182px}
+.k-nota{animation:n-nota 2.4s ease-in-out infinite both;transform-origin:226px 84px}
+.k-nota + .k-nota{animation-delay:-1.2s;transform-origin:4px 92px}
+.k-nota path{fill:none;stroke:var(--botao);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}

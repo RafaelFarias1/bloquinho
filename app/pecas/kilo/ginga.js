@@ -18,3 +18,4 @@ const ginga = (entra) => moldura('ginga', html`<g class="k-corpo">${PERNAS}${ASA
 
 export const GINGA = ginga('cai');
 export const GINGA_ESPIANDO = ginga('espia');
+export const GINGA_NO_LUGAR = ginga('fica');

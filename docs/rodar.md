@@ -7,7 +7,7 @@ python3 -m http.server 8080
 ```
 
 - `http://localhost:8080` usa a conta de verdade, na nuvem.
-- `/?demo` abre com quatro semanas de treino de exemplo, sem conta. `/?demo=novo` começa o exemplo de novo.
+- `/?demo` abre com quatro semanas de treino e um hábito de exemplo, sem conta. `/?demo=novo` começa o exemplo de novo.
 - `/?demo=conta-nova` abre como uma conta que acabou de ser criada.
 - `/?demo=fogo-cresce` abre com o fogo a um treino de crescer.
 - `/?demo=deload` abre com o aviso da semana de deload.

@@ -6,10 +6,15 @@
 .cuidado .chave{gap:14px;min-height:76px}
 .cuidado b{flex:1;min-width:0;font-weight:600;text-align:left}
 .cuidado small{display:block;font-size:17px;font-weight:500}
+/* a linha dos hábitos tem dois botões: o que abre a lista e a chave */
+.abre-o-cuidado{flex:1;display:flex;align-items:center;gap:14px;min-width:0;min-height:76px}
+.abre-o-cuidado b{overflow-wrap:anywhere}
+.abre-o-cuidado + .chave{flex:none;width:auto}
 .cor-do-cuidado{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;color:var(--kilo-tinta)}
 .cor-do-cuidado .ic{width:25px;height:25px}
 .cor-do-cuidado--treino{background:var(--feito)}
 .cor-do-cuidado--agua{background:var(--agua)}
 .cor-do-cuidado--comida{background:var(--comida)}
 .cor-do-cuidado--sono{background:var(--sono)}
+.cor-do-cuidado--habitos{background:var(--botao)}
 .tela--cuidados .botao{min-height:82px;border-radius:41px;font-size:28px}
