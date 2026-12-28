@@ -3,10 +3,11 @@ import { test } from 'node:test';
 import { diaCompleto } from '../../app/nucleo/dia.js';
 import { fogoDe } from '../../app/nucleo/fogo.js';
 import {
-  comOuSemODia, diasEscritos, eraDiaDoHabito, faltaNoHabito, foiFeito, habitoDe, habitoEmBranco, habitosDe, habitosDeHoje, habitosLigados, juntaMarcas, marca, montaHabito, mudaNoHabito,
+  comOuSemODia, diasEscritos, eraDiaDoHabito, faltaNoHabito, foiFeito, habitoDe, habitoEmBranco, habitosDaSemana, habitosDe, habitosDeHoje, habitosFeitos, habitosLigados, juntaMarcas, marca, montaHabito, mudaNoHabito,
   pausaNoHabito, semAsDosApagados, semanaDoHabito,
 } from '../../app/nucleo/habitos.js';
 import { montaAtividade, fichaEmBranco } from '../../app/nucleo/atividades.js';
+import { diasDaSemana } from '../../app/nucleo/calendario.js';
 import { AGORA, semanas } from '../apoio/semanas.js';
 
 /** A semana vai de domingo, 18, a sábado, 24 de outubro de 2026. */
@@ -79,6 +80,35 @@ test('a ficha nova vem como no desenho, e pede o nome e de 1 a 7 dias', () => {
   assert.deepEqual([{ nome: '  ', dias: [1] }, { nome: 'Ler', dias: [] }, { nome: 'Ler', dias: [0] }].map(faltaNoHabito), ['Escreve qual é o hábito.', 'Escolhe pelo menos um dia.', null]);
   assert.deepEqual([comOuSemODia([1, 5], 3), comOuSemODia([1, 3, 5], 3)], [[1, 3, 5], [1, 5]]);
   assert.deepEqual([[0, 1, 2, 3, 4, 5, 6], [6], [1, 3, 5]].map(diasEscritos), ['Todo dia', 'Só sábado', 'Seg, qua e sex']);
+});
+
+/** A linha do hábito na semana que começa neste dia de outubro: # feito, o faltou e . sem nada. null se ele não aparece. */
+const linha = (caderno, domingo) => habitosDaSemana(caderno, diasDaSemana(chave(domingo))).map(({ dias }) => dias.map((dia) => ({ feito: '#', faltou: 'o' })[dia] ?? '.').join(''))[0] ?? null;
+
+test('na semana, a marca enche mesmo fora do dia combinado, o dia combinado sem marca fica apagado, e o resto não tem nada', () => {
+  assert.equal(linha(com(ler(), [18, 19, 21]), 18), '##o#oo.');
+  assert.equal(linha(com(ler(UTEIS, 21)), 18), '...ooo.', 'antes de existir, nada');
+  assert.equal(linha(com(ler(UTEIS, 21)), 11), null, 'nem linha nas semanas antes dele');
+  assert.equal(linha(com(ler([1], 21)), 18), '.......', 'criado depois do dia dele, já tem a linha');
+});
+
+test('mudar os dias não muda as semanas passadas', () => {
+  const antes = habitoDe(com(ler()), 'h', chave(21)), caderno = com(mudaNoHabito(ler(), { ...antes, dias: [6] }, antes, as10(21)));
+  assert.deepEqual([11, 18, 25].map((domingo) => linha(caderno, domingo)), ['.ooooo.', '.oo...o', '......o']);
+});
+
+test('o pausado continua nas semanas em que valia, e some das que ficou pausado inteiras', () => {
+  const pausado = pausaNoHabito(ler(), true, as10(21));
+  assert.deepEqual([11, 18, 25].map((domingo) => linha(com(pausado), domingo)), ['.ooooo.', '.oo....', null]);
+  assert.equal(linha(com(pausado, [26]), 25), '.#.....', 'o que foi feito aparece sempre');
+  assert.equal(linha(com(pausaNoHabito(pausado, false, as10(28))), 25), '...ooo.', 'de volta, vale dali em diante');
+});
+
+test('desligados ou apagados, os hábitos somem de todas as semanas, e ligados de novo voltam', () => {
+  const caderno = com(ler(), [19]), desligado = { ...caderno, settings: { ...caderno.settings, habitosLigados: { valor: false, quando: 1 } } };
+  assert.deepEqual([linha(desligado, 18), habitosFeitos(desligado, chave(19)).length, linha(caderno, 18), habitosFeitos(caderno, chave(19)).map(({ nome }) => nome)], [null, 0, '.#oooo.', ['Ler']]);
+  assert.deepEqual(habitosFeitos(caderno, chave(20)), []);
+  assert.equal(linha({ ...caderno, settings: { habitos: { h: { apagado: true } } } }, 18), null);
 });
 
 test('atividade e hábito não contam para o foguinho, para a meta nem para o dia completo', () => {

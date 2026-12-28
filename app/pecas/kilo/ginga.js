@@ -16,6 +16,5 @@ const ginga = (entra) => moldura('ginga', html`<g class="k-corpo">${PERNAS}${ASA
   <circle class="k-bochecha" cx="76" cy="160" r="11"/><circle class="k-bochecha" cx="164" cy="160" r="11"/>${KIMONO}${ROSTO}
   ${braco('e', 24)}${braco('d', 216)}</g>`, { entra });
 
-export const GINGA = ginga('cai');
 export const GINGA_ESPIANDO = ginga('espia');
 export const GINGA_NO_LUGAR = ginga('fica');

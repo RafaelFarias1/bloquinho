@@ -203,7 +203,7 @@ test('quem sai com um sono por subir deixa ele separado: outra conta não vê, e
   assert.equal(celular.dados.has(NOMES.sono(ANA.id)), false, 'o que já subiu sai do aparelho');
 });
 
-test('o que é mais velho que a lista sai do aparelho só depois de subir', async () => {
+test('o que é mais velho que a lista sobe e continua no aparelho, para o Calendário abrir sem internet', async () => {
   const uma = await abre(celular), velha = { deitou: as(-1 - 20 * 24), acordou: as(7 - 20 * 24) };
   banco.semInternet = true;
   uma.anotaSono(velha, null);
@@ -214,7 +214,8 @@ test('o que é mais velho que a lista sai do aparelho só depois de subir', asyn
   await troca(celular, nova);
   nova.fecha();
   assert.equal(Object.keys(naConta()).length, 1);
-  assert.deepEqual((await abre(celular)).caderno.sonos, {});
+  banco.semInternet = true;
+  assert.equal(Object.keys((await abre(celular)).caderno.sonos).length, 1);
 });
 
 test('se o aparelho não deixa guardar, avisa, e o sono sobe assim mesmo', async () => {

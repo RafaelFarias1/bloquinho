@@ -53,6 +53,8 @@ test('mais de mil dias de cuidados vêm inteiros, uma página de cada vez', asyn
   banco.tabelas.cuidados.push(...dias.map((dia) => ({ user_id: 'pessoa-1', dia, habitos: {}, updated_at: 'x' })));
   assert.deepEqual((await new Nuvem().colunaDesde('habitos', 'pessoa-1', 'dia')).map(({ dia }) => dia), dias);
   assert.equal(banco.pedidos.length, 2);
+  assert.deepEqual((await new Nuvem().cuidadosDesde('pessoa-1', 'dia')).map(({ dia }) => dia), dias, 'a água também');
+  assert.equal(banco.pedidos.length, 4);
 });
 
 test('sem o Supabase o app abre e avisa', async () => {

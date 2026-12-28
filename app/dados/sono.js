@@ -3,48 +3,42 @@
 import { andaHora, horaDeAcordar, metasDoSonoAndando, noMinuto } from '../nucleo/hora-de-dormir.js';
 import { chaveDoDia } from '../nucleo/datas.js';
 import { juntaSonos, montaSono, responde, semNada, somaDias, sonosAbertos, trocaHoras, ultimosDias } from '../nucleo/sono.js';
-import { NOMES, apaga, guarda, leObjeto } from './aparelho.js';
-import { chegouNovidade, cuidou, naoGuardou, temNovidade } from './avisos-dos-cuidados.js';
+import { NOMES, apaga } from './aparelho.js';
+import { chegouNovidade, cuidou, temNovidade } from './avisos-dos-cuidados.js';
 import { caderno, mudaAjustes } from './caderno.js';
+import { Guardado, soEstes } from './guardado.js';
 import { emTexto } from './linhas.js';
 import { novoId } from './novo-id.js';
+import { Olhada } from './olhada.js';
 
 /** Os sonos como a conta confirmou, no mesmo formato de caderno.sonos. */
 let naConta = {};
 
-const nomeDaVez = () => NOMES.sono(caderno.pessoa.id);
+const nomeDaVez = () => NOMES.sono(caderno.pessoa.id), guardado = new Guardado(nomeDaVez);
+/** O sono do primeiro dia da lista pode ter começado, e morar, no dia antes dele. */
+const olhada = new Olhada((agora) => somaDias(ultimosDias(agora).at(-1), -1));
 const iguais = (um, outro) => emTexto(um) === emTexto(outro);
 
 /** Os ids do que a conta ainda não tem. */
 const porSubir = () => Object.keys(caderno.sonos).filter((id) => !iguais(naConta[id], caderno.sonos[id]));
 
-function guardaTudo() {
-  if (!guarda(nomeDaVez(), { sonos: caderno.sonos, naConta })) naoGuardou();
-}
+const guardaTudo = () => guardado.guarda({ sonos: caderno.sonos, naConta });
 
 /** Traz para a memória o que outra aba guardou. */
 export function juntaSonoGuardado() {
-  const guardado = leObjeto(nomeDaVez()), antes = caderno.sonos;
-  if (!guardado) return;
-  naConta = juntaSonos(naConta, guardado.naConta);
-  caderno.sonos = juntaSonos(antes, guardado.sonos);
+  const novo = guardado.novidade(), antes = caderno.sonos;
+  if (!novo) return;
+  naConta = juntaSonos(naConta, novo.naConta);
+  caderno.sonos = juntaSonos(antes, novo.sonos);
   chegouNovidade(!iguais(antes, caderno.sonos));
 }
 
-/** O sono do primeiro dia da lista pode ter começado, e morar, no dia antes dele. */
-const primeiraLinha = () => somaDias(ultimosDias(Date.now()).at(-1), -1);
-
-/** Roda logo depois de abrir o caderno da pessoa. O que é mais velho que a lista só fica no aparelho se ainda não subiu. */
+/** Roda logo depois de abrir o caderno da pessoa. */
 export function abreSono() {
   naConta = {};
+  guardado.esquece();
+  olhada.recomeca();
   juntaSonoGuardado();
-  const desde = primeiraLinha(), ficam = new Set(porSubir()), velhos = Object.keys(caderno.sonos).filter((id) => caderno.sonos[id].dia < desde && !ficam.has(id));
-  if (!velhos.length) return;
-  for (const id of velhos) {
-    delete caderno.sonos[id];
-    delete naConta[id];
-  }
-  guardaTudo();
 }
 
 function poe(sonos) {
@@ -101,11 +95,12 @@ export function sonoPorSubir() {
 }
 
 /** Desde qual linha da conta o app precisa olhar. */
-export const sonoDesde = () => [primeiraLinha(), ...sonoPorSubir().map(({ dia }) => dia)].sort()[0];
+export const sonoDesde = () => [olhada.desde(), ...sonoPorSubir().map(({ dia }) => dia)].sort()[0];
 
-/** A conta tem estas linhas, porque vieram dela ou porque acabaram de subir. Diz se falta mostrar algo nesta aba. */
-export function confirmaSono(linhas) {
+/** A conta tem estas linhas, porque vieram dela, desde o dia inicio, ou porque acabaram de subir. Diz se falta mostrar algo nesta aba. */
+export function confirmaSono(linhas, inicio = null) {
   juntaSonoGuardado();
+  if (inicio) olhada.olhou();
   const daConta = Object.fromEntries(linhas.flatMap(({ dia, sono }) => Object.entries(sono || {}).map(([id, um]) => [id, { dia, ...um }])));
   const antes = [caderno.sonos, naConta];
   naConta = juntaSonos(naConta, daConta);
@@ -115,9 +110,10 @@ export function confirmaSono(linhas) {
   return temNovidade();
 }
 
-/** A pessoa está saindo da conta. O que não subiu espera no aparelho, no nome desta conta, até ela voltar. */
+/** A pessoa está saindo da conta. Só o que não subiu espera no aparelho, no nome desta conta, até ela voltar. */
 export function limpaSono() {
   juntaSonoGuardado();
-  if (porSubir().length) guardaTudo();
+  const ficam = porSubir();
+  if (ficam.length) guardado.guarda({ sonos: soEstes(caderno.sonos, ficam), naConta: soEstes(naConta, ficam) });
   else apaga(nomeDaVez());
 }

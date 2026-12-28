@@ -39,6 +39,14 @@ export function comidaDoDia(caderno, dia) {
   return { anotadas, total, parte: anotadas / total };
 }
 
+/** Caprichei e Normal são boas. Com dieta, é comer tudo da lista, mesmo com outra coisa além dela. */
+const foiBoa = ({ como, lista }) => (lista ? lista.every(({ comi }) => comi) : ['caprichei', 'normal'].includes(como));
+const PARA_ENCHER = 3;
+/** Quantas refeições anotadas do dia foram boas. */
+export const boasDoDia = (caderno, dia) => REFEICOES.map(({ id }) => anotada(caderno, dia, id)).filter((refeicao) => refeicao && foiBoa(refeicao)).length;
+/** A parte da comida enche com 3 das 4 boas. O "Dia completo" é outra conta: ele pede as 4 anotadas, com qualquer resposta. */
+export const comidaEncheu = (caderno, dia) => boasDoDia(caderno, dia) >= PARA_ENCHER;
+
 /** resposta é o que a ficha montou: veja respostaDaFicha. */
 export const anotaPorCima = (antes, resposta, agora) => ({ ...resposta, quando: maisNovaQue(antes, agora) });
 export const semResposta = (antes, agora) => ({ apagada: true, quando: maisNovaQue(antes, agora) });

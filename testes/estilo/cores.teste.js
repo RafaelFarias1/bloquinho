@@ -54,11 +54,19 @@ test('todo tema diz todas as cores que mudam, e nenhuma fica com a do tema errad
 test('a letra é fácil de ler em cima de tudo, nos quatro temas', () => {
   const PARES = [
     ['texto', 'fundo'], ['texto', 'cartao'], ['no-balao', 'balao'], ['sobe', 'cartao'], ['sobe', 'fundo'], ['festa', 'fundo'], ['no-botao', 'botao'],
-    ['kilo-tinta', 'feito'], ['kilo-tinta', 'botao'], ['kilo-tinta', 'kilo'], ['kilo-tinta', 'outra'],
+    ['kilo-tinta', 'feito'], ['kilo-tinta', 'botao'], ['kilo-tinta', 'kilo'], ['kilo-tinta', 'outra'], ['kilo-tinta', 'agua'], ['kilo-tinta', 'comida'], ['kilo-tinta', 'sono'],
   ];
   for (const valor of VALORES) {
     const cores = { ...SEMPRE, ...doTema(valor) };
     for (const [letra, atras] of PARES) assert.ok(contraste(cores[letra], cores[atras]) >= 4.5, `${valor}: ${letra} em ${atras} dá ${contraste(cores[letra], cores[atras]).toFixed(1)}`);
+  }
+});
+
+test('no anel de cada dia, a parte vazia não se confunde com a cheia nem com o fundo do cartão', () => {
+  const distancia = (uma, outra) => Math.hypot(...[1, 3, 5].map((i) => parseInt(uma.slice(i, i + 2), 16) - parseInt(outra.slice(i, i + 2), 16)));
+  for (const valor of VALORES) {
+    const cores = { ...SEMPRE, ...doTema(valor) };
+    for (const cor of ['feito', 'agua', 'comida', 'sono', 'cartao']) assert.ok(distancia(cores.apagado, cores[cor]) > 35, `${valor}: ${cor} a ${distancia(cores.apagado, cores[cor]).toFixed(0)}`);
   }
 });
 

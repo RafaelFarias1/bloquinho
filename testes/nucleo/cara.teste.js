@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { caraDoDia } from '../../app/nucleo/cara.js';
+import { caraDoDia, caraDoDiaPassado } from '../../app/nucleo/cara.js';
 import { caderno, registro, rodada } from '../apoio/caderno.js';
 
 const HOJE = '2026-10-24', as = (hora, minuto = 0) => new Date(2026, 9, 24, hora, minuto).getTime(), TARDE = as(15), NAO = { valor: false, quando: 1 };
@@ -37,6 +37,25 @@ test('perto da hora de costume e para quem nunca treinou, o botão é do treino,
 
 test('depois do treino de hoje, a sede e a fome ficam com o botão mesmo na hora de costume', () => {
   assert.equal(cara([SEDE, { sessions: [rodada({ startedAt: as(14), closedAt: as(14, 50) })] }]).botao, 'agua');
+});
+
+/** A cara do mesmo dia, visto depois. */
+const passado = (partes, ajustes = {}) => { const { falta, forte } = caraDoDiaPassado(caderno({ cuidados: {}, comidas: {}, sonos: {}, ...Object.assign({}, ...partes), settings: ajustes }), HOJE); return falta || (forte ? 'forte' : ''); };
+const copos = (quantos) => ({ cuidados: { [HOJE]: { agua: { cel: quantos } } } }), refeicoes = (...como) => ({ comidas: { [HOJE]: Object.fromEntries(como.map((um, i) => [['cafe', 'almoco', 'lanche', 'janta'][i], foi(um)])) } });
+
+test('num dia passado, só falta o que foi anotado e ficou abaixo da meta', () => {
+  assert.deepEqual([passado([]), passado([copos(0)]), passado([copos(8)]), passado([copos(7)]), passado([SONO])], ['', '', 'forte', 'sede', 'sono']);
+  assert.equal(passado([copos(3), refeicoes('besteira', 'nada'), SONO]), 'sede-e-fome-e-sono');
+  assert.equal(passado([copos(9)], { metasDaAgua: { [HOJE]: { copos: 10, quando: 1 } } }), 'sede', 'a meta é a daquele dia');
+});
+
+test('num dia passado, a fome pede 2 refeições anotadas que não foram boas', () => {
+  assert.deepEqual([passado([refeicoes('besteira')]), passado([refeicoes('normal', 'normal', 'normal', 'besteira')]), passado([refeicoes('normal')]), passado([refeicoes('normal', 'besteira', 'nada')])], ['forte', 'forte', 'forte', 'fome']);
+});
+
+test('num dia passado, o que está desligado não muda a cara', () => {
+  const tudoMal = [copos(3), refeicoes('besteira', 'nada'), SONO];
+  assert.deepEqual([passado(tudoMal, { aguaLigada: NAO }), passado(tudoMal, { aguaLigada: NAO, comidaLigada: NAO }), passado(tudoMal, { aguaLigada: NAO, comidaLigada: NAO, sonoLigado: NAO })], ['fome-e-sono', 'sono', '']);
 });
 
 test('com um treino aberto a cara não muda', () => {

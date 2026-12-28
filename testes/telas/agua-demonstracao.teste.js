@@ -115,7 +115,7 @@ test('as três abrem no mesmo ponto a qualquer hora, também logo depois da meia
 test('passo 3: o copo que falta completa o dia, "Ver a semana" abre o calendário e o resultado está a um toque', () => {
   const [, , completo, calendario] = noutroApp('?demo=agua-quase', '19', [['abre-agua', {}], ['bebeu', { n: 1 }], ['volta-para-hoje', {}], ['calendario', {}]]).slice(1);
   assert.match(completo, /Fechou tudo! Que orgulho! Dia completo Treino e água\. Ver a semana Água 8 de 8 Mais Fiz algo Peito e ombro .*Ver o resultado D S T/);
-  assert.match(calendario, /Outubro .*Sábado, 24 de outubro Peito e ombro/);
+  assert.match(calendario, /Sua semana .*D S T Q Q S S Treino Água Ver o mês inteiro/);
   const fim = noutroApp('?demo=agua-quase', '19', [['abre-agua', {}], ['bebeu', { n: 1 }], ['volta-para-hoje', {}], ['ver-resultado', {}]]).at(-1);
   assert.match(fim, /Série por série|Ver série por série|Continuar/);
   const tirou = noutroApp('?demo=agua-quase', '19', [['abre-agua', {}], ['bebeu', { n: 1 }], ['tira-copo', {}], ['volta-para-hoje', {}]]).at(-1);

@@ -1,6 +1,6 @@
 // Os hábitos moram nos ajustes, e as marcas de cada dia na tabela dos cuidados: veja por-dia.js e nucleo/habitos.js.
-// Apagar um hábito tira as marcas dele de todos os dias da conta, também dos que este aparelho não guarda. Por isso, a cada vez que o app abre,
-// se tem hábito apagado, a primeira troca olha a conta inteira. Assim sai também a marca que outro aparelho subiu sem saber que ele foi apagado.
+// Apagar um hábito tira as marcas dele de todos os dias da conta. Por isso, depois de apagar, a troca olha a conta inteira de novo.
+// Assim sai também a marca que outro aparelho subiu sem saber que ele foi apagado.
 import { ontemDe } from '../nucleo/agua.js';
 import { domingoDe } from '../nucleo/calendario.js';
 import { daParaMudar } from '../nucleo/comida.js';
@@ -9,9 +9,8 @@ import { NOMES } from './aparelho.js';
 import { cuidou } from './avisos-dos-cuidados.js';
 import { caderno, mudaAjustes } from './caderno.js';
 import { novoId } from './novo-id.js';
+import { DESDE_SEMPRE } from './olhada.js';
 import { AnotadoPorDia } from './por-dia.js';
-
-const DESDE_SEMPRE = '0001-01-01';
 
 const marcas = new AnotadoPorDia({
   nome: NOMES.habitos, campo: 'marcas', coluna: 'habitos', junta: juntaMarcas, limpa: (dias) => semAsDosApagados(caderno, dias),
@@ -33,7 +32,7 @@ export function abreMarcas() {
 export const marcasDesde = () => (faltaProcurarApagados() ? DESDE_SEMPRE : marcas.desde());
 /** desde é de qual dia em diante estas linhas vieram. */
 export function confirmaMarcas(linhas, desde) {
-  const temNovidade = marcas.confirma(linhas);
+  const temNovidade = marcas.confirma(linhas, desde);
   if (desde === DESDE_SEMPRE) procurados = new Set(idsApagados(caderno));
   return temNovidade;
 }
@@ -46,7 +45,7 @@ export function marcaHabito(dia, id, feito) {
 const comHabito = (id, habito) => ({ habitos: { ...caderno.settings.habitos, [id]: habito } });
 const muda = (id, comoFica) => mudaAjustes(comHabito(id, comoFica(caderno.settings.habitos[id], Date.now())));
 
-/** Desligar só tira os hábitos da tela Hoje: nenhum é apagado nem pausado. */
+/** Desligar só tira os hábitos da tela Hoje e do Calendário: nenhum é apagado nem pausado. */
 const chave = (valor) => ({ habitosLigados: { valor, quando: Date.now() } });
 export const ligaHabitos = (valor) => mudaAjustes(chave(valor));
 

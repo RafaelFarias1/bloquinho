@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  daUltimaNoite, diaDoSono, juntaSono, juntaSonos, listaDoSono, minutosDe, montaSono, passouDaHora, responde, semNada, somaDias, sonoDoDia, sonosAbertos, trocaHoras, ultimosDias,
+  daUltimaNoite, diaDoSono, juntaSono, juntaSonos, listaDoSono, minutosDe, montaSono, passouDaHora, responde, semNada, somaDias, sonoDoDia, sonoPorDia, sonosAbertos, trocaHoras, ultimosDias,
 } from '../../app/nucleo/sono.js';
 
 const HOJE = '2026-10-24', ONTEM = '2026-10-23', as = (hora, minuto = 0) => new Date(2026, 9, 24, hora, minuto).getTime();
@@ -16,6 +16,13 @@ test('a noite mora no dia em que a pessoa deitou, conta no dia em que ela acordo
   assert.equal(diaDoSono(sono), HOJE);
   assert.equal(diaDoSono({ deitou: as(-1), semHora: true }), ONTEM);
   assert.equal(noite(as(-25), as(-17)).meta, 420, 'a meta nova não muda os dias passados');
+});
+
+test('a conta de todos os dias de uma vez é a mesma de cada dia', () => {
+  const caderno = com(noite(as(-1), as(5)), noite(as(13), as(14)), noite(as(-25), as(-17)), { ...noite(as(-50), as(-42)), acordou: undefined, semHora: true }), dias = sonoPorDia(caderno);
+  assert.deepEqual([...dias.keys()].sort(), [ONTEM, HOJE]);
+  for (const dia of [ONTEM, HOJE]) assert.deepEqual(dias.get(dia), sonoDoDia(caderno, dia));
+  assert.deepEqual([dias.get(HOJE).minutos, dias.get(HOJE).parte], [420, 1]);
 });
 
 test('entre dois aparelhos valem as últimas horas e a última resposta, cada uma por si, em qualquer ordem', () => {

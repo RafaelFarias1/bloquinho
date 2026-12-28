@@ -24,7 +24,7 @@ test('nenhuma tela fala em Bloquinho nem em caderno', async () => {
     ['aba', { v: 'hoje' }], ['abre-treino', { w: 'wA' }], ['edita-treino'], ['edicao-pronta'], ['historico'], ['abre-registro'], ['fecha-folha'], ['abre-treino'],
     ['comeca-treino'], ['terminou'], ['ja-vou'], ['falhei'], ['fecha-pergunta'], ['abre-mais'], ['fecha-pergunta'], ['so-anotar'], ['anota-exercicio'], ['sai-da-serie'],
     ['encerra-treino'], ['encerra-treino'], ['abre-motivo'], ['fecha-folha'], ['abre-series'], ['fecha-folha'], ['fecha-resultado'],
-    ['aba', { v: 'calendario' }], ['nova-atividade'], ['escolhe-atividade', { v: 'Jiu-jitsu' }], ['anota-atividade'],
+    ['aba', { v: 'calendario' }], ['abre-mes'], ['filtra-mes', { v: 'treino' }], ['nova-atividade'], ['escolhe-atividade', { v: 'Jiu-jitsu' }], ['anota-atividade'],
     ['aba', { v: 'cuidados' }], ['abre-conta'], ['abre-tecnicas'], ['aba', { v: 'conta' }], ['abre-instalar'], ['fecha-instalar'], ['sai-da-conta'], ['sai-da-conta'],
     ['modo-de-entrar', { m: 'criar' }], ['modo-de-entrar', { m: 'entrar' }], ['modo-de-entrar', { m: 'esqueci' }],
   ];

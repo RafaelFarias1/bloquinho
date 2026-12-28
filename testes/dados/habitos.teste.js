@@ -152,7 +152,7 @@ test('apagar tira o hábito e todas as marcas da conta e dos dois aparelhos, tam
     assert.deepEqual(lista(aba).map(({ nome }) => nome), ['Meditar']);
     assert.ok(!JSON.stringify(marcas).includes(apagado), 'as marcas saem do aparelho');
     assert.deepEqual(leObjeto(NOMES.caderno(ANA.id)).settings.habitos[apagado], { apagado: true });
-    assert.deepEqual(Object.keys(marcas.marcas), [HOJE], 'os dias antigos não ficam no aparelho');
+    assert.deepEqual(marcas.marcas[MES_PASSADO], { [fica]: antiga }, 'o dia antigo fica no aparelho, só com a marca do outro');
   }
 });
 
@@ -191,7 +191,7 @@ test('apagado numa aba, some da outra, e a conta inteira se procura uma vez só 
   assert.deepEqual([uma.faltaProcurarApagados(), uma.marcasDesde()], [false, '2026-10-18'], 'daí em diante, só esta semana');
 });
 
-test('a semana inteira fica no aparelho para a conta, e a passada sai depois de subir', async () => {
+test('a semana passada sobe e continua no aparelho', async () => {
   const uma = await abre(celular);
   uma.criaHabito(LER);
   uma.marcaHabito(ONTEM, id(uma), true);
@@ -199,7 +199,7 @@ test('a semana inteira fica no aparelho para a conta, e a passada sai depois de 
   uma.fecha();
   mock.timers.setTime(INICIO + 864e5); // domingo
   const domingo = await abre(celular);
-  assert.deepEqual(Object.keys(domingo.caderno.marcas), []);
+  assert.deepEqual(Object.keys(domingo.caderno.marcas), [ONTEM]);
   assert.equal(linhaDe(ONTEM).habitos[id(domingo)].feito, true, 'na conta continua');
 });
 

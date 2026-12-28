@@ -65,6 +65,7 @@ test('sem internet e com duas abas, o que cada uma anota aparece na outra e sobe
   await pagina.escreve('distancia-da-atividade', '5,2');
   await pagina.tocaComCalma('anota-atividade');
   await pagina.tocaComCalma('aba', { v: 'calendario' });
+  await pagina.toca('escolhe-dia', { d: HOJE });
   mostra('Natação 30 min 1.500 m', 'Corrida 30 min 5,2 km');
   assert.deepEqual([nomesNaConta(), banco.linhas('sessions', ANA)], [['Ler'], []]);
   banco.semInternet = false;
@@ -91,13 +92,14 @@ test('o hábito apagado em outra aba fecha a tela dele, com a pergunta aberta ou
 test('a corrida apagada em outra aba fecha a tela de corrigir', async () => {
   await pagina.toca('sai-dos-habitos');
   await pagina.toca('aba', { v: 'calendario' });
+  await pagina.toca('escolhe-dia', { d: HOJE });
   outra.volta();
   const { id } = outra.caderno.sessions.find(({ name }) => name === 'Corrida');
   await pagina.toca('corrige-atividade', { s: id });
   await pagina.toca('troca-de-atividade');
   outra.apagaAtividade(id);
   await avisa();
-  mostra('Outubro', 'Natação 30 min');
+  mostra('Sua semana', 'Natação 30 min');
   naoMostra('Corrida');
   outra.fecha();
 });

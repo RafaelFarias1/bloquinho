@@ -124,7 +124,7 @@ export class Nuvem {
 
   /** Os cuidados dos dias de desde em diante: [{ dia, agua }]. */
   cuidadosDesde(conta, desde) {
-    return semErro(this.#supabase.from('cuidados').select('dia,agua').eq('user_id', conta).gte('dia', desde));
+    return todasAsPaginas(() => this.#supabase.from('cuidados').select('dia,agua').eq('user_id', conta).gte('dia', desde).order('dia'));
   }
 
   /** O banco junta estas linhas com as que já tem: veja supabase/migrations. */

@@ -141,7 +141,7 @@ test('quem sai com refeições por subir deixa elas separadas: outra conta não 
   assert.equal(celular.dados.has(NOMES.comida(ANA.id)), false, 'o que já subiu sai do aparelho');
 });
 
-test('dias velhos saem do aparelho só depois de subir, e ontem continua', async () => {
+test('os dias velhos sobem e continuam no aparelho, para o Calendário abrir sem internet', async () => {
   const uma = await abre(celular);
   banco.semInternet = true;
   uma.anotaRefeicao(SEMANA_PASSADA, 'cafe', foi('normal'));
@@ -152,7 +152,7 @@ test('dias velhos saem do aparelho só depois de subir, e ontem continua', async
   await troca(celular, nova);
   nova.fecha();
   assert.equal(naConta(SEMANA_PASSADA)[0], 'Normal');
-  assert.deepEqual(Object.keys((await abre(celular)).caderno.comidas), [ONTEM]);
+  assert.deepEqual(Object.keys((await abre(celular)).caderno.comidas).sort(), [SEMANA_PASSADA, ONTEM]);
 });
 
 test('os últimos 7 dias ficam no aparelho e vêm da conta, para o Kilo saber se a pessoa ainda anota a comida', async () => {

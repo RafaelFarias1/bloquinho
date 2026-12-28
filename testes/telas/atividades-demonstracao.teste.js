@@ -44,6 +44,7 @@ test('a corrida começa com 30 minutos, sem distância e sem esforço, e guarda 
   mostra('Mais Fiz algo');
   assert.deepEqual(avulsas().at(-1).details, { metros: 5200, esforco: 'medio' });
   await pagina.tocaComCalma('aba', { v: 'calendario' });
+  await pagina.toca('escolhe-dia', { d: '2026-10-24' });
   mostra('Corrida 35 min 5,2 km, esforço médio na praia <b>cedo</b> Corrigir Apagar');
   assert.doesNotMatch(pagina.html, /<b>cedo/);
 });
@@ -141,13 +142,14 @@ test('em "Fiz outra coisa" a pessoa escreve o nome ou toca em Caminhada ou Yoga'
 });
 
 test('no calendário, "Outra atividade" anota no dia escolhido', async () => {
+  await pagina.toca('muda-semana', { d: -1 });
   await pagina.toca('escolhe-dia', { d: '2026-10-11' });
   await pagina.toca('nova-atividade');
   mostra('Voltar Domingo, 11 O que você fez?');
   await pagina.toca('escolhe-atividade', { v: 'Leitura' });
   mostra('Voltar Domingo, 11 Leitura Tempo 30 min Anotar');
   await pagina.tocaComCalma('anota-atividade');
-  mostra('Domingo, 11 de outubro Leitura 30 min');
+  mostra('Domingo, 11 Treino: Leitura', 'Leitura 30 min');
   assert.equal(new Date(avulsas().at(-1).startedAt).getDate(), 11);
 });
 

@@ -122,7 +122,7 @@ export function desenhaSemAtropelar() {
 }
 
 /** Onde os copos, o sono, as refeições e as marcas dos hábitos aparecem, e onde o dia pode ter virado. */
-export const naTelaDosCuidados = () => ['hoje', 'agua', 'comida', 'sono', 'dormindo', 'que-horas-acordou', 'acordei', 'habito'].includes(estado.tela.nome);
+export const naTelaDosCuidados = () => ['hoje', 'calendario', 'agua', 'comida', 'sono', 'dormindo', 'que-horas-acordou', 'acordei', 'habito'].includes(estado.tela.nome);
 
 /** Chegaram copos, um sono, uma refeição ou uma marca de outra aba ou de outro aparelho. Nas outras telas eles não aparecem, e nada precisa mudar. */
 export function mostraCuidados() {

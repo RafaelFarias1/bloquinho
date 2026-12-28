@@ -69,12 +69,25 @@ export function minutosDe(sonos) {
   return soma / MINUTO;
 }
 
-const comHoras = (caderno, dia) => todos(caderno).filter((sono) => sono.acordou && diaDoSono(sono) === dia);
+const comHoras = (caderno) => todos(caderno).filter(({ acordou }) => acordou);
+
+function totalDe(caderno, dia, sonos) {
+  const minutos = minutosDe(sonos), [maior] = sonos.sort((a, b) => minutosDe([b]) - minutosDe([a]));
+  return { minutos, anotou: sonos.length > 0, parte: Math.min(minutos / (maior?.meta ?? metaDoSono(caderno, dia)), 1) };
+}
 
 /** Quanto a pessoa dormiu e quanto da meta já foi, de 0 a 1. Vale a meta que o sono mais longo do dia guardou. */
-export function sonoDoDia(caderno, dia) {
-  const sonos = comHoras(caderno, dia), minutos = minutosDe(sonos), [maior] = sonos.sort((a, b) => minutosDe([b]) - minutosDe([a]));
-  return { minutos, anotou: sonos.length > 0, parte: Math.min(minutos / (maior?.meta ?? metaDoSono(caderno, dia)), 1) };
+export const sonoDoDia = (caderno, dia) => totalDe(caderno, dia, comHoras(caderno).filter((sono) => diaDoSono(sono) === dia));
+
+/** A mesma conta para todos os dias com sono, de uma vez: Map de '2026-10-24' para o total. */
+export function sonoPorDia(caderno) {
+  const dias = new Map();
+  for (const sono of comHoras(caderno)) {
+    const dia = diaDoSono(sono);
+    if (dias.has(dia)) dias.get(dia).push(sono);
+    else dias.set(dia, [sono]);
+  }
+  return new Map([...dias].map(([dia, sonos]) => [dia, totalDe(caderno, dia, sonos)]));
 }
 
 /** Os sonos do dia que não foram cochilo, o último primeiro. */

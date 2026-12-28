@@ -1,7 +1,7 @@
 // A troca dos cuidados do dia entre o aparelho e a conta. Roda à parte da troca dos treinos: se uma falha, a outra continua.
 // Nos copos, o banco junta o que chega com o que já está lá, pelo maior de cada parte. Subir duas vezes, ou de dois lugares ao mesmo tempo, dá no mesmo.
 import { comidaDesde, comidaPorSubir, confirmaComida } from './comida.js';
-import { aguaDesde, confirmaCuidados, cuidadosPorSubir, recebeCuidados } from './cuidados.js';
+import { aguaDesde, chegouTudo, confirmaCuidados, cuidadosPorSubir, recebeCuidados } from './cuidados.js';
 import { faltaATabela, semInternet } from './erros.js';
 import { confirmaMarcas, faltaProcurarApagados, marcasDesde, marcasPorSubir } from './habitos.js';
 import { confirmaSono, sonoDesde, sonoPorSubir } from './sono.js';
@@ -63,9 +63,9 @@ export class TrocaDosCuidados {
   }
 
   async #trocaCopos(quem, saiu) {
-    const daConta = await this.#nuvem.cuidadosDesde(quem.conta, aguaDesde());
+    const inicio = aguaDesde(), daConta = await this.#nuvem.cuidadosDesde(quem.conta, inicio);
     if (saiu()) return;
-    if (confirmaCuidados(daConta)) quem.avisa();
+    if (confirmaCuidados(daConta, inicio)) quem.avisa();
     const linhas = cuidadosPorSubir();
     if (linhas.length) await this.#nuvem.gravaCuidados(quem.conta, linhas);
     if (!saiu()) confirmaCuidados(linhas);
@@ -84,6 +84,7 @@ export class TrocaDosCuidados {
         todasSubiram = await trocaColuna(this.#nuvem, quem, saiu, coluna) && todasSubiram;
       }
       if (saiu()) return;
+      if (chegouTudo()) quem.avisa();
       if (!todasSubiram) denovo = MUDOU_NO_MEIO;
       else if (faltaSubir()) denovo = 0; // a pessoa anotou mais enquanto isto rodava
     } catch (erro) {

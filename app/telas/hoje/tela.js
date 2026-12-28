@@ -9,10 +9,6 @@ import { nomeEmPartes } from '../../nucleo/treinos.js';
 import { botaoGrande } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
 import { ICONE } from '../../pecas/icones.js';
-import { ACENA } from '../../pecas/kilo/acena.js';
-import { BEBE } from '../../pecas/kilo/bebe.js';
-import { EXIBE_CAINDO } from '../../pecas/kilo/exibe.js';
-import { REDE } from '../../pecas/kilo/rede.js';
 import { treinarAgora } from '../../pecas/treinar-agora.js';
 import { cartaoDoCuidado, kiloDoDia, oQueFalta, recadoDoCansaco } from './cara.js';
 import { completo, feito } from './feito.js';
@@ -44,7 +40,7 @@ function destaque(treino, aberto, leve, recado) {
 /** A água ou a comida com o botão grande. O treino fica logo abaixo da fileira, para quem quiser treinar antes. */
 const cuidadoPrimeiro = ({ caderno, agora }, { cara, bem, cartao }) => html`<section class="tela tela--hoje">
     ${alto({ caderno, agora })}
-    ${kiloDoDia(cara, bem)}
+    ${kiloDoDia({ caderno, agora }, cara, bem)}
     ${cartao}
     ${fileira({ caderno, agora })}
     ${treinoPorFazer({ caderno, agora }, recadoDoCansaco(cara))}
@@ -52,21 +48,16 @@ const cuidadoPrimeiro = ({ caderno, agora }, { cara, bem, cartao }) => html`<sec
 
 /** A manhã não muda com a cara do dia. */
 const manha = (mostrando) => cuidadoPrimeiro(mostrando, {
-  cara: { falta: '', cansaco: null }, bem: { fala: 'Bom dia! Primeiro, a água.', kilo: BEBE }, cartao: cartaoDoCuidado('Primeiro copo', 'Acordar dá sede.', botaoGrande('bebi', 'Bebi!')),
+  cara: { falta: '', cansaco: null }, bem: 'Bom dia! Primeiro, a água.', cartao: cartaoDoCuidado('Primeiro copo', 'Acordar dá sede.', botaoGrande('bebi', 'Bebi!')),
 });
-
-function poseDoTreino(leve, forte) {
-  if (leve) return REDE;
-  return forte ? EXIBE_CAINDO : ACENA;
-}
 
 function treinoDoDia({ caderno, agora }) {
   const treino = treinoEmDestaque(caderno), aberto = Boolean(treino && rodadaAberta(caderno, treino.id)), leve = emDeload(caderno, agora), cara = caraDoDia(caderno, agora);
-  const bem = { fala: convite(treino, aberto, leve), kilo: poseDoTreino(leve, cara.forte) };
+  const bem = convite(treino, aberto, leve);
   if (cara.botao) return cuidadoPrimeiro({ caderno, agora }, { cara, bem, cartao: oQueFalta(cara, caderno) });
   return html`<section class="tela tela--hoje">
     ${alto({ caderno, agora })}
-    ${kiloDoDia(cara, bem)}
+    ${kiloDoDia({ caderno, agora }, cara, bem)}
     ${treino ? destaque(treino, aberto, leve, recadoDoCansaco(cara)) : treinarAgora(null, '', ' botao--alto entra')}
     ${fileira({ caderno, agora })}
     ${semana({ caderno, agora })}
