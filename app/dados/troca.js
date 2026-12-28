@@ -2,6 +2,7 @@
 // Tudo fica no aparelho e sobe quando dá. O que mudou em outro aparelho desce.
 // Se dois aparelhos mexem na mesma coisa, vale o último que subiu.
 // Sobe o caderno guardado no aparelho junto com o desta aba, porque outra aba pode ter mudado algo.
+import { semADieta, soADieta } from '../nucleo/dieta.js';
 import { guardaCaderno, juntaComGuardado, trocaCaderno } from './caderno-guardado.js';
 import { esqueceCopia, guardaCopia, leCopia, paraJuntar } from './copia.js';
 import { semInternet } from './erros.js';
@@ -22,6 +23,8 @@ const mudadas = (linhas, copia, tabela) => [...linhas[tabela].values()].filter((
 
 /** O que ainda está na conta e a pessoa apagou. O que falta sem estar anotado como apagado não conta: volta na próxima busca. */
 const tiradas = (linhas, apagados, copia, tabela) => Object.keys(copia.rows[tabela]).filter((id) => !linhas[tabela].has(id) && apagados.has(id));
+
+const ajustesDaCopia = ({ settings }) => JSON.parse(settings || '{}');
 
 export class Troca {
   #nuvem;
@@ -51,9 +54,26 @@ export class Troca {
 
   /** Quantas mudanças ainda não subiram. */
   faltando() {
+    return this.#conta((ajustes) => ajustes);
+  }
+
+  /** Quantas a pessoa perde se sair da conta sem elas subirem. A dieta não conta: ela espera no aparelho. */
+  perdeAoSair() {
+    return this.#conta(semADieta);
+  }
+
+  /** A dieta, se a conta ainda não tem ela como está aqui. */
+  dietaPorSubir() {
+    if (!this.#quem) return null;
+    const { tudo, copia } = this.#agora(this.#quem), daqui = soADieta(tudo.settings);
+    return emTexto(daqui) === emTexto(soADieta(ajustesDaCopia(copia))) ? null : daqui;
+  }
+
+  /** queContam recebe os ajustes e devolve os que entram na conta. */
+  #conta(queContam) {
     if (!this.#quem) return 0;
     const { tudo, linhas, apagados, copia } = this.#agora(this.#quem);
-    let quantas = emTexto(tudo.settings) === copia.settings ? 0 : 1;
+    let quantas = copia.settings && emTexto(queContam(tudo.settings)) === emTexto(queContam(ajustesDaCopia(copia))) ? 0 : 1;
     for (const tabela of TABELAS) quantas += mudadas(linhas, copia, tabela).length + tiradas(linhas, apagados, copia, tabela).length;
     return quantas;
   }

@@ -43,7 +43,7 @@ before(async () => {
 });
 
 test('com duas janelas à vista, a da frente mostra na hora o copo e a hora que a outra guardou', async () => {
-  mostra('Água 0 de 8 Sono 0 h');
+  mostra('Água 0 de 8 Comida 0 de 4 Sono 0 h');
   await guardouNaOutra(() => outra.bebeCopos(HOJE, 2));
   mostra('Água 2 de 8');
   await pagina.toca('abre-sono');
@@ -57,7 +57,7 @@ test('a hora de deitar aparece sozinha com o app aberto, com o treino que falta 
   await pagina.passa(29 * 60e3);
   mostra('Hoje é dia de peito. Bora?');
   await pagina.passa(60e3);
-  mostra('Tô com um sono… Hora de deitar Para acordar às 7:00 com 7 horas. Vou dormir Água 2 de 8 Sono 0 h Mais Fiz algo O treino de hoje é Peito');
+  mostra('Tô com um sono… Hora de deitar Para acordar às 7:00 com 7 horas. Vou dormir Água 2 de 8 Comida 0 de 4 Sono 0 h Mais Fiz algo O treino de hoje é Peito');
 });
 
 test('passo 5: a noite sem internet e em duas abas é uma só, e nada se perde', async () => {

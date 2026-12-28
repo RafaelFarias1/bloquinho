@@ -14,6 +14,9 @@ export const NOMES = {
   serie: (conta) => `bloquinho:u:${conta}:run`,
   cuidados: (conta) => `bloquinho:u:${conta}:cuidados`,
   sono: (conta) => `bloquinho:u:${conta}:sono`,
+  comida: (conta) => `bloquinho:u:${conta}:comida`,
+  /** A dieta que não subiu antes de a pessoa sair da conta. */
+  dieta: (conta) => `bloquinho:u:${conta}:dieta`,
 };
 
 export function le(nome) {

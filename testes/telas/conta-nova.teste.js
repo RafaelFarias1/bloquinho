@@ -13,7 +13,7 @@ const caderno = () => JSON.parse(pagina.aparelho.getItem('bloquinho:u:demo-conta
 before(async () => { pagina = await abreApp({ busca: '?demo=conta-nova', guardado: { ...DE_OUTROS, ...DE_ANTES } }); });
 
 test('começa sempre como conta nova, só com o treino de exemplo', () => {
-  mostra('Oi! Eu sou o Kilo. Vou treinar com você.', 'Montar meu treino Água 0 de 8 Sono 0 h Mais Fiz algo Ver o treino de exemplo');
+  mostra('Oi! Eu sou o Kilo. Vou treinar com você.', 'Montar meu treino Água 0 de 8 Comida 0 de 4 Sono 0 h Mais Fiz algo Ver o treino de exemplo');
   assert.deepEqual(caderno().workouts.map(({ name, example }) => [name, example]), [['Treino A', true]]);
 });
 

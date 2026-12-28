@@ -32,8 +32,7 @@ test('cada parte se mexe com o movimento do desenho, e toda cor tem nome', () =>
   assert.deepEqual(usados.filter((nome) => !new RegExp(`animation(-name)?:${nome}[ };]`).test(CSS)), []);
   assert.deepEqual(usados.filter((nome) => !le('app/estilo/movimento.css').includes(`@keyframes ${nome}{`)), []);
   const cores = new Set(TELAS.flatMap((tela) => [...desenho(tela).matchAll(/(?:fill|stroke|background)[=:] ?"?(#[0-9a-f]{6})/g)].map(([, cor]) => cor)));
-  // o laranja da comida é da tela que ainda não existe
-  assert.deepEqual([...cores].filter((cor) => !CORES.includes(cor)), ['#ff9d5e']);
+  assert.deepEqual([...cores].filter((cor) => !CORES.includes(cor)), []);
 });
 
 test('sem movimento, as duas instruções da pausa continuam à vista', () => {

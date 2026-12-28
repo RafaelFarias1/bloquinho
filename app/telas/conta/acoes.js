@@ -19,8 +19,7 @@ export const conta = {
       botao.setAttribute('aria-checked', ligado);
     },
     async 'sai-da-conta'(botao) {
-      const faltando = troca.faltando();
-      if (!confirmaToque(botao, faltando ? 'Tem coisa sem subir. Sair mesmo?' : 'Toca de novo pra sair')) return;
+      if (!confirmaToque(botao, troca.perdeAoSair() ? 'Tem coisa sem subir. Sair mesmo?' : 'Toca de novo pra sair')) return;
       await saiPorVontade();
     },
   },

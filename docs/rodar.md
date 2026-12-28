@@ -22,8 +22,11 @@ python3 -m http.server 8080
 - `/?demo=sono-noite` abre na hora de deitar, com o dia cheio.
 - `/?demo=sono-dormindo` abre dormindo, antes da hora de acordar.
 - `/?demo=sono-faltou` abre na noite em que faltou o "Acordei!".
+- `/?demo=comida-livre` abre sem dieta e com nada anotado. Toque em Comida.
+- `/?demo=comida-dieta` abre com dieta e 2 de 4 refeições anotadas.
+- `/?demo=comida-quase` abre com o treino feito, a uma refeição do dia completo.
 
-As três do fogo, as quatro da meta, as três da água, as três do sono e a da conta nova começam de novo cada vez que a página abre.
+As três do fogo, as quatro da meta, as três da água, as três do sono, as três da comida e a da conta nova começam de novo cada vez que a página abre.
 
 ## Mudar o código
 Leia o [AGENTS.md](../AGENTS.md) e o [arquitetura.md](arquitetura.md). As telas estão desenhadas em [desenho](desenho/LEIA.md).

@@ -1,0 +1,39 @@
+/* O Kilo que come, o satisfeito, o que ri, o que cozinha e o que lê. */
+.kilo--come .k-corpo{animation-duration:2s}
+.k-maca{fill:var(--maca)}
+.k-folha-da-maca{fill:var(--folha-da-maca)}
+.k-cabo-da-maca,.k-barriga,.k-dobra-do-chapeu,.k-linha{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.k-cabo-da-maca{stroke:var(--kilo-tinta);stroke-width:4}
+.k-mastiga{animation:n-mastiga 4s ease-in-out infinite both;transform-origin:120px 177px}
+.k-morde{animation:n-morde 4s ease-in-out infinite both;transform-origin:186px 176px}
+.k-pedaco{animation:n-pedaco 4s linear infinite both;transform-origin:132px 206px}
+
+.kilo--satisfeito .k-corpo{animation:inspira 4s ease-in-out infinite both}
+.k-barriga{stroke:var(--kilo-escuro);stroke-width:4}
+.k-esfrega{animation:n-esfrega 1.7s ease-in-out infinite both;transform-origin:160px 206px}
+.k-sobe{animation:n-sobe 2.8s ease-in-out infinite both;transform-origin:208px 96px}
+.k-sobe + .k-sobe{animation-delay:-1.4s;transform-origin:34px 104px}
+
+.kilo--ri .k-corpo{animation:n-treme .24s ease-in-out infinite both}
+.kilo--ri .k-alca{animation-duration:2.4s}
+.k-chora{--p:-22px;animation:n-lagrima .9s ease-in-out infinite both;transform-origin:72px 140px}
+.k-chora + .k-chora{--p:18px;animation-delay:-.45s;transform-origin:168px 140px}
+.k-ha{animation:n-sobe 1.8s ease-in-out infinite both;transform-origin:206px 92px}
+.k-ha + .k-ha{animation-delay:-.9s;transform-origin:-14px 108px}
+
+.kilo--cozinha .k-corpo{animation-duration:2.6s}
+.kilo--cozinha .k-alca{animation-duration:2.8s}
+.kilo--cozinha .k-pisca{transform-origin:120px 146px}
+.k-dobra-do-chapeu{stroke:var(--dobra-do-chapeu);stroke-width:5}
+.k-frigideira{fill:var(--panela)}
+.k-gema{fill:var(--gema)}
+.k-panela{animation:n-panela 2.6s ease-in-out infinite both;transform-origin:188px 172px}
+.k-vira{animation:n-vira 2.6s ease-in-out infinite both;transform-origin:238px 166px}
+
+.kilo--lendo .k-corpo{animation-duration:3.6s}
+.k-le{animation:n-lendo 5s ease-in-out infinite both;transform-origin:120px 146px}
+.k-lentes{fill:var(--kilo-luz);fill-opacity:.35;stroke:var(--kilo-tinta);stroke-width:5}
+.k-capa{fill:var(--capa-do-livro)}
+.k-linha{stroke:var(--kimono-dobra);stroke-width:4}
+.k-pagina{fill:var(--pagina)}
+.k-folheia{animation:n-folha 5s ease-in-out infinite both;transform-origin:120px 216px}

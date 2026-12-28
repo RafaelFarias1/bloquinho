@@ -10,6 +10,7 @@ test('os nomes guardados não mudam: mudar apaga a entrada e os treinos da pesso
   assert.deepEqual(fixos, [
     'bloquinho:v1', 'bloquinho:v1:levado', 'bloquinho:run', 'bloquinho:auth', 'bloquinho:theme', 'bloquinho:install-seen',
     'bloquinho:u:conta-1', 'bloquinho:u:conta-1:nuvem', 'bloquinho:u:conta-1:run', 'bloquinho:u:conta-1:cuidados', 'bloquinho:u:conta-1:sono',
+    'bloquinho:u:conta-1:comida', 'bloquinho:u:conta-1:dieta',
   ]);
 });
 

@@ -15,9 +15,12 @@ import { acordei } from './telas/acordei/acoes.js';
 import { agua, metaDaAgua } from './telas/agua/acoes.js';
 import { atividade } from './telas/atividade/acoes.js';
 import { calendario } from './telas/calendario/acoes.js';
+import { comida } from './telas/comida/acoes.js';
 import { conta } from './telas/conta/acoes.js';
 import { cuidados } from './telas/cuidados/acoes.js';
 import { deload } from './telas/deload/acoes.js';
+import { dieta, dietaPor } from './telas/dieta/acoes.js';
+import { dietaInicio } from './telas/dieta-inicio/acoes.js';
 import { dormindo, queHorasAcordou } from './telas/dormindo/acoes.js';
 import { editar } from './telas/editar/acoes.js';
 import { entrar } from './telas/entrar/acoes.js';
@@ -41,7 +44,7 @@ import { celularMudouDeCor, temas } from './telas/temas/acoes.js';
 import { treino } from './telas/treino/acoes.js';
 
 const TELAS = [
-  entrar, hoje, agua, sono, dormindo, queHorasAcordou, acordei, respirar, treino, editar, serie, fim, festa, fogo, deload, meta, metaPrazo, metaEscolher, metaPlano, metaBatida, historico, calendario, cuidados, conta,
+  entrar, hoje, agua, comida, dietaInicio, dieta, dietaPor, sono, dormindo, queHorasAcordou, acordei, respirar, treino, editar, serie, fim, festa, fogo, deload, meta, metaPrazo, metaEscolher, metaPlano, metaBatida, historico, calendario, cuidados, conta,
   temas, tecnicas,
 ];
 const FOLHAS = [motivo, series, atividade, registro, metaDaAgua, metaDoSono, fichaDeSono];

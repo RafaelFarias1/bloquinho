@@ -42,7 +42,12 @@
 .anel-do-dia circle{fill:none;stroke-width:7}
 .anel-do-dia .trilho{stroke:var(--trilho);opacity:.55}
 .anel-do-dia .quanto-foi{stroke:var(--agua);stroke-linecap:round}
+.cuidado-do-dia--comida .quanto-foi{stroke:var(--comida)}
 .cuidado-do-dia--sono .quanto-foi{stroke:var(--sono)}
+/* no celular mais estreito a fileira passa um pouco da margem, para os quatro caberem numa linha */
+@media (max-width:340px){
+  .fileira{gap:4px;margin-inline:-6px}
+}
 .outros{display:flex;flex-wrap:wrap;gap:10px}
 .outros>*{flex:1 1 auto}
 .fim-da-tela{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}

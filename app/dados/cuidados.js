@@ -1,4 +1,4 @@
-// Os cuidados do dia que a pessoa anota. A água mora aqui, e o sono em sono.js: quem abre, recebe ou limpa um faz o mesmo com o outro.
+// Os cuidados do dia que a pessoa anota. A água mora aqui, o sono em sono.js e as refeições em comida.js: quem abre, recebe ou limpa um faz o mesmo com os outros.
 // Os copos ficam fora do caderno, num nome só deles, para a conta de cada um.
 // Eles se juntam pelo maior de cada parte (veja nucleo/agua.js). Por isso dá para juntar e subir de novo sem contar em dobro.
 import { jaTiraramDa, juntaCopos, metaDaAgua, metasComNova, ontemDe, poeCopos, tiraCopo } from '../nucleo/agua.js';
@@ -6,6 +6,7 @@ import { chaveDoDia } from '../nucleo/datas.js';
 import { NOMES, apaga, guarda, leObjeto } from './aparelho.js';
 import { chegouNovidade, cuidou, mostraNovidade, naoGuardou, temNovidade } from './avisos-dos-cuidados.js';
 import { caderno, mudaAjustes } from './caderno.js';
+import { abreComida, juntaComidaGuardada, limpaComida } from './comida.js';
 import { emTexto } from './linhas.js';
 import { novoId } from './novo-id.js';
 import { abreSono, juntaSonoGuardado, limpaSono } from './sono.js';
@@ -44,6 +45,7 @@ export function recebeCuidados() {
   if (!caderno.pessoa) return false;
   juntaGuardados();
   juntaSonoGuardado();
+  juntaComidaGuardada();
   return mostraNovidade();
 }
 
@@ -52,6 +54,7 @@ export function abreCuidados() {
   parte = novoId();
   naConta = {};
   abreSono();
+  abreComida();
   juntaGuardados();
   const ontem = ontemDe(Date.now()), ficam = new Set(diasPorSubir());
   const velhos = Object.keys(caderno.cuidados).filter((dia) => dia < ontem && !ficam.has(dia));
@@ -108,6 +111,7 @@ export function confirmaCuidados(linhas) {
 /** A pessoa está saindo da conta. O que não subiu espera no aparelho, no nome desta conta, até ela voltar. */
 export function limpaCuidados() {
   limpaSono();
+  limpaComida();
   juntaGuardados();
   if (diasPorSubir().length) guardaTudo();
   else apaga(nomeDaVez());

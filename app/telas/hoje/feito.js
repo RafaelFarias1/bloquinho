@@ -1,8 +1,8 @@
-// O treino de hoje já foi: o Kilo dorme até a meia-noite. Com a água e o sono em dia, o dia está completo e ele ergue o troféu.
-import { sonoLigado } from '../../nucleo/hora-de-dormir.js';
+// O treino de hoje já foi: o Kilo dorme até a meia-noite. Com os cuidados ligados em dia, o dia está completo e ele ergue o troféu.
 import { resultadoDe, comparaRodada } from '../../nucleo/comparacao.js';
 import { chaveDoDia } from '../../nucleo/datas.js';
 import { treinoEmDestaque } from '../../nucleo/destaque.js';
+import { oQueCompletou } from '../../nucleo/dia.js';
 import { porcento } from '../../nucleo/numeros.js';
 import { ehRodadaLeve, estaCompleta, exerciciosFeitos } from '../../nucleo/rodadas.js';
 import { nomeEmPartes, treinoDe } from '../../nucleo/treinos.js';
@@ -52,11 +52,11 @@ export const feito = ({ caderno, agora }, rodada) => html`<section class="tela">
     ${depoisDoTreino({ caderno, agora })}
   </section>`;
 
-/** Só com a água ligada. O texto cita o que a pessoa ligou. */
+/** O texto cita só o que a pessoa ligou. */
 export const completo = ({ caderno, agora }, rodada) => html`<section class="tela tela--hoje">
     ${alto({ caderno, agora })}
     ${balao('Fechou tudo! Que orgulho!')}${ORGULHO}
-    <div class="cartao destaque entra"><h2>Dia completo</h2><p>${sonoLigado(caderno) ? 'Treino, água e sono.' : 'Treino e água.'}</p>${botaoGrande('calendario', 'Ver a semana')}</div>
+    <div class="cartao destaque entra"><h2>Dia completo</h2><p>${oQueCompletou(caderno, agora)}</p>${botaoGrande('calendario', 'Ver a semana')}</div>
     ${fileira({ caderno, agora })}
     ${cartaoDoFeito(caderno, rodada)}
     ${depoisDoTreino({ caderno, agora })}

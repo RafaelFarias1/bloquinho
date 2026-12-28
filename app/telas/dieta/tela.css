@@ -1,0 +1,16 @@
+/* A dieta da pessoa, e onde ela escreve ou cola os alimentos. */
+.tela--dieta .kilo{--alto:93}
+.tela--dieta h1{font-size:38px;line-height:1.05}
+.tela--dieta .linha p{margin-top:6px;font-size:19px}
+.da-dieta{padding:8px 14px 8px 20px}
+.da-dieta ul{list-style:none;padding:0}
+.da-dieta li{display:flex;align-items:center;gap:12px;min-height:64px;padding-block:6px}
+.da-dieta li>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.da-dieta b{display:block;font-size:21px;font-weight:600}
+.da-dieta small{font-size:18px}
+.da-dieta>p{font-size:20px;font-weight:600;line-height:64px}
+.tela--dieta>.liso{min-height:62px;border-radius:31px}
+.tela--dieta-por>.kilo{--alto:162}
+.tela--dieta-por .rotulo{margin-bottom:9px;font-size:21px}
+.tela--dieta-por .campo{height:218px;padding:16px 20px;border-radius:28px;font-size:22px;font-weight:500;line-height:1.7;resize:none}
+.tela--dieta-por .dica{text-align:center}

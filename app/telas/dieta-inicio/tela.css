@@ -1,0 +1,5 @@
+/* A pergunta da dieta. */
+.tela--dieta-inicio>.kilo{--alto:233}
+.tela--dieta-inicio>p:not(.balao){font-size:22px;text-align:center}
+.tela--dieta-inicio>.liso{min-height:66px;border-radius:33px;font-size:21px}
+.tela--dieta-inicio>.dica{font-size:18px}

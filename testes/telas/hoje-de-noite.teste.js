@@ -30,10 +30,14 @@ test('com o treino em andamento, a tela continua a do treino', () => {
 });
 
 test('o "Dia completo" cita só o que está ligado', () => {
-  const cheio = { ...treinou(), cuidados: { '2026-10-24': { agua: { a: 8 } } }, sonos: { s: { dia: '2026-10-24', deitou: as(1), acordou: as(2), meta: 420, quando: 1, como: null, respondeu: 0 } } };
-  assert.match(hoje(cheio, as(20)), /Dia completo Treino, água e sono\./);
+  const comidas = { '2026-10-24': Object.fromEntries(['cafe', 'almoco', 'lanche', 'janta'].map((id) => [id, { quando: 1, como: 'nada', prato: [] }])) };
+  const desligado = { valor: false, quando: 1 }, cheio = { ...treinou(), comidas, cuidados: { '2026-10-24': { agua: { a: 8 } } }, sonos: { s: { dia: '2026-10-24', deitou: as(1), acordou: as(2), meta: 420, quando: 1, como: null, respondeu: 0 } } };
+  assert.match(hoje(cheio, as(20)), /Dia completo Treino, água, comida e sono\./);
+  assert.match(hoje({ ...cheio, comidas: {} }, as(20)), /Feito! Agora descansa\./);
+  assert.match(hoje({ ...cheio, comidas: {}, settings: { comidaLigada: desligado } }, as(20)), /Dia completo Treino, água e sono\./);
+  assert.match(hoje({ ...cheio, cuidados: {}, settings: { aguaLigada: desligado } }, as(20)), /Dia completo Treino, comida e sono\./);
   assert.match(hoje({ ...cheio, sonos: {} }, as(20)), /Feito! Agora descansa\./);
-  assert.match(hoje({ ...cheio, sonos: {}, settings: { sonoLigado: { valor: false, quando: 1 } } }, as(20)), /Dia completo Treino e água\./);
+  assert.match(hoje({ ...cheio, sonos: {}, settings: { sonoLigado: desligado, comidaLigada: desligado } }, as(20)), /Dia completo Treino e água\./);
 });
 
 test('o que a pessoa vê na lista passa protegido', () => {
@@ -55,7 +59,7 @@ test('a tela Dormindo é escura e fácil de ler nos quatro temas, e no Floresta 
 });
 
 test('nenhum botão das telas do sono é menor que 44 px', () => {
-  for (const [arquivo, seletor, medida] of [['telas/sono/tela.css', '.sono-anotado', 'min-height'], ['telas/sono/tela.css', '.hora-de-acordar .redondo', 'height'], ['pecas/sono.css', '.como-acordou button', 'height']]) {
+  for (const [arquivo, seletor, medida] of [['telas/sono/tela.css', '.sono-anotado', 'min-height'], ['telas/sono/tela.css', '.hora-de-acordar .redondo', 'height'], ['pecas/respostas.css', '.respostas button', 'height']]) {
     assert.ok(parseFloat(estilo(arquivo, seletor, medida)) >= 44, seletor);
   }
 });
