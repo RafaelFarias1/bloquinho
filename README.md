@@ -1,44 +1,28 @@
 # Kilo
 
-App de treino que roda no celular. O Kilo, um peso de academia com rosto, treina junto: conta as séries e o descanso, diz quando subir o peso e marca os dias no calendário. Abre sem internet, e cada pessoa tem a própria conta.
+<img src="logo.svg" width="120" alt="O Kilo, um peso de academia sorrindo">
 
-**No ar:** https://bloquinho-kappa.vercel.app
+**Oi, eu sou o Kilo!** Sou um peso de academia com rosto e viro seu parceiro de treino no celular.
 
-O app se chamava Bloquinho. O endereço, o repositório e os nomes guardados no aparelho continuam com o nome antigo de propósito.
+## O que eu faço
+- Conto suas séries e o seu descanso.
+- Digo quando está na hora de subir o peso.
+- Guardo o que você treinou e mostro no calendário.
+- Funciono até sem internet, no meio da academia.
 
-## Rodar
+## Quer me conhecer?
+Abra a demonstração: **https://bloquinho-kappa.vercel.app/?demo**
 
-É um site estático, sem etapa de montagem:
+Não precisa de conta. Já vem com treinos de exemplo, e dá para mexer à vontade.
 
-```bash
-python3 -m http.server 8080
-```
+## Que projeto é este?
+É um projeto pessoal: fiz para mim e uso nos meus treinos. Ele fica aberto aqui como demonstração. Ainda é um protótipo, a primeira versão da ideia.
 
-- `http://localhost:8080` usa a conta de verdade, na nuvem.
-- `/?demo` abre com quatro semanas de treino de exemplo, sem conta. `/?demo=novo` começa o exemplo de novo.
-- `/?demo=conta-nova` abre como uma conta que acabou de ser criada.
+Mais para a frente, penso em refazer o Kilo em Swift e lançar no iPhone. Ainda não tem data.
 
-## Mudar o código
+## Tem uma ideia?
+Sugestões são bem-vindas! Conte a sua na aba **Issues** aqui em cima.
 
-Leia o [AGENTS.md](AGENTS.md) e o [docs/arquitetura.md](docs/arquitetura.md). As telas estão desenhadas em [docs/desenho](docs/desenho/LEIA.md).
+---
 
-```bash
-node --test "testes/**/*.teste.js"
-```
-
-Mudou algo em `app/` ou no `index.html`? O teste diz a `VERSAO` nova do `sw.js` e o que falta na lista dele.
-
-## Conta e banco
-
-Ficam no Supabase, no projeto `bloquinho` (ref `adwdrlpcxdxyuzicrdrw`, São Paulo). As tabelas estão em `supabase/migrations/`, e cada pessoa só lê e escreve o que é dela. A senha do banco fica em `.env.supabase`, fora do git.
-
-```bash
-supabase migration new nome-da-mudanca
-supabase db push --linked
-```
-
-As configurações de entrar ficam em `supabase/config.toml`, em `[remotes.producao]`, e sobem com `supabase config push`.
-
-## Pôr no ar
-
-A Vercel publica sozinha cada push na `main`.
+Vai mexer no código? Comece pelo [AGENTS.md](AGENTS.md). Para abrir no seu computador, veja [docs/rodar.md](docs/rodar.md).
