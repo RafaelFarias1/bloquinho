@@ -94,6 +94,14 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - Ao sair da conta, os ajustes saem do aparelho. A dieta e os hábitos que não subiram esperam em `bloquinho:u:<conta>:dieta`, e por isso não contam no aviso de sair: `perdeAoSair`, em `app/dados/troca.js`. Quais ajustes esperam está em `app/nucleo/ajustes-que-esperam.js`.
 - A tela `comida` guarda em `tela.dia` o dia em que abriu. Quem estava marcando à meia-noite termina naquele dia, e quem não estava passa para hoje.
 
+## A cara do Kilo
+- `caraDoDia`, em `app/nucleo/cara.js`, junta a sede (`agua.js`), a fome (`fome.js`) e o cansaço (`cansaco.js`), e diz quem fica com o botão grande da tela Hoje. Ela sai do que já foi anotado e não guarda nada.
+- A sede tem uma regra só, `coposQueFaltam`, na tela Hoje e na da água.
+- Quem passa 7 dias sem anotar água ou comida deixa de ser cobrado. Por isso o aparelho guarda e busca da conta os últimos 7 dias dos dois, e não só hoje e ontem.
+- O treino disputa o botão perto da hora de costume: `app/nucleo/hora-do-treino.js`.
+- `settings.sempreAs` é só das demonstrações: é a hora do dia que vale para a manhã, a sede, a fome e o treino, para elas abrirem no mesmo ponto a qualquer hora.
+- As sete caras de quem está mal se montam por partes, em `app/pecas/kilo/cara.js`. A de tudo em ordem é a de `exibe.js`.
+
 ## As atividades fora do treino
 - Uma atividade é uma rodada com `kind: 'free'`. Ela entra no calendário, e não conta para o fogo, para a meta nem para o "Dia completo".
 - A distância, sempre em metros, e o esforço ficam em `details`: `{ metros: 5200, esforco: 'medio' }`. No banco vão em `below_note`, onde já ia a ficha do jiu-jitsu.

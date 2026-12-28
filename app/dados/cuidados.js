@@ -1,8 +1,9 @@
 // Os cuidados do dia que a pessoa anota. A água mora aqui, o sono em sono.js, as refeições em comida.js e as marcas dos hábitos em habitos.js: quem abre, recebe ou limpa um faz o mesmo com os outros.
 // Os copos ficam fora do caderno, num nome só deles, para a conta de cada um.
 // Eles se juntam pelo maior de cada parte (veja nucleo/agua.js). Por isso dá para juntar e subir de novo sem contar em dobro.
-import { jaTiraramDa, juntaCopos, metaDaAgua, metasComNova, ontemDe, poeCopos, tiraCopo } from '../nucleo/agua.js';
+import { jaTiraramDa, juntaCopos, metaDaAgua, metasComNova, poeCopos, tiraCopo } from '../nucleo/agua.js';
 import { chaveDoDia } from '../nucleo/datas.js';
+import { ultimosDias } from '../nucleo/sono.js';
 import { NOMES, apaga, guarda, leObjeto } from './aparelho.js';
 import { chegouNovidade, cuidou, mostraNovidade, naoGuardou, temNovidade } from './avisos-dos-cuidados.js';
 import { caderno, mudaAjustes } from './caderno.js';
@@ -51,7 +52,10 @@ export function recebeCuidados() {
   return mostraNovidade();
 }
 
-/** Roda logo depois de abrir o caderno da pessoa. Dos dias que não aparecem mais, só ficam os que ainda não subiram. */
+/** As telas mostram hoje e ontem, e a sede do Kilo olha se a pessoa anotou algo nos últimos 7 dias. */
+export const aguaDesde = () => ultimosDias(Date.now()).at(-1);
+
+/** Roda logo depois de abrir o caderno da pessoa. Dos dias mais velhos, só ficam os que ainda não subiram. */
 export function abreCuidados() {
   parte = novoId();
   naConta = {};
@@ -59,8 +63,8 @@ export function abreCuidados() {
   abreComida();
   abreMarcas();
   juntaGuardados();
-  const ontem = ontemDe(Date.now()), ficam = new Set(diasPorSubir());
-  const velhos = Object.keys(caderno.cuidados).filter((dia) => dia < ontem && !ficam.has(dia));
+  const desde = aguaDesde(), ficam = new Set(diasPorSubir());
+  const velhos = Object.keys(caderno.cuidados).filter((dia) => dia < desde && !ficam.has(dia));
   if (!velhos.length) return;
   for (const dia of velhos) {
     delete caderno.cuidados[dia];

@@ -1,4 +1,5 @@
-// O treino de hoje já foi: o Kilo dorme até a meia-noite. Com os cuidados ligados em dia, o dia está completo e ele ergue o troféu.
+// O treino de hoje já foi: o Kilo dorme até a meia-noite. Se falta água, comida ou sono, a cara dele mostra. Com os cuidados ligados em dia, o dia está completo e ele ergue o troféu.
+import { caraDoDia } from '../../nucleo/cara.js';
 import { resultadoDe, comparaRodada } from '../../nucleo/comparacao.js';
 import { chaveDoDia } from '../../nucleo/datas.js';
 import { treinoEmDestaque } from '../../nucleo/destaque.js';
@@ -10,8 +11,10 @@ import { balao } from '../../pecas/balao.js';
 import { botaoGrande, botaoLiso } from '../../pecas/botoes.js';
 import { html } from '../../pecas/html.js';
 import { ICONE } from '../../pecas/icones.js';
+import { CARAS } from '../../pecas/kilo/cara.js';
 import { DORME } from '../../pecas/kilo/dorme.js';
 import { ORGULHO } from '../../pecas/kilo/orgulho.js';
+import { kiloDoDia, oQueFalta } from './cara.js';
 import { fileira } from './fileira.js';
 import { FIM_DA_TELA, caminhoDoTreino, outrosTreinos } from './outros-treinos.js';
 import { alto, semana } from './semana.js';
@@ -44,13 +47,20 @@ export function depoisDoTreino({ caderno, agora }) {
     ${FIM_DA_TELA}`;
 }
 
-export const feito = ({ caderno, agora }, rodada) => html`<section class="tela">
+const FEITO = { fala: 'Feito! Agora descansa.', kilo: DORME };
+
+/** Só cansado, ele descansa do mesmo jeito. Com sede ou fome, o cartão que resolve vem antes do resultado. */
+export function feito({ caderno, agora }, rodada) {
+  const cara = caraDoDia(caderno, agora);
+  return html`<section class="tela${cara.botao ? ' tela--hoje' : ''}">
     ${alto({ caderno, agora })}
-    ${balao('Feito! Agora descansa.')}${DORME}
+    ${cara.falta === 'sono' ? html`${balao('Feito, mesmo cansado! Agora descansa.')}${CARAS.sono}` : kiloDoDia(cara, FEITO)}
+    ${oQueFalta(cara, caderno)}
     ${cartaoDoFeito(caderno, rodada)}
     ${fileira({ caderno, agora })}
     ${depoisDoTreino({ caderno, agora })}
   </section>`;
+}
 
 /** O texto cita só o que a pessoa ligou. */
 export const completo = ({ caderno, agora }, rodada) => html`<section class="tela tela--hoje">

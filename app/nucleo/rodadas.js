@@ -26,6 +26,12 @@ export const rodadasDoTreino = (caderno, wid) => caderno.sessions
   .filter((rodada) => rodada.wid === wid && registrosDaRodada(caderno, rodada.id).length)
   .sort((a, b) => a.startedAt - b.startedAt);
 
+/** Os treinos encerrados com pelo menos um exercício anotado. */
+export function rodadasFeitas(caderno) {
+  const comRegistro = new Set(caderno.logs.map((registro) => registro.sid));
+  return caderno.sessions.filter((rodada) => rodada.closedAt && !ehAvulsa(rodada) && comRegistro.has(rodada.id));
+}
+
 /** O último registro de cada exercício, na ordem em que apareceram. */
 export const ultimosPorExercicio = (registros) => [...new Map(registros.map((registro) => [registro.eid, registro])).values()];
 

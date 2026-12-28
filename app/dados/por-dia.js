@@ -14,7 +14,7 @@ export class AnotadoPorDia {
 
   /**
    * nome(conta) é onde fica no aparelho, campo o nome dele em caderno e coluna o do banco. junta(umas, outras) junta dois conjuntos de dias.
-   * primeiroDia(agora) é o mais velho que o app ainda mostra. limpa(dias) tira o que foi apagado de vez.
+   * primeiroDia(agora) é o mais velho que o app ainda usa. limpa(dias) tira o que foi apagado de vez.
    */
   constructor({ nome, campo, coluna, junta, primeiroDia, limpa = (dias) => dias }) {
     this.#jeito = { nome, campo, coluna, junta, primeiroDia, limpa };
@@ -33,7 +33,7 @@ export class AnotadoPorDia {
     if (!guarda(this.#nomeDaVez, { [this.#jeito.campo]: this.#dias, naConta: this.#naConta })) naoGuardou();
   }
 
-  /** Dos dias que não aparecem mais, só ficam os que ainda não subiram. Diz se tirou algum. */
+  /** Dos dias mais velhos, só ficam os que ainda não subiram. Diz se tirou algum. */
   #tiraVelhos() {
     const desde = this.#jeito.primeiroDia(Date.now()), ficam = new Set(this.#porSubir()), velhos = Object.keys(this.#dias).filter((dia) => dia < desde && !ficam.has(dia));
     for (const dia of velhos) {

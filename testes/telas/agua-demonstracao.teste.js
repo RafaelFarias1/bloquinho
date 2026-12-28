@@ -19,7 +19,7 @@ test('passo 1: a manhã mostra o primeiro copo, e o treino do dia fica logo abai
 
 test('passo 1: "Bebi!" anota um copo e mostra o treino na hora, com os dias, os outros treinos e os dois botões embaixo', async () => {
   const antes = treinos();
-  await pagina.toca('primeiro-copo');
+  await pagina.toca('bebi');
   mostra('Hoje é dia de peito e ombro. Bora? Peito e ombro Treino A, 5 exercícios Bora! Água 1 de 8 Mais Fiz algo D S T Q Q S S Costas Pernas Novo treino Entender as técnicas');
   await pagina.toca('comeca-treino');
   mostra('Bora! Água 1 de 8');
@@ -47,9 +47,9 @@ test('passo 2: um copo soma um, a garrafa soma dois, tirar tira um, e a água ac
   assert.equal(parte(), '0.375');
 });
 
-test('às 19:30, com menos da metade da meta, o Kilo tem sede. Na metade ele volta a boiar', async () => {
-  assert.match(pagina.html, /kilo--sede/);
-  mostra('Tô seco! Me ajuda?');
+test('de manhã ninguém cobra a água: com 3 copos ele já boia', async () => {
+  assert.match(pagina.html, /kilo--boia/);
+  mostra('Boa! Já tô boiando.');
   await pagina.toca('bebeu', { n: 1 });
   assert.match(pagina.html, /kilo--boia/);
 });

@@ -20,6 +20,14 @@ test('a fileira de cuidados aparece inteira na tela Hoje, sem rolar', () => {
   assert.equal(alturaDoKilo(CELULARES['celular de 390 por 844']), 195, 'no celular do desenho, o Kilo tem o tamanho do desenho');
 });
 
+test('os cartões da água, da comida e de quem dormiu mal não são mais altos que o do treino', () => {
+  const nada = { altura: 844, topo: 0, pe: 0 }, resumo = n(TELA, '.segue', 'min-height') + n(HOJE, '.destaque .segue', 'margin-bottom');
+  const [cima, , baixo] = estilo(HOJE, '.destaque p', 'margin').split(' ').map((um) => px(um, nada)), linha = n(HOJE, '.destaque p', 'font-size') * 1.25;
+  assert.ok(cima + linha + baixo <= resumo, 'Faltam 2 copos para matar a sede.');
+  assert.ok(n(HOJE, '.destaque h2 + .botao', 'margin-top') <= resumo, 'sem dieta, só o título e o botão');
+  assert.ok(2 * n(TELA, '.segue', 'font-size') * n(HOJE, '.destaque .segue', 'line-height') <= n(TELA, '.segue', 'min-height'), 'o recado de quem dormiu mal, em duas linhas');
+});
+
 const TELA_DE_320 = 320, POR_DENTRO = TELA_DE_320 - 2 * 22;
 /** As regras que só valem até tantos px de largura. */
 const ate = (arquivo, largura) => le(arquivo).match(new RegExp(`@media \\(max-width:${largura}px\\)\\{([\\s\\S]*?)\\n\\}`))[1];

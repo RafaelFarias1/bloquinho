@@ -1,0 +1,22 @@
+/* As caras de quem está sem água, sem comida ou sem sono. Quanto mais falta, mais pálido ele fica. */
+.kilo--mal{--ritmo:5s;--pele:var(--kilo-fraco)}
+.kilo--mal:is(.kilo--com-sede,.kilo--com-fome,.kilo--acabado){--pele:var(--kilo-murcho)}
+.kilo--mal.kilo--no-limite{--pele:var(--kilo-no-limite)}
+.kilo--mal .k-corpo{animation:n-bambo 3.4s ease-in-out infinite both}
+.kilo--mal.kilo--sede-e-fome .k-corpo{animation-duration:2.6s}
+.kilo--mal:is(.kilo--com-sede,.kilo--com-fome) .k-corpo{animation:n-murcha 2.6s ease-in-out infinite both}
+.kilo--mal .k-ofega{transform-origin:120px 180px}
+.kilo--mal .k-suor{transform-origin:66px 116px}
+.kilo--mal .k-pensa{fill:var(--sonho);animation-duration:2s;transform-origin:228px 54px}
+.kilo--mal .k-pensa + .k-pensa{transform-origin:12px 54px}
+.kilo--mal .k-pensa + .k-pensa + .k-pensa{transform-origin:246px 134px}
+
+.k-pede{animation:n-cima 3s ease-in-out infinite both;transform-origin:120px 150px}
+.k-pesca{animation:n-pesca 3.2s ease-in-out infinite both;transform-origin:120px 150px}
+.k-olheira{fill:var(--olheira);opacity:.75}
+.k-fio,.k-osso{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.k-fio{stroke:var(--kilo-escuro);stroke-width:5}
+.k-baba{animation:n-baba 2.6s ease-in-out infinite both;transform-origin:131px 184px}
+.k-ronca{animation:n-ronca 2.6s ease-in-out infinite both;transform-origin:120px 204px}
+.k-osso{stroke:var(--kilo-luz);stroke-width:7}
+.k-coxa{fill:var(--coxa)}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  aguaDoDia, aguaLigada, falaDaAgua, jaTiraramDa, juntaCopos, metaDaAgua, metasComNova, ontemDe, poeCopos, temSede, tiraCopo,
+  aguaDoDia, aguaLigada, coposQueFaltam, falaDaAgua, jaTiraramDa, juntaCopos, metaDaAgua, metasComNova, ontemDe, poeCopos, temSede, tiraCopo,
 } from '../../app/nucleo/agua.js';
 import { caderno } from '../apoio/caderno.js';
 
@@ -67,16 +67,35 @@ test('ontem é o dia de antes também na virada do mês', () => {
   assert.equal(ontemDe(new Date(2026, 10, 1, 12).getTime()), '2026-10-31');
 });
 
-test('a sede é das 15 horas em diante, com menos da metade da meta', () => {
-  const sede = (quantos, meta, hora) => temSede({ copos: quantos, meta }, as(hora));
-  assert.deepEqual([sede(3, 8, 14), sede(3, 8, 15), sede(4, 8, 15), sede(2, 5, 23), sede(3, 5, 23)], [false, true, false, true, false]);
+/** Quem anotou ontem, com tantos copos hoje e esta meta. */
+const bebeu = (quantos, meta = 8, mudancas = {}) => caderno({
+  cuidados: { [ONTEM]: { agua: { cel: 1 } }, [HOJE]: { agua: { cel: quantos } } }, settings: { metasDaAgua: { [HOJE]: { copos: meta, quando: 1 } } }, ...mudancas,
+});
+
+test('a água esperada cresce com o dia: um quarto da meta ao meio-dia, metade às 15 e três quartos às 19', () => {
+  const faltam = (meta, ...horas) => horas.map((hora) => coposQueFaltam(bebeu(0, meta), hora));
+  const horas = [as(0), as(11, 59), as(12), as(14, 59), as(15), as(18, 59), as(19), as(23, 59)];
+  assert.deepEqual(faltam(8, ...horas), [0, 0, 2, 2, 4, 4, 6, 6]);
+  assert.deepEqual(faltam(5, ...horas), [0, 0, 2, 2, 3, 3, 4, 4], 'meio copo que falta é um copo');
+  assert.deepEqual([3, 4, 5, 6, 7].map((copos) => coposQueFaltam(bebeu(copos), as(19))), [3, 2, 1, 0, 0]);
+  assert.deepEqual([temSede(bebeu(3), as(15)), temSede(bebeu(4), as(15))], [true, false]);
+});
+
+test('quem desligou a água, nunca anotou ou passou 7 dias sem anotar não deixa o Kilo com sede. Um copo e ele volta a acompanhar', () => {
+  const ultimo = (dia, copos = 1) => coposQueFaltam(caderno({ cuidados: { [dia]: { agua: { cel: copos } } } }), as(19));
+  assert.equal(coposQueFaltam(bebeu(0, 8, { settings: { aguaLigada: { valor: false, quando: 1 } } }), as(19)), 0);
+  assert.equal(coposQueFaltam(caderno(), as(19)), 0);
+  assert.deepEqual(['2026-10-18', '2026-10-17'].map((dia) => ultimo(dia)), [6, 0]);
+  assert.equal(ultimo('2026-10-20', 0), 0, 'copo posto e tirado não é anotação');
+  assert.equal(ultimo(HOJE), 5);
 });
 
 test('as falas são as do desenho com 8 copos, e acompanham outra meta', () => {
-  const falas = (meta, quais, hora = 10) => quais.map((quantos) => falaDaAgua({ copos: quantos, meta }, as(hora)));
+  const falas = (meta, quais, hora = 10) => quais.map((quantos) => falaDaAgua(bebeu(quantos, meta), as(hora)));
   const [SECO, BOIANDO, SUBINDO, MAIS_UM, BATIDA, PASSOU] = ['Tô seco! Me ajuda?', 'Boa! Já tô boiando.', 'Tá subindo! Falta pouco.', 'Só mais um!', 'Meta batida! Tchibum!', 'Passou da meta. Tá ótimo!'];
   assert.deepEqual(falas(8, [0, 1, 3, 4, 6, 7, 8, 9]), [SECO, BOIANDO, BOIANDO, SUBINDO, SUBINDO, MAIS_UM, BATIDA, PASSOU]);
   assert.deepEqual(falas(4, [1, 2, 3, 4, 5]), [BOIANDO, SUBINDO, MAIS_UM, BATIDA, PASSOU]);
   assert.deepEqual(falas(16, [7, 8, 15, 16, 24]), [BOIANDO, SUBINDO, MAIS_UM, BATIDA, PASSOU]);
   assert.deepEqual(falas(8, [3, 4], 15), [SECO, SUBINDO], 'com sede ele não diz que está boiando');
+  assert.equal(falaDaAgua(caderno(), as(19)), 'Bora beber um copo?', 'sem sede, ele não diz que está seco');
 });

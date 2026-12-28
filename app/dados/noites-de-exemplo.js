@@ -2,7 +2,7 @@
 import { MINUTO, noMinuto } from '../nucleo/hora-de-dormir.js';
 import { montaSono, responde } from '../nucleo/sono.js';
 
-const QUARTO_DE_HORA = 15, HORA = 60 * MINUTO, SETE_E_VINTE = 440 * MINUTO, SEM_AJUSTES = { settings: {} };
+const QUARTO_DE_HORA = 15, HORA = 60 * MINUTO, SETE_E_VINTE = 440 * MINUTO, CINCO_HORAS = 5 * HORA, SEM_AJUSTES = { settings: {} };
 
 /** A hora do relógio, de 15 em 15 minutos, logo depois deste momento. */
 function quartoDepoisDe(quando) {
@@ -24,11 +24,18 @@ function passadas(agora) {
   return { ontem: responde(deOntem, 'normal', agora), anteontem: responde(deAnteontem, 'novo', agora) };
 }
 
-/** Falta um pouco mais que a meta para acordar, e a pessoa já dormiu hoje. */
-export function noiteDeitar(agora) {
+/** A noite de hoje, que acabou às 6:40 ou, antes disso, à meia-noite. */
+function dormiu(agora, quanto) {
   const deManha = new Date(agora).setHours(6, 40, 0, 0), acordou = deManha < agora ? deManha : new Date(agora).setHours(0, 0, 0, 0);
-  return { hora: horaDe(quartoDepoisDe(agora + 7.25 * HORA)), sonos: { ...passadas(agora), hoje: noite(acordou - SETE_E_VINTE, { acordou }) } };
+  return { ...passadas(agora), hoje: noite(acordou - quanto, { acordou }) };
 }
+
+/** Falta um pouco mais que a meta para acordar, e a pessoa já dormiu hoje. */
+export const noiteDeitar = (agora) => ({ hora: horaDe(quartoDepoisDe(agora + 7.25 * HORA)), sonos: dormiu(agora, SETE_E_VINTE) });
+
+/** Longe da hora de deitar, com a noite de hoje boa ou curta. */
+export const noiteBoa = (agora) => ({ hora: horaDe(quartoDepoisDe(agora + 12 * HORA)), sonos: dormiu(agora, SETE_E_VINTE) });
+export const noiteCurta = (agora) => ({ ...noiteBoa(agora), sonos: dormiu(agora, CINCO_HORAS) });
 
 /** Deitou há 7 horas e 20, e falta pelo menos meia hora para acordar. */
 export function noiteDormindo(agora) {

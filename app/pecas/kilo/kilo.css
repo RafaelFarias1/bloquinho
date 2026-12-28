@@ -4,7 +4,8 @@
 .kilo--cabeca{width:34px;height:44px}
 .kilo text{font-family:var(--letra-kilo)}
 
-.k-pele{fill:var(--kilo)}
+/* --pele é a cor de quem está mal: veja cara.css */
+.k-pele{fill:var(--pele,var(--kilo))}
 .k-bochecha{fill:var(--kilo-bochecha)}
 .k-membro,.k-asa,.k-traco{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .k-membro,.k-asa{stroke:var(--kilo-escuro);stroke-width:15}

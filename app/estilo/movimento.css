@@ -95,6 +95,11 @@
 @keyframes n-quica{0%,100%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}50%{transform:translateY(-124px) rotate(180deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}}
 @keyframes n-chute{0%,100%{transform:rotate(-26deg)}22%,82%{transform:none}}
 @keyframes n-segue{0%,100%{transform:translate(5px,5px)}50%{transform:translate(5px,-6px)}}
+@keyframes n-cima{0%,100%{transform:translate(4px,-5px)}50%{transform:translate(-4px,-6px)}}
+@keyframes n-ronca{0%,60%,100%{opacity:0;transform:none}66%,90%{opacity:1}72%,84%{transform:translateX(-3px)}78%{transform:translateX(3px)}}
+@keyframes n-baba{0%,20%{opacity:0;transform:scaleY(.2)}40%{opacity:1}80%{opacity:1;transform:scaleY(1.2)}100%{opacity:0;transform:translateY(16px)}}
+@keyframes n-bambo{0%,100%{transform:rotate(-5deg) scale(1.03,.95)}50%{transform:rotate(4deg) scale(1.06,.91)}}
+@keyframes n-pesca{0%,60%,100%{transform:none}80%{transform:translateY(5px)}}
 
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{animation:none!important;transition:none!important}

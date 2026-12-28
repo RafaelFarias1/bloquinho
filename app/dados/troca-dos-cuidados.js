@@ -1,8 +1,7 @@
 // A troca dos cuidados do dia entre o aparelho e a conta. Roda à parte da troca dos treinos: se uma falha, a outra continua.
 // Nos copos, o banco junta o que chega com o que já está lá, pelo maior de cada parte. Subir duas vezes, ou de dois lugares ao mesmo tempo, dá no mesmo.
-import { ontemDe } from '../nucleo/agua.js';
 import { comidaDesde, comidaPorSubir, confirmaComida } from './comida.js';
-import { confirmaCuidados, cuidadosPorSubir, recebeCuidados } from './cuidados.js';
+import { aguaDesde, confirmaCuidados, cuidadosPorSubir, recebeCuidados } from './cuidados.js';
 import { faltaATabela, semInternet } from './erros.js';
 import { confirmaMarcas, faltaProcurarApagados, marcasDesde, marcasPorSubir } from './habitos.js';
 import { confirmaSono, sonoDesde, sonoPorSubir } from './sono.js';
@@ -64,7 +63,7 @@ export class TrocaDosCuidados {
   }
 
   async #trocaCopos(quem, saiu) {
-    const daConta = await this.#nuvem.cuidadosDesde(quem.conta, ontemDe(Date.now()));
+    const daConta = await this.#nuvem.cuidadosDesde(quem.conta, aguaDesde());
     if (saiu()) return;
     if (confirmaCuidados(daConta)) quem.avisa();
     const linhas = cuidadosPorSubir();

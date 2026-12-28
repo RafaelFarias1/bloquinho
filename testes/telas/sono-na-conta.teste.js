@@ -55,7 +55,7 @@ test('com duas janelas à vista, a da frente mostra na hora o copo e a hora que 
 
 test('a hora de deitar aparece sozinha com o app aberto, com o treino que falta logo abaixo', async () => {
   await pagina.passa(29 * 60e3);
-  mostra('Hoje é dia de peito. Bora?');
+  mostra('Que sede… me dá um copo? Peito 1 exercício Bora!');
   await pagina.passa(60e3);
   mostra('Tô com um sono… Hora de deitar Para acordar às 7:00 com 7 horas. Vou dormir Água 2 de 8 Comida 0 de 4 Sono 0 h Mais Fiz algo O treino de hoje é Peito');
 });

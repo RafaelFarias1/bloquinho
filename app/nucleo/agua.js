@@ -3,10 +3,14 @@
 // { 'k3x': 5, 'k3x-a9b': 1 } são cinco copos postos por uma abertura do app, a k3x, e um deles tirado por outra, a a9b.
 // caderno.cuidados tem os dias: { '2026-10-24': { agua: { 'k3x': 5 } } }.
 import { chaveDoDia, dataDaChave } from './datas.js';
+import { jaDeu } from './hora-do-dia.js';
 import { limita } from './numeros.js';
+import { ultimosDias } from './sono.js';
 
 export const MAIS_COPOS = 24, GARRAFA = 2;
-const META_DE_COMECO = 8, MENOR_META = 4, MAIOR_META = 16, HORA_DA_SEDE = 15;
+const META_DE_COMECO = 8, MENOR_META = 4, MAIOR_META = 16, MEIO_DIA = 12;
+/** Quanto da meta já devia ter ido a partir de cada hora, da mais tarde para a mais cedo. */
+const ESPERADO = [[19, 3 / 4], [15, 1 / 2], [MEIO_DIA, 1 / 4]];
 
 /** Os copos que sobram em cada parte. O que cada aparelho tirou dela se soma: um de cada são dois a menos. Se tiraram mais do que ela tinha, ela fica em zero e as outras não mudam. */
 function sobrasDe(agua) {
@@ -69,12 +73,21 @@ export function ontemDe(agora) {
   return chaveDoDia(dia);
 }
 
-/** Da tarde em diante, com menos da metade da meta. */
-export const temSede = ({ copos, meta }, agora) => new Date(agora).getHours() >= HORA_DA_SEDE && copos < meta / 2;
+/** Quantos copos matam a sede do Kilo agora, ou 0. A água esperada cresce com o dia. Quem desligou a água ou passou 7 dias sem anotar não é cobrado. */
+export function coposQueFaltam(caderno, agora) {
+  const esperado = ESPERADO.find(([hora]) => jaDeu(caderno, hora, agora));
+  if (!esperado || !aguaLigada(caderno) || !ultimosDias(agora).some((dia) => aguaDoDia(caderno, dia).copos)) return 0;
+  const { copos, meta } = aguaDoDia(caderno, chaveDoDia(agora));
+  return Math.max(0, Math.ceil(meta * esperado[1]) - copos);
+}
+/** A mesma regra vale na tela Hoje e na da água. */
+export const temSede = (caderno, agora) => coposQueFaltam(caderno, agora) > 0;
 
-export function falaDaAgua(agua, agora) {
-  const { copos, meta } = agua;
-  if (!copos || temSede(agua, agora)) return 'Tô seco! Me ajuda?';
+/** De manhã, sem nenhum copo, ele acorda seco. Mais tarde, só fala de sede se tem sede. */
+export function falaDaAgua(caderno, agora) {
+  const { copos, meta } = aguaDoDia(caderno, chaveDoDia(agora));
+  if (temSede(caderno, agora) || (!copos && !jaDeu(caderno, MEIO_DIA, agora))) return 'Tô seco! Me ajuda?';
+  if (!copos) return 'Bora beber um copo?';
   if (copos > meta) return 'Passou da meta. Tá ótimo!';
   if (copos === meta) return 'Meta batida! Tchibum!';
   if (copos === meta - 1) return 'Só mais um!';

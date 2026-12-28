@@ -1,13 +1,15 @@
-// Os cadernos das demonstrações do fogo, da meta com prazo, da água, do sono e da comida. Todos terminam agora, em qualquer dia da semana em que a pessoa abrir.
+// Os cadernos das demonstrações do fogo, da meta com prazo, da água, do sono, da comida e das oito caras do Kilo. Todos terminam agora, em qualquer dia da semana em que a pessoa abrir.
 import { domingoDe, somaSemanas } from '../nucleo/calendario.js';
 import { chaveDoDia, dataDaChave } from '../nucleo/datas.js';
 import { montaMeta } from '../nucleo/meta-com-prazo.js';
-import { ALGUMAS, FALTA_A_JANTA, SEGUE_A_DIETA, SEM_DIETA } from './comidas-de-exemplo.js';
+import { ALGUMAS, CAFE_E_ALMOCO, FALTA_A_JANTA, SEGUE_A_DIETA, SEM_DIETA, SO_O_CAFE } from './comidas-de-exemplo.js';
 import { montaExemplo } from './exemplo.js';
-import { noiteDeitar, noiteDormindo, noiteFaltou } from './noites-de-exemplo.js';
+import { noiteBoa, noiteCurta, noiteDeitar, noiteDormindo, noiteFaltou } from './noites-de-exemplo.js';
 
 /** Segunda, quarta e sexta. */
 const DIAS = [1, 3, 5], MEIO_DIA = 12 * 3600e3;
+/** Em minutos desde a meia-noite: veja horaDoDia, em nucleo/hora-do-dia.js. */
+const NOVE_DA_MANHA = 9 * 60, TRES_DA_TARDE = 15 * 60;
 
 /** Às 19:10 do dia, a tantos dias do domingo. */
 function noDia(domingo, dias) {
@@ -38,6 +40,11 @@ const seguidas = (quantas) => Array.from({ length: quantas }, () => 3);
 /** Ficar forte em 3 meses, começada há tantas semanas. */
 const metaDe3Meses = (atual, atras) => ({ metaComPrazo: montaMeta({ id: 'meta-de-exemplo', tipo: 'forte', semanas: 12, criadaEm: somaSemanas(atual, -atras) }) });
 
+/** Às 15 horas, longe da hora do treino, com tudo em ordem. Cada cara muda o que falta nela. */
+const cara = ({ copos = 4, comida = CAFE_E_ALMOCO, ajustes = SEM_DIETA, dormiu = noiteBoa } = {}) =>
+  (atual, agora) => ({ dias: passadas(atual, seguidas(2)), ajustes, copos, comida, noite: dormiu(agora) });
+const SEDE = { copos: 2 }, FOME = { comida: SO_O_CAFE }, SONO = { dormiu: noiteCurta };
+
 const HISTORIAS = {
   /** Sete semanas, e falta um treino para a oitava. O aviso do deload já foi adiado. */
   'fogo-cresce': (atual, agora) => ({ dias: [...passadas(atual, seguidas(7)), ...doisNestaSemana(atual, agora)], ajustes: { deloadAdiado: atual } }),
@@ -54,7 +61,7 @@ const HISTORIAS = {
   /** As doze semanas acabaram, com nove anilhas. */
   'meta-prazo': (atual) => ({ dias: passadas(atual, [3, 3, 1, 3, 3, 1, 3, 3, 1, 3, 3, 3]), ajustes: metaDe3Meses(atual, 12) }),
   /** A manhã, a qualquer hora, sem nenhum copo. */
-  'agua-manha': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: { sempreDeManha: true } }),
+  'agua-manha': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: { sempreAs: NOVE_DA_MANHA } }),
   /** O treino por fazer e metade da água. */
   'agua-metade': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: {}, copos: 4 }),
   /** O treino de hoje feito, e falta um copo para o dia completo. */
@@ -71,17 +78,26 @@ const HISTORIAS = {
   'comida-dieta': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: SEGUE_A_DIETA, copos: 4, comida: ALGUMAS }),
   /** O treino e a água feitos, e falta a janta para o dia completo. */
   'comida-quase': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: SEM_DIETA, copos: 8, treinouHoje: true, comida: FALTA_A_JANTA }),
+  /** As oito caras do Kilo. Só a da fome segue uma dieta. */
+  'cara-forte': cara(),
+  'cara-sede': cara(SEDE),
+  'cara-fome': cara({ ...FOME, ajustes: SEGUE_A_DIETA }),
+  'cara-sono': cara(SONO),
+  'cara-sede-fome': cara({ ...SEDE, ...FOME }),
+  'cara-sede-sono': cara({ ...SEDE, ...SONO }),
+  'cara-fome-sono': cara({ ...FOME, ...SONO }),
+  'cara-tudo': cara({ ...SEDE, ...FOME, ...SONO }),
 };
 
 export const ehHistoria = (qual) => Object.hasOwn(HISTORIAS, qual);
 
-/** Com o Sono ligado, a noite tomaria o lugar da tela que as outras demonstrações mostram, e com a Comida o dia delas não ficaria completo: cada um só começa ligado nas suas. */
+/** Com o Sono ligado, a noite tomaria o lugar da tela que as outras demonstrações mostram, e com a Comida o dia delas não ficaria completo: cada um só começa ligado nas suas. Com copos, são sempre 15 horas: a sede e a fome mudam com a hora. */
 export function cadernoDaHistoria(qual, agora) {
-  const { dias, ajustes, treinouHoje, noite, comida } = HISTORIAS[qual](domingoDe(agora), agora), antes = dias.map((quando) => ({ quando, jiu: false }));
+  const { dias, ajustes, treinouHoje, noite, comida, copos } = HISTORIAS[qual](domingoDe(agora), agora), antes = dias.map((quando) => ({ quando, jiu: false }));
   const caderno = montaExemplo(treinouHoje ? [...antes, feitoAgora(agora)] : antes);
   const doSono = noite ? { horaDeAcordar: { valor: noite.hora, quando: 1 } } : { sonoLigado: { valor: false, quando: 1 } };
   const daComida = comida ? {} : { comidaLigada: { valor: false, quando: 1 } };
-  return { ...caderno, settings: { ...caderno.settings, ...doSono, ...daComida, ...ajustes } };
+  return { ...caderno, settings: { ...caderno.settings, ...(copos ? { sempreAs: TRES_DA_TARDE } : {}), ...doSono, ...daComida, ...ajustes } };
 }
 
 /** Os copos de hoje, como o aparelho guarda: veja cuidados.js. */

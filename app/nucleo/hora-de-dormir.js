@@ -50,6 +50,9 @@ const pertoDeDeitar = ({ hora, meta }, agora) => sonoQueResta(hora, agora) <= me
 /** O que deitar agora quer dizer. */
 export const ehCochilo = (plano, agora) => sonoQueResta(plano.hora, agora) > LONGE_DE_ACORDAR && !pertoDeDeitar(plano, agora);
 
+/** Um sono anotado que começou longe da hora da noite e durou pouco. O que passa do maior cochilo é a noite de quem dorme de dia. */
+export const foiCochilo = (plano, { deitou, acordou }) => ehCochilo(plano, deitou) && !(acordou - deitou > MAIOR_COCHILO * MINUTO);
+
 /** De uma hora antes de deitar até a hora de acordar. Quem já dormiu e acordou depois da hora de deitar não vê mais naquela noite. */
 export function ehHoraDeDeitar(caderno, agora) {
   const plano = planoDoSono(caderno, agora);
