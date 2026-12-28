@@ -2,10 +2,19 @@
 // settings.dieta tem cada refeição com a hora da última mudança: { almoco: { alimentos: [{ nome, quanto }], quando } }.
 // settings.segueDieta tem { valor, quando }. Sem ele, a pessoa ainda não respondeu se já segue uma dieta.
 // Quem para de seguir não perde a lista: só o valor muda.
+// settings.diasDeDieta tem { valor, quando }: em quantos dias da semana ela quer comer bem, no plano da meta. Fica fora da meta: encerrar ou trocar a meta não mexe nele.
 import { REFEICOES } from './comida.js';
+import { limita } from './numeros.js';
+
+const DIAS_DE_COMECO = 5, MENOS_DIAS = 1, MAIS_DIAS = 7;
 
 export const respondeuDaDieta = ({ settings }) => Boolean(settings.segueDieta);
 export const segueDieta = ({ settings }) => settings.segueDieta?.valor === true;
+
+/** Vale também para quem não segue uma dieta. */
+export const diasDeDieta = ({ settings }) => settings.diasDeDieta?.valor ?? DIAS_DE_COMECO;
+/** Um dia a menos (-1) ou a mais (1). O número novo já vale para a semana de agora. */
+export const diasDeDietaAndando = (caderno, sentido, agora) => ({ valor: limita(diasDeDieta(caderno) + sentido, MENOS_DIAS, MAIS_DIAS), quando: agora });
 
 /** Os alimentos de cada refeição, com ou sem alguém seguindo: { cafe: [], almoco: [{ nome, quanto }], ... }. */
 export const listasDaDieta = ({ settings }) => Object.fromEntries(REFEICOES.map(({ id }) => [id, settings.dieta?.[id]?.alimentos ?? []]));

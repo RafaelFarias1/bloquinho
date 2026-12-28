@@ -61,7 +61,7 @@ test('Nova meta só troca a antiga quando a pessoa confirma', async () => {
 test('Continuar com essa começa uma barra vazia no domingo, e esta semana não conta de novo', async () => {
   await pagina.toca('abre-meta');
   await pagina.toca('continua-com-essa');
-  mostra('0 de 12 semanas Ficar forte até janeiro Esta semana 4 de 3 Até agora 0 de 36 treinos A barra começa no domingo. Bora treinar');
+  mostra('0 de 12 semanas Ficar forte até janeiro Esta semana Treino 4 de 3 Água 0 de 7 A barra começa no domingo. Bora treinar');
   assert.equal(ajustes().metaComPrazo.desde, '2026-11-01');
 });
 
@@ -83,6 +83,6 @@ test('no domingo a barra nova começa a contar', async () => {
   await pagina.toca('volta-para-hoje');
   await pagina.toca('adia-deload');
   await pagina.toca('abre-meta');
-  mostra('0 de 12 semanas', 'Esta semana 0 de 3');
+  mostra('0 de 12 semanas', 'Esta semana Treino 0 de 3');
   naoMostra('A barra começa no domingo.');
 });

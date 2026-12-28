@@ -1,4 +1,5 @@
 // As noites das demonstrações do sono. A hora de acordar se acerta com a hora de agora: assim cada uma abre no mesmo ponto a qualquer hora.
+import { dataDaChave } from '../nucleo/datas.js';
 import { MINUTO, noMinuto } from '../nucleo/hora-de-dormir.js';
 import { montaSono, responde } from '../nucleo/sono.js';
 
@@ -36,6 +37,12 @@ export const noiteDeitar = (agora) => ({ hora: horaDe(quartoDepoisDe(agora + 7.2
 /** Longe da hora de deitar, com a noite de hoje boa ou curta. */
 export const noiteBoa = (agora) => ({ hora: horaDe(quartoDepoisDe(agora + 12 * HORA)), sonos: dormiu(agora, SETE_E_VINTE) });
 export const noiteCurta = (agora) => ({ ...noiteBoa(agora), sonos: dormiu(agora, CINCO_HORAS) });
+
+/** A noite de hoje e a que acabou em cada um destes dias, todas boas. */
+export function noitesBoas(agora, dias) {
+  const { hora, sonos } = noiteBoa(agora), acordar = (dia) => dataDaChave(dia).setHours(6, 40, 0, 0);
+  return { hora, sonos: { hoje: sonos.hoje, ...Object.fromEntries(dias.map((dia) => [dia, noite(acordar(dia) - SETE_E_VINTE, { acordou: acordar(dia) })])) } };
+}
 
 /** Deitou há 7 horas e 20, e falta pelo menos meia hora para acordar. */
 export function noiteDormindo(agora) {

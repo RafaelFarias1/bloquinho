@@ -1,25 +1,28 @@
 // Passos 4 e 5 da ficha: quem já usa o app abre a versão nova conectado, com os treinos antigos,
-// e nada da conta muda sozinho. O que está guardado aqui tem o formato que o app antigo deixou.
+// e nada da conta muda sozinho. O que está guardado aqui tem o formato que o app antigo deixou, com as horas do relógio de quem roda o teste.
 import assert from 'node:assert/strict';
 import { before, test } from 'node:test';
 import { abreApp } from '../apoio/pagina.js';
 import { criaBanco, criaSupabaseFalso } from '../apoio/supabase-falso.js';
 
 const EMAIL = 'ana@teste.app', banco = criaBanco();
+/** Um treino ao meio-dia de quinta, 22 de outubro de 2026, e uma corrida ao meio-dia de terça. */
+const COMECOU = new Date(2026, 9, 22, 12).getTime(), ACABOU = new Date(2026, 9, 22, 13).getTime(), CORREU = new Date(2026, 9, 20, 12).getTime();
+const iso = (quando) => new Date(quando).toISOString();
 const cfg = { tech: 'normal', mode: 'sets', lastMax: false, blocks: 3, reps: 10, rest: 90, goal: 0, repsMin: null };
 const TREINO = { id: 'w1', name: 'Peito', example: false, exercises: [{ id: 'e1', name: 'Supino', tech: 'normal', blocks: 3, reps: 10, rest: 90, goal: 0 }] };
-const RODADA = { id: 's1', kind: 'workout', wid: 'w1', name: 'Peito', startedAt: 1792670400000, closedAt: 1792674000000, minutes: null, note: null, below: false, reasons: [], reasonNote: null, details: null };
-const REGISTRO = { id: 'l1', sid: 's1', wid: 'w1', eid: 'e1', ts: 1792674000000, day: '2026-10-22', name: 'Supino', tech: 'normal', cfg, load: 40, loads: [40, 40, 40], reps: [10, 10, 10], total: 30, km: null, verdict: 'up', failBlock: null, next: 42 };
-const ATIVIDADE = { id: 's0', kind: 'free', wid: null, name: 'Corrida', startedAt: 1792497600000, closedAt: 1792497600000, minutes: 45, note: null };
+const RODADA = { id: 's1', kind: 'workout', wid: 'w1', name: 'Peito', startedAt: COMECOU, closedAt: ACABOU, minutes: null, note: null, below: false, reasons: [], reasonNote: null, details: null };
+const REGISTRO = { id: 'l1', sid: 's1', wid: 'w1', eid: 'e1', ts: ACABOU, day: '2026-10-22', name: 'Supino', tech: 'normal', cfg, load: 40, loads: [40, 40, 40], reps: [10, 10, 10], total: 30, km: null, verdict: 'up', failBlock: null, next: 42 };
+const ATIVIDADE = { id: 's0', kind: 'free', wid: null, name: 'Corrida', startedAt: CORREU, closedAt: CORREU, minutes: 45, note: null };
 const AJUSTES = { sound: false, voice: true, hideHow: true, seeded: true, theme: 'dark' };
 
 /** As linhas do banco, e a cópia delas em texto que o app antigo guardou na última troca. */
 const LINHAS = {
   workouts: { example: false, id: 'w1', name: 'Peito', position: 0 },
   exercises: { blocks: 3, goal: 0, id: 'e1', name: 'Supino', position: 0, reps: 10, rest: 90, tech: 'normal', workout_id: 'w1' },
-  sessions: { below: false, below_note: null, below_reasons: [], closed_at: '2026-10-22T13:00:00.000Z', id: 's1', kind: 'workout', minutes: null, name: 'Peito', note: null, started_at: '2026-10-22T12:00:00.000Z', workout_id: 'w1' },
+  sessions: { below: false, below_note: null, below_reasons: [], closed_at: iso(ACABOU), id: 's1', kind: 'workout', minutes: null, name: 'Peito', note: null, started_at: iso(COMECOU), workout_id: 'w1' },
   exercise_logs: {
-    cfg: { blocks: 3, goal: 0, lastMax: false, mode: 'sets', reps: 10, repsMin: null, rest: 90, tech: 'normal' }, day: '2026-10-22', done_at: '2026-10-22T13:00:00.000Z',
+    cfg: { blocks: 3, goal: 0, lastMax: false, mode: 'sets', reps: 10, repsMin: null, rest: 90, tech: 'normal' }, day: '2026-10-22', done_at: iso(ACABOU),
     exercise_id: 'e1', fail_block: null, id: 'l1', km: null, load: 40, loads: [40, 40, 40], name: 'Supino', next_load: 42, reps: [10, 10, 10], session_id: 's1', tech: 'normal', total: 30, verdict: 'up', workout_id: 'w1',
   },
 };
@@ -28,7 +31,7 @@ const COPIA = {
   rows: Object.fromEntries(Object.entries(LINHAS).map(([tabela, linha]) => [tabela, { [linha.id]: JSON.stringify(linha) }])),
 };
 /** Uma corrida anotada dois dias antes do treino, no aparelho e na conta. */
-const NA_CONTA = { ...LINHAS.sessions, id: 's0', kind: 'free', name: 'Corrida', minutes: 45, started_at: '2026-10-20T12:00:00.000Z', closed_at: '2026-10-20T12:00:00.000Z', workout_id: null };
+const NA_CONTA = { ...LINHAS.sessions, id: 's0', kind: 'free', name: 'Corrida', minutes: 45, started_at: iso(CORREU), closed_at: iso(CORREU), workout_id: null };
 COPIA.rows.sessions.s0 = JSON.stringify(NA_CONTA);
 const SERIE = { wid: 'w1', eid: 'e1', sid: 's2', newSession: true, phase: 'work', phaseAt: 1, load: 42, loads: [42], reps: [10], animIdx: 0, slap: true, ask: null };
 
@@ -40,8 +43,8 @@ before(async () => {
   for (const [tabela, linha] of Object.entries(LINHAS)) banco.tabelas[tabela].push({ tenant_id: 'caderno-1', ...linha });
   banco.tabelas.sessions.push({ tenant_id: 'caderno-1', ...NA_CONTA });
   const aberta = { ...RODADA, id: 's2', startedAt: agora - 60e3, closedAt: null };
-  banco.tabelas.sessions.push({ tenant_id: 'caderno-1', ...LINHAS.sessions, id: 's2', started_at: new Date(agora - 60e3).toISOString(), closed_at: null });
-  COPIA.rows.sessions.s2 = JSON.stringify({ ...LINHAS.sessions, id: 's2', started_at: new Date(agora - 60e3).toISOString(), closed_at: null });
+  banco.tabelas.sessions.push({ tenant_id: 'caderno-1', ...LINHAS.sessions, id: 's2', started_at: iso(agora - 60e3), closed_at: null });
+  COPIA.rows.sessions.s2 = JSON.stringify({ ...LINHAS.sessions, id: 's2', started_at: iso(agora - 60e3), closed_at: null });
   pagina = await abreApp({
     agora, supabase: criaSupabaseFalso(banco), guardado: {
       'bloquinho:auth': JSON.stringify({ access_token: 'x', user: { id, email: EMAIL } }),

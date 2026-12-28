@@ -137,6 +137,8 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - Nos ajustes, `metas` são os treinos por semana, e `metaComPrazo` é a meta escolhida: o tipo, as semanas do prazo e o domingo em que começou. Encerrada, ela fica `null`.
 - As anilhas não ficam guardadas: `app/nucleo/meta-com-prazo.js` conta as semanas batidas do fogo desde o começo da meta. Só os números da meta batida ficam, em `batida`, e não mudam mais.
 - `semanaDaMetaBatida` é a semana que encheu a última barra. Ela não conta na barra seguinte, nem depois de encerrar.
+- A semana na tela da meta sai de `semanaDaMeta`, em `app/nucleo/semana-da-meta.js`: os treinos do fogo e os dias que encheram no Calendário. Só os treinos põem anilha.
+- O plano muda as metas da água e do sono com as mesmas funções das telas delas. `diasDeDieta`, com `quando`, fica nos ajustes ao lado da meta: encerrar ou trocar a meta não mexe nele.
 - A meta tem `id`. A mesma meta se junta campo por campo, e a que foi encerrada ou trocada num aparelho não volta por outro.
 
 ## Sem internet e versão nova

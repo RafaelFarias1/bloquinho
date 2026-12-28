@@ -2,7 +2,7 @@
 // settings.metaComPrazo tem a escolha da pessoa, ou null se ela encerrou. Não confunda com settings.metas, os treinos por semana.
 import { domingoDe, semanasEntre, somaSemanas } from './calendario.js';
 import { dataDaChave } from './datas.js';
-import { metaEscolhida, semORegistro, semanasDoFogo, temTreinoDaSemanaPassada, treinosQueValem } from './fogo.js';
+import { semORegistro, semanasDoFogo, temTreinoDaSemanaPassada, treinosQueValem } from './fogo.js';
 import { separaPorTreino } from './historico.js';
 import { pesoMaisAlto } from './progresso.js';
 import { ehLeve } from './tecnicas.js';
@@ -34,19 +34,15 @@ function comecoDaMeta({ criadaEm, desde }, semanas, atual) {
 }
 
 /**
- * A meta de agora, ou null: o que está guardado mais comeco, anilhas, treinos desde o começo, e total,
- * que é null quando não há mais total a mostrar. A meta batida fica com a barra cheia, mesmo que um treino seja apagado.
+ * A meta de agora, ou null: o que está guardado mais o comeco e as anilhas.
+ * A meta batida fica com a barra cheia, mesmo que um treino seja apagado.
  */
 export function metaDe(caderno, agora) {
   const meta = caderno.settings.metaComPrazo;
   if (!meta) return null;
-  const todas = semanasDoFogo(caderno, agora), comeco = comecoDaMeta(meta, todas, domingoDe(agora)), dela = todas.filter(({ semana }) => semana >= comeco);
-  const batidas = dela.filter(({ bateu }) => bateu), treinos = dela.reduce((soma, semana) => soma + semana.treinos, 0);
-  const total = meta.semanas * metaEscolhida(caderno, agora);
-  return {
-    ...meta, comeco, treinos, total: meta.semData || treinos > total ? null : total,
-    anilhas: meta.batida ? meta.semanas : Math.min(batidas.length, meta.semanas),
-  };
+  const todas = semanasDoFogo(caderno, agora), comeco = comecoDaMeta(meta, todas, domingoDe(agora));
+  const batidas = todas.filter(({ semana, bateu }) => bateu && semana >= comeco).length;
+  return { ...meta, comeco, anilhas: meta.batida ? meta.semanas : Math.min(batidas, meta.semanas) };
 }
 
 /** O nome do mês em que o prazo acaba. O último dia é um sábado. */

@@ -13,6 +13,7 @@ python3 -m http.server 8080
 - `/?demo=deload` abre com o aviso da semana de deload.
 - `/?demo=fogo-apagou` abre com o fogo que acabou de apagar.
 - `/?demo=meta-nova` abre sem meta, para escolher uma.
+- `/?demo=meta-dia` abre com uma meta e a semana de treinos, água, dieta e sono. Toque nas anilhas, no alto.
 - `/?demo=meta-anilha` abre a um treino de ganhar uma anilha.
 - `/?demo=meta-cheia` abre a um treino de encher a barra.
 - `/?demo=meta-prazo` abre com o prazo acabado e a barra incompleta.
@@ -32,7 +33,7 @@ python3 -m http.server 8080
 - `/?demo=cara-sede-fome`, `cara-sede-sono` e `cara-fome-sono` abrem com duas coisas faltando.
 - `/?demo=cara-tudo` abre com sede, fome e sono.
 
-As três do fogo, as quatro da meta, as três da água, as três do sono, as três da comida, as oito da cara e a da conta nova começam de novo cada vez que a página abre.
+As três do fogo, as cinco da meta, as três da água, as três do sono, as três da comida, as oito da cara e a da conta nova começam de novo cada vez que a página abre.
 
 ## Mudar o código
 Leia o [AGENTS.md](../AGENTS.md) e o [arquitetura.md](arquitetura.md). As telas estão desenhadas em [desenho](desenho/LEIA.md).

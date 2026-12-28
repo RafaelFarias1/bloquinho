@@ -1,19 +1,28 @@
 /* O plano da meta. */
-.tela--plano .kilo{--alto:170;margin-top:-6px}
-.plano-da-semana{padding:18px 16px 18px 20px}
-.plano-da-semana .contador{font-size:21px;line-height:1.15}
-.plano-da-semana .contador>span:first-child{max-width:7em}
-.plano-da-semana .contador>span:last-child{gap:0}
-.plano-da-semana output{min-width:60px;font-size:40px;line-height:1}
-.plano-da-semana .redondo{width:52px;height:52px;font-size:24px}
-.plano-da-semana p{margin-top:8px;font-size:18px}
-.tela--plano ul{list-style:none;padding:8px 18px}
-.tela--plano li{display:flex;align-items:center;gap:14px;min-height:60px;font-size:20px;font-weight:600}
-.tela--plano li>span{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--kilo-tinta)}
-.tela--plano .dos-treinos{background:var(--feito)}
-.tela--plano .das-anilhas{background:var(--botao)}
-.tela--plano .do-deload{background:var(--outra)}
+.tela--plano .kilo{--alto:158;margin-top:-6px}
+.tela--plano h1{font-size:32px;line-height:1.05}
+.plano-da-semana{padding:8px 12px 8px 14px}
+.plano-da-semana .contador{gap:9px;min-height:66px;font-size:18px;line-height:1.1}
+.plano-da-semana .contador>span:first-child{display:flex;align-items:center;gap:9px}
+.plano-da-semana .contador>span:last-child{gap:2px}
+.plano-da-semana b{min-width:0;font-weight:600}
+.plano-da-semana .cor-do-cuidado{width:40px;height:40px}
+.plano-da-semana .cor-do-cuidado .ic{width:22px;height:22px}
+.plano-da-semana output{min-width:82px;font-size:18px}
+.plano-da-semana .redondo{width:44px;height:44px;font-size:18px}
+.plano-da-semana p{margin:-4px 0 8px;font-size:17px}
 .tela--plano .botao{min-height:min(104px,12.4dvh);border-radius:42px;font-size:38px}
 /* com mais dois botões, o Kilo encolhe para caber sem rolar */
-.is-mudando .kilo{--alto:138}
+.is-mudando .kilo{--alto:118}
 .is-mudando .botao{min-height:min(88px,10.4dvh)}
+@media (max-width:380px){
+  .plano-da-semana .contador{font-size:17px}
+  .plano-da-semana .contador>span:first-child{gap:8px}
+  .plano-da-semana .contador>span:last-child{gap:0}
+  .plano-da-semana .cor-do-cuidado{width:32px;height:32px}
+  .plano-da-semana output{min-width:80px;font-size:17px}
+}
+/* no menor celular, o nome fica com o lugar do ícone */
+@media (max-width:359px){
+  .plano-da-semana .cor-do-cuidado{display:none}
+}

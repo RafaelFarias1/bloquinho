@@ -52,6 +52,7 @@ export const metaDoSono = {
   vale: ({ tela }) => tela.nome === 'sono',
   aoTocar: {
     'abre-meta-do-sono'() { abreFolha('meta-do-sono'); },
+    /** Também é o contador do plano da meta. */
     'anda-meta-do-sono'({ dataset }) {
       andaMetaDoSono(+dataset.d);
       desenha();
