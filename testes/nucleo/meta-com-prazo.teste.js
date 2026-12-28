@@ -95,6 +95,13 @@ test('a barra cheia guarda os números até a semana que a encheu', () => {
   assert.equal(prazoAcabou({ ...meu, logs: [], sessions: [] }, AGORA), false);
 });
 
+test('durou conta desde o começo da meta, mesmo sem treino nenhum nas primeiras semanas', () => {
+  const durou = (quantos, atras) => resumoDaBatida(comMeta(quantos, atras), AGORA).durou;
+  assert.equal(durou([3, 3, 3, 3], 9), 9, 'sem treino antes da meta');
+  assert.equal(durou([1, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3], 9), 9, 'com treino antes da meta');
+  assert.equal(durou([3, 3, 3, 3], 3), 4, 'sem semana parada');
+});
+
 test('o exercício é o de musculação que mais subiu em porcentagem, sem os treinos leves', () => {
   const treinos = [3, 2, 1, 0].flatMap((atras) => [0, 1, 2].map((dia) => treinoEm(ha(atras), dia, `t${atras}-${dia}`)));
   const poe = (muda) => {

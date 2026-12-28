@@ -12,8 +12,11 @@ export function criaMeta({ tipo, semanas }) {
   mudaAjustes({ metaComPrazo: montaMeta({ id: novoId(), tipo, semanas, criadaEm: domingoDe(agora), desde: comecoDaNova(caderno, agora) }) });
 }
 
-/** As anilhas e o começo ficam. */
-export const mudaMeta = ({ tipo, semanas, semData }) => muda({ tipo, semanas, semData });
+/** As anilhas e o começo ficam. Com um prazo menor, elas podem já encher a barra. */
+export function mudaMeta({ tipo, semanas, semData }) {
+  muda({ tipo, semanas, semData });
+  confereBarra();
+}
 
 /** null, e não uma falta: assim a conta e os outros aparelhos também a tiram. */
 export const encerraMeta = () => mudaAjustes({ metaComPrazo: null });

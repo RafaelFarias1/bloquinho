@@ -1,6 +1,6 @@
 // A meta com prazo: cada semana batida no fogo põe uma anilha na barra. As anilhas saem dos treinos anotados e não ficam guardadas.
 // settings.metaComPrazo tem a escolha da pessoa, ou null se ela encerrou. Não confunda com settings.metas, os treinos por semana.
-import { domingoDe, somaSemanas } from './calendario.js';
+import { domingoDe, semanasEntre, somaSemanas } from './calendario.js';
 import { dataDaChave } from './datas.js';
 import { metaEscolhida, semORegistro, semanasDoFogo, temTreinoDaSemanaPassada, treinosQueValem } from './fogo.js';
 import { separaPorTreino } from './historico.js';
@@ -98,7 +98,7 @@ export function resumoDaBatida(caderno, agora) {
   const dela = semanasDoFogo(caderno, agora).filter(({ semana }) => semana >= meta.comeco), { semana: ultima } = dela.filter(({ bateu }) => bateu)[meta.semanas - 1];
   const periodo = dela.filter(({ semana }) => semana <= ultima);
   return {
-    semana: ultima, vista: false, durou: periodo.length, treinos: periodo.reduce((soma, { treinos }) => soma + treinos, 0),
+    semana: ultima, vista: false, durou: semanasEntre(meta.comeco, ultima) + 1, treinos: periodo.reduce((soma, { treinos }) => soma + treinos, 0),
     maiorFogo: Math.max(...periodo.map(({ seguidas }) => seguidas)), exercicio: oQueMaisSubiu(caderno, meta.comeco, ultima),
   };
 }
