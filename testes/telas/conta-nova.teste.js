@@ -13,7 +13,7 @@ const caderno = () => JSON.parse(pagina.aparelho.getItem('bloquinho:u:demo-conta
 before(async () => { pagina = await abreApp({ busca: '?demo=conta-nova', guardado: { ...DE_OUTROS, ...DE_ANTES } }); });
 
 test('começa sempre como conta nova, só com o treino de exemplo', () => {
-  mostra('Oi! Eu sou o Kilo. Vou treinar com você.', 'Montar meu treino Ver o treino de exemplo');
+  mostra('Oi! Eu sou o Kilo. Vou treinar com você.', 'Montar meu treino Água 0 de 8 Mais Fiz algo Ver o treino de exemplo');
   assert.deepEqual(caderno().workouts.map(({ name, example }) => [name, example]), [['Treino A', true]]);
 });
 
@@ -32,7 +32,7 @@ test('com o treino montado, aparece Hoje com o dele em destaque e o exemplo no f
   await pagina.escreve('nome-do-exercicio', 'Tríceps');
   await pagina.toca('edicao-pronta');
   await pagina.toca('volta-para-hoje');
-  mostra('Hoje é dia de braço. Bora? Braço 2 exercícios Bora! Treino A exemplo Novo treino');
+  mostra('Hoje é dia de braço. Bora? Braço 2 exercícios Bora! Água', 'Treino A exemplo Novo treino');
 });
 
 test('na primeira vez, o preparo pede a carga antes da série', async () => {

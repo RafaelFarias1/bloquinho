@@ -1,0 +1,30 @@
+/* A água. Ela ocupa a página inteira por trás dos botões. */
+.tela--agua{position:relative;min-height:630px}
+.tela--agua>*{position:relative}
+.tela--agua .mar{position:absolute;left:50%;top:calc(-22px - env(safe-area-inset-top,0px));bottom:calc(-28px - env(safe-area-inset-bottom,0px));width:100vw;max-width:1160px;margin-left:max(-50vw,-580px);overflow:hidden;pointer-events:none}
+/* com a meta batida, a água para logo abaixo do número: o Kilo e o balão ficam entre os dois */
+.nivel{position:absolute;inset:0;transform:translateY(calc(74.4% - var(--parte)*(25.6% - env(safe-area-inset-top,0px))))}
+.onda{position:absolute;left:0;top:0;animation:n-onda 2.4s linear infinite}
+.onda path{fill:var(--agua)}
+.onda--de-tras{top:-22px;animation-duration:3.6s}
+.onda--de-tras path{fill:var(--agua-clara)}
+.no-mar{position:absolute;left:22px;right:22px;bottom:calc(100% - 40px);display:flex;flex-direction:column;align-items:center}
+.no-mar .balao{margin-bottom:16px}
+.no-mar .kilo{--alto:192}
+.quantos-copos{display:flex;align-items:center;justify-content:center;gap:10px;font-size:30px;font-weight:600}
+.quantos-copos output{font-size:100px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.quantos-copos button{min-height:52px;padding:0 14px;border-radius:26px;background:var(--cartao);white-space:nowrap;transition:transform .12s}
+.quantos-copos button:active{transform:scale(.93)}
+.tela--agua .botao{min-height:min(92px,10.9dvh);border-radius:42px;font-size:34px}
+.mais-agua{display:flex;gap:10px}
+.mais-agua .liso{flex:1;padding-inline:12px;font-size:19px}
+.mais-agua .liso:first-child{flex:1.35}
+.tela--agua button:disabled{opacity:.6;cursor:default}
+@media (max-height:820px){
+  .quantos-copos output{font-size:72px}
+  .no-mar .kilo{--alto:140}
+}
+@media (max-width:380px){
+  .quantos-copos{font-size:22px}
+  .quantos-copos output{font-size:72px}
+}

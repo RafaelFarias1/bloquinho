@@ -2,6 +2,7 @@ import { jaInstalado } from '../../celular/instalacao.js';
 import { confirmaToque } from '../../casca/confirma.js';
 import { saiPorVontade } from '../../casca/entrada.js';
 import { estado } from '../../casca/estado.js';
+import { vaiPara } from '../../casca/navegacao.js';
 import { mudaAjustes } from '../../dados/caderno.js';
 import { troca } from '../../dados/conta.js';
 import { desenha as desenhaConta } from './tela.js';
@@ -10,6 +11,7 @@ export const conta = {
   nome: 'conta',
   desenha: (mostrando) => desenhaConta({ ...mostrando, instalado: jaInstalado() }),
   aoTocar: {
+    'abre-conta'() { vaiPara({ nome: 'conta' }); },
     /** Muda só a chave tocada, sem redesenhar a tela: é assim que ela desliza. */
     'liga-aviso'(botao) {
       const { k } = botao.dataset, ligado = !estado.caderno.settings[k];

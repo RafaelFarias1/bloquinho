@@ -4,3 +4,8 @@
 .chave i{display:block;width:30px;height:30px;border-radius:50%;background:var(--texto);transition:transform .22s cubic-bezier(.3,1.4,.5,1),background-color .18s}
 .chave[aria-checked="true"]>span{background:var(--feito)}
 .chave[aria-checked="true"] i{background:var(--kilo-tinta);transform:translateX(30px)}
+/* a menor, com o trilho à vista em cima do cartão */
+.chave--menor>span{flex:none;width:60px;height:34px}
+.chave--menor[aria-checked="false"]>span{background:var(--trilho)}
+.chave--menor i{width:26px;height:26px;background:var(--kilo-luz)}
+.chave--menor[aria-checked="true"] i{background:var(--kilo-luz);transform:translateX(26px)}

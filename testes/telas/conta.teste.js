@@ -16,7 +16,8 @@ async function saiDoExercicio() {
 
 async function sai() {
   await saiDoExercicio();
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   await pagina.toca('sai-da-conta');
   await pagina.toca('sai-da-conta');
 }
@@ -46,7 +47,7 @@ test('cria a conta e ganha o treino de exemplo', async () => {
   await pagina.escreve('celular', '11987654321');
   await pagina.envia('entrar');
   assert.equal(pagina.aviso, 'Conta criada! Bora treinar.');
-  assert.match(pagina.texto, /Oi! Eu sou o Kilo\. .*Montar meu treino Ver o treino de exemplo/);
+  assert.match(pagina.texto, /Oi! Eu sou o Kilo\. .*Montar meu treino Água 0 de 8 Mais Fiz algo Ver o treino de exemplo/);
   assert.equal(banco.perfis[0].phone, '+5511987654321');
 });
 
@@ -84,7 +85,8 @@ test('sem internet o treino fica no aparelho e a Conta avisa', async () => {
   await pagina.tocaComCalma('anota-exercicio');
   await pagina.passa(1000);
   await saiDoExercicio();
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   assert.match(pagina.texto, /Sem internet: \d alteraç\S+ esperando pra subir\. Tá tudo guardado no aparelho\./);
   banco.semInternet = false;
   await pagina.passa(31e3);
@@ -136,7 +138,8 @@ test('esconder o app sobe na hora o que falta', async () => {
 
 test('sair sem internet não apaga nada da conta quando a internet volta', async () => {
   await saiDoExercicio();
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   await pagina.toca('liga-aviso', { k: 'sound' });
   banco.semInternet = true;
   await sai();
@@ -161,5 +164,5 @@ test('o link da senha abre a tela de senha nova, e a senha escolhida passa a val
   await entra('123456');
   assert.match(pagina.texto, /E-mail ou senha não conferem\./);
   await entra('outra-senha');
-  assert.ok(pagina.tem('aba', { v: 'conta' }));
+  assert.ok(pagina.tem('aba', { v: 'cuidados' }));
 });

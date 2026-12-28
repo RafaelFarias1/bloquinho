@@ -5,7 +5,16 @@
 .liso--meta{gap:7px;padding:0 15px 0 11px;font-weight:700;white-space:nowrap}
 .liso--meta .ic{width:24px;height:24px;color:var(--botao)}
 .liso--convite{padding:0 14px}
-.semana{display:flex;justify-content:space-between}
+/* em celular estreito os botões do alto encolhem e, no menor de todos, o nome dá o lugar a eles */
+@media (max-width:380px){
+  .do-alto{gap:6px}
+  .do-alto .liso--topo{gap:5px;padding-inline:9px;font-size:17px}
+}
+@media (max-width:340px){
+  .marca>span{position:absolute;clip-path:inset(50%)}
+}
+/* em celular estreito a semana passa um pouco da margem, como o mês do calendário, para cada dia continuar com 44 de largura */
+.semana{display:flex;justify-content:space-between;margin-inline:min(0px,calc((100% - 308px)/2))}
 .dia{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;font-size:17px;font-weight:600}
 .dia>span{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:36px;height:36px;border-radius:50%;background:var(--cartao);font-size:18px}
 .dia.is-feito>span{background:var(--feito);color:var(--kilo-tinta)}
@@ -15,9 +24,24 @@
 .dia:nth-child(5) .carimba{animation-delay:.78s}
 .dia:nth-child(6) .carimba{animation-delay:.9s}
 .dia:nth-child(7) .carimba{animation-delay:1.02s}
-.destaque{cursor:pointer;padding-bottom:18px}
-.destaque h2{font-size:42px;line-height:1}
-.destaque .segue{margin:6px 0 14px}
+/* o Kilo fica com o que sobra depois das barras do celular, das abas e dos 549px do resto, para a fileira aparecer inteira */
+.tela--hoje .kilo:not(.kilo--cabeca){height:clamp(14dvh,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--tabbar-h) - 549px),195px)}
+.destaque{padding:20px 20px 21px}
+.destaque[data-a]{cursor:pointer}
+.destaque h2{font-size:40px;line-height:1.05}
+.destaque .segue{margin-bottom:12px}
+.destaque p{margin:6px 0 18px;font-size:20px}
+.destaque .botao{min-height:82px;border-radius:41px}
+.fileira{display:flex;gap:8px}
+.cuidado-do-dia{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;height:132px;padding-top:10px;border-radius:26px;background:var(--cartao);font-size:17px;line-height:1.15;transition:transform .12s}
+.cuidado-do-dia:active{transform:scale(.93)}
+.cuidado-do-dia b{font-weight:700}
+.anel-do-dia{position:relative;display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin-bottom:7px}
+.anel-do-dia>svg:first-child{position:absolute;inset:0}
+.anel-do-dia .ic{width:24px;height:24px}
+.anel-do-dia circle{fill:none;stroke-width:7}
+.anel-do-dia .trilho{stroke:var(--trilho);opacity:.55}
+.anel-do-dia .quanto-foi{stroke:var(--agua);stroke-linecap:round}
 .outros{display:flex;flex-wrap:wrap;gap:10px}
 .outros>*{flex:1 1 auto}
 .fim-da-tela{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}

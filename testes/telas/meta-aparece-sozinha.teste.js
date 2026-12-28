@@ -24,7 +24,7 @@ test('com o fogo apagado e o prazo acabado, a tela do fogo vem antes', async () 
   await pagina.toca('continua-ate-encher');
   mostra('3 de 4 semanas Ficar forte até encher a barra');
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo 3 de 4 0 D S');
+  mostra('Kilo 3 de 4 0 Hoje é dia de');
 });
 
 test('quem fechou o app antes de ver a barra cheia vê a Meta batida ao abrir, uma vez só', async () => {
@@ -33,7 +33,7 @@ test('quem fechou o app antes de ver a barra cheia vê a Meta batida ao abrir, u
   await pagina.toca('aba', { v: 'hoje' });
   mostra('Meta batida! Treinos em 1 mês 12 Maior fogo 4 semanas');
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo 4 de 4 0 D S');
+  mostra('Kilo 4 de 4 0 Hoje é dia de');
 });
 
 test('Nova meta na barra cheia de semanas atrás conta desde esta semana', async () => {

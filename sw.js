@@ -1,7 +1,7 @@
 // Deixa o app abrir sem internet e na hora, com a versão que já está no aparelho.
 // A versão nova é buscada inteira por trás e só entra na próxima vez que a pessoa abrir:
 // ninguém fica com metade do app velho e metade do novo, e o app nunca recarrega no meio do treino.
-const VERSAO = 'kilo-3bd28a37';
+const VERSAO = 'kilo-50725f30';
 const LETRAS = 'kilo-letras';
 
 const ARQUIVOS = [
@@ -23,6 +23,7 @@ const ARQUIVOS = [
   '/app/celular/instalacao.js',
   '/app/celular/som.js',
   '/app/celular/tela-acesa.js',
+  '/app/celular/versoes-velhas.js',
   '/app/celular/voz.js',
   '/app/dados/aparelho.js',
   '/app/dados/caderno-guardado.js',
@@ -31,6 +32,7 @@ const ARQUIVOS = [
   '/app/dados/conta.js',
   '/app/dados/convite.js',
   '/app/dados/copia.js',
+  '/app/dados/cuidados.js',
   '/app/dados/demonstracao.js',
   '/app/dados/erros.js',
   '/app/dados/exemplo.js',
@@ -45,6 +47,7 @@ const ARQUIVOS = [
   '/app/dados/rascunho.js',
   '/app/dados/rodadas.js',
   '/app/dados/treinos.js',
+  '/app/dados/troca-dos-cuidados.js',
   '/app/dados/troca.js',
   '/app/dados/uma-aba-por-vez.js',
   '/app/estilo/base.css',
@@ -54,12 +57,14 @@ const ARQUIVOS = [
   '/app/estilo/tudo.css',
   '/app/externo/supabase.js',
   '/app/inicio.js',
+  '/app/nucleo/agua.js',
   '/app/nucleo/atividades.js',
   '/app/nucleo/calendario.js',
   '/app/nucleo/comparacao.js',
   '/app/nucleo/datas.js',
   '/app/nucleo/deload.js',
   '/app/nucleo/destaque.js',
+  '/app/nucleo/dia.js',
   '/app/nucleo/fechamento.js',
   '/app/nucleo/fogo.js',
   '/app/nucleo/historico.js',
@@ -100,9 +105,12 @@ const ARQUIVOS = [
   '/app/pecas/kilo/acena.js',
   '/app/pecas/kilo/aponta.js',
   '/app/pecas/kilo/barra.js',
+  '/app/pecas/kilo/bebe.js',
+  '/app/pecas/kilo/boia.js',
   '/app/pecas/kilo/cabeca.js',
   '/app/pecas/kilo/corpo.js',
   '/app/pecas/kilo/descansa.js',
+  '/app/pecas/kilo/dia.css',
   '/app/pecas/kilo/dorme.js',
   '/app/pecas/kilo/embala.js',
   '/app/pecas/kilo/espreguica.js',
@@ -114,8 +122,10 @@ const ARQUIVOS = [
   '/app/pecas/kilo/kilo.css',
   '/app/pecas/kilo/metas.css',
   '/app/pecas/kilo/oculos.js',
+  '/app/pecas/kilo/orgulho.js',
   '/app/pecas/kilo/pula.js',
   '/app/pecas/kilo/rede.js',
+  '/app/pecas/kilo/sede.js',
   '/app/pecas/kilo/temas.css',
   '/app/pecas/kilo/treina.js',
   '/app/pecas/kilo/trota.js',
@@ -129,6 +139,7 @@ const ARQUIVOS = [
   '/app/pecas/papeis.js',
   '/app/pecas/plano-curto.js',
   '/app/pecas/quanto.js',
+  '/app/pecas/quem.js',
   '/app/pecas/tela.css',
   '/app/pecas/temas.js',
   '/app/pecas/topo.js',
@@ -136,6 +147,9 @@ const ARQUIVOS = [
   '/app/pecas/treinos-da-semana.css',
   '/app/pecas/treinos-da-semana.js',
   '/app/pecas/troca.js',
+  '/app/telas/agua/acoes.js',
+  '/app/telas/agua/tela.css',
+  '/app/telas/agua/tela.js',
   '/app/telas/atividade/acoes.js',
   '/app/telas/atividade/tela.css',
   '/app/telas/atividade/tela.js',
@@ -146,6 +160,9 @@ const ARQUIVOS = [
   '/app/telas/conta/acoes.js',
   '/app/telas/conta/tela.css',
   '/app/telas/conta/tela.js',
+  '/app/telas/cuidados/acoes.js',
+  '/app/telas/cuidados/tela.css',
+  '/app/telas/cuidados/tela.js',
   '/app/telas/deload/acoes.js',
   '/app/telas/deload/tela.css',
   '/app/telas/deload/tela.js',
@@ -177,6 +194,7 @@ const ARQUIVOS = [
   '/app/telas/historico/tela.js',
   '/app/telas/hoje/acoes.js',
   '/app/telas/hoje/feito.js',
+  '/app/telas/hoje/fileira.js',
   '/app/telas/hoje/outros-treinos.js',
   '/app/telas/hoje/primeiro-dia.js',
   '/app/telas/hoje/semana.js',
@@ -228,6 +246,8 @@ const ARQUIVOS = [
 const ehLetra = (endereco) => ['fonts.googleapis.com', 'fonts.gstatic.com'].includes(new URL(endereco).host);
 const ehDoAppAntigo = (nome) => nome.startsWith('bloquinho-');
 
+importScripts('/app/celular/versoes-velhas.js');
+
 self.addEventListener('install', (evento) => evento.waitUntil(guardaTudo()));
 self.addEventListener('activate', (evento) => evento.waitUntil(tiraOVelho()));
 self.addEventListener('fetch', (evento) => {
@@ -246,20 +266,6 @@ async function guardaTudo() {
   // Quem vem do app antigo já está vendo esta versão, porque ele busca a página na internet.
   // Só neste caso a troca é na hora. Nas próximas, a versão nova espera o app fechar.
   if ((await caches.keys()).some(ehDoAppAntigo)) await self.skipWaiting();
-}
-
-async function tiraOVelho() {
-  const velhos = (await caches.keys()).filter((nome) => ![VERSAO, LETRAS].includes(nome));
-  for (const nome of velhos.filter(ehDoAppAntigo)) await levaAsLetras(nome);
-  await Promise.all(velhos.map((nome) => caches.delete(nome)));
-}
-
-/** As letras já baixadas pelo app antigo continuam valendo sem internet. */
-async function levaAsLetras(nome) {
-  const antigo = await caches.open(nome), letras = await caches.open(LETRAS);
-  for (const pedido of await antigo.keys()) {
-    if (ehLetra(pedido.url)) await letras.put(pedido, await antigo.match(pedido));
-  }
 }
 
 /** Abrir o app em qualquer endereço dele, como /?demo, usa a mesma página. */

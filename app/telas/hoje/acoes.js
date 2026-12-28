@@ -1,7 +1,12 @@
+import { vaiPara } from '../../casca/navegacao.js';
+import { seguraToques } from '../../casca/toque-seguido.js';
+import { bebeCopos } from '../../dados/cuidados.js';
 import { confereBarra } from '../../dados/meta-com-prazo.js';
 import { fechaRodadasParadas } from '../../dados/rodadas.js';
+import { chaveDoDia } from '../../nucleo/datas.js';
 import { emDeload, horaDoDeload } from '../../nucleo/deload.js';
 import { ehPrimeiroDia, treinoEmDestaque } from '../../nucleo/destaque.js';
+import { momentoDoDia } from '../../nucleo/dia.js';
 import { temFogoApagadoParaVer } from '../../nucleo/fogo.js';
 import { faltaVerABatida, prazoAcabou } from '../../nucleo/meta-com-prazo.js';
 import { desenha } from './tela.js';
@@ -20,10 +25,18 @@ function telaQueApareceSozinha({ caderno, chegada, conferindo, folha }) {
 export const hoje = {
   nome: 'hoje',
   desenha,
-  /** A espera, o primeiro dia, a semana leve e cada treino em destaque entram com os seus movimentos. */
-  momento: ({ caderno }) => [caderno.workouts.length > 0, ehPrimeiroDia(caderno), emDeload(caderno, Date.now()), treinoEmDestaque(caderno)?.id].join(),
+  /** A espera, o primeiro dia, cada momento do dia, a semana leve e cada treino em destaque entram com os seus movimentos. */
+  momento: ({ caderno }) => [caderno.workouts.length > 0, ehPrimeiroDia(caderno), momentoDoDia(caderno, Date.now()), emDeload(caderno, Date.now()), treinoEmDestaque(caderno)?.id].join(),
   antes(estado) {
     fechaRodadasParadas();
     return telaQueApareceSozinha(estado);
+  },
+  aoTocar: {
+    /** O botão do treino aparece no mesmo lugar: um segundo toque sem querer não começa nada. */
+    'primeiro-copo'() {
+      bebeCopos(chaveDoDia(Date.now()), 1);
+      vaiPara({ nome: 'hoje' });
+      seguraToques();
+    },
   },
 };

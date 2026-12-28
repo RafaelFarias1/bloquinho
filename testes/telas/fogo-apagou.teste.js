@@ -12,10 +12,10 @@ const texto = (tela) => String(tela).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' 
 before(async () => { pagina = await abreApp({ busca: '?demo=fogo-apagou', agora: AGORA }); });
 
 test('a tela aparece sozinha uma vez', async () => {
-  mostra('Treino Recorde: 8 Esfriou. Bora bater ferro? O fogo volta do zero Treine 3 vezes nesta semana e ele acende de novo.', 'Acender');
+  mostra('Hoje Recorde: 8 Esfriou. Bora bater ferro? O fogo volta do zero Treine 3 vezes nesta semana e ele acende de novo.', 'Acender');
   assert.ok(pagina.html.includes('Kilo na forja: Apagado'));
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo Escolher meta 0 D S', 'Bora!');
+  mostra('Kilo Escolher meta 0 Hoje é dia de', 'Bora!');
   await pagina.toca('aba', { v: 'calendario' });
   await pagina.toca('aba', { v: 'hoje' });
   mostra('Bora!');
@@ -33,7 +33,7 @@ test('tocar no 0 abre a mesma tela, e dá para mudar a meta', async () => {
 
 test('quem nunca teve fogo vê o mesmo desenho com o convite', () => {
   const nunca = texto(desenhaFogo({ caderno: semanas([1, 2]), agora: AGORA }));
-  assert.match(nunca, /Treino Bora acender o fogo\? Treine mais 1 vez nesta semana e ele acende\. .*Treinos por semana 3/);
+  assert.match(nunca, /Hoje Bora acender o fogo\? Treine mais 1 vez nesta semana e ele acende\. .*Treinos por semana 3/);
   assert.doesNotMatch(nunca, /Recorde|Esfriou|do zero/);
   const semTreino = desenhaFogo({ caderno: { ...semanas([]), workouts: [] }, agora: AGORA });
   assert.match(texto(semTreino), /Montar meu treino/);

@@ -36,7 +36,7 @@ test('enquanto a conta não responde, o app não diz que o fogo apagou', () => {
 });
 
 test('o fogo conta as semanas passadas que já estavam anotadas', async () => {
-  mostra('Kilo Escolher meta 4 D S');
+  mostra('Kilo Escolher meta 4 Hoje é dia de');
   await pagina.toca('abre-fogo');
   mostra('Recorde: 4 4 semanas Mais 4 e o fogo cresce. Treinos desta semana 1 de 3');
 });
@@ -67,5 +67,5 @@ test('antes de apagar um treino antigo, avisa se isso mexe no fogo', async () =>
   assert.equal(pagina.aviso, 'Registro apagado.');
   await pagina.toca('abre-treino');
   await pagina.toca('volta-para-hoje');
-  mostra('Kilo Escolher meta 1 D S');
+  mostra('Kilo Escolher meta 1 Hoje é dia de');
 });

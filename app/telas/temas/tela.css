@@ -14,8 +14,4 @@
 [aria-checked="true"]>.tema{border-color:var(--botao)}
 [aria-checked="true"] .escolhido{opacity:1}
 .tela--temas .chave{min-height:70px;padding:0 18px;border-radius:26px;background:var(--cartao);font-size:20px}
-.tela--temas .chave>span{flex:none;width:60px;height:34px}
-.tela--temas .chave[aria-checked="false"]>span{background:var(--trilho)}
-.tela--temas .chave i{width:26px;height:26px;background:var(--kilo-luz)}
-.tela--temas .chave[aria-checked="true"] i{transform:translateX(26px)}
 .tela--temas .botao{min-height:min(96px,11.4dvh);border-radius:42px;font-size:34px}

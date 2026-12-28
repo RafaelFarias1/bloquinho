@@ -19,10 +19,10 @@ const quadro = (valor, nome) => html`<span class="tema" data-theme="${valor}">${
 export function desenha({ tela, naTela }) {
   const botao = ([valor, nome]) => opcao('prova-tema', quadro(valor, nome), valor === naTela, { dados: html` id="tema-${valor}" data-v="${valor}"`, uma: true });
   return html`<section class="tela tela--temas">
-    ${topo({ volta: 'aba', texto: 'Voltar', dados: html` data-v="conta"` })}
+    ${topo({ volta: 'aba', texto: 'Voltar', dados: html` data-v="${tela.de}"` })}
     <h1 class="entra" id="qual-tema">Qual combina com você?</h1>
     <div class="temas entra" role="radiogroup" aria-labelledby="qual-tema">${TEMAS.map(botao)}</div>
-    <div class="entra">${chave('junta-com-celular', 'Mudar junto com o celular', tela.provando === 'auto', { dados: html` id="junto"` })}</div>
+    <div class="entra">${chave('junta-com-celular', 'Mudar junto com o celular', tela.provando === 'auto', { dados: html` id="junto"`, menor: true })}</div>
     <div class="empurra entra">${botaoGrande('usa-tema', 'Usar este')}</div>
   </section>`;
 }

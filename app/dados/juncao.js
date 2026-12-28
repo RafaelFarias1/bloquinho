@@ -37,6 +37,9 @@ const ehGrupo = (valor) => Boolean(valor) && typeof valor === 'object' && !Array
 /** A meta com prazo tem id. Se ela foi encerrada ou trocada lá, o que mudou aqui na antiga não a traz de volta. */
 const saiuLa = (meu, antes, outro) => Boolean(meu?.id) && meu.id === antes?.id && meu.id !== outro?.id;
 
+/** A escolha que guarda a hora, como a meta da água: vale a última que a pessoa fez, em qualquer aparelho. */
+const temHora = (um, outro) => Boolean(um?.quando && outro?.quando);
+
 /**
  * Junta um por um: o que mudou aqui desde antes ganha, e no resto valem os outros. As metas e os deloads se juntam semana por semana,
  * e a mesma meta com prazo campo por campo, para quem escolhe em dois aparelhos ou em duas abas não perder nenhuma escolha.
@@ -45,7 +48,8 @@ export function juntaEscolhas(daqui, antes, outros) {
   const juntas = { ...daqui, ...outros };
   for (const [nome, valor] of Object.entries(daqui)) {
     if (saiuLa(valor, antes?.[nome], outros[nome])) continue;
-    if (ehGrupo(valor) && ehGrupo(outros[nome]) && valor.id === outros[nome].id) juntas[nome] = juntaEscolhas(valor, antes?.[nome], outros[nome]);
+    if (temHora(valor, outros[nome])) juntas[nome] = valor.quando > outros[nome].quando ? valor : outros[nome];
+    else if (ehGrupo(valor) && ehGrupo(outros[nome]) && valor.id === outros[nome].id) juntas[nome] = juntaEscolhas(valor, antes?.[nome], outros[nome]);
     else if (emTexto(valor) !== emTexto(antes?.[nome])) juntas[nome] = valor;
   }
   return juntas;

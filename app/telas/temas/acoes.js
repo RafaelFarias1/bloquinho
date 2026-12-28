@@ -20,19 +20,19 @@ export function celularMudouDeCor() {
   if (estado.tela.nome === 'temas') prova(estado.tela.provando);
 }
 
-/** tela.provando é o tema que pinta a página, ainda sem guardar. Quem sai da tela volta para o que está guardado. */
+/** tela.de é de onde a pessoa veio: cuidados ou conta. tela.provando é o tema que pinta a página, ainda sem guardar. Quem sai da tela volta para o que está guardado. */
 export const temas = {
   nome: 'temas',
   desenha: (mostrando) => desenha({ ...mostrando, naTela: temaNaTela(mostrando.tela.provando) }),
   aoTocar: {
-    'abre-temas'() { vaiPara({ nome: 'temas', provando: estado.caderno.settings.theme || 'auto' }); },
+    'abre-temas'() { vaiPara({ nome: 'temas', provando: estado.caderno.settings.theme || 'auto', de: estado.tela.nome }); },
     'prova-tema'({ dataset }) { prova(dataset.v); },
     /** Desligar não troca a cor: fica marcado o tema que o celular tinha escolhido. */
     'junta-com-celular'() { prova(estado.tela.provando === 'auto' ? temaNaTela('auto') : 'auto'); },
     'usa-tema'() {
-      const { provando } = estado.tela;
+      const { provando, de } = estado.tela;
       if (estado.caderno.settings.theme !== provando) mudaAjustes({ theme: provando });
-      vaiPara({ nome: 'conta' });
+      vaiPara({ nome: de });
     },
   },
 };

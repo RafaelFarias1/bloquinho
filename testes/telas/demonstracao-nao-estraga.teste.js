@@ -24,7 +24,7 @@ before(async () => {
 });
 
 test('a demonstração abre sem o exercício da pessoa e sem o caderno de antes da conta', () => {
-  assert.match(pagina.texto, /Hoje é dia de/);
+  assert.match(pagina.texto, /Hoje é dia de|Primeiro copo/, 'até o meio-dia, a água vem antes');
   assert.equal(pagina.tem('sai-da-serie'), false);
   assert.doesNotMatch(pagina.texto, /Treino antigo/);
   assert.equal(leObjeto(NOMES.caderno('demo')).workouts.some(({ id }) => id === 'velho'), false);
@@ -37,7 +37,8 @@ test('fazer um exercício na demonstração e sair dela não mexe no da pessoa',
   await pagina.toca('sai-da-serie');
   await pagina.toca('sai-da-serie');
   await pagina.toca('volta-para-hoje');
-  await pagina.toca('aba', { v: 'conta' });
+  await pagina.toca('aba', { v: 'cuidados' });
+  await pagina.toca('abre-conta');
   await pagina.toca('sai-da-conta');
   await pagina.toca('sai-da-conta');
   abreCaderno(PESSOA);

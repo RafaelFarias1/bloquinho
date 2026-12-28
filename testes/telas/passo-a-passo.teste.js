@@ -180,11 +180,11 @@ test('encerrar pela metade pede dois toques e mostra quantos exercícios foram f
   await pagina.toca('encerra-treino');
   mostra('Tem dia que é assim. Você veio, e isso conta. 3 de 4 exercícios feitos', 'Contar o que rolou');
   await pagina.toca('fecha-resultado');
-  mostra('Costas 3 de 4 Ver o resultado O próximo é Pernas');
+  mostra('Costas 3 de 4 Ver o resultado', 'O próximo é Pernas');
 });
 
 test('o Kilo dorme até a meia-noite, e no dia seguinte volta a tela Hoje', async () => {
   await pagina.passa(12 * 60 * MINUTO);
   pagina.avisa('visibilitychange');
-  mostra('Hoje é dia de pernas. Bora?', 'Bora!');
+  mostra('Primeiro copo', 'O treino de hoje é Pernas');
 });
