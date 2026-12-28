@@ -5,15 +5,15 @@ import { telaDoSonoAberto } from '../../casca/sono-aberto.js';
 import { seguraToques } from '../../casca/toque-seguido.js';
 import { acorda, apagaSonos, naoLembra } from '../../dados/sono.js';
 import { horaQueAcordou, precisaDoDia } from '../../nucleo/ficha-do-sono.js';
-import { sonosAbertos } from '../../nucleo/sono.js';
+import { daUltimaNoite, sonosAbertos } from '../../nucleo/sono.js';
 import { desenhaDormindo, desenhaPergunta } from './tela.js';
 
 const abertos = () => sonosAbertos(estado.caderno, Date.now());
 const ids = (sonos) => sonos.map(({ id }) => id);
 
-/** Se dois aparelhos marcaram a mesma noite sem internet, ela tem dois sonos abertos, e os dois acabam juntos. Um de outro dia continua esperando a pergunta. */
+/** Se dois aparelhos marcaram a mesma noite sem internet, ela tem dois sonos abertos, e os dois acabam juntos. O de outra noite continua esperando a pergunta. */
 function acordou(quando) {
-  const acabam = ids(abertos().filter((sono) => sono.deitou <= quando && !precisaDoDia(sono, quando)));
+  const acabam = ids(daUltimaNoite(abertos()).filter((sono) => sono.deitou <= quando && !precisaDoDia(sono, quando)));
   acorda(acabam, quando);
   vaiPara({ nome: 'acordei', ids: acabam });
   seguraToques(); // o "Bom dia!" fica no lugar do "Acordei!"
@@ -32,8 +32,9 @@ export const dormindo = {
   aoTocar: {
     /** Também é o "Acordei agora" da pergunta. */
     acordei() { acordou(Date.now()); },
+    /** Desfaz só a noite que está na tela. */
     'nao-vou-dormir'() {
-      apagaSonos(ids(abertos()));
+      apagaSonos(ids(daUltimaNoite(abertos())));
       vaiPara({ nome: 'sono' });
     },
   },

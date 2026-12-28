@@ -78,3 +78,19 @@ test('o sono apagado em outra aba com a folha dele aberta não volta', async () 
   assert.equal(pagina.tem('corrige-sono', { s: 'deLa' }), false);
   mostra('Hoje 7 h 50');
 });
+
+test('com a noite de ontem ainda aberta, a de hoje se desfaz ou acaba sozinha, e a de ontem espera a pergunta', async () => {
+  const guardados = () => JSON.parse(pagina.aparelho.getItem('bloquinho:u:demo-sono-dormindo:sono')).sonos;
+  const deOntem = { ...aberta(), dia: '2026-10-23', deitou: Date.now() - 23 * 3600e3, ate: Date.now() - 15 * 3600e3 };
+  await guardaNaOutra((sonos) => Object.assign(sonos, { deOntem, deHoje: aberta(), deHojeNoOutro: aberta() }));
+  mostra('Acordei! Ainda não vou dormir');
+  await pagina.toca('nao-vou-dormir');
+  const desfeitos = guardados();
+  assert.deepEqual([desfeitos.deHoje.apagado, desfeitos.deHojeNoOutro.apagado, desfeitos.deOntem], [true, true, deOntem]);
+  mostra('A que horas você acordou?');
+  await guardaNaOutra((sonos) => Object.assign(sonos, { deNovo: aberta() }));
+  await pagina.toca('acordei');
+  mostra('1 h de sono');
+  assert.ok(guardados().deNovo.acordou);
+  assert.deepEqual(guardados().deOntem, deOntem);
+});

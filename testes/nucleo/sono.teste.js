@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  diaDoSono, juntaSono, juntaSonos, listaDoSono, minutosDe, montaSono, passouDaHora, responde, semNada, somaDias, sonoDoDia, sonosAbertos, trocaHoras, ultimosDias,
+  daUltimaNoite, diaDoSono, juntaSono, juntaSonos, listaDoSono, minutosDe, montaSono, passouDaHora, responde, semNada, somaDias, sonoDoDia, sonosAbertos, trocaHoras, ultimosDias,
 } from '../../app/nucleo/sono.js';
 
 const HOJE = '2026-10-24', ONTEM = '2026-10-23', as = (hora, minuto = 0) => new Date(2026, 9, 24, hora, minuto).getTime();
@@ -69,4 +69,11 @@ test('a noite aberta espera o "Acordei!", a última primeiro, e a esquecida há 
   const caderno = com(aberta(as(-3)), aberta(as(-1)), aberta(as(-9 * 24)), noite(as(1), as(2)));
   assert.deepEqual(sonosAbertos(caderno, as(6)).map(({ id }) => id), ['s1', 's0']);
   assert.deepEqual([passouDaHora(aberta(as(-1)), as(6, 59)), passouDaHora(aberta(as(-1)), as(7))], [false, true]);
+});
+
+test('marcada em dois aparelhos, a noite de hoje é uma só, e a de ontem ou o cochilo de antes são outros', () => {
+  const abre = (id, deitou, ate) => ({ id, ...montaSono(vazio, { deitou, ate }, 1) });
+  const abertos = [abre('hoje', as(22, 30), as(31)), abre('no-tablet', as(22, 10), as(31)), abre('cochilo', as(14), as(14, 30)), abre('ontem', as(-1), as(7))];
+  assert.deepEqual(daUltimaNoite(abertos).map(({ id }) => id), ['hoje', 'no-tablet']);
+  assert.deepEqual(daUltimaNoite([]), []);
 });

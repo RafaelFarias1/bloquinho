@@ -34,7 +34,7 @@ test('diz o que falta e não aceita hora que ainda não chegou', () => {
   assert.ok(horas({ dia: HOJE, deitou: '01:00', acordou: '09:00' }).acordou);
 });
 
-test('na correção o dia não muda, e sem mexer nas horas elas ficam como estavam', () => {
+test('na correção o app não pergunta o dia, e sem mexer nas horas elas ficam como estavam', () => {
   const sono = { id: 's', deitou: as(-1), acordou: as(7), como: null };
   assert.deepEqual(horasDaFicha({ ...fichaDoSono(sono), acordou: '06:30' }, sono, AGORA), { deitou: as(-1), acordou: as(6, 30) });
   const nenhum = { id: 's', deitou: as(8), acordou: as(8), como: null };
@@ -47,6 +47,32 @@ test('a noite sem hora de acordar se completa sem perguntar o dia, ou continua s
   assert.match(horasDaFicha({ ...base, acordou: '10:00' }, sono, AGORA).erro, FUTURO);
   assert.deepEqual(horasDaFicha({ ...base, deitou: '22:00' }, sono, AGORA), { deitou: as(-2) });
   assert.match(horasDaFicha({ ...base, deitou: '' }, sono, AGORA).erro, /hora de deitar/);
+});
+
+test('a hora de deitar corrigida fica no dia mais perto da marcada, na véspera ou no dia seguinte', () => {
+  const corrige = (deitou, mudancas, agora = AGORA) => {
+    const sono = { id: 's', deitou, semHora: true, como: null };
+    return horasDaFicha({ ...fichaDoSono(sono), ...mudancas }, sono, agora);
+  };
+  for (const agora of [AGORA, as(81)]) {
+    assert.deepEqual(corrige(as(0, 20), { deitou: '23:50', acordou: '07:00' }, agora), { deitou: as(-1, 50), acordou: as(7) });
+    assert.deepEqual(corrige(as(-1, 50), { deitou: '00:20', acordou: '07:00' }, agora), { deitou: as(0, 20), acordou: as(7) });
+  }
+  assert.deepEqual(corrige(as(0, 20), { deitou: '23:50' }), { deitou: as(-1, 50) });
+  assert.deepEqual(corrige(as(-1, 50), { deitou: '00:20' }), { deitou: as(0, 20) });
+  assert.match(corrige(as(8), { deitou: '09:30' }).erro, FUTURO);
+});
+
+test('o sono que já tem as duas horas também se corrige atravessando a meia-noite', () => {
+  const corrige = (deitou, acordou, mudancas) => {
+    const sono = { id: 's', deitou, acordou, como: null };
+    return horasDaFicha({ ...fichaDoSono(sono), ...mudancas }, sono, AGORA);
+  };
+  assert.deepEqual(corrige(as(-2), as(0, 20), { acordou: '23:50' }), { deitou: as(-2), acordou: as(-1, 50) });
+  assert.deepEqual(corrige(as(-2), as(-1, 50), { acordou: '00:20' }), { deitou: as(-2), acordou: as(0, 20) });
+  assert.deepEqual(corrige(as(0, 20), as(7), { deitou: '23:50' }), { deitou: as(-1, 50), acordou: as(7) });
+  assert.deepEqual(corrige(as(-24), as(-4), { acordou: '07:00' }), { deitou: as(-24), acordou: as(-17) }, 'quem tocou em "Acordei!" só de noite');
+  assert.deepEqual(corrige(as(-12), as(7), { deitou: '00:00', acordou: '06:00' }), { deitou: as(0), acordou: as(6) }, 'quem trocou meio-dia por meia-noite');
 });
 
 test('faltou o "Acordei!": até 24 horas basta a hora', () => {

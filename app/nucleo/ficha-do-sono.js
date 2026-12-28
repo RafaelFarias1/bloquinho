@@ -47,19 +47,28 @@ export const respostaDaFicha = ({ como, veio }, sono) => (sono && como === veio.
 /** Os dias em que dá para ter acordado. */
 export const diasDaFicha = ultimosDias;
 
-/** As horas da ficha: { deitou, acordou }, ou { erro }. sono é o que a pessoa está corrigindo: o dia dele não muda, e as horas em que ela não mexeu também não. Sem hora de acordar, ele pode continuar sem ela. */
+/** O sono corrigido: das noites possíveis com estas horas, a mais perto da anotada. Trocar 00:20 por 23:50 vai para a véspera, e não para quase um dia depois. */
+function maisPerto(ficha, sono) {
+  const distancia = ({ deitou, acordou }) => Math.abs(deitou - sono.deitou) + (sono.acordou ? Math.abs(acordou - sono.acordou) : 0);
+  return [-1, 0, 1].map((dias) => {
+    const deitou = momento(somaDias(chaveDoDia(sono.deitou), dias), ficha.deitou);
+    return ficha.acordou ? { deitou, acordou: depoisDe(ficha.acordou, deitou) } : { deitou };
+  }).reduce((perto, outro) => (distancia(outro) < distancia(perto) ? outro : perto));
+}
+
+/** As horas da ficha: { deitou, acordou }, ou { erro }. sono é o que a pessoa está corrigindo: o dia sai dele, e as horas em que ela não mexeu não mudam. Sem hora de acordar, ele pode continuar sem ela. */
 export function horasDaFicha(ficha, sono, agora) {
   if (sono && ficha.deitou === ficha.veio.deitou && ficha.acordou === ficha.veio.acordou) return { deitou: sono.deitou, acordou: sono.acordou };
   if (!ficha.dia && !sono) return erro('dia');
   if (!ficha.deitou) return erro('deitou');
-  if (!ficha.dia) {
-    const deitou = momento(chaveDoDia(sono.deitou), ficha.deitou);
-    if (ficha.acordou) return confere(deitou, depoisDe(ficha.acordou, deitou), agora);
-    return deitou > agora ? erro('futuro') : { deitou };
+  if (!ficha.acordou && (!sono || sono.acordou)) return erro('acordou');
+  if (!sono) {
+    const acordou = momento(ficha.dia, ficha.acordou);
+    return confere(antesDe(ficha.deitou, acordou), acordou, agora);
   }
-  if (!ficha.acordou) return erro('acordou');
-  const acordou = momento(ficha.dia, ficha.acordou);
-  return confere(antesDe(ficha.deitou, acordou), acordou, agora);
+  const { deitou, acordou } = maisPerto(ficha, sono);
+  if (acordou) return confere(deitou, acordou, agora);
+  return deitou > agora ? erro('futuro') : { deitou };
 }
 
 /** Até 24 horas depois de deitar, cada hora do relógio só aparece uma vez, e o dia se sabe sozinho. */

@@ -55,6 +55,8 @@ export function sonosAbertos(caderno, agora) {
   const desde = ultimosDias(agora).at(-1);
   return todos(caderno).filter((sono) => !sono.acordou && !sono.semHora && diaDoSono(sono) >= desde).sort(oUltimoAntes);
 }
+/** Dos abertos, os que são a mesma noite do último: ainda não era hora de acordar deles quando ele começou. */
+export const daUltimaNoite = (abertos) => abertos.filter(({ ate }) => ate > abertos[0].deitou);
 export const passouDaHora = ({ ate }, agora) => agora >= ate;
 
 /** Os minutos dormidos. O tempo que dois sonos repetem conta uma vez só. */
