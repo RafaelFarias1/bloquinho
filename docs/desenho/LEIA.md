@@ -32,6 +32,13 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 | Início, na semana de deload | `K-HojeDeload` |
 | O fogo apagou | `K-FogoApagou` |
 | Os seis tamanhos do fogo | `M-Fogo` (é uma folha com todos, não é uma tela) |
+| Início, com a meta e o fogo no alto | `K-HojeMeta` |
+| Escolher a meta e o prazo | `K-MetaEscolher` |
+| O plano da meta | `K-MetaPlano` |
+| A meta andando | `K-Meta` (claro: `L-Meta`) |
+| Fechou a semana, com meta | `K-MetaAnilha` |
+| Meta batida | `K-MetaBatida` |
+| Escolher o tema | `K-Temas` |
 
 Tela ou estado que não está aqui (cardio, técnicas por bloco, esqueci a senha, sem internet, treino em andamento) usa as mesmas peças: fundo, cartões, botões e o Kilo.
 
@@ -41,7 +48,19 @@ Os arquivos de `icones/` são os que o app usa, com os mesmos nomes: `logo.svg` 
 - Letra Fredoka. Nenhum texto menor que 17 px. Pouco texto por tela.
 - Uma ação principal por tela: botão amarelo grande, com a sombra embaixo. As outras são botões de fundo liso. Nada de texto solto clicável.
 - Botão com pelo menos 44 px de altura. O da série é o maior da tela.
-- As cores do escuro estão nos arquivos `K-` e as do claro nos `L-`. O automático segue o celular.
+- As cores do escuro (tema Floresta) estão nos arquivos `K-` e as do claro (tema Menta) nos `L-`. O automático segue o celular, com esses dois.
+- O tema Noite está nos arquivos `N-` e o tema Céu nos `C-`. O Kilo e o botão amarelo têm as mesmas cores em todos.
+
+| Cor | Noite | Céu |
+|---|---|---|
+| Fundo | `#1e1940` | `#cbe4ff` |
+| Cartão | `#312a63` | `#ffffff` |
+| Trilho | `#5a4fa0` | `#97c0ec` |
+| Texto | `#f7f1ff` | `#10264a` |
+| Balão e texto do balão | `#f7f1ff` e `#10231f` | `#10264a` e `#ffffff` |
+| Feito | `#7fe3dc` | `#63d3a4` |
+| Sobe | `#7fe3dc` | `#0b6b4b` |
+| Sombra do botão | `#c99a1e` | `#cf9a10` |
 
 ## Os movimentos
 Estão todos em `movimento.css`. O Kilo é feito de partes: alça, corpo, olhos, boca, braços e pernas. Cada parte se mexe sozinha, e é isso que dá vida.
@@ -60,6 +79,7 @@ Estão todos em `movimento.css`. O Kilo é feito de partes: alça, corpo, olhos,
 | Jiu-jitsu | Ginga e troca a guarda |
 | Histórico | A linha se desenha e os pontos carimbam |
 | Fogo da semana | O Kilo bate o martelo, saem faíscas, a anilha brilha e a chama dança. Quanto mais semanas, maior a chama |
+| Meta | O Kilo ergue a barra se espremendo. As anilhas que faltam ficam apagadas. Barra cheia: ele sorri e cai confete |
 | Fogo apagado | O martelo fica no chão e só sobe fumaça |
 | Semana de deload | O Kilo balança na rede |
 | Folha de baixo | Sobe com uma mola curta, e o Kilo espia por trás |

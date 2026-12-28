@@ -47,4 +47,19 @@
 @keyframes n-martelo{0%,100%{transform:rotate(-66deg)}30%{transform:rotate(-74deg)}42%{transform:rotate(0)}50%{transform:rotate(-9deg)}56%{transform:rotate(0)}}
 @keyframes n-faisca{0%,40%{opacity:0;transform:none}44%{opacity:1}66%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
 @keyframes n-quente{0%,40%,100%{opacity:.75}46%{opacity:1}}
+@keyframes n-sobe{0%{opacity:0;transform:translateY(16px) scale(.5)}25%,65%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.05)}}
+@keyframes n-gira{to{transform:rotate(360deg)}}
+@keyframes n-espreguica{0%,100%{transform:scale(1.04,.95)}45%,65%{transform:scale(.94,1.09)}}
+@keyframes n-bracada{0%,100%{transform:rotate(16deg) scaleY(.8)}45%,65%{transform:scaleY(1.12)}}
+@keyframes n-bracadb{0%,100%{transform:rotate(-16deg) scaleY(.8)}45%,65%{transform:scaleY(1.12)}}
+@keyframes n-trote{0%,50%,100%{transform:translateY(0) rotate(5deg) scale(1.03,.97)}25%,75%{transform:translateY(-13px) rotate(5deg)}}
+@keyframes n-passo{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(40deg)}}
+@keyframes n-balanca{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(26deg)}}
+@keyframes n-vento{0%{opacity:0;transform:translateX(30px)}35%{opacity:.8}100%{opacity:0;transform:translateX(-34px)}}
+@keyframes n-abre{0%,100%{transform:scaleX(.72) rotate(0)}45%,70%{transform:scaleX(1.08)}}
+@keyframes n-vem{0%,100%{transform:none}45%,70%{transform:scale(1.07)}}
+@keyframes n-bate{0%,30%,100%{transform:scale(1)}12%{transform:scale(1.2)}42%{transform:scale(1.13)}}
+@keyframes n-oculos{0%,14%{opacity:0;transform:translateY(-120px) rotate(-14deg)}22%{opacity:1}30%{transform:translateY(5px)}36%{transform:translateY(-4px)}42%,100%{opacity:1;transform:none}}
+@keyframes n-some{0%,24%{opacity:1}30%,100%{opacity:0}}
+@keyframes n-forte{0%,100%{transform:none}50%{transform:scale(1.03,1.02) translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
