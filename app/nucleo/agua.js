@@ -7,8 +7,8 @@ import { jaDeu } from './hora-do-dia.js';
 import { limita } from './numeros.js';
 import { ultimosDias } from './sono.js';
 
-export const MAIS_COPOS = 24, GARRAFA = 2;
-const META_DE_COMECO = 8, MENOR_META = 4, MAIOR_META = 16, MEIO_DIA = 12;
+export const MAIS_COPOS = 24, GARRAFA = 2, META_DE_COMECO = 8, MAIOR_META = 16;
+const MENOR_META = 4, MEIO_DIA = 12;
 /** Quanto da meta já devia ter ido a partir de cada hora, da mais tarde para a mais cedo. */
 const ESPERADO = [[19, 3 / 4], [15, 1 / 2], [MEIO_DIA, 1 / 4]];
 

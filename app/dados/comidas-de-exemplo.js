@@ -15,9 +15,14 @@ export const SEGUE_A_DIETA = {
   dieta: Object.fromEntries(Object.entries(DIETA).map(([id, texto]) => [id, { alimentos: separaAlimentos(texto), quando: 1 }])),
 };
 
+/** Tudo o que está na dieta, nestas refeições. */
+const comeuTudo = (refeicoes) => Object.fromEntries(refeicoes.map((id) => [id, { quando: 1, lista: comendo(id, true), outra: '', noLugar: false }]));
+export const DIETA_INTEIRA = comeuTudo(Object.keys(DIETA));
+export const DIETA_ATE_O_ALMOCO = comeuTudo(['cafe', 'almoco']);
+
 /** O café todo da dieta, e uma pizza no lugar do almoço. */
 export const ALGUMAS = {
-  cafe: { quando: 1, lista: comendo('cafe', true), outra: '', noLugar: false },
+  ...comeuTudo(['cafe']),
   almoco: { quando: 1, lista: comendo('almoco', false), outra: 'Pizza, 2 fatias', noLugar: true },
 };
 export const SO_O_CAFE = { cafe: { quando: 1, como: 'normal', prato: ['fruta'] } };

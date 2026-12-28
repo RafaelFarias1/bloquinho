@@ -1,11 +1,13 @@
 import { confirmaToque } from '../../casca/confirma.js';
+import { desenha as desenhaTela } from '../../casca/desenho.js';
 import { estado } from '../../casca/estado.js';
 import { abreAba, vaiPara } from '../../casca/navegacao.js';
+import { andaDiasDeDieta } from '../../dados/dieta.js';
 import { criaMeta, encerraMeta, mudaMeta } from '../../dados/meta-com-prazo.js';
 import { mostraAviso } from '../../pecas/aviso.js';
 import { desenha } from './tela.js';
 
-/** tela tem a mesma escolha de meta-escolher. A meta só é criada ou mudada no Fechado!. Os treinos por semana mudam na hora, como na tela do fogo. */
+/** tela tem a mesma escolha de meta-escolher. A meta só é criada ou mudada no Fechado!. Os números da semana mudam na hora, com os mesmos toques das telas do fogo, da água e do sono. */
 export const metaPlano = {
   nome: 'meta-plano',
   desenha,
@@ -19,6 +21,10 @@ export const metaPlano = {
     'muda-meta'() {
       const { id, tipo, semanas, semData } = estado.caderno.settings.metaComPrazo;
       vaiPara({ nome: 'meta-plano', tipo, semanas, semData, mudando: id });
+    },
+    'anda-dias-de-dieta'({ dataset }) {
+      andaDiasDeDieta(+dataset.d);
+      desenhaTela();
     },
     'fecha-plano'() {
       if (estado.tela.mudando) mudaMeta(estado.tela);

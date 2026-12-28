@@ -57,6 +57,7 @@ export const metaDaAgua = {
   vale: ({ tela }) => tela.nome === 'agua' && !tela.dia,
   aoTocar: {
     'abre-meta-da-agua'() { abreFolha('meta-da-agua'); },
+    /** Também é o contador do plano da meta. */
     'anda-meta-da-agua'({ dataset }) {
       andaMetaDaAgua(+dataset.d);
       desenha();

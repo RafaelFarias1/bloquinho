@@ -33,11 +33,11 @@ test('sair sem escolher vale como continuar, e a pergunta não volta', async () 
   mostra('Kilo 9 de 12');
 });
 
-test('sem data, aparece até encher a barra e só o número de treinos', async () => {
+test('sem data, aparece até encher a barra', async () => {
   await pagina.toca('abre-meta');
-  mostra('9 de 12 semanas Ficar forte até encher a barra', 'Até agora 30 treinos Faltam 3 treinos. Bora!');
+  mostra('9 de 12 semanas Ficar forte até encher a barra', 'Faltam 3 treinos. Bora!');
   await pagina.toca('muda-meta');
-  mostra('Ficar forte, sem data', 'Treinos até encher a barra 12 semanas, 12 anilhas');
+  mostra('Ficar forte, sem data', 'Treinar 3 dias');
   await pagina.toca('troca-meta');
   mostra('Em quanto tempo? 6 meses Vai até encher a barra. São 12 anilhas.');
   assert.equal(pagina.tem('escolhe-prazo', { v: 12 }), false, 'os que já acabaram não aparecem');

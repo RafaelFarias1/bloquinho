@@ -1,0 +1,8 @@
+/* A cor de cada cuidado, e o círculo com o ícone dele. A cor também serve sozinha, em --cor. */
+.cor-do-cuidado{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--cor);color:var(--kilo-tinta)}
+.cor-do-cuidado .ic{width:25px;height:25px}
+.cor-do-cuidado--treino{--cor:var(--feito)}
+.cor-do-cuidado--agua{--cor:var(--agua)}
+.cor-do-cuidado--comida{--cor:var(--comida)}
+.cor-do-cuidado--sono{--cor:var(--sono)}
+.cor-do-cuidado--habitos{--cor:var(--botao)}

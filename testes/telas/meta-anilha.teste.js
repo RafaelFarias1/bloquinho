@@ -21,8 +21,8 @@ before(async () => { pagina = await abreApp({ busca: '?demo=meta-anilha', agora:
 test('Hoje e a tela da meta mostram as mesmas anilhas', async () => {
   mostra('Kilo 4 de 12 7 Hoje é dia de');
   await pagina.toca('abre-meta');
-  mostra('4 de 12 semanas Ficar forte até dezembro Esta semana 2 de 3 Até agora 14 de 36 treinos Falta 1 treino. Bora!');
-  assert.ok(pagina.html.includes('style="width:39%"'));
+  mostra('4 de 12 semanas Ficar forte até dezembro Esta semana Treino 2 de 3 Água 0 de 7 Falta 1 treino. Bora!');
+  assert.ok(pagina.html.includes('style="width:67%"'));
 });
 
 test('no fim do treino vem só a festa da anilha', async () => {
@@ -36,19 +36,19 @@ test('no fim do treino vem só a festa da anilha', async () => {
 
 test('Pôr na barra abre a tela da meta com a anilha nova', async () => {
   await pagina.toca('poe-na-barra');
-  mostra('5 de 12 semanas Ficar forte até dezembro Esta semana 3 de 3 Até agora 15 de 36 treinos Bora treinar');
+  mostra('5 de 12 semanas Ficar forte até dezembro Esta semana Treino 3 de 3 Água 0 de 7 Bora treinar');
   assert.ok(pagina.html.includes('Kilo com a barra da meta: 5 de 12 anilhas'));
   await pagina.toca('volta-para-hoje');
   mostra('Kilo 5 de 12 8', 'Feito! Agora descansa.');
 });
 
-test('mudar os treinos por semana muda o total, e o número novo espera o domingo', async () => {
+test('com a semana já batida, o número novo de treinos espera o domingo', async () => {
   await pagina.toca('abre-meta');
   await pagina.toca('muda-meta');
   await pagina.toca('anda-meta', { d: 1 });
-  mostra('Treinos por semana 4 O número novo começa no domingo. 48 treinos até dezembro');
+  mostra('Treinar 4 dias O número novo começa no domingo. Água por dia 8 copos');
   await pagina.toca('fecha-plano');
-  mostra('5 de 12 semanas', 'Esta semana 3 de 3 Até agora 15 de 48 treinos');
+  mostra('5 de 12 semanas', 'Esta semana Treino 3 de 3');
   await pagina.toca('volta-para-hoje');
   await pagina.toca('abre-fogo');
   mostra('Treinos por semana 4');

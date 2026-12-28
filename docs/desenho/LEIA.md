@@ -33,8 +33,8 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 | Os seis tamanhos do fogo | `M-Fogo` (é uma folha com todos, não é uma tela) |
 | Início, com a meta e o fogo no alto | `K-HojeMeta` |
 | Escolher a meta e o prazo | `K-MetaEscolher` |
-| O plano da meta | `K-MetaPlano` |
-| A meta andando | `K-Meta` (claro: `L-Meta`) |
+| O plano da meta | `K-MetaPlanoDia` (`K-MetaPlano` é o plano antigo, que saiu do app) |
+| A meta andando | `K-MetaDia` (`K-Meta` e `L-Meta` são a tela antiga, que saiu do app) |
 | Fechou a semana, com meta | `K-MetaAnilha` |
 | Meta batida | `K-MetaBatida` |
 | Escolher o tema | `K-Temas` |
@@ -49,7 +49,6 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 | Outras atividades | `K-Mais`, `K-Correr` |
 | Hábitos | `K-Habito` |
 | No que o Kilo ajuda | `K-Cuidados` |
-| A meta, com o dia inteiro | `K-MetaPlanoDia`, `K-MetaDia` |
 | Calendário, semana e mês | `K-Semana` (também em `N-` e `C-`), `K-Mes` (`K-Calendario` é o mês antigo, que saiu do app) |
 | A cara do Kilo | `K-Cara` (serve para experimentar, não é uma tela do app) e `M-Cara` (as oito caras) |
 | Os movimentos novos | `M-Agua`, `M-Sono`, `M-Corpo`, `M-Reacao` (folhas, com o momento de cada um) |

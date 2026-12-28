@@ -33,7 +33,7 @@ test('com a semana já batida, a primeira anilha entra na hora e sem festa, e a 
   await pagina.toca('escolhe-prazo', { v: 4 });
   await pagina.toca('monta-plano');
   await pagina.toca('fecha-plano');
-  mostra('1 de 4 semanas Ganhar corpo até novembro', 'Até agora 3 de 12 treinos');
+  mostra('1 de 4 semanas Ganhar corpo até novembro', 'Esta semana Treino 3 de 3');
   await pagina.passa(2000);
   assert.deepEqual([naConta().metaComPrazo.tipo, naConta().metaComPrazo.semanas, naConta().metaComPrazo.desde], ['corpo', 4, '2026-10-25']);
 });
@@ -41,15 +41,18 @@ test('com a semana já batida, a primeira anilha entra na hora e sem festa, e a 
 test('passo 5: o número de treinos por semana é o mesmo na meta e no fogo', async () => {
   await pagina.toca('muda-meta');
   await pagina.toca('anda-meta', { d: 1 });
+  mostra('Treinar 4 dias O número novo começa no domingo.');
   await pagina.toca('fecha-plano');
-  mostra('3 de 16 treinos');
+  mostra('Treino 3 de 3');
   await pagina.toca('volta-para-hoje');
   await pagina.toca('abre-fogo');
   mostra('Treinos por semana 4');
   await pagina.toca('anda-meta', { d: -1 });
   await pagina.toca('volta-para-hoje');
   await pagina.toca('abre-meta');
-  mostra('3 de 12 treinos');
+  await pagina.toca('muda-meta');
+  mostra('Treinar 3 dias Água por dia');
+  await pagina.toca('abre-meta');
   await pagina.toca('volta-para-hoje');
 });
 

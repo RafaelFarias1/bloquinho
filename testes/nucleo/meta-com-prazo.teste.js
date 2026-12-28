@@ -21,7 +21,7 @@ test('sem meta não tem nada, também depois de encerrar', () => {
 });
 
 test('cada semana batida põe uma anilha, e nenhuma sai quando o fogo apaga', () => {
-  assert.deepEqual(olha(comMeta([3, 3, 3, 1, 2], 3, { semanas: 12 }), 'anilhas', 'treinos', 'total'), [2, 9, 36], 'as de antes da meta não contam');
+  assert.deepEqual(olha(comMeta([3, 3, 3, 1, 2], 3, { semanas: 12 }), 'anilhas'), [2], 'as de antes da meta não contam');
   assert.deepEqual(olha(comMeta([3, 0, 0, 3, 3], 4, { semanas: 12 }), 'anilhas'), [3]);
 });
 
@@ -32,7 +32,7 @@ test('se a semana da escolha já estava batida, a primeira anilha entra na hora'
 test('a semana da escolha não conta contra a pessoa: sem ser batida, o prazo começa no domingo seguinte', () => {
   assert.deepEqual(olha(comMeta([2, 0], 0), 'comeco'), [ESTA_SEMANA], 'enquanto não acaba, ainda pode contar');
   const passou = comMeta([2, 3, 1], 2);
-  assert.deepEqual(olha(passou, 'comeco', 'anilhas', 'treinos'), [ha(1), 1, 4]);
+  assert.deepEqual(olha(passou, 'comeco', 'anilhas'), [ha(1), 1]);
   assert.deepEqual(olha(comMeta([2, 1, 1], 2), 'comeco'), [ha(1)], 'só a primeira tem essa folga');
   const marcada = comMeta([3, 1, 3, 0], 3, { criadaEm: ha(3), desde: ha(2) });
   assert.deepEqual(olha(marcada, 'comeco', 'anilhas'), [ha(2), 1], 'a barra que já começa num domingo certo não anda');
@@ -48,14 +48,10 @@ test('o mês do fim é o do último sábado do prazo', () => {
   assert.deepEqual(['forte', 'corpo', 'secar', 'energia'].map(nomeDoTipo), ['Ficar forte', 'Ganhar corpo', 'Secar', 'Ter energia']);
 });
 
-test('o total usa os treinos por semana de agora, e some sem data ou quando a pessoa passa dele', () => {
+test('mudar os treinos por semana não mexe nas anilhas das semanas passadas', () => {
   const meu = comMeta([3, 3, 2], 2);
-  assert.deepEqual(olha(meu, 'treinos', 'total'), [8, 12]);
   meu.settings.metas = metasComNova(meu, 5, AGORA);
-  assert.deepEqual(olha(meu, 'anilhas', 'treinos', 'total'), [2, 8, 20], 'as anilhas das semanas passadas ficam');
-  assert.deepEqual(olha(comMeta([5, 5, 2], 2), 'treinos', 'total'), [12, 12]);
-  assert.deepEqual(olha(comMeta([5, 5, 3], 2), 'treinos', 'total'), [13, null]);
-  assert.deepEqual(olha(comMeta([3, 3], 1, { semData: true }), 'total'), [null]);
+  assert.deepEqual(olha(meu, 'anilhas'), [2]);
 });
 
 test('o prazo acaba no domingo, se a barra está incompleta e a pessoa ainda não viu', () => {

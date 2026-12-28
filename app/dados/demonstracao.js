@@ -1,7 +1,7 @@
 // As demonstrações, sem conta e sem nuvem. Cada uma guarda num caderno só dela.
 // ?demo abre com quatro semanas de treino, água, comida e sono e um hábito, e ?demo=novo começa essa de novo.
 // ?demo=conta-nova começa sempre como uma conta que acabou de ser criada, só com o treino de exemplo.
-// As do fogo (?demo=fogo-cresce, deload e fogo-apagou), as da meta (?demo=meta-nova, meta-anilha, meta-cheia e meta-prazo),
+// As do fogo (?demo=fogo-cresce, deload e fogo-apagou), as da meta (?demo=meta-nova, meta-dia, meta-anilha, meta-cheia e meta-prazo),
 // as da água (?demo=agua-manha, agua-metade e agua-quase), as do sono (?demo=sono-noite, sono-dormindo e sono-faltou),
 // as da comida (?demo=comida-livre, comida-dieta e comida-quase) e as da cara do Kilo (?demo=cara-forte, cara-sede, cara-fome, cara-sono,
 // cara-sede-fome, cara-sede-sono, cara-fome-sono e cara-tudo)

@@ -1,12 +1,25 @@
 /* A meta andando e o fim do prazo. */
 .tela--meta .kilo{margin-block:8px 10px}
-.semanas-da-meta{margin-bottom:13px;font-size:20px;text-align:center}
+.semanas-da-meta{font-size:20px;text-align:center}
 .semanas-da-meta h1{font-size:28px;font-weight:600;line-height:1}
-.semanas-da-meta b{font-size:82px;font-weight:700}
-.ate-agora{margin:18px 0 9px}
-.quanto-andou{height:16px;margin-bottom:2px;overflow:hidden;border-radius:8px;background:var(--fundo)}
-.quanto-andou i{display:block;height:16px;border-radius:8px;background:var(--feito)}
-.comeca-depois{margin-top:12px;font-size:18px}
+.semanas-da-meta b{font-size:78px;font-weight:700}
+.semana-da-meta{padding:14px 18px 10px}
+.semana-da-meta h2{margin-bottom:6px;font-size:20px;font-weight:600}
+.linha-da-meta{display:flex;align-items:center;gap:11px;height:47px;white-space:nowrap}
+.linha-da-meta .cor-do-cuidado{width:36px;height:36px}
+.linha-da-meta .cor-do-cuidado .ic{width:20px;height:20px}
+.linha-da-meta b{flex:none;width:67px;font-size:19px;font-weight:600}
+.linha-da-meta>span:last-child{flex:none;min-width:56px;font-size:18px;font-weight:700;text-align:right}
+.quanto-andou{flex:1;min-width:0;height:14px;overflow:hidden;border-radius:7px;background:var(--fundo)}
+.quanto-andou i{display:block;height:14px;border-radius:7px;background:var(--cor)}
+.comeca-depois{margin-bottom:4px;font-size:18px}
 .tela--meta .botao{min-height:min(104px,12.4dvh);border-radius:42px;font-size:29px}
+/* com a semana inteira, o Kilo e o botão têm as medidas do desenho para caber sem rolar */
+.is-andando .kilo{margin-block:2px 4px}
+.is-andando .botao{min-height:min(100px,11.9dvh)}
+@media (max-width:380px){
+  .semana-da-meta{padding-inline:14px}
+  .linha-da-meta{gap:8px}
+}
 .fim-do-prazo{font-size:20px;text-align:center}
 .fim-do-prazo h1{margin-bottom:12px;font-size:36px;line-height:1.05}

@@ -1,10 +1,11 @@
 // Os cadernos das demonstrações do fogo, da meta com prazo, da água, do sono, da comida e das oito caras do Kilo. Todos terminam agora, em qualquer dia da semana em que a pessoa abrir.
-import { domingoDe, somaSemanas } from '../nucleo/calendario.js';
+import { MAIOR_META, META_DE_COMECO } from '../nucleo/agua.js';
+import { diasDaSemana, domingoDe, somaSemanas } from '../nucleo/calendario.js';
 import { chaveDoDia, dataDaChave } from '../nucleo/datas.js';
 import { montaMeta } from '../nucleo/meta-com-prazo.js';
-import { ALGUMAS, CAFE_E_ALMOCO, FALTA_A_JANTA, SEGUE_A_DIETA, SEM_DIETA, SO_O_CAFE } from './comidas-de-exemplo.js';
+import { ALGUMAS, CAFE_E_ALMOCO, DIETA_ATE_O_ALMOCO, DIETA_INTEIRA, FALTA_A_JANTA, SEGUE_A_DIETA, SEM_DIETA, SO_O_CAFE } from './comidas-de-exemplo.js';
 import { montaExemplo } from './exemplo.js';
-import { noiteBoa, noiteCurta, noiteDeitar, noiteDormindo, noiteFaltou } from './noites-de-exemplo.js';
+import { noiteBoa, noiteCurta, noiteDeitar, noiteDormindo, noiteFaltou, noitesBoas } from './noites-de-exemplo.js';
 
 /** Segunda, quarta e sexta. */
 const DIAS = [1, 3, 5], MEIO_DIA = 12 * 3600e3;
@@ -40,6 +41,25 @@ const seguidas = (quantas) => Array.from({ length: quantas }, () => 3);
 /** Ficar forte em 3 meses, começada há tantas semanas. */
 const metaDe3Meses = (atual, atras) => ({ metaComPrazo: montaMeta({ id: 'meta-de-exemplo', tipo: 'forte', semanas: 12, criadaEm: somaSemanas(atual, -atras) }) });
 
+/** Os outros dias desta semana, os que já passaram primeiro. No começo dela entram também os que ainda vêm: a demonstração mostra os mesmos números em qualquer dia. */
+function outrosDias(atual, agora) {
+  const hoje = chaveDoDia(agora), semana = diasDaSemana(atual);
+  return [...semana.filter((dia) => dia < hoje), ...semana.filter((dia) => dia > hoje)];
+}
+const nestesDias = (dias, oQue) => Object.fromEntries(dias.map((dia) => [dia, oQue(dia)]));
+/** O dia que ainda vem tem a maior meta que existe: mudar a meta no plano não esvazia ele. */
+const aguaCheia = (hoje) => (dia) => ({ agua: { exemplo: dia < hoje ? META_DE_COMECO : MAIOR_META } });
+
+/** Cinco anilhas, dois treinos, quatro dias de água, três de dieta e cinco de sono. Hoje falta metade da água e da comida. */
+function metaComODia(atual, agora) {
+  const outros = outrosDias(atual, agora);
+  return {
+    dias: [...passadas(atual, seguidas(7)), ...doisNestaSemana(atual, agora)], ajustes: { deloadAdiado: atual, ...metaDe3Meses(atual, 5), ...SEGUE_A_DIETA },
+    copos: 4, comida: DIETA_ATE_O_ALMOCO, noite: noitesBoas(agora, outros.slice(0, 4)),
+    outros: { agua: nestesDias(outros.slice(0, 4), aguaCheia(chaveDoDia(agora))), comidas: nestesDias(outros.slice(0, 3), () => DIETA_INTEIRA) },
+  };
+}
+
 /** Às 15 horas, longe da hora do treino, com tudo em ordem. Cada cara muda o que falta nela. */
 const cara = ({ copos = 4, comida = CAFE_E_ALMOCO, ajustes = SEM_DIETA, dormiu = noiteBoa } = {}) =>
   (atual, agora) => ({ dias: passadas(atual, seguidas(2)), ajustes, copos, comida, noite: dormiu(agora) });
@@ -60,6 +80,8 @@ const HISTORIAS = {
   'meta-cheia': (atual, agora) => ({ dias: [...passadas(atual, seguidas(11)), ...doisNestaSemana(atual, agora)], ajustes: { deloadAdiado: atual, ...metaDe3Meses(atual, 11) } }),
   /** As doze semanas acabaram, com nove anilhas. */
   'meta-prazo': (atual) => ({ dias: passadas(atual, [3, 3, 1, 3, 3, 1, 3, 3, 1, 3, 3, 3]), ajustes: metaDe3Meses(atual, 12) }),
+  /** A meta com a semana de treinos, água, dieta e sono. */
+  'meta-dia': metaComODia,
   /** A manhã, a qualquer hora, sem nenhum copo. */
   'agua-manha': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: { sempreAs: NOVE_DA_MANHA } }),
   /** O treino por fazer e metade da água. */
@@ -100,17 +122,17 @@ export function cadernoDaHistoria(qual, agora) {
   return { ...caderno, settings: { ...caderno.settings, ...(copos ? { sempreAs: TRES_DA_TARDE } : {}), ...doSono, ...daComida, ...ajustes } };
 }
 
-/** Os copos de hoje, como o aparelho guarda: veja cuidados.js. */
+/** Os copos de hoje e os dos outros dias, se a história tem, como o aparelho guarda: veja cuidados.js. */
 export function aguaDaHistoria(qual, agora) {
-  const { copos } = HISTORIAS[qual](domingoDe(agora), agora);
-  return { dias: copos ? { [chaveDoDia(agora)]: { agua: { exemplo: copos } } } : {}, naConta: {} };
+  const { copos, outros } = HISTORIAS[qual](domingoDe(agora), agora);
+  return { dias: { ...outros?.agua, ...(copos ? { [chaveDoDia(agora)]: { agua: { exemplo: copos } } } : {}) }, naConta: {} };
 }
 
 /** Os sonos, como o aparelho guarda: veja sono.js. */
 export const sonoDaHistoria = (qual, agora) => ({ sonos: HISTORIAS[qual](domingoDe(agora), agora).noite?.sonos ?? {}, naConta: {} });
 
-/** As refeições de hoje, como o aparelho guarda: veja comida.js. */
+/** As refeições, do mesmo jeito: veja comida.js. */
 export function comidaDaHistoria(qual, agora) {
-  const { comida } = HISTORIAS[qual](domingoDe(agora), agora);
-  return { comidas: comida ? { [chaveDoDia(agora)]: comida } : {}, naConta: {} };
+  const { comida, outros } = HISTORIAS[qual](domingoDe(agora), agora);
+  return { comidas: { ...outros?.comidas, ...(comida ? { [chaveDoDia(agora)]: comida } : {}) }, naConta: {} };
 }

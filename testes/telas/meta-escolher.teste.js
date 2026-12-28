@@ -31,21 +31,21 @@ test('escolher muda o que está marcado e a data, sem guardar nada', async () =>
 
 test('o plano começa com o número do fogo, e voltar não perde a escolha', async () => {
   await pagina.toca('monta-plano');
-  mostra('Voltar Secar, 1 mês Fiz seu plano. Dá pra mudar!', 'Treinos por semana 3 12 treinos até novembro 4 semanas, 4 anilhas Deload a cada 6 semanas Fechado!');
+  mostra('Voltar Secar, 1 mês Fiz seu plano. Dá pra mudar!', 'Toda semana Treinar 3 dias Água por dia 8 copos Fechado!');
   assert.equal(pagina.tem('encerra-meta'), false);
   await pagina.toca('troca-meta');
   assert.deepEqual(marcadas(), ['secar', '4']);
   await pagina.toca('escolhe-prazo', { v: 12 });
   await pagina.toca('monta-plano');
   await pagina.toca('anda-meta', { d: 1 });
-  mostra('Treinos por semana 4 48 treinos até janeiro');
+  mostra('Treinar 4 dias Água por dia');
   await pagina.toca('anda-meta', { d: -1 });
   assert.equal(guardada(), undefined);
 });
 
 test('Fechado! cria a meta e abre a tela dela', async () => {
   await pagina.toca('fecha-plano');
-  mostra('Hoje Mudar 0 de 12 semanas Secar até janeiro Esta semana 0 de 3 Até agora 0 de 36 treinos Faltam 3 treinos. Bora!');
+  mostra('Hoje Mudar 0 de 12 semanas Secar até janeiro Esta semana Treino 0 de 3 Água 0 de 7 Faltam 3 treinos. Bora!');
   assert.ok(pagina.html.includes('Kilo com a barra da meta: 0 de 12 anilhas'));
   const { id, ...resto } = guardada();
   assert.ok(id);
@@ -66,7 +66,7 @@ test('a escolha nova só vale no Fechado!, e a data de começo fica', async () =
   await pagina.toca('escolhe-tipo', { v: 'energia' });
   await pagina.toca('escolhe-prazo', { v: 26 });
   await pagina.toca('monta-plano');
-  mostra('Ter energia, 6 meses', '78 treinos até abril 26 semanas, 26 anilhas');
+  mostra('Ter energia, 6 meses');
   await pagina.toca('abre-meta');
   mostra('Secar até janeiro');
   assert.deepEqual(guardada(), antes, 'voltou sem fechar');
@@ -85,7 +85,7 @@ test('semanas depois, o prazo que já acabou não aparece mais', async () => {
   await pagina.toca('volta-para-hoje');
   await pagina.toca('volta-para-hoje');
   await pagina.toca('abre-meta');
-  mostra('0 de 26 semanas Ter energia até maio', 'Até agora 0 de 78 treinos');
+  mostra('0 de 26 semanas Ter energia até maio');
   await pagina.toca('muda-meta');
   await pagina.toca('troca-meta');
   assert.deepEqual(prazos(), [8, 12, 26]);

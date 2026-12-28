@@ -8,16 +8,16 @@ import { horaDeAcordar, horaEscrita, sonoLigado } from '../../nucleo/hora-de-dor
 import { plural } from '../../nucleo/palavras.js';
 import { botaoGrande, botaoLiso } from '../../pecas/botoes.js';
 import { chave } from '../../pecas/chave.js';
+import { corDoCuidado } from '../../pecas/cor-do-cuidado.js';
 import { html } from '../../pecas/html.js';
-import { ICONE } from '../../pecas/icones.js';
 import { quem } from '../../pecas/quem.js';
 
-const nomeDoCuidado = (cor, icone, nome, quanto) => html`<em class="cor-do-cuidado cor-do-cuidado--${cor}">${icone}</em><b>${nome}<small>${quanto}</small></b>`;
+const nomeDoCuidado = (qual, nome, quanto) => html`${corDoCuidado(qual)}<b>${nome}<small>${quanto}</small></b>`;
 
 /** Tocar na linha abre a lista, e só a chave liga e desliga. */
 function linhaDosHabitos(caderno, hoje) {
   const habitos = habitosDe(caderno, hoje), quais = habitos.length > 1 ? `${habitos.length} hábitos` : habitos[0]?.nome ?? 'Nenhum ainda';
-  return html`<div class="cuidado"><button class="abre-o-cuidado" data-a="abre-habitos">${nomeDoCuidado('habitos', ICONE.livro, 'Hábitos', quais)}</button>
+  return html`<div class="cuidado"><button class="abre-o-cuidado" data-a="abre-habitos">${nomeDoCuidado('habitos', 'Hábitos', quais)}</button>
         ${chave('liga-habitos', html`<b class="sr">Mostrar os hábitos na tela Hoje</b>`, habitosLigados(caderno), { menor: true })}</div>`;
 }
 
@@ -26,10 +26,10 @@ export function desenha({ caderno, agora }) {
   return html`<section class="tela tela--cuidados">
     ${quem('No que eu te ajudo?', 'Só aparece o que você ligar.')}
     <div class="cuidados entra">
-      <p class="cuidado">${nomeDoCuidado('treino', ICONE.treino, 'Treino', `${plural(metaEscolhida(caderno, agora), 'vez', 'vezes')} na semana`)}</p>
-      <div class="cuidado">${chave('liga-agua', nomeDoCuidado('agua', ICONE.gota, 'Água', `${meta} copos por dia`), aguaLigada(caderno), { menor: true })}</div>
-      <div class="cuidado">${chave('liga-comida', nomeDoCuidado('comida', ICONE.comida, 'Comida', 'Sem contar caloria'), comidaLigada(caderno), { menor: true })}</div>
-      <div class="cuidado">${chave('liga-sono', nomeDoCuidado('sono', ICONE.lua, 'Sono', `Acordar às ${horaEscrita(horaDeAcordar(caderno))}`), sonoLigado(caderno), { menor: true })}</div>
+      <p class="cuidado">${nomeDoCuidado('treino', 'Treino', `${plural(metaEscolhida(caderno, agora), 'vez', 'vezes')} na semana`)}</p>
+      <div class="cuidado">${chave('liga-agua', nomeDoCuidado('agua', 'Água', `${meta} copos por dia`), aguaLigada(caderno), { menor: true })}</div>
+      <div class="cuidado">${chave('liga-comida', nomeDoCuidado('comida', 'Comida', 'Sem contar caloria'), comidaLigada(caderno), { menor: true })}</div>
+      <div class="cuidado">${chave('liga-sono', nomeDoCuidado('sono', 'Sono', `Acordar às ${horaEscrita(horaDeAcordar(caderno))}`), sonoLigado(caderno), { menor: true })}</div>
       ${linhaDosHabitos(caderno, hoje)}
     </div>
     <div class="entra">${botaoGrande('abre-temas', 'Escolher o tema')}</div>

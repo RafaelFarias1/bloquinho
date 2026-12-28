@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { beforeEach, mock, test } from 'node:test';
 import { NOMES, leObjeto } from '../../app/dados/aparelho.js';
 import { REFEICOES, anotada, comidaLigada, resumoDaRefeicao } from '../../app/nucleo/comida.js';
-import { listasDaDieta, segueDieta } from '../../app/nucleo/dieta.js';
+import { diasDeDieta, listasDaDieta, segueDieta } from '../../app/nucleo/dieta.js';
 import { refeicaoDaFome } from '../../app/nucleo/fome.js';
 import { abreAba } from '../apoio/abas.js';
 import { criaAparelho, define } from '../apoio/pagina.js';
@@ -210,6 +210,26 @@ test('duas abas mudam a dieta sem internet, e nenhuma refeição dela se perde',
   uma.volta();
   outra.volta();
   for (const aba of [uma, outra]) assert.deepEqual(nomes(aba), ['Ovo', 'Arroz', '', '']);
+});
+
+test('os dias de dieta por semana mudados em duas abas sem internet e em outro aparelho: vale a última escolha', async () => {
+  const [uma, outra] = await comAjustes(), aba = await abre(celular);
+  banco.semInternet = true;
+  uma.andaDiasDeDieta(1);
+  await passa(1);
+  aba.volta();
+  aba.andaDiasDeDieta(1);
+  uma.volta();
+  assert.deepEqual([uma, aba].map(({ caderno }) => diasDeDieta(caderno)), [7, 7]);
+  banco.semInternet = false;
+  await passa(1);
+  usa(tablet);
+  outra.andaDiasDeDieta(-1);
+  await outra.troca.sobe();
+  usa(celular);
+  await aba.troca.busca();
+  await passa(1000);
+  assert.deepEqual([diasDeDieta(aba.caderno), banco.perfis[0].settings.diasDeDieta.valor], [4, 4]);
 });
 
 test('parar de seguir não perde a lista, e "Tenho a minha" não desfaz a escolha de outro aparelho', async () => {
