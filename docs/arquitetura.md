@@ -72,7 +72,7 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 ## Os cuidados do dia
 - A aba Conta é a tela `cuidados`, com o que o Kilo ajuda. A tela `conta` abre por ela. Por enquanto, o único cuidado é a água.
 - Os copos não ficam no caderno. Moram em `bloquinho:u:<conta>:cuidados` e na tabela `cuidados`, com uma linha por pessoa e por dia. Quem mexe neles é `app/dados/cuidados.js`.
-- A água de um dia se guarda em partes que só crescem: `{ "k3x": 5, "k3x-a9b": 1 }` são cinco copos postos por uma abertura do app, e um deles tirado por outra. Cada abertura tem o seu nome. Juntar é ficar com o maior de cada parte, no aparelho e no banco (o gatilho `junta_agua`), então nada se perde nem conta em dobro.
+- A água de um dia se guarda em partes que só crescem: `{ "k3x": 5, "k3x-a9b": 1 }` são cinco copos postos por uma abertura do app, e um deles tirado por outra. Cada abertura tem o seu nome, e ganha outro para o próximo copo depois que alguém tira da parte dela: senão, o que dois aparelhos tiraram a mais levaria o copo novo. Juntar é ficar com o maior de cada parte, no aparelho e no banco (o gatilho `junta_agua`), então nada se perde nem conta em dobro.
 - `naConta`, no mesmo lugar, são os dias como a conta confirmou. O que passa disso falta subir. Quem sai da conta com copos por subir deixa eles no aparelho, no nome dela.
 - `app/dados/troca-dos-cuidados.js` roda à parte da troca dos treinos. Sem a tabela no banco, a água fica no aparelho e os treinos sobem.
 - A chave (`aguaLigada`) e as metas (`metasDaAgua`, desde qual dia cada uma vale) são ajustes. As duas guardam `quando`: entre dois aparelhos, vale a última que a pessoa mudou.

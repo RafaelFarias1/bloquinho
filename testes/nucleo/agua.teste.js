@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  aguaDoDia, aguaLigada, falaDaAgua, juntaCopos, metaDaAgua, metasComNova, ontemDe, parteAcabou, poeCopos, temSede, tiraCopo,
+  aguaDoDia, aguaLigada, falaDaAgua, jaTiraramDa, juntaCopos, metaDaAgua, metasComNova, ontemDe, poeCopos, temSede, tiraCopo,
 } from '../../app/nucleo/agua.js';
 import { caderno } from '../apoio/caderno.js';
 
@@ -34,8 +34,11 @@ test('o total nunca fica abaixo de zero, e o mesmo copo tirado duas vezes não l
   const um = { cel: 1 }, tirado = juntaCopos(tiraCopo(um, 'cel'), tiraCopo(um, 'tab'));
   assert.equal(copos(tirado), 0);
   assert.equal(copos(poeCopos(tirado, 'tab', 1)), 1, 'o copo seguinte aparece');
-  assert.equal(parteAcabou(tirado, 'cel'), true, 'a parte que já foi toda tirada não serve para o próximo copo');
-  assert.deepEqual([parteAcabou({}, 'cel'), parteAcabou({ cel: 1 }, 'cel')], [false, false]);
+});
+
+test('a parte de que alguém já tirou não serve para o próximo copo, mesmo com sobra', () => {
+  assert.deepEqual([{ cel: 2, 'cel-cel': 1 }, { cel: 2, 'cel-tab': 1 }].map((agua) => jaTiraramDa(agua, 'cel')), [true, true]);
+  assert.deepEqual([{}, { cel: 1 }, { cel: 1, tab: 2, 'tab-cel': 1 }].map((agua) => jaTiraramDa(agua, 'cel')), [false, false, false]);
 });
 
 test('dá para anotar até 24, a garrafa soma um com 23, e a soma de dois aparelhos aparece de verdade', () => {

@@ -156,6 +156,27 @@ test('tirar todos os copos e beber de novo mostra um copo, mesmo com os dois apa
   assert.deepEqual([copos(uma), copos(outra), naConta()], [1, 1, 1]);
 });
 
+test('o copo bebido depois de tirar não se perde quando o outro aparelho tirou todos', async () => {
+  const uma = await abre(celular), outra = await abre(tablet);
+  usa(celular);
+  uma.bebeCopos(HOJE, 2);
+  await troca(celular, uma);
+  await troca(tablet, outra);
+  assert.equal(copos(outra), 2);
+  banco.semInternet = true;
+  outra.devolveCopo(HOJE);
+  outra.devolveCopo(HOJE);
+  usa(celular);
+  uma.devolveCopo(HOJE);
+  uma.bebeCopos(HOJE, 1);
+  assert.deepEqual([copos(uma), copos(outra)], [2, 0]);
+  banco.semInternet = false;
+  await troca(celular, uma);
+  await troca(tablet, outra);
+  await troca(celular, uma);
+  assert.deepEqual([copos(uma), copos(outra), naConta()], [1, 1, 1]);
+});
+
 test('sem a tabela na conta a água fica no aparelho, os treinos sobem, e ela sobe quando a tabela chega', async () => {
   banco.semCuidados = true;
   const uma = await abre(celular);

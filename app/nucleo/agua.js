@@ -8,7 +8,7 @@ import { limita } from './numeros.js';
 export const MAIS_COPOS = 24, GARRAFA = 2;
 const META_DE_COMECO = 8, MENOR_META = 4, MAIOR_META = 16, HORA_DA_SEDE = 15;
 
-/** Os copos de cada parte que ninguém tirou. Dois aparelhos podem tirar o mesmo copo: ele sai uma vez, e nenhum outro vai junto. */
+/** Os copos que sobram em cada parte. O que cada aparelho tirou dela se soma: um de cada são dois a menos. Se tiraram mais do que ela tinha, ela fica em zero e as outras não mudam. */
 function sobrasDe(agua) {
   const tirados = new Map();
   for (const [nome, quantos] of Object.entries(agua)) {
@@ -27,8 +27,8 @@ export function juntaCopos(uma = {}, outra = {}) {
   return juntas;
 }
 
-/** Se tudo desta parte já foi tirado, o copo novo precisa entrar em outra. */
-export const parteAcabou = (agua, parte) => sobrasDe(agua).some(([nome, copos]) => nome === parte && !copos);
+/** Se alguém já tirou desta parte, o copo novo precisa entrar em outra: outro aparelho pode ter tirado dela também, e o que passar do que ela tinha levaria o copo novo. */
+export const jaTiraramDa = (agua, parte) => Object.keys(agua).some((nome) => nome.startsWith(`${parte}-`));
 
 /** Põe os copos na parte, até 24 no dia. */
 export function poeCopos(agua, parte, quantos) {

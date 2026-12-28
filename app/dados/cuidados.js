@@ -1,13 +1,13 @@
 // Os cuidados do dia que a pessoa anota: por enquanto, a água. Ficam fora do caderno, num nome só deles, para a conta de cada um.
 // Tudo aqui se junta pelo maior de cada parte (veja nucleo/agua.js). Por isso dá para juntar e subir de novo sem contar em dobro.
-import { juntaCopos, metaDaAgua, metasComNova, ontemDe, parteAcabou, poeCopos, tiraCopo } from '../nucleo/agua.js';
+import { jaTiraramDa, juntaCopos, metaDaAgua, metasComNova, ontemDe, poeCopos, tiraCopo } from '../nucleo/agua.js';
 import { chaveDoDia } from '../nucleo/datas.js';
 import { NOMES, apaga, guarda, leObjeto, pedeParaNaoLimpar } from './aparelho.js';
 import { caderno, mudaAjustes } from './caderno.js';
 import { emTexto } from './linhas.js';
 import { novoId } from './novo-id.js';
 
-/** parte é o nome desta abertura do app nos copos. naConta tem os dias como a conta confirmou, no mesmo formato de caderno.cuidados. */
+/** parte é onde entram os copos desta abertura do app. Troca de nome quando alguém tira dela. naConta tem os dias como a conta confirmou, no mesmo formato de caderno.cuidados. */
 let parte = null, naConta = {};
 let aoAnotar = () => {}, aoFalhar = () => {};
 
@@ -62,7 +62,6 @@ export function abreCuidados() {
 function mudaAgua(dia, muda) {
   recebeCuidados();
   const antes = aguaDe(caderno.cuidados, dia);
-  if (parteAcabou(antes, parte)) parte = novoId();
   const agua = muda(antes);
   if (agua === antes) return;
   caderno.cuidados = { ...caderno.cuidados, [dia]: { ...caderno.cuidados[dia], agua } };
@@ -71,7 +70,10 @@ function mudaAgua(dia, muda) {
   aoAnotar();
 }
 
-export const bebeCopos = (dia, quantos) => mudaAgua(dia, (agua) => poeCopos(agua, parte, quantos));
+export const bebeCopos = (dia, quantos) => mudaAgua(dia, (agua) => {
+  if (jaTiraramDa(agua, parte)) parte = novoId();
+  return poeCopos(agua, parte, quantos);
+});
 export const devolveCopo = (dia) => mudaAgua(dia, (agua) => tiraCopo(agua, parte));
 
 /** Um toque no menos (-1) ou no mais (1). Vale de hoje em diante. */
