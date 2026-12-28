@@ -1,0 +1,14 @@
+/* Dormindo: escura nos quatro temas, e o fundo cobre a página inteira. */
+.tela--dormindo{--texto:var(--no-dormir);--dentro:var(--cartao-de-dormir);color:var(--texto);text-align:center}
+.tela--dormindo::before{content:"";position:fixed;inset:0;background:var(--dormir)}
+.tela--dormindo>*{position:relative}
+.tela--dormindo .kilo{--alto:270}
+.hora-grande{margin-top:auto}
+.hora-grande>p:first-child{font-size:24px;font-weight:600}
+.hora-grande h1{margin-bottom:8px;font-size:92px;line-height:1;font-variant-numeric:tabular-nums}
+.pode-apagar{margin-bottom:auto;font-size:21px}
+
+.tela--que-horas>.kilo{--alto:183}
+.tela--que-horas h1{font-size:30px;font-weight:700}
+.quando-deitou{font-size:19px;text-align:center}
+.escolhe-a-hora{display:flex;flex-direction:column;gap:12px}

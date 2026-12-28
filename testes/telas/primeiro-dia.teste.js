@@ -49,6 +49,6 @@ test('textos, cartões e botão do primeiro dia ficam do mesmo tamanho', () => {
 
 test('as peças vêm na ordem da conta, com a fileira de cuidados logo abaixo do botão e o treino de exemplo depois dela', () => {
   const meu = caderno({ workouts: [{ id: 'exemplo', name: 'Treino A', example: true, exercises: [exercicio()] }] });
-  const pagina = String(desenha({ caderno: meu, chegada: 'pronta', agora: Date.now() }));
+  const pagina = String(desenha({ caderno: meu, chegada: 'pronta', agora: new Date(2026, 9, 24, 15).getTime() }));
   assert.match(pagina, /class="tela primeiro-dia">\s*<p class="balao">.*?<\/p><svg class="kilo[\s\S]*?<\/svg>\s*<h1[^>]*>[^<]*<\/h1>\s*<ol>.*?<\/ol>\s*<button class="botao botao--alto[^>]*>Montar meu treino<\/button>\s*<div class="fileira entra"[\s\S]*?<\/div>\s*<button[^>]*>Ver o treino de exemplo<\/button>\s*<\/section>/);
 });

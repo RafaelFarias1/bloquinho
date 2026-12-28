@@ -39,7 +39,7 @@ before(async () => {
   await entra(ANA);
 });
 
-test('passo 4: a aba Conta mostra no que o Kilo ajuda, com chave só na Água', async () => {
+test('passo 4: a aba Conta mostra no que o Kilo ajuda, com chave na Água e no Sono', async () => {
   await pagina.toca('abre-agua');
   await pagina.toca('bebeu', { n: 2 });
   await pagina.toca('abre-meta-da-agua');
@@ -47,9 +47,9 @@ test('passo 4: a aba Conta mostra no que o Kilo ajuda, com chave só na Água', 
   await pagina.toca('fecha-folha');
   await pagina.toca('volta-para-hoje');
   await pagina.toca('aba', { v: 'cuidados' });
-  mostra('No que eu te ajudo? Só aparece o que você ligar. Treino 3 vezes na semana Água 9 copos por dia Escolher o tema Minha conta Hoje Calendário Conta');
-  assert.doesNotMatch(pagina.texto, /Comida|Sono|Hábitos|Meus treinos/);
-  assert.equal(pagina.html.match(/role="switch"/g).length, 1);
+  mostra('No que eu te ajudo? Só aparece o que você ligar. Treino 3 vezes na semana Água 9 copos por dia Sono Acordar às 7:00 Escolher o tema Minha conta Hoje Calendário Conta');
+  assert.doesNotMatch(pagina.texto, /Comida|Hábitos|Meus treinos/);
+  assert.equal(pagina.html.match(/role="switch"/g).length, 2);
   assert.equal(chave(), 'true');
 });
 
@@ -57,7 +57,7 @@ test('passo 4: desligada, a Água some da tela Hoje sem apagar nada. Ligada de n
   await pagina.toca('liga-agua');
   assert.equal(pagina.acha('app').elementos.find(({ dataset }) => dataset.a === 'liga-agua').getAttribute('aria-checked'), 'false');
   await pagina.toca('aba', { v: 'hoje' });
-  mostra('Bora! Mais Fiz algo D S T');
+  mostra('Bora! Sono 0 h Mais Fiz algo D S T');
   assert.equal(pagina.tem('abre-agua'), false);
   await pagina.passa(1000);
   assert.equal(banco.perfis[0].settings.aguaLigada.valor, false, 'a chave vale em todos os aparelhos');
@@ -74,7 +74,7 @@ test('se outro aparelho desliga a Água com a tela dela aberta, a pessoa volta p
   await pagina.passa(61e3);
   pagina.avisa('visibilitychange');
   await pagina.passa(1000);
-  mostra('Bora! Mais Fiz algo');
+  mostra('Bora! Sono 0 h Mais Fiz algo');
   await pagina.toca('aba', { v: 'cuidados' });
   await pagina.toca('liga-agua');
   await pagina.toca('aba', { v: 'hoje' });
@@ -170,5 +170,5 @@ test('sem internet, quem acabou de entrar e ainda não vê os treinos já anota 
   await sai();
   banco.antesDe = () => { banco.semInternet = true; };
   await entra(ANA);
-  mostra('Sem internet. Seus treinos aparecem quando conectar. Montar meu treino Água 0 de 8 Mais');
+  mostra('Sem internet. Seus treinos aparecem quando conectar. Montar meu treino Água 0 de 8 Sono 0 h Mais');
 });

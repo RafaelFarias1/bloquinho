@@ -21,6 +21,7 @@ export const ICONE = {
   anilha: traco('M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5', 3.4),
   casa: traco('M4 11l8-7 8 7v9H4zM10 20v-5h4v5', 2.6),
   gota: traco('M12 3q-7 8-7 12a7 7 0 0 0 14 0q0-4-7-12z', 2.6),
+  lua: traco('M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z', 2.6),
   desfaz: traco('M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4', 2.8),
   pessoa: traco('M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21q1-7 8-7t8 7', 2.6),
 };

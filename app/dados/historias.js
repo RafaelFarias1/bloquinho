@@ -1,8 +1,9 @@
-// Os cadernos das demonstrações do fogo, da meta com prazo e da água. Todos terminam agora, em qualquer dia da semana em que a pessoa abrir.
+// Os cadernos das demonstrações do fogo, da meta com prazo, da água e do sono. Todos terminam agora, em qualquer dia da semana em que a pessoa abrir.
 import { domingoDe, somaSemanas } from '../nucleo/calendario.js';
 import { chaveDoDia, dataDaChave } from '../nucleo/datas.js';
 import { montaMeta } from '../nucleo/meta-com-prazo.js';
 import { montaExemplo } from './exemplo.js';
+import { noiteDeitar, noiteDormindo, noiteFaltou } from './noites-de-exemplo.js';
 
 /** Segunda, quarta e sexta. */
 const DIAS = [1, 3, 5], MEIO_DIA = 12 * 3600e3;
@@ -57,14 +58,22 @@ const HISTORIAS = {
   'agua-metade': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: {}, copos: 4 }),
   /** O treino de hoje feito, e falta um copo para o dia completo. */
   'agua-quase': (atual) => ({ dias: passadas(atual, seguidas(2)), ajustes: {}, copos: 7, treinouHoje: true }),
+  /** O dia cheio, e a hora de deitar chegando. */
+  'sono-noite': (atual, agora) => ({ dias: passadas(atual, seguidas(2)), ajustes: {}, copos: 8, treinouHoje: true, noite: noiteDeitar(agora) }),
+  /** Dormindo, antes da hora de acordar. */
+  'sono-dormindo': (atual, agora) => ({ dias: passadas(atual, seguidas(2)), ajustes: {}, noite: noiteDormindo(agora) }),
+  /** Passou da hora de acordar, e faltou o "Acordei!". */
+  'sono-faltou': (atual, agora) => ({ dias: passadas(atual, seguidas(2)), ajustes: {}, noite: noiteFaltou(agora) }),
 };
 
 export const ehHistoria = (qual) => Object.hasOwn(HISTORIAS, qual);
 
+/** Com o Sono ligado, a noite tomaria o lugar da tela que as outras demonstrações mostram: nelas ele começa desligado. */
 export function cadernoDaHistoria(qual, agora) {
-  const { dias, ajustes, treinouHoje } = HISTORIAS[qual](domingoDe(agora), agora), antes = dias.map((quando) => ({ quando, jiu: false }));
+  const { dias, ajustes, treinouHoje, noite } = HISTORIAS[qual](domingoDe(agora), agora), antes = dias.map((quando) => ({ quando, jiu: false }));
   const caderno = montaExemplo(treinouHoje ? [...antes, feitoAgora(agora)] : antes);
-  return { ...caderno, settings: { ...caderno.settings, ...ajustes } };
+  const doSono = noite ? { horaDeAcordar: { valor: noite.hora, quando: 1 } } : { sonoLigado: { valor: false, quando: 1 } };
+  return { ...caderno, settings: { ...caderno.settings, ...doSono, ...ajustes } };
 }
 
 /** Os copos de hoje, como o aparelho guarda: veja cuidados.js. */
@@ -72,3 +81,6 @@ export function aguaDaHistoria(qual, agora) {
   const { copos } = HISTORIAS[qual](domingoDe(agora), agora);
   return { dias: copos ? { [chaveDoDia(agora)]: { agua: { exemplo: copos } } } : {}, naConta: {} };
 }
+
+/** Os sonos, como o aparelho guarda: veja sono.js. */
+export const sonoDaHistoria = (qual, agora) => ({ sonos: HISTORIAS[qual](domingoDe(agora), agora).noite?.sonos ?? {}, naConta: {} });

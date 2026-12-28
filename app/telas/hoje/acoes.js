@@ -1,4 +1,5 @@
 import { vaiPara } from '../../casca/navegacao.js';
+import { telaDoSonoAberto } from '../../casca/sono-aberto.js';
 import { seguraToques } from '../../casca/toque-seguido.js';
 import { bebeCopos } from '../../dados/cuidados.js';
 import { confereBarra } from '../../dados/meta-com-prazo.js';
@@ -29,7 +30,7 @@ export const hoje = {
   momento: ({ caderno }) => [caderno.workouts.length > 0, ehPrimeiroDia(caderno), momentoDoDia(caderno, Date.now()), emDeload(caderno, Date.now()), treinoEmDestaque(caderno)?.id].join(),
   antes(estado) {
     fechaRodadasParadas();
-    return telaQueApareceSozinha(estado);
+    return (!estado.folha && telaDoSonoAberto(estado.caderno)) || telaQueApareceSozinha(estado);
   },
   aoTocar: {
     /** O botão do treino aparece no mesmo lugar: um segundo toque sem querer não começa nada. */

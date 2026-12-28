@@ -7,6 +7,9 @@ export const semInternet = (erro) => !navigator.onLine
 /** O banco ainda não tem a tabela: o dono aplica a mudança depois. */
 export const faltaATabela = (erro) => ['42P01', 'PGRST205'].includes(erro?.code);
 
+/** Outro aparelho criou a mesma linha antes. */
+export const jaExiste = (erro) => erro?.code === '23505';
+
 const CONHECIDOS = [
   { codigos: ['invalid_credentials'], acha: /invalid login credentials/i, frase: 'E-mail ou senha não conferem.' },
   { codigos: ['user_already_exists', 'email_exists'], acha: /already (been )?registered/i, frase: 'Esse e-mail já tem conta. Tenta entrar.' },

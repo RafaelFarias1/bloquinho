@@ -63,6 +63,17 @@
 @keyframes n-onda{from{transform:none}to{transform:translateX(-80px)}}
 @keyframes n-ergue{0%,100%{transform:translateY(5px) rotate(5deg)}50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes n-orgulho{0%,100%{transform:scale(1.04,.95)}50%{transform:scale(.97,1.05)}}
+@keyframes n-bocejo{0%,14%,92%,100%{transform:scale(.55,.28)}36%,66%{transform:scale(1.1,1)}}
+@keyframes n-estica{0%,14%,92%,100%{transform:none}36%,66%{transform:scale(.95,1.08)}}
+@keyframes n-solta{0%,20%,82%,100%{opacity:1}26%,76%{opacity:0}}
+@keyframes n-tapa{0%,20%,84%,100%{opacity:0;transform:translateY(12px)}30%,72%{opacity:1;transform:none}}
+@keyframes n-gorro{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+@keyframes n-levita{0%,100%{transform:translateY(-6px)}50%{transform:translateY(-20px)}}
+@keyframes n-halo{0%{opacity:0;transform:scale(.72)}30%{opacity:.6}100%{opacity:0;transform:scale(1.32)}}
+@keyframes n-lagrima{0%{opacity:0;transform:none}20%,60%{opacity:1}100%{opacity:0;transform:translate(var(--p,18px),34px)}}
+@keyframes n-puxa{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+@keyframes n-solta2{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+@keyframes n-roda{0%,100%{transform:scale(.72)}47%{transform:scale(1)}}
 
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{animation:none!important;transition:none!important}

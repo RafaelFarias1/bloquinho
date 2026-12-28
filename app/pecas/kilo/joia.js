@@ -1,4 +1,4 @@
-// Pisca e levanta o polegar: exercício feito, fim de treino calmo e o tema Menta.
+// Pisca e levanta o polegar: exercício feito, fim de treino calmo, o tema Menta e quem acordou normal.
 import { html } from '../html.js';
 import { BRACO_COM_POLEGAR, BRACO_PARADO, PERNAS, TRONCO, moldura, olho, piscando, traco } from './corpo.js';
 

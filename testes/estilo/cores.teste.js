@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { TEMAS } from '../../app/pecas/temas.js';
+import { contraste } from '../apoio/contraste.js';
 import { estilo } from '../apoio/medidas.js';
 import { criaAparelho } from '../apoio/pagina.js';
 
@@ -49,14 +50,6 @@ test('todo tema diz todas as cores que mudam, e nenhuma fica com a do tema errad
   for (const valor of VALORES) assert.deepEqual(Object.keys(doTema(valor)), nomes, valor);
   assert.match(CORES, /prefers-color-scheme:dark\)\{\s*:root:not\(\[data-theme\]\)\{/, 'o escuro do celular só vale sem tema escolhido');
 });
-
-/** Quanto uma cor se destaca da outra, de 1 a 21. */
-function contraste(uma, outra) {
-  const luz = (cor) => [1, 3, 5].map((i) => parseInt(cor.slice(i, i + 2), 16) / 255)
-    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((soma, c, i) => soma + c * [0.2126, 0.7152, 0.0722][i], 0);
-  const [clara, escura] = [luz(uma), luz(outra)].sort((a, b) => b - a);
-  return (clara + 0.05) / (escura + 0.05);
-}
 
 test('a letra é fácil de ler em cima de tudo, nos quatro temas', () => {
   const PARES = [

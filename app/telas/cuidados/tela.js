@@ -2,6 +2,7 @@
 import { aguaDoDia, aguaLigada } from '../../nucleo/agua.js';
 import { chaveDoDia } from '../../nucleo/datas.js';
 import { metaEscolhida } from '../../nucleo/fogo.js';
+import { horaDeAcordar, horaEscrita, sonoLigado } from '../../nucleo/hora-de-dormir.js';
 import { plural } from '../../nucleo/palavras.js';
 import { botaoGrande, botaoLiso } from '../../pecas/botoes.js';
 import { chave } from '../../pecas/chave.js';
@@ -18,6 +19,7 @@ export function desenha({ caderno, agora }) {
     <div class="cuidados entra">
       <p class="cuidado">${nomeDoCuidado('treino', ICONE.treino, 'Treino', `${plural(metaEscolhida(caderno, agora), 'vez', 'vezes')} na semana`)}</p>
       <div class="cuidado">${chave('liga-agua', nomeDoCuidado('agua', ICONE.gota, 'Água', `${meta} copos por dia`), aguaLigada(caderno), { menor: true })}</div>
+      <div class="cuidado">${chave('liga-sono', nomeDoCuidado('sono', ICONE.lua, 'Sono', `Acordar às ${horaEscrita(horaDeAcordar(caderno))}`), sonoLigado(caderno), { menor: true })}</div>
     </div>
     <div class="entra">${botaoGrande('abre-temas', 'Escolher o tema')}</div>
     ${botaoLiso('abre-conta', 'Minha conta', { classe: ' entra' })}

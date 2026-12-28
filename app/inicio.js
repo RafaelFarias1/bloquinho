@@ -4,18 +4,21 @@ import { abreSenhaNova, entraNoCaderno, mudouDeVista, ouveEntrada, quandoEntrar 
 import { desenha, mostraNovidades } from './casca/desenho.js';
 import { estado } from './casca/estado.js';
 import { registraFolha, registraRespostas, registraTela } from './casca/registro.js';
+import { ligaRelogioDaTela } from './casca/relogio.js';
 import { quandoCelularMudarDeCor } from './casca/tema.js';
 import { ligaToques } from './casca/toques.js';
+import { quandoCuidar } from './dados/avisos-dos-cuidados.js';
 import { quandoSalvar } from './dados/caderno.js';
 import { ligaConta, nuvem, troca, trocaDosCuidados } from './dados/conta.js';
-import { quandoCuidar } from './dados/cuidados.js';
 import { mostraAviso } from './pecas/aviso.js';
+import { acordei } from './telas/acordei/acoes.js';
 import { agua, metaDaAgua } from './telas/agua/acoes.js';
 import { atividade } from './telas/atividade/acoes.js';
 import { calendario } from './telas/calendario/acoes.js';
 import { conta } from './telas/conta/acoes.js';
 import { cuidados } from './telas/cuidados/acoes.js';
 import { deload } from './telas/deload/acoes.js';
+import { dormindo, queHorasAcordou } from './telas/dormindo/acoes.js';
 import { editar } from './telas/editar/acoes.js';
 import { entrar } from './telas/entrar/acoes.js';
 import { festa } from './telas/festa/acoes.js';
@@ -29,17 +32,19 @@ import { metaBatida } from './telas/meta-batida/acoes.js';
 import { metaEscolher } from './telas/meta-escolher/acoes.js';
 import { metaPlano } from './telas/meta-plano/acoes.js';
 import { motivo } from './telas/motivo/acoes.js';
+import { respirar } from './telas/respirar/acoes.js';
 import { serie } from './telas/serie/acoes.js';
 import { voltouAVista } from './telas/serie/andamento.js';
+import { fichaDeSono, metaDoSono, sono } from './telas/sono/acoes.js';
 import { tecnicas } from './telas/tecnicas/acoes.js';
 import { celularMudouDeCor, temas } from './telas/temas/acoes.js';
 import { treino } from './telas/treino/acoes.js';
 
 const TELAS = [
-  entrar, hoje, agua, treino, editar, serie, fim, festa, fogo, deload, meta, metaPrazo, metaEscolher, metaPlano, metaBatida, historico, calendario, cuidados, conta,
+  entrar, hoje, agua, sono, dormindo, queHorasAcordou, acordei, respirar, treino, editar, serie, fim, festa, fogo, deload, meta, metaPrazo, metaEscolher, metaPlano, metaBatida, historico, calendario, cuidados, conta,
   temas, tecnicas,
 ];
-const FOLHAS = [motivo, series, atividade, registro, metaDaAgua];
+const FOLHAS = [motivo, series, atividade, registro, metaDaAgua, metaDoSono, fichaDeSono];
 
 const naoGuardou = () => mostraAviso('Não deu pra salvar no aparelho. Confere se o navegador não tá em aba anônima.');
 
@@ -69,6 +74,7 @@ registraRespostas(instalar);
 ligaToques();
 ligaVoz();
 ligaInstalar();
+ligaRelogioDaTela();
 quandoCelularMudarDeCor(celularMudouDeCor);
 ligaConta(location.search);
 quandoSalvar(() => {
@@ -80,6 +86,8 @@ quandoEntrar(ofereceInstalar);
 nuvem.escutaEntrada(ouveEntrada);
 document.addEventListener('visibilitychange', voltouAVista);
 document.addEventListener('visibilitychange', mudouDeVista);
+/** O navegador avisa quando outra aba guarda: com duas janelas à vista, a da frente mostra na hora. */
+window.addEventListener('storage', mostraNovidades);
 window.addEventListener('online', () => {
   troca.agenda(0);
   trocaDosCuidados.agenda(0);

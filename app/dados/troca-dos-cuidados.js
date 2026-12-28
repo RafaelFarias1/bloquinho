@@ -1,11 +1,13 @@
 // A troca dos cuidados do dia entre o aparelho e a conta. Roda à parte da troca dos treinos: se uma falha, a outra continua.
-// O banco junta o que chega com o que já está lá, pelo maior de cada parte. Subir duas vezes, ou de dois lugares ao mesmo tempo, dá no mesmo.
+// Nos copos, o banco junta o que chega com o que já está lá, pelo maior de cada parte. Subir duas vezes, ou de dois lugares ao mesmo tempo, dá no mesmo.
 import { ontemDe } from '../nucleo/agua.js';
 import { confirmaCuidados, cuidadosPorSubir, recebeCuidados } from './cuidados.js';
 import { faltaATabela, semInternet } from './erros.js';
+import { sonoPorSubir } from './sono.js';
+import { trocaSono } from './troca-do-sono.js';
 
-/** De quanto em quanto tempo olha de novo, para mostrar o copo anotado em outro aparelho. */
-const OLHA_DE_NOVO = 60e3, SEM_INTERNET = 30e3;
+/** De quanto em quanto tempo olha de novo, para mostrar o que foi anotado em outro aparelho. */
+const OLHA_DE_NOVO = 60e3, MUDOU_NO_MEIO = 1e3, SEM_INTERNET = 30e3;
 
 export class TrocaDosCuidados {
   #nuvem;
@@ -17,7 +19,7 @@ export class TrocaDosCuidados {
     this.#nuvem = nuvem;
   }
 
-  /** avisa roda quando chegam copos de outro aparelho. */
+  /** avisa roda quando chega algo de outro aparelho. */
   comeca(conta, avisa) {
     this.para();
     this.#quem = { conta, avisa, relogio: null };
@@ -41,7 +43,7 @@ export class TrocaDosCuidados {
   sobe(espera) {
     if (!this.#quem) return Promise.resolve();
     recebeCuidados();
-    if (!cuidadosPorSubir().length) return Promise.resolve();
+    if (!cuidadosPorSubir().length && !sonoPorSubir().length) return Promise.resolve();
     return Promise.race([this.#roda(), new Promise((pronto) => setTimeout(pronto, espera))]);
   }
 
@@ -51,23 +53,30 @@ export class TrocaDosCuidados {
     return this.#fila;
   }
 
+  async #trocaCopos(quem, saiu) {
+    const daConta = await this.#nuvem.cuidadosDesde(quem.conta, ontemDe(Date.now()));
+    if (saiu()) return;
+    if (confirmaCuidados(daConta)) quem.avisa();
+    const linhas = cuidadosPorSubir();
+    if (linhas.length) await this.#nuvem.gravaCuidados(quem.conta, linhas);
+    if (!saiu()) confirmaCuidados(linhas);
+  }
+
   async #umaTroca(quem) {
     const saiu = () => this.#quem !== quem;
     if (saiu()) return;
     clearTimeout(quem.relogio);
     let denovo = OLHA_DE_NOVO;
     try {
-      const daConta = await this.#nuvem.cuidadosDesde(quem.conta, ontemDe(Date.now()));
+      await this.#trocaCopos(quem, saiu);
       if (saiu()) return;
-      const mudou = confirmaCuidados(daConta), linhas = cuidadosPorSubir();
-      if (mudou) quem.avisa();
-      if (linhas.length) await this.#nuvem.gravaCuidados(quem.conta, linhas);
+      const todasSubiram = await trocaSono(this.#nuvem, quem, saiu);
       if (saiu()) return;
-      confirmaCuidados(linhas);
-      if (cuidadosPorSubir().length) denovo = 0; // a pessoa bebeu mais enquanto isto rodava
+      if (!todasSubiram) denovo = MUDOU_NO_MEIO;
+      else if (cuidadosPorSubir().length || sonoPorSubir().length) denovo = 0; // a pessoa anotou mais enquanto isto rodava
     } catch (erro) {
       if (saiu()) return;
-      // sem a tabela no banco, a água fica no aparelho e só tenta de novo quando a pessoa mexe nela ou volta ao app
+      // sem a tabela no banco, tudo fica no aparelho e só tenta de novo quando a pessoa anota algo ou volta ao app
       if (faltaATabela(erro)) return;
       if (semInternet(erro)) denovo = SEM_INTERNET;
     }

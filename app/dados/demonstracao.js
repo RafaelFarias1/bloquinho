@@ -2,11 +2,12 @@
 // ?demo abre com quatro semanas de treino, e ?demo=novo começa essa de novo.
 // ?demo=conta-nova começa sempre como uma conta que acabou de ser criada, só com o treino de exemplo.
 // As do fogo (?demo=fogo-cresce, deload e fogo-apagou), as da meta (?demo=meta-nova, meta-anilha, meta-cheia e meta-prazo)
-// e as da água (?demo=agua-manha, agua-metade e agua-quase) também começam sempre do mesmo ponto: veja historias.js.
+// as da água (?demo=agua-manha, agua-metade e agua-quase) e as do sono (?demo=sono-noite, sono-dormindo e sono-faltou)
+// também começam sempre do mesmo ponto: veja historias.js.
 import { NOMES, apaga, guarda, le } from './aparelho.js';
 import { marcaConviteFechado } from './convite.js';
 import { cadernoDeExemplo } from './exemplo.js';
-import { aguaDaHistoria, cadernoDaHistoria, ehHistoria } from './historias.js';
+import { aguaDaHistoria, cadernoDaHistoria, ehHistoria, sonoDaHistoria } from './historias.js';
 
 const PESSOA = { id: 'demo', email: 'demo@kilo.app' }, CONTA_NOVA = { id: 'demo-conta-nova', email: 'nova@kilo.app' };
 
@@ -59,8 +60,12 @@ export function preparaExemplo(busca) {
     apaga(guardado);
     apaga(NOMES.serie(pessoa.id));
     apaga(NOMES.cuidados(pessoa.id));
+    apaga(NOMES.sono(pessoa.id));
   }
-  if (temHistoria) guarda(NOMES.cuidados(pessoa.id), aguaDaHistoria(qual, Date.now()));
+  if (temHistoria) {
+    guarda(NOMES.cuidados(pessoa.id), aguaDaHistoria(qual, Date.now()));
+    guarda(NOMES.sono(pessoa.id), sonoDaHistoria(qual, Date.now()));
+  }
   // na conta nova, quem põe o treino de exemplo é o próprio app
   if (pessoa !== CONTA_NOVA && !le(guardado)) guarda(guardado, temHistoria ? cadernoDaHistoria(qual, Date.now()) : cadernoDeExemplo(Date.now()));
 }

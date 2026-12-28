@@ -8,7 +8,7 @@ import { daRodadaAosAntigos } from '../nucleo/fechamento.js';
 import { soltaTelaAcesa } from '../celular/tela-acesa.js';
 import { mostraAviso } from '../pecas/aviso.js';
 import { linhaDaTroca } from '../pecas/troca.js';
-import { desenha, desenhaSemAtropelar, escrevendo, esperaParaReceber, mostraCuidados, mostraNovidades, quandoDesenhou } from './desenho.js';
+import { desenha, desenhaSemAtropelar, escrevendo, esperaParaReceber, mostraCuidados, mostraNovidades, naTelaDosCuidados, quandoDesenhou } from './desenho.js';
 import { entradaEmBranco, estado } from './estado.js';
 import { vaiPara } from './navegacao.js';
 
@@ -160,6 +160,6 @@ export function mudouDeVista() {
   }
   trocaDosCuidados.agenda(0);
   if (troca.desdeAUltimaBusca() > UM_MINUTO) buscaDaConta(false);
-  if (Date.now() - quandoDesenhou() > UM_MINUTO && ['hoje', 'agua'].includes(estado.tela.nome) && !estado.folha) desenhaSemAtropelar(); // o dia pode ter virado
+  if (Date.now() - quandoDesenhou() > UM_MINUTO && naTelaDosCuidados() && !estado.folha) desenhaSemAtropelar(); // o dia pode ter virado
   mostraNovidades();
 }
