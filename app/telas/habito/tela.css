@@ -1,0 +1,16 @@
+/* Criar ou mudar um hábito. */
+/* o Kilo fica com o que sobra depois das barras do celular e dos 660px do resto, para o Criar aparecer sem rolar */
+.tela--habito>.kilo{height:clamp(110px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 660px),183px)}
+.tela--habito .rotulo{margin-bottom:8px;font-size:20px}
+.tela--habito .campo{height:60px;padding-inline:20px;border-radius:22px;font-size:22px}
+.caras{display:flex;gap:8px}
+.caras .marca-opcao{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;height:92px;padding:0}
+.caras .kilo{--alto:63;max-width:100%}
+/* em celular estreito a linha passa um pouco da margem, como a semana da tela Hoje, para cada dia continuar com 44 de largura */
+.dias-do-habito{display:flex;gap:6px;margin-inline:min(0px,calc((100% - 344px)/2))}
+.dias-do-habito .marca-opcao{flex:1;min-width:0;height:50px;padding:0;border-radius:22px;font-weight:700;text-align:center}
+.tela--habito .topo .marca-opcao{display:flex;align-items:center;gap:8px}
+.tela--habito .botao{min-height:min(94px,11.1dvh);font-size:36px}
+@media (max-width:340px){
+  .dias-do-habito{gap:2px;margin-inline:calc((100% - 320px)/2)}
+}

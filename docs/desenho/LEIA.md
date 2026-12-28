@@ -19,7 +19,7 @@ O Kilo é um peso de academia com rosto, que treina junto com a pessoa. Cada arq
 | Fim do treino, dia fraco | `K-Fraco` |
 | O que rolou (motivo) | `K-Motivo` |
 | Calendário | `K-Calendario` |
-| Outra atividade e jiu-jitsu | `K-Atividade`, `K-Jiu` |
+| Jiu-jitsu | `K-Jiu` (`K-Atividade` é a lista antiga, que saiu do app) |
 | Histórico do exercício | `K-Historico` |
 | Editar o treino | `K-Editar` |
 | Conta e técnicas | `K-Conta`, `K-Tecnicas` |

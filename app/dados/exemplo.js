@@ -1,6 +1,7 @@
 // O caderno de exemplo da demonstração: quatro semanas de três treinos, com um treino fraco e jiu-jitsu aos sábados.
 import { chaveDoDia } from '../nucleo/datas.js';
 import { configuracao } from '../nucleo/tecnicas.js';
+import { ajustesDosHabitos } from './habitos-de-exemplo.js';
 
 const DIA = 864e5, NOVE_MINUTOS = 9 * 6e4;
 
@@ -124,8 +125,8 @@ export function montaExemplo(dias, fracoEm = null) {
   return { workouts, logs, sessions, settings: { sound: false, voice: false, hideHow: false, seeded: true } };
 }
 
-/** Quatro semanas de treino, com um dia fraco na última. */
+/** Quatro semanas de treino, com um dia fraco na última, e um hábito. */
 export function cadernoDeExemplo(agora) {
-  const dias = agendaAte(agora);
-  return montaExemplo(dias, dias.length - 5);
+  const dias = agendaAte(agora), caderno = montaExemplo(dias, dias.length - 5);
+  return { ...caderno, settings: { ...caderno.settings, ...ajustesDosHabitos(agora) } };
 }

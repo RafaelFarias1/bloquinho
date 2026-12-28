@@ -62,7 +62,7 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 ## Dados
 - Só `app/dados/aparelho.js` fala com o `localStorage`. Só `app/dados/nuvem.js` fala com o Supabase.
 - As telas mudam os dados por funções com nome de ação, como `anotaExercicio` e `encerraTreino`. Nunca mexem direto no que está guardado.
-- Nomes que não podem mudar: `bloquinho:v1`, `bloquinho:v1:levado`, `bloquinho:run`, `bloquinho:auth`, `bloquinho:theme`, `bloquinho:install-seen`, `bloquinho:u:<conta>`, `bloquinho:u:<conta>:nuvem`, `bloquinho:u:<conta>:run`, `bloquinho:u:<conta>:cuidados`, `bloquinho:u:<conta>:sono`, `bloquinho:u:<conta>:comida` e `bloquinho:u:<conta>:dieta`.
+- Nomes que não podem mudar: `bloquinho:v1`, `bloquinho:v1:levado`, `bloquinho:run`, `bloquinho:auth`, `bloquinho:theme`, `bloquinho:install-seen`, `bloquinho:u:<conta>`, `bloquinho:u:<conta>:nuvem`, `bloquinho:u:<conta>:run`, `bloquinho:u:<conta>:cuidados`, `bloquinho:u:<conta>:sono`, `bloquinho:u:<conta>:comida`, `bloquinho:u:<conta>:habitos` e `bloquinho:u:<conta>:dieta`.
 - A série em andamento fica em `bloquinho:u:<conta>:run`, uma por conta. `bloquinho:run` é onde a versão anterior guardava: o app só lê e passa para a conta que tem o exercício.
 - `bloquinho:u:<conta>:nuvem` é a cópia do que a conta confirmou, e só é guardada depois do caderno. Se o selo dela não confere, o app não sabe o que a pessoa apagou, e o treino fica na conta.
 - O app pode estar aberto em mais de uma aba. Só `app/dados/caderno-guardado.js` guarda o caderno: ele junta o que mudou nesta aba com o que outra já guardou. O que muda nas duas vale para a última que guardou, e só naquele item.
@@ -70,12 +70,12 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - Guardar não muda o que a aba mostra. As novidades da outra entram no desenho seguinte, menos com a pessoa escrevendo, no meio de uma série ou com o treino apagado ainda aberto na tela.
 
 ## Os cuidados do dia
-- A aba Conta é a tela `cuidados`, com o que o Kilo ajuda. A tela `conta` abre por ela. Os cuidados são a água, a comida e o sono, e cada um tem a sua chave.
+- A aba Conta é a tela `cuidados`, com o que o Kilo ajuda. A tela `conta` abre por ela. Os cuidados são a água, a comida e o sono, e cada um tem a sua chave. Os hábitos também têm uma, mas não são um cuidado: não contam para o "Dia completo".
 - O "Dia completo" pede um treino da lista e tudo o que está ligado em dia: `cuidadosLigados`, em `app/nucleo/dia.js`. O que está desligado não conta. Sem nada ligado, fica a tela de treino feito.
 - Os copos não ficam no caderno. Moram em `bloquinho:u:<conta>:cuidados` e na tabela `cuidados`, com uma linha por pessoa e por dia. Quem mexe neles é `app/dados/cuidados.js`.
 - A água de um dia se guarda em partes que só crescem: `{ "k3x": 5, "k3x-a9b": 1 }` são cinco copos postos por uma abertura do app, e um deles tirado por outra. Cada abertura tem o seu nome, e ganha outro para o próximo copo depois que alguém tira da parte dela: senão, o que dois aparelhos tiraram a mais levaria o copo novo. Juntar é ficar com o maior de cada parte, no aparelho e no banco (o gatilho `junta_agua`), então nada se perde nem conta em dobro.
 - `naConta`, no mesmo lugar, são os dias como a conta confirmou. O que passa disso falta subir. Quem sai da conta com copos por subir deixa eles no aparelho, no nome dela.
-- `app/dados/troca-dos-cuidados.js` roda à parte da troca dos treinos. Sem a tabela no banco, a água, o sono e a comida ficam no aparelho e os treinos sobem.
+- `app/dados/troca-dos-cuidados.js` roda à parte da troca dos treinos. Sem a tabela no banco, a água, o sono, a comida e as marcas dos hábitos ficam no aparelho e os treinos sobem.
 - O que outra aba guarda aparece na hora: o navegador avisa (`storage`, em `inicio.js`). `app/dados/avisos-dos-cuidados.js` lembra se algo já entrou na memória e ainda não apareceu na tela.
 - A chave (`aguaLigada`) e as metas (`metasDaAgua`, desde qual dia cada uma vale) são ajustes. As duas guardam `quando`: entre dois aparelhos, vale a última que a pessoa mudou.
 
@@ -83,7 +83,7 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - Cada noite ou cochilo tem um `id` e mora em `bloquinho:u:<conta>:sono` e na coluna `sono` da tabela `cuidados`, na linha do dia em que a pessoa deitou. Essa linha não muda nunca. O dia em que o sono conta é outro, o de acordar: veja `diaDoSono`, em `app/nucleo/sono.js`.
 - O sono aberto tem `ate`, a hora de acordar. Ele termina com `acordou` ou, se a pessoa não lembra, com `semHora`. Enquanto está aberto, a tela Hoje e a Sono dão lugar à Dormindo ou à pergunta: `app/casca/sono-aberto.js`.
 - Juntar é por `id`: valem as últimas horas (`quando`) e a última resposta (`respondeu`), cada uma por si. O apagado fica como `{ apagado: true }`, sem as horas, e não volta.
-- O banco junta os copos, mas não o sono nem a comida: ele troca a coluna inteira. Por isso `app/dados/troca-de-uma-coluna.js` só grava a linha se o `updated_at` ainda é o que o app viu. Se outro aparelho gravou no meio, o app busca, junta e tenta de novo.
+- O banco junta os copos, mas não o sono, a comida nem as marcas dos hábitos: ele troca a coluna inteira. Por isso `app/dados/troca-de-uma-coluna.js` só grava a linha se o `updated_at` ainda é o que o app viu. Se outro aparelho gravou no meio, o app busca, junta e tenta de novo.
 - Nos ajustes ficam `sonoLigado`, `horaDeAcordar` e `metasDoSono`, com `quando`, como na água. Cada sono guarda a `meta` que valia nele.
 - `app/casca/relogio.js` redesenha a Hoje, a Sono e a Dormindo a cada minuto: a hora de deitar chega, e a de acordar passa, com o app aberto.
 
@@ -91,8 +91,21 @@ Nenhuma outra tela muda. Se precisou mexer em outra, a parte em comum devia ser 
 - As refeições moram em `bloquinho:u:<conta>:comida` e na coluna `comida` da tabela `cuidados`, na linha do dia: `{ "almoco": { como, prato, quando } }`. Quem segue uma dieta guarda `{ lista, outra, noLugar, quando }`, com a lista daquele momento: mudar a dieta não mexe no que já foi anotado.
 - Juntar é por refeição: vale a de maior `quando`, e a outra some. A que ficou sem anotar vira `{ apagada: true, quando }`, sem a resposta.
 - A dieta mora nos ajustes. `dieta` tem os alimentos e o `quando` de cada refeição, e `segueDieta` diz se a pessoa segue agora. Sem `segueDieta`, ela ainda não respondeu à pergunta da primeira vez. Parar de seguir só muda `segueDieta`.
-- Ao sair da conta, os ajustes saem do aparelho. A dieta que não subiu espera em `bloquinho:u:<conta>:dieta`, e por isso não conta no aviso de sair: `perdeAoSair`, em `app/dados/troca.js`.
+- Ao sair da conta, os ajustes saem do aparelho. A dieta e os hábitos que não subiram esperam em `bloquinho:u:<conta>:dieta`, e por isso não contam no aviso de sair: `perdeAoSair`, em `app/dados/troca.js`. Quais ajustes esperam está em `app/nucleo/ajustes-que-esperam.js`.
 - A tela `comida` guarda em `tela.dia` o dia em que abriu. Quem estava marcando à meia-noite termina naquele dia, e quem não estava passa para hoje.
+
+## As atividades fora do treino
+- Uma atividade é uma rodada com `kind: 'free'`. Ela entra no calendário, e não conta para o fogo, para a meta nem para o "Dia completo".
+- A distância, sempre em metros, e o esforço ficam em `details`: `{ metros: 5200, esforco: 'medio' }`. No banco vão em `below_note`, onde já ia a ficha do jiu-jitsu.
+- O nome anotado diz o que a atividade tem: `unidadeDaDistancia`, em `app/nucleo/distancia.js`, e `temEsforco`, em `app/nucleo/atividades.js`. Por isso os nomes da lista não mudam.
+- A tela `mais` escolhe a atividade e a `atividade` preenche. O jiu-jitsu é uma folha que sobe por cima da tela em que a pessoa está.
+
+## Os hábitos
+- Os hábitos moram nos ajustes, em `habitos`, um por `id`. O nome e a figura têm `quando`. `dias` e `pausas` dizem o que vale desde cada data: mudar os dias não mexe na conta do que passou.
+- As marcas moram em `bloquinho:u:<conta>:habitos` e na coluna `habitos` da tabela `cuidados`, na linha do dia: `{ "k3x": { feito, quando } }`. Vale a de maior `quando`.
+- A conta da semana é sobre os dias que valeram, na época de cada um. Dia pausado ou de antes de o hábito existir não conta. Dia marcado conta sempre.
+- O hábito apagado vira `{ apagado: true }`, sem o nome, e ganha de qualquer mudança feita em outro aparelho. É por ele que cada aparelho sabe quais marcas tirar. A primeira troca de cada abertura do app procura elas na conta inteira: `app/dados/habitos.js`.
+- A comida e as marcas se guardam do mesmo jeito: `app/dados/por-dia.js`.
 
 ## O fogo e o deload
 - O número do fogo e o recorde não ficam guardados: `app/nucleo/fogo.js` conta os dois nos treinos anotados. A semana é a chave do domingo dela, como `2026-10-18`.

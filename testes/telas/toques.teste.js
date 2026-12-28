@@ -40,9 +40,10 @@ test('deslizar troca de aba, e puxar da beirada volta', async () => {
 });
 
 test('Esc fecha a folha de baixo', async () => {
-  await pagina.toca('aba', { v: 'calendario' });
-  await pagina.toca('nova-atividade');
-  assert.match(pagina.texto, /O que você fez hoje\?/);
+  await pagina.toca('calendario', { d: '2026-10-24' });
+  await pagina.toca('escolhe-dia', { d: '2026-10-17' });
+  await pagina.toca('corrige-atividade');
+  assert.match(pagina.texto, /De kimono Sem kimono/);
   pagina.avisa('keydown', { key: 'Escape', target: {} });
-  assert.doesNotMatch(pagina.texto, /O que você fez/);
+  assert.doesNotMatch(pagina.texto, /De kimono Sem kimono/);
 });

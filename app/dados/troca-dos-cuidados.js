@@ -4,6 +4,7 @@ import { ontemDe } from '../nucleo/agua.js';
 import { comidaDesde, comidaPorSubir, confirmaComida } from './comida.js';
 import { confirmaCuidados, cuidadosPorSubir, recebeCuidados } from './cuidados.js';
 import { faltaATabela, semInternet } from './erros.js';
+import { confirmaMarcas, faltaProcurarApagados, marcasDesde, marcasPorSubir } from './habitos.js';
 import { confirmaSono, sonoDesde, sonoPorSubir } from './sono.js';
 import { trocaColuna } from './troca-de-uma-coluna.js';
 
@@ -14,8 +15,9 @@ const OLHA_DE_NOVO = 60e3, MUDOU_NO_MEIO = 1e3, SEM_INTERNET = 30e3;
 const COLUNAS = [
   { coluna: 'sono', desde: sonoDesde, porSubir: sonoPorSubir, confirma: confirmaSono },
   { coluna: 'comida', desde: comidaDesde, porSubir: comidaPorSubir, confirma: confirmaComida },
+  { coluna: 'habitos', desde: marcasDesde, porSubir: marcasPorSubir, confirma: confirmaMarcas },
 ];
-const faltaSubir = () => cuidadosPorSubir().length > 0 || COLUNAS.some(({ porSubir }) => porSubir().length > 0);
+const faltaSubir = () => cuidadosPorSubir().length > 0 || faltaProcurarApagados() || COLUNAS.some(({ porSubir }) => porSubir().length > 0);
 
 export class TrocaDosCuidados {
   #nuvem;

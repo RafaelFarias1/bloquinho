@@ -48,6 +48,7 @@
 @media (max-width:340px){
   .fileira{gap:4px;margin-inline:-6px}
 }
+.habitos-de-hoje{display:flex;flex-direction:column;gap:8px}
 .outros{display:flex;flex-wrap:wrap;gap:10px}
 .outros>*{flex:1 1 auto}
 .fim-da-tela{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}

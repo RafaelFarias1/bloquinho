@@ -28,8 +28,3 @@ export function dietaComListas({ settings }, listas, antes, agora) {
   const { dieta = {} } = settings;
   return { ...dieta, ...Object.fromEntries(mudouNaLista(listas, antes).map((id) => [id, { alimentos: listas[id], quando: Math.max(agora, (dieta[id]?.quando ?? 0) + 1) }])) };
 }
-
-/** A dieta que não subiu espera no aparelho quando a pessoa sai da conta. Os outros ajustes se perdem, e por isso o app avisa antes. */
-export const soADieta = ({ dieta, segueDieta: segue }) => ({ dieta, segueDieta: segue });
-/** seeded muda junto com qualquer escolha, também com a da dieta. */
-export const semADieta = ({ dieta, segueDieta: segue, seeded, ...outros }) => outros;

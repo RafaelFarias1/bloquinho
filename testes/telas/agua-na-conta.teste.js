@@ -39,7 +39,7 @@ before(async () => {
   await entra(ANA);
 });
 
-test('passo 4: a aba Conta mostra no que o Kilo ajuda, com chave na Água, na Comida e no Sono', async () => {
+test('passo 4: a aba Conta mostra no que o Kilo ajuda, com chave na Água, na Comida, no Sono e nos Hábitos', async () => {
   await pagina.toca('abre-agua');
   await pagina.toca('bebeu', { n: 2 });
   await pagina.toca('abre-meta-da-agua');
@@ -47,9 +47,9 @@ test('passo 4: a aba Conta mostra no que o Kilo ajuda, com chave na Água, na Co
   await pagina.toca('fecha-folha');
   await pagina.toca('volta-para-hoje');
   await pagina.toca('aba', { v: 'cuidados' });
-  mostra('No que eu te ajudo? Só aparece o que você ligar. Treino 3 vezes na semana Água 9 copos por dia Comida Sem contar caloria Sono Acordar às 7:00 Escolher o tema Minha conta Hoje Calendário Conta');
-  assert.doesNotMatch(pagina.texto, /Hábitos|Meus treinos/);
-  assert.equal(pagina.html.match(/role="switch"/g).length, 3);
+  mostra('No que eu te ajudo? Só aparece o que você ligar. Treino 3 vezes na semana Água 9 copos por dia Comida Sem contar caloria Sono Acordar às 7:00 Hábitos Nenhum ainda Mostrar os hábitos na tela Hoje Escolher o tema Minha conta Hoje Calendário Conta');
+  assert.doesNotMatch(pagina.texto, /Meus treinos/);
+  assert.equal(pagina.html.match(/role="switch"/g).length, 4);
   assert.equal(chave(), 'true');
 });
 

@@ -1,4 +1,4 @@
-// A fileira de cuidados, embaixo do treino: a água, a comida e o sono, se estão ligados, e "Mais", para outra atividade.
+// A fileira de cuidados, embaixo do treino: a água, a comida e o sono, se estão ligados, e "Mais", para outra atividade. Logo abaixo dela vêm os hábitos de hoje.
 import { aguaDoDia, aguaLigada } from '../../nucleo/agua.js';
 import { comidaDoDia, comidaLigada } from '../../nucleo/comida.js';
 import { chaveDoDia } from '../../nucleo/datas.js';
@@ -6,6 +6,7 @@ import { duracao, sonoLigado } from '../../nucleo/hora-de-dormir.js';
 import { sonoDoDia } from '../../nucleo/sono.js';
 import { html } from '../../pecas/html.js';
 import { ICONE } from '../../pecas/icones.js';
+import { osHabitos } from './habitos.js';
 
 /** O comprimento do anel inteiro, de raio 25. */
 const VOLTA = 157.1;
@@ -22,5 +23,6 @@ export function fileira({ caderno, agora }) {
       ${comidaLigada(caderno) ? cuidado({ acao: 'abre-comida', cor: ' cuidado-do-dia--comida', parte: comida.parte, icone: ICONE.comida, nome: 'Comida', situacao: `${comida.anotadas} de ${comida.total}` }) : ''}
       ${sonoLigado(caderno) ? cuidado({ acao: 'abre-sono', cor: ' cuidado-do-dia--sono', parte: sono.parte, icone: ICONE.lua, nome: 'Sono', situacao: sono.anotou ? duracao(sono.minutos) : '0 h' }) : ''}
       ${cuidado({ acao: 'nova-atividade', dados: html` data-d="${hoje}"`, icone: ICONE.poe, nome: 'Mais', situacao: 'Fiz algo' })}
-    </div>`;
+    </div>
+    ${osHabitos({ caderno, agora })}`;
 }

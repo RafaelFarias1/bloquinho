@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { dietaComListas, listasDaDieta, mudouNaLista, respondeuDaDieta, segueDieta, semADieta, separaAlimentos, soADieta, temAlimento } from '../../app/nucleo/dieta.js';
+import { dietaComListas, listasDaDieta, mudouNaLista, respondeuDaDieta, segueDieta, separaAlimentos, temAlimento } from '../../app/nucleo/dieta.js';
 
 const arroz = { nome: 'Arroz', quanto: '4 colheres' }, ovo = { nome: 'Ovo', quanto: '' };
 
@@ -31,9 +31,4 @@ test('guardar só dá hora nova ao que mudou, para não desfazer o que outro apa
   assert.equal(nova.cafe, settings.dieta.cafe);
   assert.deepEqual([nova.almoco.quando, nova.janta], [901, { alimentos: [ovo], quando: 100 }]);
   assert.equal('lanche' in nova, false);
-});
-
-test('ao sair da conta, a dieta se separa dos outros ajustes', () => {
-  const ajustes = { theme: 'dark', seeded: true, dieta: { cafe: {} }, segueDieta: { valor: true, quando: 1 } };
-  assert.deepEqual([soADieta(ajustes), semADieta(ajustes)], [{ dieta: { cafe: {} }, segueDieta: { valor: true, quando: 1 } }, { theme: 'dark' }]);
 });

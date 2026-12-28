@@ -2,7 +2,7 @@
 // Tudo fica no aparelho e sobe quando dá. O que mudou em outro aparelho desce.
 // Se dois aparelhos mexem na mesma coisa, vale o último que subiu.
 // Sobe o caderno guardado no aparelho junto com o desta aba, porque outra aba pode ter mudado algo.
-import { semADieta, soADieta } from '../nucleo/dieta.js';
+import { osQueEsperam, osQueSePerdem } from '../nucleo/ajustes-que-esperam.js';
 import { guardaCaderno, juntaComGuardado, trocaCaderno } from './caderno-guardado.js';
 import { esqueceCopia, guardaCopia, leCopia, paraJuntar } from './copia.js';
 import { semInternet } from './erros.js';
@@ -57,16 +57,16 @@ export class Troca {
     return this.#conta((ajustes) => ajustes);
   }
 
-  /** Quantas a pessoa perde se sair da conta sem elas subirem. A dieta não conta: ela espera no aparelho. */
+  /** Quantas a pessoa perde se sair da conta sem elas subirem. A dieta e os hábitos não contam: eles esperam no aparelho. */
   perdeAoSair() {
-    return this.#conta(semADieta);
+    return this.#conta(osQueSePerdem);
   }
 
-  /** A dieta, se a conta ainda não tem ela como está aqui. */
-  dietaPorSubir() {
+  /** A dieta e os hábitos, se a conta ainda não tem eles como estão aqui. */
+  ajustesPorSubir() {
     if (!this.#quem) return null;
-    const { tudo, copia } = this.#agora(this.#quem), daqui = soADieta(tudo.settings);
-    return emTexto(daqui) === emTexto(soADieta(ajustesDaCopia(copia))) ? null : daqui;
+    const { tudo, copia } = this.#agora(this.#quem), daqui = osQueEsperam(tudo.settings);
+    return emTexto(daqui) === emTexto(osQueEsperam(ajustesDaCopia(copia))) ? null : daqui;
   }
 
   /** queContam recebe os ajustes e devolve os que entram na conta. */

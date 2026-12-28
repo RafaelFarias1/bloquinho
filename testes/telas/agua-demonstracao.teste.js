@@ -29,14 +29,14 @@ test('passo 1: "Bebi!" anota um copo e mostra o treino na hora, com os dias, os 
 test('"Mais" abre a tela de outras atividades', async () => {
   await pagina.passa(500);
   await pagina.toca('nova-atividade');
-  mostra('O que você fez hoje?');
+  mostra('Hoje O que você fez? Correr');
   await pagina.toca('escolhe-atividade', { v: 'Jiu-jitsu' });
-  await pagina.toca('anota-atividade');
+  await pagina.tocaComCalma('anota-atividade');
   mostra('Hoje é dia de peito e ombro. Bora?');
 });
 
 test('passo 2: um copo soma um, a garrafa soma dois, tirar tira um, e a água acompanha', async () => {
-  await pagina.toca('abre-agua');
+  await pagina.tocaComCalma('abre-agua');
   mostra('Hoje Água de hoje Ontem');
   await pagina.toca('bebeu', { n: 1 });
   await pagina.toca('bebeu', { n: 2 });

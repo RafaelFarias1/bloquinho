@@ -1,4 +1,5 @@
 // O cartão de um treino ou de outra atividade no dia escolhido.
+import { resumoDaAtividade } from '../../nucleo/atividades.js';
 import { comparaRodada, resultadoDe } from '../../nucleo/comparacao.js';
 import { hora } from '../../nucleo/datas.js';
 import { numero } from '../../nucleo/numeros.js';
@@ -24,10 +25,10 @@ function resumoDoJiu({ kimono, rolas, golpes = [] }) {
 const pe = (botoes, kilo) => html`<div class="pe-da-anotacao"><div>${botoes}</div>${kilo}</div>`;
 
 function atividade(rodada, comKilo) {
-  const ficha = rodada.details?.tipo === 'bjj' ? rodada.details : null, dados = html` data-s="${rodada.id}"`;
+  const ficha = rodada.details?.tipo === 'bjj' ? rodada.details : null, resumo = ficha ? resumoDoJiu(ficha) : resumoDaAtividade(rodada), dados = html` data-s="${rodada.id}"`;
   return html`<article class="cartao anotacao entra">
       <h3 class="linha"><span>${rodada.name || 'Atividade'}</span><b>${rodada.minutes ? `${numero(rodada.minutes)} min` : ''}</b></h3>
-      ${ficha ? html`<p>${resumoDoJiu(ficha)}</p>` : ''}
+      ${resumo ? html`<p>${resumo}</p>` : ''}
       ${rodada.note ? html`<p>${ficha ? html`<b>O que aprendi:</b> ` : ''}${rodada.note}</p>` : ''}
       ${pe(html`${botaoLiso('corrige-atividade', html`${ICONE.edita}Corrigir`, { dados })}${botaoLiso('apaga-atividade', 'Apagar', { dados })}`, comKilo ? (ficha ? GINGA : JOIA) : '')}
     </article>`;

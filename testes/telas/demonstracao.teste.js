@@ -10,7 +10,7 @@ const guardado = () => JSON.parse(pagina.aparelho.getItem('bloquinho:u:demo'));
 before(async () => { pagina = await abreApp({ busca: '?demo' }); });
 
 test('Hoje põe um treino em destaque, com os outros e os dois botões no fim', () => {
-  mostra('Kilo Escolher meta 4 Hoje é dia de peito e ombro. Bora? Peito e ombro Treino A, 5 exercícios Bora! Água 0 de 8 Comida 0 de 4 Sono 0 h Mais Fiz algo D S T Q Q S S Costas Pernas Novo treino Entender as técnicas Hoje Calendário Conta');
+  mostra('Kilo Escolher meta 4 Hoje é dia de peito e ombro. Bora? Peito e ombro Treino A, 5 exercícios Bora! Água 0 de 8 Comida 0 de 4 Sono 0 h Mais Fiz algo Ler 10 páginas 3 de 7 D S T Q Q S S Costas Pernas Novo treino Entender as técnicas Hoje Calendário Conta');
 });
 
 test('Hoje abre as três primeiras técnicas, e as outras aparecem no botão', async () => {
@@ -100,7 +100,7 @@ test('ver série por série compara com a vez passada', async () => {
 
 test('fechado o treino, o Kilo dorme e mostra o próximo', async () => {
   await pagina.toca('fecha-resultado');
-  mostra('Kilo Escolher meta 4 Feito! Agora descansa.', 'Costas −', 'Ver o resultado Água 0 de 8 Comida 0 de 4 Sono 0 h Mais Fiz algo D S T Q Q S S O próximo é Pernas', 'Fiz outra atividade Novo treino Entender as técnicas');
+  mostra('Kilo Escolher meta 4 Feito! Agora descansa.', 'Costas −', 'Ver o resultado Água 0 de 8 Comida 0 de 4 Sono 0 h Mais Fiz algo Ler 10 páginas 3 de 7 D S T Q Q S S O próximo é Pernas', 'Fiz outra atividade Novo treino Entender as técnicas');
 });
 
 test('o calendário mostra o dia de hoje e anota jiu-jitsu', async () => {
@@ -109,11 +109,11 @@ test('o calendário mostra o dia de hoje e anota jiu-jitsu', async () => {
   await pagina.toca('nova-atividade');
   await pagina.toca('escolhe-atividade', { v: 'Jiu-jitsu' });
   mostra('Jiu-jitsu Hoje De kimono Sem kimono Tempo 90 min', 'Rolas 0', 'Encaixei Armlock');
-  await pagina.toca('rolas', { d: 1 });
+  await pagina.tocaComCalma('rolas', { d: 1 });
   await pagina.toca('golpe', { v: 'Queda' });
   await pagina.toca('anota-atividade');
   mostra('Jiu-jitsu 90 min De kimono, 1 rola. Encaixei queda. Corrigir Apagar');
-  await pagina.toca('muda-mes', { d: -1 });
+  await pagina.tocaComCalma('muda-mes', { d: -1 });
   mostra('Setembro', 'em setembro de 2026');
 });
 

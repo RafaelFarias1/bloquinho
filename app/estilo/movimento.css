@@ -83,6 +83,18 @@
 @keyframes n-lendo{0%,46%,54%,100%{transform:translate(-5px,4px)}42%,92%{transform:translate(5px,4px)}}
 @keyframes n-folha{0%,58%{transform:scaleX(1)}76%,100%{transform:scaleX(-1)}}
 @keyframes n-treme{0%,100%{transform:rotate(-4deg) translateX(-3px)}50%{transform:rotate(4deg) translateX(3px)}}
+@keyframes n-lado{0%,100%{transform:none}16%,36%{transform:rotate(12deg)}49.9%{transform:none}50%{transform:scaleX(-1)}66%,86%{transform:scaleX(-1) rotate(12deg)}99.9%{transform:scaleX(-1)}}
+@keyframes n-pe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.66)}}
+@keyframes n-trepida{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+@keyframes n-corda{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-2.3)}}
+@keyframes n-pulinho{0%,100%{transform:translateY(-22px)}30%{transform:translateY(0) scale(1.05,.93)}60%{transform:scale(1.02,.97)}80%{transform:scale(1.07,.9)}}
+@keyframes n-danca{0%,100%{transform:translateX(-9px) rotate(-7deg)}25%,75%{transform:translateY(-6px)}50%{transform:translateX(9px) rotate(7deg)}}
+@keyframes n-bracoa{0%,100%{transform:rotate(-64deg)}50%{transform:rotate(14deg)}}
+@keyframes n-bracob{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(64deg)}}
+@keyframes n-nota{0%{opacity:0;transform:translate(0,18px) rotate(-12deg)}25%,70%{opacity:1}100%{opacity:0;transform:translate(10px,-34px) rotate(14deg)}}
+@keyframes n-quica{0%,100%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}50%{transform:translateY(-124px) rotate(180deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}}
+@keyframes n-chute{0%,100%{transform:rotate(-26deg)}22%,82%{transform:none}}
+@keyframes n-segue{0%,100%{transform:translate(5px,5px)}50%{transform:translate(5px,-6px)}}
 
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{animation:none!important;transition:none!important}

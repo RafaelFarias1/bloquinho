@@ -1,8 +1,6 @@
 // A dieta que a pessoa segue. Fica nos ajustes, junto com as outras preferências, e se junta entre abas e aparelhos refeição por refeição.
 import { dietaComListas, respondeuDaDieta } from '../nucleo/dieta.js';
-import { NOMES, apaga, guarda, leObjeto } from './aparelho.js';
-import { caderno, mudaAjustes, salva } from './caderno.js';
-import { juntaEscolhas } from './juncao.js';
+import { caderno, mudaAjustes } from './caderno.js';
 
 const segue = (valor) => ({ segueDieta: { valor, quando: Date.now() } });
 
@@ -15,17 +13,3 @@ export const vaiMontarDieta = () => { if (!respondeuDaDieta(caderno)) mudaAjuste
 
 /** listas são os alimentos de cada refeição, e antes é como elas estavam quando a pessoa abriu. */
 export const guardaDieta = (listas, antes) => mudaAjustes({ dieta: dietaComListas(caderno, listas, antes, Date.now()), ...segue(true) });
-
-/** Sair da conta apaga o caderno do aparelho, com os ajustes. A dieta que não subiu espera no nome desta conta. porSubir é null se não falta nada. */
-export function guardaDietaAteVoltar(conta, porSubir) {
-  if (porSubir) guarda(NOMES.dieta(conta), porSubir);
-  else apaga(NOMES.dieta(conta));
-}
-
-/** Roda logo depois de abrir o caderno da pessoa. Com a hora de cada escolha, a dieta que esperou só vale onde é a última. */
-export function trazDietaQueEsperou() {
-  const guardada = leObjeto(NOMES.dieta(caderno.pessoa.id));
-  if (!guardada) return;
-  caderno.settings = juntaEscolhas(guardada, null, caderno.settings);
-  salva();
-}

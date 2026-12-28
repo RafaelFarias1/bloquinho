@@ -15,7 +15,8 @@ export const NOMES = {
   cuidados: (conta) => `bloquinho:u:${conta}:cuidados`,
   sono: (conta) => `bloquinho:u:${conta}:sono`,
   comida: (conta) => `bloquinho:u:${conta}:comida`,
-  /** A dieta que não subiu antes de a pessoa sair da conta. */
+  habitos: (conta) => `bloquinho:u:${conta}:habitos`,
+  /** A dieta e os hábitos que não subiram antes de a pessoa sair da conta. O nome é de quando só a dieta esperava. */
   dieta: (conta) => `bloquinho:u:${conta}:dieta`,
 };
 

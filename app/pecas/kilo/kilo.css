@@ -26,7 +26,7 @@
 /* no claro o kimono é da cor do cartão: 5 de contorno para fora dele */
 .k-contorno{fill:none;stroke-width:10}
 .k-contorno--manga{stroke-width:32;stroke-linecap:round}
-.cartao .k-contorno{stroke:var(--kimono-contorno)}
+.cartao .k-contorno,.atividades .k-contorno{stroke:var(--kimono-contorno)}
 .k-gota{fill:var(--kilo-suor)}
 .k-chao{fill:var(--kilo-sombra);opacity:.3}
 

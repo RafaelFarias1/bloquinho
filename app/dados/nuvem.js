@@ -35,6 +35,16 @@ async function semErro(pedido) {
   return data;
 }
 
+/** O banco responde no máximo uma página por vez. pedido() monta a mesma pergunta, sempre em ordem. */
+async function todasAsPaginas(pedido) {
+  const linhas = [];
+  for (let de = 0; ; de += PAGINA) {
+    const pagina = await semErro(pedido().range(de, de + PAGINA - 1));
+    linhas.push(...pagina);
+    if (pagina.length < PAGINA) return linhas;
+  }
+}
+
 export class Nuvem {
   #ligacao;
 
@@ -99,13 +109,8 @@ export class Nuvem {
     return semErro(this.#supabase.from('profiles').select('tenant_id,settings').eq('id', conta).single());
   }
 
-  async linhasDe(tabela, caderno) {
-    const linhas = [];
-    for (let de = 0; ; de += PAGINA) {
-      const pagina = await semErro(this.#supabase.from(tabela).select(COLUNAS[tabela]).eq('tenant_id', caderno).order('id').range(de, de + PAGINA - 1));
-      linhas.push(...pagina);
-      if (pagina.length < PAGINA) return linhas;
-    }
+  linhasDe(tabela, caderno) {
+    return todasAsPaginas(() => this.#supabase.from(tabela).select(COLUNAS[tabela]).eq('tenant_id', caderno).order('id'));
   }
 
   gravaLinhas(tabela, caderno, linhas) {
@@ -127,9 +132,9 @@ export class Nuvem {
     return semErro(this.#supabase.from('cuidados').upsert(linhas.map((linha) => ({ user_id: conta, ...linha })), { onConflict: 'user_id,dia' }));
   }
 
-  /** Uma coluna que o banco não junta, como sono ou comida, com a última vez que cada linha mudou: [{ dia, sono, updated_at }]. */
+  /** Uma coluna que o banco não junta, como sono, comida ou habitos, com a última vez que cada linha mudou: [{ dia, sono, updated_at }]. */
   colunaDesde(coluna, conta, desde) {
-    return semErro(this.#supabase.from('cuidados').select(`dia,${coluna},updated_at`).eq('user_id', conta).gte('dia', desde));
+    return todasAsPaginas(() => this.#supabase.from('cuidados').select(`dia,${coluna},updated_at`).eq('user_id', conta).gte('dia', desde).order('dia'));
   }
 
   /** Grava só se a linha ainda é a de quando, ou se ela continua sem existir. Diz se gravou. */

@@ -221,7 +221,7 @@ test('a dieta que não subiu espera no aparelho, sem contar como perda, e sobe n
   usa(celular);
   mudaDieta(uma, { cafe: so('Ovo'), janta: so('Sopa') });
   assert.deepEqual([uma.troca.faltando(), uma.troca.perdeAoSair()], [1, 0]);
-  uma.guardaDietaAteVoltar(ANA.id, uma.troca.dietaPorSubir());
+  uma.guardaAjustesAteVoltar(ANA.id, uma.troca.ajustesPorSubir());
   celular.removeItem(NOMES.caderno(ANA.id));
   celular.removeItem(NOMES.nuvem(ANA.id));
   uma.fecha();
@@ -231,16 +231,16 @@ test('a dieta que não subiu espera no aparelho, sem contar como perda, e sobe n
   mudaDieta(outra, { janta: so('Omelete') });
   await outra.troca.sobe();
   const daBia = await abre(celular, BIA);
-  daBia.trazDietaQueEsperou();
+  daBia.trazAjustesQueEsperaram();
   assert.deepEqual(nomes(daBia), ['', '', '', '']);
   daBia.fecha();
   const deVolta = await abre(celular);
-  deVolta.trazDietaQueEsperou();
+  deVolta.trazAjustesQueEsperaram();
   assert.deepEqual(nomes(deVolta), ['Ovo', '', '', 'Sopa'], 'já aparece antes de a conta responder');
   await deVolta.troca.busca();
   assert.deepEqual([nomes(deVolta), Object.keys(banco.perfis[0].settings.dieta).sort()], [['Ovo', '', '', 'Omelete'], ['cafe', 'janta']]);
-  assert.equal(deVolta.troca.dietaPorSubir(), null);
-  deVolta.guardaDietaAteVoltar(ANA.id, null);
+  assert.equal(deVolta.troca.ajustesPorSubir(), null);
+  deVolta.guardaAjustesAteVoltar(ANA.id, null);
   assert.equal(celular.dados.has(NOMES.dieta(ANA.id)), false, 'o que já subiu sai do aparelho');
 });
 

@@ -1,9 +1,9 @@
 // Entrar e sair da conta, e trazer o que está nela.
+import { guardaAjustesAteVoltar, trazAjustesQueEsperaram } from '../dados/ajustes-que-esperam.js';
 import { NOMES, apaga } from '../dados/aparelho.js';
 import { abreCaderno, caderno, fechaCaderno, poeExemploSeVazio, recebeDaOutraAba, salva, trazDeAntesDaConta } from '../dados/caderno.js';
 import { nuvem, troca, trocaDosCuidados } from '../dados/conta.js';
 import { abreCuidados, limpaCuidados } from '../dados/cuidados.js';
-import { guardaDietaAteVoltar, trazDietaQueEsperou } from '../dados/dieta.js';
 import { apagaRascunho, guardaRascunho, leRascunho } from '../dados/rascunho.js';
 import { daRodadaAosAntigos } from '../nucleo/fechamento.js';
 import { soltaTelaAcesa } from '../celular/tela-acesa.js';
@@ -38,7 +38,7 @@ export async function entraNoCaderno({ id, email }) {
   }
   abreCaderno({ id, email: email || '' });
   abreCuidados();
-  trazDietaQueEsperou();
+  trazAjustesQueEsperaram();
   troca.comeca(id, caderno, mostraTroca);
   trocaDosCuidados.comeca(id, mostraCuidados);
   estado.serie = leRascunho();
@@ -116,7 +116,7 @@ export async function saiPorVontade() {
 async function saiDaConta() {
   const { pessoa } = caderno;
   if (!pessoa) return;
-  const porVontade = querSair === pessoa, dieta = troca.dietaPorSubir();
+  const porVontade = querSair === pessoa, porSubir = troca.ajustesPorSubir();
   if (porVontade) apagaRascunho();
   else guardaAteVoltar(pessoa);
   limpaCuidados();
@@ -130,7 +130,7 @@ async function saiDaConta() {
     await nuvem.sai();
     limpaOAparelho(pessoa);
   }
-  guardaDietaAteVoltar(pessoa.id, dieta);
+  guardaAjustesAteVoltar(pessoa.id, porSubir);
   fechaCaderno();
   estado.entrada = entradaEmBranco();
   desenha();
